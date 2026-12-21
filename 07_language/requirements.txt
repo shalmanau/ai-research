@@ -1,0 +1,10 @@
+# Python 3.12. Для CPU установить torch по команде из REPORT.md перед этим файлом.
+torch==2.16.0
+numpy==2.3.5
+pandas==2.2.3
+scipy==1.17.0
+matplotlib==3.10.8
+nbformat==5.11.1
+nbclient==0.11.0
+ipykernel==7.4.0
+nbconvert==7.18.0

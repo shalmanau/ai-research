@@ -1,0 +1,3 @@
+# The corpus is byte-checked. Spaces are part of the 48-character examples.
+corpus.txt -text -whitespace
+examples.csv -text -whitespace
