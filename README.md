@@ -1,10 +1,24 @@
-# 12 экспериментов с нейросетями
+# 13 исследований о том, как работают нейросети
 
-Здесь собраны пилотные исследования для выбора темы научно-практической конференции. В каждой папке есть выполненный блокнот Jupyter, научный отчёт, код, графики и исходные измерения.
+**[Общий обзор с примерами](COMPARISON.md)** · **[PDF на шесть страниц](comparison.pdf)** · **[Скачать весь проект](https://github.com/shalmanau/ai-research/archive/refs/heads/research-pilots.zip)**
 
-## Три новых опыта
+## 13. Что можно перенести из незаконченного решения?
 
-**[Сравнение трёх тем](THREE.md)** · **[PDF с примерами](three.pdf)** · **[Скачать весь проект](https://github.com/shalmanau/ai-research/archive/refs/heads/research-pilots.zip)**
+В одном розыгрыше Ане достался мяч, в другом ключ. Посередине решения первой задачи сети подставили её память из второй. Откуда взялся третий ответ — **книга**?
+
+**[Разобрать пример](13_loops/REPORT.md)** · **[Скачать интерактивную демонстрацию](https://raw.githubusercontent.com/shalmanau/ai-research/research-pilots/13_loops/lab.html)** · **[Статьи](13_loops/LITERATURE.md)**
+
+В скачанном HTML открой первый опыт и сравни шаги 1 и 4. Затем попробуй передать другой сети только номер ящика. Достаточно браузера. Все показанные ответы сохранены во время вычислений. Если GitHub показывает исходный текст, используй кнопку Download raw file.
+
+| Опыт | Что меняем | Материалы |
+|---|---|---|
+| [Ящики и призы](13_loops/REPORT.md) | Передаём другой сети промежуточный результат или готовый ответ | [Блокнот](13_loops/study.ipynb) · [Результаты](13_loops/rotate.png) |
+| [Рукописные цифры](13_loops/vision/REPORT.md) | Скрываем исходную картинку после подмены памяти | [Блокнот](13_loops/vision/study.ipynb) · [Результаты](13_loops/vision/tradeoff.png) |
+| [Слова в ALBERT](13_loops/text/REPORT.md) | Меняем представление одного слова на разных этапах | [Блокнот](13_loops/text/study.ipynb) · [Результаты](13_loops/text/exchange.png) |
+
+## 10–12. Рост, язык и пересадка навыков
+
+[Краткий обзор этих трёх работ](THREE.md) · [PDF](three.pdf)
 
 [Скачайте lab.html](https://raw.githubusercontent.com/shalmanau/ai-research/research-pilots/lab.html) и откройте файл в браузере. Если виден исходный текст, сохраните его как `lab.html`. Внутри можно вырастить слой сети, подменить букву в её памяти и нарисовать цифру для проверки пересадки. Модели уже встроены, интернет и Python для демонстрации не нужны.
 
@@ -14,9 +28,7 @@
 | [11 · Внутренний язык](11_symbols/REPORT.md) | Что за букву сеть передаёт себе при сложении и поймёт ли её другая сеть | [Блокнот](11_symbols/study.ipynb) · [Словари](11_symbols/alphabet.png) |
 | [12 · Пересадка навыка](12_transplant/REPORT.md) | Можно ли научить сеть узнавать две новые цифры, перенеся нейроны от двух доноров | [Блокнот](12_transplant/study.ipynb) · [График](12_transplant/transfer.png) |
 
-## Первые девять опытов
-
-**[Сравнение с графиками, PDF](comparison.pdf)** · **[Обзор и план на месяц](COMPARISON.md)**
+## 01–09. Первые девять опытов
 
 | Тема и отчёт | Что проверяли | Материалы |
 |---|---|---|
@@ -31,6 +43,8 @@
 | [09 · Выбор восстановления](09_selector/REPORT.md) | Можно ли выбрать способ сна, зная только веса и группы классов | [Блокнот](09_selector/study.ipynb) · [График](09_selector/selector.png) |
 
 ## Повторение
+
+Для 13 оставьте рядом файл 12_transplant/mnist_14.npz. Команда `python reproduce.py 13` выполняет три блокнота и собирает демонстрацию. По умолчанию используются готовые веса для ящиков, повторное обучение для цифр и сохранённые оценки ALBERT для слов. Полный пересчёт с загрузкой ALBERT описан в [методике](13_loops/METHOD.md).
 
 Проверено в Linux x86-64 с Python 3.12.14. Вычисления выполнены на CPU. В каждой папке лежат код, таблицы и локальные зависимости. Для исследования 09 оставьте рядом папку 04_sleep. Для чтения отчётов и готовых результатов запуск не требуется.
 
@@ -48,6 +62,6 @@ python reproduce.py 01
 
 ## Данные и интерпретация
 
-[UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), E. Alpaydin и C. Kaynak, CC BY 4.0, используется через scikit-learn и [копию обучающей части](01_surgery/DATA.md). В работе 02 используется [Tiny Shakespeare](https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare). В работе 03 — [PAWS-X](https://huggingface.co/datasets/google-research-datasets/paws-x) и [многоязычная MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). В работах 10 и 12 используются MNIST и Fashion-MNIST. Описание преобразований и источники находятся в [папке 10](10_genome/DATA.md) и [папке 12](12_transplant/DATA.md). Синтетические задачи генерируются кодом.
+[UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), E. Alpaydin и C. Kaynak, CC BY 4.0, используется через scikit-learn и [копию обучающей части](01_surgery/DATA.md). В работе 02 используется [Tiny Shakespeare](https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare). В работе 03 — [PAWS-X](https://huggingface.co/datasets/google-research-datasets/paws-x) и [многоязычная MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). В работах 10 и 12 используются MNIST и Fashion-MNIST. В работе 13 используются цифры MNIST из папки 12 и [языковая модель ALBERT](13_loops/text/METHOD.md). Описание преобразований и источники находятся в [папке 10](10_genome/DATA.md) и [папке 12](12_transplant/DATA.md). Синтетические задачи генерируются кодом.
 
 Это разведочные опыты, подготовленные с помощью ИИ. Ссылки на публикации, ограничения, неудачные проверки и идеи развития находятся в отчётах. Часть дополнительных гипотез появилась после первых измерений. Для самостоятельной работы важно заранее отделить выбранный основной опыт от поиска гипотез, провести новую проверку и описать собственный вклад. Биологические термины используются как аналогии.

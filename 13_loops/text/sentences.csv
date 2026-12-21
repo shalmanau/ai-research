@@ -1,0 +1,385 @@
+case,adj,noun,label,text,id,opposite,same
+plain,happy,dog,0,The dog [MASK] happy.,0,1,16
+plain,happy,dog,1,The dogs [MASK] happy.,1,0,17
+plain,happy,cat,0,The cat [MASK] happy.,2,3,18
+plain,happy,cat,1,The cats [MASK] happy.,3,2,19
+plain,happy,child,0,The child [MASK] happy.,4,5,20
+plain,happy,child,1,The children [MASK] happy.,5,4,21
+plain,happy,girl,0,The girl [MASK] happy.,6,7,22
+plain,happy,girl,1,The girls [MASK] happy.,7,6,23
+plain,happy,boy,0,The boy [MASK] happy.,8,9,24
+plain,happy,boy,1,The boys [MASK] happy.,9,8,25
+plain,happy,man,0,The man [MASK] happy.,10,11,26
+plain,happy,man,1,The men [MASK] happy.,11,10,27
+plain,happy,woman,0,The woman [MASK] happy.,12,13,28
+plain,happy,woman,1,The women [MASK] happy.,13,12,29
+plain,happy,teacher,0,The teacher [MASK] happy.,14,15,30
+plain,happy,teacher,1,The teachers [MASK] happy.,15,14,31
+plain,happy,student,0,The student [MASK] happy.,16,17,32
+plain,happy,student,1,The students [MASK] happy.,17,16,33
+plain,happy,king,0,The king [MASK] happy.,18,19,34
+plain,happy,king,1,The kings [MASK] happy.,19,18,35
+plain,happy,queen,0,The queen [MASK] happy.,20,21,36
+plain,happy,queen,1,The queens [MASK] happy.,21,20,37
+plain,happy,soldier,0,The soldier [MASK] happy.,22,23,38
+plain,happy,soldier,1,The soldiers [MASK] happy.,23,22,39
+plain,happy,doctor,0,The doctor [MASK] happy.,24,25,40
+plain,happy,doctor,1,The doctors [MASK] happy.,25,24,41
+plain,happy,nurse,0,The nurse [MASK] happy.,26,27,42
+plain,happy,nurse,1,The nurses [MASK] happy.,27,26,43
+plain,happy,player,0,The player [MASK] happy.,28,29,44
+plain,happy,player,1,The players [MASK] happy.,29,28,45
+plain,happy,singer,0,The singer [MASK] happy.,30,31,46
+plain,happy,singer,1,The singers [MASK] happy.,31,30,47
+plain,happy,worker,0,The worker [MASK] happy.,32,33,48
+plain,happy,worker,1,The workers [MASK] happy.,33,32,49
+plain,happy,artist,0,The artist [MASK] happy.,34,35,50
+plain,happy,artist,1,The artists [MASK] happy.,35,34,51
+plain,happy,driver,0,The driver [MASK] happy.,36,37,52
+plain,happy,driver,1,The drivers [MASK] happy.,37,36,53
+plain,happy,horse,0,The horse [MASK] happy.,38,39,54
+plain,happy,horse,1,The horses [MASK] happy.,39,38,55
+plain,happy,bird,0,The bird [MASK] happy.,40,41,56
+plain,happy,bird,1,The birds [MASK] happy.,41,40,57
+plain,happy,writer,0,The writer [MASK] happy.,42,43,58
+plain,happy,writer,1,The writers [MASK] happy.,43,42,59
+plain,happy,actor,0,The actor [MASK] happy.,44,45,60
+plain,happy,actor,1,The actors [MASK] happy.,45,44,61
+plain,happy,farmer,0,The farmer [MASK] happy.,46,47,62
+plain,happy,farmer,1,The farmers [MASK] happy.,47,46,63
+plain,happy,lawyer,0,The lawyer [MASK] happy.,48,49,0
+plain,happy,lawyer,1,The lawyers [MASK] happy.,49,48,1
+plain,happy,musician,0,The musician [MASK] happy.,50,51,2
+plain,happy,musician,1,The musicians [MASK] happy.,51,50,3
+plain,happy,friend,0,The friend [MASK] happy.,52,53,4
+plain,happy,friend,1,The friends [MASK] happy.,53,52,5
+plain,happy,visitor,0,The visitor [MASK] happy.,54,55,6
+plain,happy,visitor,1,The visitors [MASK] happy.,55,54,7
+plain,happy,journalist,0,The journalist [MASK] happy.,56,57,8
+plain,happy,journalist,1,The journalists [MASK] happy.,57,56,9
+plain,happy,parent,0,The parent [MASK] happy.,58,59,10
+plain,happy,parent,1,The parents [MASK] happy.,59,58,11
+plain,happy,guest,0,The guest [MASK] happy.,60,61,12
+plain,happy,guest,1,The guests [MASK] happy.,61,60,13
+plain,happy,officer,0,The officer [MASK] happy.,62,63,14
+plain,happy,officer,1,The officers [MASK] happy.,63,62,15
+plain,quiet,dog,0,The dog [MASK] quiet.,64,65,80
+plain,quiet,dog,1,The dogs [MASK] quiet.,65,64,81
+plain,quiet,cat,0,The cat [MASK] quiet.,66,67,82
+plain,quiet,cat,1,The cats [MASK] quiet.,67,66,83
+plain,quiet,child,0,The child [MASK] quiet.,68,69,84
+plain,quiet,child,1,The children [MASK] quiet.,69,68,85
+plain,quiet,girl,0,The girl [MASK] quiet.,70,71,86
+plain,quiet,girl,1,The girls [MASK] quiet.,71,70,87
+plain,quiet,boy,0,The boy [MASK] quiet.,72,73,88
+plain,quiet,boy,1,The boys [MASK] quiet.,73,72,89
+plain,quiet,man,0,The man [MASK] quiet.,74,75,90
+plain,quiet,man,1,The men [MASK] quiet.,75,74,91
+plain,quiet,woman,0,The woman [MASK] quiet.,76,77,92
+plain,quiet,woman,1,The women [MASK] quiet.,77,76,93
+plain,quiet,teacher,0,The teacher [MASK] quiet.,78,79,94
+plain,quiet,teacher,1,The teachers [MASK] quiet.,79,78,95
+plain,quiet,student,0,The student [MASK] quiet.,80,81,96
+plain,quiet,student,1,The students [MASK] quiet.,81,80,97
+plain,quiet,king,0,The king [MASK] quiet.,82,83,98
+plain,quiet,king,1,The kings [MASK] quiet.,83,82,99
+plain,quiet,queen,0,The queen [MASK] quiet.,84,85,100
+plain,quiet,queen,1,The queens [MASK] quiet.,85,84,101
+plain,quiet,soldier,0,The soldier [MASK] quiet.,86,87,102
+plain,quiet,soldier,1,The soldiers [MASK] quiet.,87,86,103
+plain,quiet,doctor,0,The doctor [MASK] quiet.,88,89,104
+plain,quiet,doctor,1,The doctors [MASK] quiet.,89,88,105
+plain,quiet,nurse,0,The nurse [MASK] quiet.,90,91,106
+plain,quiet,nurse,1,The nurses [MASK] quiet.,91,90,107
+plain,quiet,player,0,The player [MASK] quiet.,92,93,108
+plain,quiet,player,1,The players [MASK] quiet.,93,92,109
+plain,quiet,singer,0,The singer [MASK] quiet.,94,95,110
+plain,quiet,singer,1,The singers [MASK] quiet.,95,94,111
+plain,quiet,worker,0,The worker [MASK] quiet.,96,97,112
+plain,quiet,worker,1,The workers [MASK] quiet.,97,96,113
+plain,quiet,artist,0,The artist [MASK] quiet.,98,99,114
+plain,quiet,artist,1,The artists [MASK] quiet.,99,98,115
+plain,quiet,driver,0,The driver [MASK] quiet.,100,101,116
+plain,quiet,driver,1,The drivers [MASK] quiet.,101,100,117
+plain,quiet,horse,0,The horse [MASK] quiet.,102,103,118
+plain,quiet,horse,1,The horses [MASK] quiet.,103,102,119
+plain,quiet,bird,0,The bird [MASK] quiet.,104,105,120
+plain,quiet,bird,1,The birds [MASK] quiet.,105,104,121
+plain,quiet,writer,0,The writer [MASK] quiet.,106,107,122
+plain,quiet,writer,1,The writers [MASK] quiet.,107,106,123
+plain,quiet,actor,0,The actor [MASK] quiet.,108,109,124
+plain,quiet,actor,1,The actors [MASK] quiet.,109,108,125
+plain,quiet,farmer,0,The farmer [MASK] quiet.,110,111,126
+plain,quiet,farmer,1,The farmers [MASK] quiet.,111,110,127
+plain,quiet,lawyer,0,The lawyer [MASK] quiet.,112,113,64
+plain,quiet,lawyer,1,The lawyers [MASK] quiet.,113,112,65
+plain,quiet,musician,0,The musician [MASK] quiet.,114,115,66
+plain,quiet,musician,1,The musicians [MASK] quiet.,115,114,67
+plain,quiet,friend,0,The friend [MASK] quiet.,116,117,68
+plain,quiet,friend,1,The friends [MASK] quiet.,117,116,69
+plain,quiet,visitor,0,The visitor [MASK] quiet.,118,119,70
+plain,quiet,visitor,1,The visitors [MASK] quiet.,119,118,71
+plain,quiet,journalist,0,The journalist [MASK] quiet.,120,121,72
+plain,quiet,journalist,1,The journalists [MASK] quiet.,121,120,73
+plain,quiet,parent,0,The parent [MASK] quiet.,122,123,74
+plain,quiet,parent,1,The parents [MASK] quiet.,123,122,75
+plain,quiet,guest,0,The guest [MASK] quiet.,124,125,76
+plain,quiet,guest,1,The guests [MASK] quiet.,125,124,77
+plain,quiet,officer,0,The officer [MASK] quiet.,126,127,78
+plain,quiet,officer,1,The officers [MASK] quiet.,127,126,79
+sg,happy,dog,0,The dog near the tree [MASK] happy.,128,129,144
+sg,happy,dog,1,The dogs near the tree [MASK] happy.,129,128,145
+sg,happy,cat,0,The cat near the car [MASK] happy.,130,131,146
+sg,happy,cat,1,The cats near the car [MASK] happy.,131,130,147
+sg,happy,child,0,The child near the door [MASK] happy.,132,133,148
+sg,happy,child,1,The children near the door [MASK] happy.,133,132,149
+sg,happy,girl,0,The girl near the window [MASK] happy.,134,135,150
+sg,happy,girl,1,The girls near the window [MASK] happy.,135,134,151
+sg,happy,boy,0,The boy near the table [MASK] happy.,136,137,152
+sg,happy,boy,1,The boys near the table [MASK] happy.,137,136,153
+sg,happy,man,0,The man near the shop [MASK] happy.,138,139,154
+sg,happy,man,1,The men near the shop [MASK] happy.,139,138,155
+sg,happy,woman,0,The woman near the building [MASK] happy.,140,141,156
+sg,happy,woman,1,The women near the building [MASK] happy.,141,140,157
+sg,happy,teacher,0,The teacher near the bridge [MASK] happy.,142,143,158
+sg,happy,teacher,1,The teachers near the bridge [MASK] happy.,143,142,159
+sg,happy,student,0,The student near the tree [MASK] happy.,144,145,160
+sg,happy,student,1,The students near the tree [MASK] happy.,145,144,161
+sg,happy,king,0,The king near the car [MASK] happy.,146,147,162
+sg,happy,king,1,The kings near the car [MASK] happy.,147,146,163
+sg,happy,queen,0,The queen near the door [MASK] happy.,148,149,164
+sg,happy,queen,1,The queens near the door [MASK] happy.,149,148,165
+sg,happy,soldier,0,The soldier near the window [MASK] happy.,150,151,166
+sg,happy,soldier,1,The soldiers near the window [MASK] happy.,151,150,167
+sg,happy,doctor,0,The doctor near the table [MASK] happy.,152,153,168
+sg,happy,doctor,1,The doctors near the table [MASK] happy.,153,152,169
+sg,happy,nurse,0,The nurse near the shop [MASK] happy.,154,155,170
+sg,happy,nurse,1,The nurses near the shop [MASK] happy.,155,154,171
+sg,happy,player,0,The player near the building [MASK] happy.,156,157,172
+sg,happy,player,1,The players near the building [MASK] happy.,157,156,173
+sg,happy,singer,0,The singer near the bridge [MASK] happy.,158,159,174
+sg,happy,singer,1,The singers near the bridge [MASK] happy.,159,158,175
+sg,happy,worker,0,The worker near the tree [MASK] happy.,160,161,176
+sg,happy,worker,1,The workers near the tree [MASK] happy.,161,160,177
+sg,happy,artist,0,The artist near the car [MASK] happy.,162,163,178
+sg,happy,artist,1,The artists near the car [MASK] happy.,163,162,179
+sg,happy,driver,0,The driver near the door [MASK] happy.,164,165,180
+sg,happy,driver,1,The drivers near the door [MASK] happy.,165,164,181
+sg,happy,horse,0,The horse near the window [MASK] happy.,166,167,182
+sg,happy,horse,1,The horses near the window [MASK] happy.,167,166,183
+sg,happy,bird,0,The bird near the table [MASK] happy.,168,169,184
+sg,happy,bird,1,The birds near the table [MASK] happy.,169,168,185
+sg,happy,writer,0,The writer near the shop [MASK] happy.,170,171,186
+sg,happy,writer,1,The writers near the shop [MASK] happy.,171,170,187
+sg,happy,actor,0,The actor near the building [MASK] happy.,172,173,188
+sg,happy,actor,1,The actors near the building [MASK] happy.,173,172,189
+sg,happy,farmer,0,The farmer near the bridge [MASK] happy.,174,175,190
+sg,happy,farmer,1,The farmers near the bridge [MASK] happy.,175,174,191
+sg,happy,lawyer,0,The lawyer near the tree [MASK] happy.,176,177,128
+sg,happy,lawyer,1,The lawyers near the tree [MASK] happy.,177,176,129
+sg,happy,musician,0,The musician near the car [MASK] happy.,178,179,130
+sg,happy,musician,1,The musicians near the car [MASK] happy.,179,178,131
+sg,happy,friend,0,The friend near the door [MASK] happy.,180,181,132
+sg,happy,friend,1,The friends near the door [MASK] happy.,181,180,133
+sg,happy,visitor,0,The visitor near the window [MASK] happy.,182,183,134
+sg,happy,visitor,1,The visitors near the window [MASK] happy.,183,182,135
+sg,happy,journalist,0,The journalist near the table [MASK] happy.,184,185,136
+sg,happy,journalist,1,The journalists near the table [MASK] happy.,185,184,137
+sg,happy,parent,0,The parent near the shop [MASK] happy.,186,187,138
+sg,happy,parent,1,The parents near the shop [MASK] happy.,187,186,139
+sg,happy,guest,0,The guest near the building [MASK] happy.,188,189,140
+sg,happy,guest,1,The guests near the building [MASK] happy.,189,188,141
+sg,happy,officer,0,The officer near the bridge [MASK] happy.,190,191,142
+sg,happy,officer,1,The officers near the bridge [MASK] happy.,191,190,143
+sg,quiet,dog,0,The dog near the window [MASK] quiet.,192,193,208
+sg,quiet,dog,1,The dogs near the window [MASK] quiet.,193,192,209
+sg,quiet,cat,0,The cat near the table [MASK] quiet.,194,195,210
+sg,quiet,cat,1,The cats near the table [MASK] quiet.,195,194,211
+sg,quiet,child,0,The child near the shop [MASK] quiet.,196,197,212
+sg,quiet,child,1,The children near the shop [MASK] quiet.,197,196,213
+sg,quiet,girl,0,The girl near the building [MASK] quiet.,198,199,214
+sg,quiet,girl,1,The girls near the building [MASK] quiet.,199,198,215
+sg,quiet,boy,0,The boy near the bridge [MASK] quiet.,200,201,216
+sg,quiet,boy,1,The boys near the bridge [MASK] quiet.,201,200,217
+sg,quiet,man,0,The man near the tree [MASK] quiet.,202,203,218
+sg,quiet,man,1,The men near the tree [MASK] quiet.,203,202,219
+sg,quiet,woman,0,The woman near the car [MASK] quiet.,204,205,220
+sg,quiet,woman,1,The women near the car [MASK] quiet.,205,204,221
+sg,quiet,teacher,0,The teacher near the door [MASK] quiet.,206,207,222
+sg,quiet,teacher,1,The teachers near the door [MASK] quiet.,207,206,223
+sg,quiet,student,0,The student near the window [MASK] quiet.,208,209,224
+sg,quiet,student,1,The students near the window [MASK] quiet.,209,208,225
+sg,quiet,king,0,The king near the table [MASK] quiet.,210,211,226
+sg,quiet,king,1,The kings near the table [MASK] quiet.,211,210,227
+sg,quiet,queen,0,The queen near the shop [MASK] quiet.,212,213,228
+sg,quiet,queen,1,The queens near the shop [MASK] quiet.,213,212,229
+sg,quiet,soldier,0,The soldier near the building [MASK] quiet.,214,215,230
+sg,quiet,soldier,1,The soldiers near the building [MASK] quiet.,215,214,231
+sg,quiet,doctor,0,The doctor near the bridge [MASK] quiet.,216,217,232
+sg,quiet,doctor,1,The doctors near the bridge [MASK] quiet.,217,216,233
+sg,quiet,nurse,0,The nurse near the tree [MASK] quiet.,218,219,234
+sg,quiet,nurse,1,The nurses near the tree [MASK] quiet.,219,218,235
+sg,quiet,player,0,The player near the car [MASK] quiet.,220,221,236
+sg,quiet,player,1,The players near the car [MASK] quiet.,221,220,237
+sg,quiet,singer,0,The singer near the door [MASK] quiet.,222,223,238
+sg,quiet,singer,1,The singers near the door [MASK] quiet.,223,222,239
+sg,quiet,worker,0,The worker near the window [MASK] quiet.,224,225,240
+sg,quiet,worker,1,The workers near the window [MASK] quiet.,225,224,241
+sg,quiet,artist,0,The artist near the table [MASK] quiet.,226,227,242
+sg,quiet,artist,1,The artists near the table [MASK] quiet.,227,226,243
+sg,quiet,driver,0,The driver near the shop [MASK] quiet.,228,229,244
+sg,quiet,driver,1,The drivers near the shop [MASK] quiet.,229,228,245
+sg,quiet,horse,0,The horse near the building [MASK] quiet.,230,231,246
+sg,quiet,horse,1,The horses near the building [MASK] quiet.,231,230,247
+sg,quiet,bird,0,The bird near the bridge [MASK] quiet.,232,233,248
+sg,quiet,bird,1,The birds near the bridge [MASK] quiet.,233,232,249
+sg,quiet,writer,0,The writer near the tree [MASK] quiet.,234,235,250
+sg,quiet,writer,1,The writers near the tree [MASK] quiet.,235,234,251
+sg,quiet,actor,0,The actor near the car [MASK] quiet.,236,237,252
+sg,quiet,actor,1,The actors near the car [MASK] quiet.,237,236,253
+sg,quiet,farmer,0,The farmer near the door [MASK] quiet.,238,239,254
+sg,quiet,farmer,1,The farmers near the door [MASK] quiet.,239,238,255
+sg,quiet,lawyer,0,The lawyer near the window [MASK] quiet.,240,241,192
+sg,quiet,lawyer,1,The lawyers near the window [MASK] quiet.,241,240,193
+sg,quiet,musician,0,The musician near the table [MASK] quiet.,242,243,194
+sg,quiet,musician,1,The musicians near the table [MASK] quiet.,243,242,195
+sg,quiet,friend,0,The friend near the shop [MASK] quiet.,244,245,196
+sg,quiet,friend,1,The friends near the shop [MASK] quiet.,245,244,197
+sg,quiet,visitor,0,The visitor near the building [MASK] quiet.,246,247,198
+sg,quiet,visitor,1,The visitors near the building [MASK] quiet.,247,246,199
+sg,quiet,journalist,0,The journalist near the bridge [MASK] quiet.,248,249,200
+sg,quiet,journalist,1,The journalists near the bridge [MASK] quiet.,249,248,201
+sg,quiet,parent,0,The parent near the tree [MASK] quiet.,250,251,202
+sg,quiet,parent,1,The parents near the tree [MASK] quiet.,251,250,203
+sg,quiet,guest,0,The guest near the car [MASK] quiet.,252,253,204
+sg,quiet,guest,1,The guests near the car [MASK] quiet.,253,252,205
+sg,quiet,officer,0,The officer near the door [MASK] quiet.,254,255,206
+sg,quiet,officer,1,The officers near the door [MASK] quiet.,255,254,207
+pl,happy,dog,0,The dog near the trees [MASK] happy.,256,257,272
+pl,happy,dog,1,The dogs near the trees [MASK] happy.,257,256,273
+pl,happy,cat,0,The cat near the cars [MASK] happy.,258,259,274
+pl,happy,cat,1,The cats near the cars [MASK] happy.,259,258,275
+pl,happy,child,0,The child near the doors [MASK] happy.,260,261,276
+pl,happy,child,1,The children near the doors [MASK] happy.,261,260,277
+pl,happy,girl,0,The girl near the windows [MASK] happy.,262,263,278
+pl,happy,girl,1,The girls near the windows [MASK] happy.,263,262,279
+pl,happy,boy,0,The boy near the tables [MASK] happy.,264,265,280
+pl,happy,boy,1,The boys near the tables [MASK] happy.,265,264,281
+pl,happy,man,0,The man near the shops [MASK] happy.,266,267,282
+pl,happy,man,1,The men near the shops [MASK] happy.,267,266,283
+pl,happy,woman,0,The woman near the buildings [MASK] happy.,268,269,284
+pl,happy,woman,1,The women near the buildings [MASK] happy.,269,268,285
+pl,happy,teacher,0,The teacher near the bridges [MASK] happy.,270,271,286
+pl,happy,teacher,1,The teachers near the bridges [MASK] happy.,271,270,287
+pl,happy,student,0,The student near the trees [MASK] happy.,272,273,288
+pl,happy,student,1,The students near the trees [MASK] happy.,273,272,289
+pl,happy,king,0,The king near the cars [MASK] happy.,274,275,290
+pl,happy,king,1,The kings near the cars [MASK] happy.,275,274,291
+pl,happy,queen,0,The queen near the doors [MASK] happy.,276,277,292
+pl,happy,queen,1,The queens near the doors [MASK] happy.,277,276,293
+pl,happy,soldier,0,The soldier near the windows [MASK] happy.,278,279,294
+pl,happy,soldier,1,The soldiers near the windows [MASK] happy.,279,278,295
+pl,happy,doctor,0,The doctor near the tables [MASK] happy.,280,281,296
+pl,happy,doctor,1,The doctors near the tables [MASK] happy.,281,280,297
+pl,happy,nurse,0,The nurse near the shops [MASK] happy.,282,283,298
+pl,happy,nurse,1,The nurses near the shops [MASK] happy.,283,282,299
+pl,happy,player,0,The player near the buildings [MASK] happy.,284,285,300
+pl,happy,player,1,The players near the buildings [MASK] happy.,285,284,301
+pl,happy,singer,0,The singer near the bridges [MASK] happy.,286,287,302
+pl,happy,singer,1,The singers near the bridges [MASK] happy.,287,286,303
+pl,happy,worker,0,The worker near the trees [MASK] happy.,288,289,304
+pl,happy,worker,1,The workers near the trees [MASK] happy.,289,288,305
+pl,happy,artist,0,The artist near the cars [MASK] happy.,290,291,306
+pl,happy,artist,1,The artists near the cars [MASK] happy.,291,290,307
+pl,happy,driver,0,The driver near the doors [MASK] happy.,292,293,308
+pl,happy,driver,1,The drivers near the doors [MASK] happy.,293,292,309
+pl,happy,horse,0,The horse near the windows [MASK] happy.,294,295,310
+pl,happy,horse,1,The horses near the windows [MASK] happy.,295,294,311
+pl,happy,bird,0,The bird near the tables [MASK] happy.,296,297,312
+pl,happy,bird,1,The birds near the tables [MASK] happy.,297,296,313
+pl,happy,writer,0,The writer near the shops [MASK] happy.,298,299,314
+pl,happy,writer,1,The writers near the shops [MASK] happy.,299,298,315
+pl,happy,actor,0,The actor near the buildings [MASK] happy.,300,301,316
+pl,happy,actor,1,The actors near the buildings [MASK] happy.,301,300,317
+pl,happy,farmer,0,The farmer near the bridges [MASK] happy.,302,303,318
+pl,happy,farmer,1,The farmers near the bridges [MASK] happy.,303,302,319
+pl,happy,lawyer,0,The lawyer near the trees [MASK] happy.,304,305,256
+pl,happy,lawyer,1,The lawyers near the trees [MASK] happy.,305,304,257
+pl,happy,musician,0,The musician near the cars [MASK] happy.,306,307,258
+pl,happy,musician,1,The musicians near the cars [MASK] happy.,307,306,259
+pl,happy,friend,0,The friend near the doors [MASK] happy.,308,309,260
+pl,happy,friend,1,The friends near the doors [MASK] happy.,309,308,261
+pl,happy,visitor,0,The visitor near the windows [MASK] happy.,310,311,262
+pl,happy,visitor,1,The visitors near the windows [MASK] happy.,311,310,263
+pl,happy,journalist,0,The journalist near the tables [MASK] happy.,312,313,264
+pl,happy,journalist,1,The journalists near the tables [MASK] happy.,313,312,265
+pl,happy,parent,0,The parent near the shops [MASK] happy.,314,315,266
+pl,happy,parent,1,The parents near the shops [MASK] happy.,315,314,267
+pl,happy,guest,0,The guest near the buildings [MASK] happy.,316,317,268
+pl,happy,guest,1,The guests near the buildings [MASK] happy.,317,316,269
+pl,happy,officer,0,The officer near the bridges [MASK] happy.,318,319,270
+pl,happy,officer,1,The officers near the bridges [MASK] happy.,319,318,271
+pl,quiet,dog,0,The dog near the windows [MASK] quiet.,320,321,336
+pl,quiet,dog,1,The dogs near the windows [MASK] quiet.,321,320,337
+pl,quiet,cat,0,The cat near the tables [MASK] quiet.,322,323,338
+pl,quiet,cat,1,The cats near the tables [MASK] quiet.,323,322,339
+pl,quiet,child,0,The child near the shops [MASK] quiet.,324,325,340
+pl,quiet,child,1,The children near the shops [MASK] quiet.,325,324,341
+pl,quiet,girl,0,The girl near the buildings [MASK] quiet.,326,327,342
+pl,quiet,girl,1,The girls near the buildings [MASK] quiet.,327,326,343
+pl,quiet,boy,0,The boy near the bridges [MASK] quiet.,328,329,344
+pl,quiet,boy,1,The boys near the bridges [MASK] quiet.,329,328,345
+pl,quiet,man,0,The man near the trees [MASK] quiet.,330,331,346
+pl,quiet,man,1,The men near the trees [MASK] quiet.,331,330,347
+pl,quiet,woman,0,The woman near the cars [MASK] quiet.,332,333,348
+pl,quiet,woman,1,The women near the cars [MASK] quiet.,333,332,349
+pl,quiet,teacher,0,The teacher near the doors [MASK] quiet.,334,335,350
+pl,quiet,teacher,1,The teachers near the doors [MASK] quiet.,335,334,351
+pl,quiet,student,0,The student near the windows [MASK] quiet.,336,337,352
+pl,quiet,student,1,The students near the windows [MASK] quiet.,337,336,353
+pl,quiet,king,0,The king near the tables [MASK] quiet.,338,339,354
+pl,quiet,king,1,The kings near the tables [MASK] quiet.,339,338,355
+pl,quiet,queen,0,The queen near the shops [MASK] quiet.,340,341,356
+pl,quiet,queen,1,The queens near the shops [MASK] quiet.,341,340,357
+pl,quiet,soldier,0,The soldier near the buildings [MASK] quiet.,342,343,358
+pl,quiet,soldier,1,The soldiers near the buildings [MASK] quiet.,343,342,359
+pl,quiet,doctor,0,The doctor near the bridges [MASK] quiet.,344,345,360
+pl,quiet,doctor,1,The doctors near the bridges [MASK] quiet.,345,344,361
+pl,quiet,nurse,0,The nurse near the trees [MASK] quiet.,346,347,362
+pl,quiet,nurse,1,The nurses near the trees [MASK] quiet.,347,346,363
+pl,quiet,player,0,The player near the cars [MASK] quiet.,348,349,364
+pl,quiet,player,1,The players near the cars [MASK] quiet.,349,348,365
+pl,quiet,singer,0,The singer near the doors [MASK] quiet.,350,351,366
+pl,quiet,singer,1,The singers near the doors [MASK] quiet.,351,350,367
+pl,quiet,worker,0,The worker near the windows [MASK] quiet.,352,353,368
+pl,quiet,worker,1,The workers near the windows [MASK] quiet.,353,352,369
+pl,quiet,artist,0,The artist near the tables [MASK] quiet.,354,355,370
+pl,quiet,artist,1,The artists near the tables [MASK] quiet.,355,354,371
+pl,quiet,driver,0,The driver near the shops [MASK] quiet.,356,357,372
+pl,quiet,driver,1,The drivers near the shops [MASK] quiet.,357,356,373
+pl,quiet,horse,0,The horse near the buildings [MASK] quiet.,358,359,374
+pl,quiet,horse,1,The horses near the buildings [MASK] quiet.,359,358,375
+pl,quiet,bird,0,The bird near the bridges [MASK] quiet.,360,361,376
+pl,quiet,bird,1,The birds near the bridges [MASK] quiet.,361,360,377
+pl,quiet,writer,0,The writer near the trees [MASK] quiet.,362,363,378
+pl,quiet,writer,1,The writers near the trees [MASK] quiet.,363,362,379
+pl,quiet,actor,0,The actor near the cars [MASK] quiet.,364,365,380
+pl,quiet,actor,1,The actors near the cars [MASK] quiet.,365,364,381
+pl,quiet,farmer,0,The farmer near the doors [MASK] quiet.,366,367,382
+pl,quiet,farmer,1,The farmers near the doors [MASK] quiet.,367,366,383
+pl,quiet,lawyer,0,The lawyer near the windows [MASK] quiet.,368,369,320
+pl,quiet,lawyer,1,The lawyers near the windows [MASK] quiet.,369,368,321
+pl,quiet,musician,0,The musician near the tables [MASK] quiet.,370,371,322
+pl,quiet,musician,1,The musicians near the tables [MASK] quiet.,371,370,323
+pl,quiet,friend,0,The friend near the shops [MASK] quiet.,372,373,324
+pl,quiet,friend,1,The friends near the shops [MASK] quiet.,373,372,325
+pl,quiet,visitor,0,The visitor near the buildings [MASK] quiet.,374,375,326
+pl,quiet,visitor,1,The visitors near the buildings [MASK] quiet.,375,374,327
+pl,quiet,journalist,0,The journalist near the bridges [MASK] quiet.,376,377,328
+pl,quiet,journalist,1,The journalists near the bridges [MASK] quiet.,377,376,329
+pl,quiet,parent,0,The parent near the trees [MASK] quiet.,378,379,330
+pl,quiet,parent,1,The parents near the trees [MASK] quiet.,379,378,331
+pl,quiet,guest,0,The guest near the cars [MASK] quiet.,380,381,332
+pl,quiet,guest,1,The guests near the cars [MASK] quiet.,381,380,333
+pl,quiet,officer,0,The officer near the doors [MASK] quiet.,382,383,334
+pl,quiet,officer,1,The officers near the doors [MASK] quiet.,383,382,335

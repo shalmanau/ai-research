@@ -8,10 +8,17 @@ from PIL import Image
 from urllib.parse import unquote
 root=Path(__file__).parent
 parser=argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--new',action='store_true',help='Only check studies 10, 11 and 12')
-new=parser.parse_args().new
-folders=sorted(root.glob('1[012]_*/' if new else '[0-9][0-9]_*/'))
-assert [p.name[:2] for p in folders]==[f'{i:02}' for i in range(10 if new else 1,13)]
+checks=parser.add_mutually_exclusive_group()
+checks.add_argument('--new',action='store_true',help='Only check studies 10, 11 and 12')
+checks.add_argument('--loops',action='store_true',help='Only check study 13 and its two related notebooks')
+args=parser.parse_args()
+folders=sorted(root.glob('13_*/' if args.loops else '1[012]_*/' if args.new else '[0-9][0-9]_*/'))
+ids=[13] if args.loops else range(10,13) if args.new else range(1,14)
+assert [p.name[:2] for p in folders]==[f'{i:02}' for i in ids]
+if not args.new:
+    folders.extend([root/'13_loops'/'vision',root/'13_loops'/'text'])
+    assert (root/'13_loops'/'lab.html').exists()
+    assert (root/'12_transplant'/'mnist_14.npz').exists()
 for folder in folders:
     for req in ['REPORT.md','study.ipynb','requirements.txt']:
         assert (folder/req).exists()
@@ -31,7 +38,7 @@ for folder in folders:
     for p in tables:
         assert len(pd.read_csv(p,nrows=1)),p
     print(folder.name,len(cells),'cells,',len(tables),'tables,',len(figures),'PNG,',imgs,'embedded')
-docs=[root/'THREE.md'] if new else list(root.glob('*.md'))
+docs=[] if args.loops else [root/'THREE.md'] if args.new else list(root.glob('*.md'))
 for folder in folders:
     docs.extend(folder.glob('*.md'))
 for p in docs:

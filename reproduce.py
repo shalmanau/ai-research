@@ -9,9 +9,7 @@ folders={p.name[:2]:p for p in root.glob('[0-9][0-9]_*/')}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('topic',choices=[*sorted(folders),'all'])
 args=parser.parse_args()
-for name,folder in sorted(folders.items()):
-    if args.topic not in ('all',name):
-        continue
+def execute(folder):
     print(folder.name,flush=True)
     file=folder/'study.ipynb'
     notebook=nbformat.read(file,as_version=4)
@@ -19,3 +17,14 @@ for name,folder in sorted(folders.items()):
     client.execute()
     nbformat.validate(notebook)
     nbformat.write(notebook,file)
+
+for name,folder in sorted(folders.items()):
+    if args.topic not in ('all',name):
+        continue
+    execute(folder)
+    if name=='13':
+        import subprocess
+        import sys
+        for part in ('vision','text'):
+            execute(folder/part)
+        subprocess.run([sys.executable,str(folder/'demo.py')],check=True)

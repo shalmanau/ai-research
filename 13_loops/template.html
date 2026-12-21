@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что мы передали сети? Четыре опыта</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:17px/1.49 system-ui,Arial,sans-serif;color:#142f40;background:#f1f3ee}
+main{width:min(94%,950px);margin:24px auto}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.7px;margin:6px 0 16px;line-height:1.16}
+h2{font-size:clamp(21px,3vw,26px);margin:0;line-height:1.23}p{margin:10px 0 16px}
+nav,.flex,footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;max-width:100%;border:1px solid #b5c6c6;background:white;color:#203e4c;cursor:pointer;padding:9px 13px;border-radius:10px}
+button[aria-pressed=true]{background:#075e56;color:white;border-color:#075e56}
+button:hover,select:hover{border-color:#126358}
+section{margin:15px 0;background:white;box-shadow:0 6px 27px #153d3f08;padding:clamp(15px,3.8vw,33px);border:1px solid #d5dfdd;border-radius:19px}
+small,.small,footer,summary{font-size:14px;color:#4f676d}
+.tag{color:#067161;font-size:13px;font-weight:700;letter-spacing:1.5px}
+.cols,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}
+.tile{border-radius:11px;padding:13px 15px;background:#edf5f2;overflow-wrap:anywhere}
+.tile:nth-child(2){background:#f9eee8}
+.val{font-size:clamp(18px,2.4vw,23px);line-height:1.35;font-weight:650;margin-top:3px}
+.controls{margin:16px 0;display:grid;gap:12px}
+select{min-width:0}label{font-size:15px;font-weight:600}select{font-weight:400}
+.note{padding:12px 15px;margin-top:16px;border-left:4px solid #396392;background:#eef4fa;border-radius:3px 11px 11px 3px}
+.answer{font-weight:700;color:#0b6552;font-size:24px}.bar{display:grid;gap:5px;margin:10px 0;grid-template-columns:repeat(7,minmax(0,1fr))}
+.bar div{text-align:center;background:#edf3f7;border-radius:8px;padding:9px 0;font-weight:700;font-size:22px}
+.bar small{display:block;font-weight:500;font-size:13px}
+.bar .cut{background:#ffdfcd;color:#95341d}
+button.step{min-width:43px}canvas{width:100px;height:100px;image-rendering:pixelated;border-radius:7px;display:block;margin:auto}
+.picture{text-align:center;margin:0}summary{cursor:pointer}details{margin-top:17px}
+footer{justify-content:space-between}a{color:#08665d}b{font-weight:650}
+.row8{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:5px 0 13px}
+.row8 div{font-size:14px;padding:9px 0;text-align:center;border-radius:6px;background:#e6eeef}
+.row8 div.yes{background:#d9f2e7;color:#04533d}
+.row8 div.no{background:#ffede1;color:#992c14}
+@media(max-width:680px){body{font-size:16px}main{margin:13px auto}.cols{grid-template-columns:1fr}nav{display:grid;grid-template-columns:1fr 1fr}
+.row8{grid-template-columns:repeat(4,1fr)}.bar div{font-size:18px}.bar small{font-size:10px}button,select{padding:8px;font-size:15px}select{white-space:normal}.tile{padding:11px}.bar{gap:3px}canvas{width:80px;height:80px}footer{margin-bottom:20px}}
+</style>
+<main>
+<div class="tag">ОПЫТ 13 &nbsp; / &nbsp; НЕЙРОСЕТИ</div>
+<h1>Что мы передали сети?</h1>
+<nav id="tabs"></nav>
+<section id="panel"></section>
+<footer>Записанные ответы моделей · Работает без интернета<a id="link" target="_blank" rel="noopener">Научный отчёт ↗</a></footer>
+</main>
+<script>
+const data=/*DATA*/null, $=id=>document.getElementById(id);
+const names=['Лена','Коля','Ира','Аня','Саша','Игорь','Соня','Петя'], gifts=['часы','книга','кубик','ручка','ключ','билет','мяч','фонарь'];
+const nav=['1. Ящики','2. Две сети','3. Цифры','4. Слова'];
+const option=(id,items,val)=>'<select id="'+id+'">'+items.map(([v,l])=>'<option value="'+v+'" '+(v==val?'selected':'')+'>'+l+'</option>').join('')+'</select>';
+const num=(n,val)=>option('index',Array.from({length:n},(_,i)=>[i,'№ '+(i+1)]),val);
+const tile=(a,b)=>'<div class="tile"><small>'+a+'</small><div class="val">'+b+'</div></div>';
+const note=(title,s)=>'<div class="note"><div class="answer">'+title+'</div>'+s+'</div>';
+function view(title,desc,controls,render,details){
+ $('panel').innerHTML='<h2>'+title+'</h2><p>'+desc+'</p><div class="controls">'+controls+'</div><div id="out" aria-live="polite"></div><details><summary>Как получены ответы</summary><p class="small">'+details+'</p></details>';
+ const draw=()=>{$('out').innerHTML=render(+$('index').value)};
+ for(let el of $('panel').querySelectorAll('select'))el.onchange=draw;
+ for(let el of $('panel').querySelectorAll('.step'))el.onclick=()=>{
+  for(let b of el.parentNode.querySelectorAll('button'))b.setAttribute('aria-pressed',el===b);draw()};
+ draw()
+}
+function steps(last,value){
+ return Array.from({length:last+1},(_,i)=>'<button class="step" aria-pressed="'+(value===i)+'">'+i+'</button>').join('');
+}
+const step=()=>+document.querySelector('.step[aria-pressed=true]').textContent;
+function boxes(){
+ view('Можно передать номер ящика, а можно приз','В каждом из двух заданий человеку назначен ящик. По второму списку сеть узнаёт, что внутри. Остановим решение А и заменим его память памятью из Б. На оставшихся шагах ей по-прежнему видны списки А.',
+ '<div class="flex"><label>Пара '+num(32,0)+'</label><label>Обучение '+option('mode',[['base','Обычное'],['swap','С подменами'],['noise','С шумом'],['cold','Сразу на сложных примерах']],'base')+'</label></div><b>После какого шага заменить память?</b><div class="flex">'+steps(5,1)+'</div>',
+ i=>{
+ const w=data.a[$('mode').value],k=step(),s=w.person[i],x=w.a[i][0][s],y=w.b[i][0][s];
+ const [aa,ba,ab,bb]=w.paths[i],p=w['swap'+k][i];
+ const reason=p===aa?'Ответ совпал с верным для А.':p===ba?'Номер ящика взят из Б, содержимое — из А.':p===bb?'Ответ совпал с призом из Б.':p===ab?'Ответ совпал с призом из списка Б для номера из А.':'Другой ответ. Он не совпал ни с одним из четырёх вариантов.';
+ return '<div class="cols">'+tile('Задача А',names[s]+' → ящик '+x+' → '+gifts[aa])+tile('Задача Б',names[s]+' → ящик '+y+' → '+gifts[bb])+'</div>В списке А в ящике '+y+' лежит <b>'+gifts[ba]+'</b>.'+note('Ответ сети — '+gifts[p],reason)+'<p class="small">Без подмены сеть ответила «'+gifts[w.same0[i]]+'» для А и «'+gifts[w.both0[i]]+'» для Б. На шаге 0 вычисления ещё не начались. После шага 5 остаётся только прочитать ответ.</p>'
+ },'Первые 32 пары из 4 096, запуск 40. Номер человека одинаков в обеих задачах. У четырёх путей разные призы. Имена и названия призов обозначают числовые коды. У сети пять проходов, между ними она хранит 48 чисел. В первой паре сравни шаги 1 и 4.')
+}
+function transfer(){
+ view('Как понять, что именно передалось?','Две сети обучались отдельно. После третьего шага первой сети переводим её 48 чисел для второй. Проверяем один и тот же сигнал восемь раз, меняя только то, что лежит в ящиках второй сети.',
+ '<div class="flex"><label>Опыт '+num(32,1)+'</label><label>Как подбирали примеры для перевода '+option('mode',[['box','Совпадал ящик'],['prize','Совпадал приз'],['identical','Совпадало всё'],['person','Только тот же человек'],['direct','Без перевода']],'box')+'</label></div>',
+ i=>{
+ const r=data.b[i],p=r[$('mode').value],byBox=p.every((x,j)=>r.correct[j]===x),byPrize=p.every(x=>x===r.gift);
+ const line=(list,f)=>'<div class="row8">'+list.map((x,j)=>'<div class="'+f(x,j)+'">'+gifts[x]+'</div>').join('')+'</div>';
+ return 'Первой сети достался ящик <b>'+r.slot+'</b>. В нём был приз «<b>'+gifts[r.gift]+'</b>».<p></p><b>Что теперь в ящике '+r.slot+' у второй сети</b>'+line(r.correct,()=>'')+'<b>Что ответила вторая сеть</b>'+line(p,()=>byBox||byPrize?'yes':'')+note(byBox?'Передан номер ящика':byPrize?'Передан готовый приз':'Нет полного совпадения',byBox?'Ответ меняется вместе с содержимым того же ящика во всех восьми проверках.':byPrize?'Во всех восьми проверках ответ остался прежним, хотя содержимое ящика менялось.':'Ни одно правило не объясняет все восемь ответов. Попробуй поменять способ перевода.')
+ },'Модель 41 передаёт состояние модели 40. По умолчанию открыт второй пример из первых 32. В первом есть ошибка. Для каждого способа перевода мы заранее подобрали 2 048 пар задач, в которых совпадали указанные детали, и вычислили линейное преобразование состояний. На проверке переводчик получает только состояние первой сети.')
+}
+function digits(){
+ view('Как сеть возвращает правильный ответ?','После трёх показов картинки А в память сети подставляем числа из опыта с картинкой Б. Затем даём ещё три шага.',
+ '<div class="flex"><label>Пара '+num(30,0)+'</label><label>После подмены '+option('mode',[['original','Показывать А'],['off','Убрать картинку'],['donor_view','Показывать Б'],['half','Заменить половину и показывать А'],['noise','Добавить шум и показывать А'],['clean','Без подмены, показывать А']],'original')+'</label></div>',
+ i=>{
+ const r=data.c[i],result=r[$('mode').value];
+ function pic(t,img){return '<div class="tile picture"><canvas width="14" height="14" id="'+img+'"></canvas>'+t+'</div>'}
+ requestAnimationFrame(()=>{for(const key of ['image','other']){
+ if(!$(key))continue;const ctx=$(key).getContext('2d');r[key].forEach((v,j)=>{ctx.fillStyle='hsl(202,28%,'+(10+90*v/1020)+'%)';ctx.fillRect(j%14,Math.floor(j/14),1,1)})}});
+ return '<div class="tiles">'+pic('А · '+r.true,'image')+pic('Б · '+r.donor,'other')+'</div><b>Ответы сети по шагам</b><div class="bar">'+result.map((v,j)=>'<div class="'+(j===3?'cut':'')+'"><small>'+['1','2','3','после','4','5','6'][j]+'</small>'+v+'</div>').join('')+'</div>'+note('Итог — '+result[6],result[3]!==r.true&&result[6]===r.true?'Сразу после вмешательства ответ был неверным. В конце сеть назвала исходную цифру.':result[6]!==r.true?'Итоговый ответ отличается от исходной цифры А.':'Сразу после вмешательства сеть называла верную цифру. Ей не требовалось исправлять ответ.')
+ },'Первые 30 картинок теста MNIST, запуск 60. Повторяемый блок сети обрабатывает 64 числа. В столбце «после» показан ответ сразу после вмешательства, до четвёртого шага. В контроле без подмены он совпадает с третьим.')
+}
+function words(){
+ const items=data.d.items
+ view('Когда слово уже определено?','ALBERT выбирает между is и are. В двух предложениях меняется число подлежащего. Переносим из второго предложения внутреннее состояние в позицию пропуска первого. Сравни шаги 10 и 11.',
+ '<label>Предложение '+option('index',items.map((z,i)=>[i,z[0].replace('[MASK]','___')]),256)+'</label><label>Что заменить '+option('mode',[['mask','Пропуск'],['subject','Подлежащее'],['no_mask','Всё кроме пропуска'],['same_mask','Пропуск, то же число'],['whole','Все слова'],['clean','Без замены']],'mask')+'</label><b>После какого прохода?</b><div class="flex">'+steps(12,10)+'</div>',
+ i=>{
+ const d=data.d,m=$('mode').value,k=step(),j=items[i][m==='same_mask'?2:1],r=d[m][i][k],v=['is','are'];
+ const fmt=(z,f)=>items[z][0].replace('[MASK]','<u>'+v[f]+'</u>');
+ return '<div class="cols">'+tile('Исходное предложение',fmt(i,items[i][3]))+tile('Источник подмены',fmt(j,items[j][3]))+'</div>'+note(fmt(i,r),r===items[i][3]?'Согласование сохранилось.':'Сеть ошиблась в числе глагола.')+'<p class="small">До ответа осталось проходов — '+(12-k)+'.</p>'
+ },'Показаны все 384 фразы основной серии и ответы ALBERT-base-v2. В позиции пропуска модель хранит 768 чисел. Меняются состояния позиций между проходами одного блока, веса остаются прежними.')
+}
+function tab(i){Array.from($('tabs').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===i));[boxes,transfer,digits,words][i]();$('link').href='https://github.com/shalmanau/ai-research/blob/research-pilots/13_loops/'+(['','','vision/','text/'][i])+'REPORT.md'}
+nav.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>tab(i);$('tabs').append(b)});tab(0)
+</script></html>
