@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Три опыта с нейросетями</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f4ef;color:#163243;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1040px,94%);margin:0 auto;padding:32px 0}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+header span,.small{font-size:14px;color:#49616d}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.7px}h2{font-size:clamp(23px,2.4vw,27px);line-height:1.18}
+h3{font-size:17px}p{margin-top:12px}nav{gap:5px;margin-bottom:15px}
+button,input,select{font:inherit;border:1px solid #b0bec3;background:white;color:#163243;border-radius:8px;padding:8px 13px;min-height:43px;max-width:100%}
+button,select{cursor:pointer}button:hover{border-color:#087061;background:#edf7f3}
+button[aria-pressed=true],button.active{background:#09695e;color:white;border-color:#09695e}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ea8c4e}
+section{background:white;border:1px solid #dddeda;border-radius:18px;padding:clamp(16px,3.2vw,34px)}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:30px}
+.art{background:#e8efee;border-radius:12px;padding:20px;text-align:center;align-self:start;min-width:0}
+canvas{display:block;width:min(100%,318px);height:auto;margin:0 auto;border-radius:5px}
+#pad{touch-action:none;cursor:crosshair}
+.stack{display:grid;gap:15px;margin-top:22px}
+#depth{display:block;accent-color:#09695e;width:100%;margin:0;padding:0}
+.big{font-variant-numeric:tabular-nums;font-size:26px;font-weight:700;color:#056b60;line-height:1.3}
+.info{background:#faf1e8;padding:12px 15px;border-radius:9px;color:#793c1b;margin-top:16px;font-size:15px}
+.mini{font-size:13px;font-weight:650;letter-spacing:1px;text-transform:uppercase;color:#136f62;margin-bottom:8px}
+input[type=text]{min-width:0;width:25%;font:600 19px monospace}
+.table{overflow:auto;max-height:335px;margin-top:18px}
+table{width:100%;text-align:left;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{font-size:15px;padding:8px;border-bottom:1px solid #d6e0e0}
+th{font-size:13px;background:#e8efee;position:sticky;top:0}
+td b{color:#087061} td .wrong{color:#ad4423}
+details{border-top:1px solid #d6e0e0;margin-top:20px;padding:13px 0}
+summary{cursor:pointer;color:#09695e;font-weight:650}
+details .big{overflow-wrap:anywhere}
+footer{margin-top:17px;font-size:14px;color:#49616d}
+a{color:#09695e;text-underline-offset:3px}
+#jump button{width:37px;min-height:36px;padding:2px 6px}
+#jump{gap:4px}#symbolOutput{word-break:break-all}
+@media(max-width:750px){.grid{grid-template-columns:1fr;gap:15px}main{padding:16px 0}nav button{font-size:14px;padding:6px 9px}.art{padding:14px}canvas{width:min(100%,250px)}#inputs{gap:6px}th,td{font-size:13px;padding:6px 3px}}
+</style></head>
+<body><main>
+<header><h1>Три опыта с нейросетями</h1><span>Вычисления на вашем устройстве</span></header>
+<nav aria-label="Выбор опыта"><button data-n="10" aria-pressed="true">10 · Рост</button><button data-n="11" aria-pressed="false">11 · Символы</button><button data-n="12" aria-pressed="false">12 · Пересадка</button></nav>
+<section id="s10"><div class="grid">
+<div><div class="mini">Искусственная ДНК</div>
+<h2>Как из одной клетки вырастает сетчатка?</h2>
+<p>Каждая клетка видит среднюю яркость своего участка. При делении она передаёт четырём дочерним клеткам состояние, а общая программа вычисляет для них новые связи. Сеть училась читать цифры на 64 клетках.</p>
+<div class="stack">
+<label for="depth">Поколение <b id="generation"></b> из 5</label>
+<input id="depth" type="range" min="0" max="5" value="3">
+<div class="row"><button id="next">Ещё одно деление</button><label><input id="local" type="checkbox" checked> Разрешить остановку</label></div>
+<div><div class="small">Тестовая цифра</div><div class="row" id="jump"></div></div></div>
+<div class="info">До третьего поколения делятся все клетки. Затем можно разрешить каждой остановиться по сходству будущих связей с родительскими. Разбиение определяется правилами и весами, оно одинаково для всех картинок.</div></div>
+<div class="art"><canvas id="retina" width="640" height="640"></canvas>
+<p id="nCells" class="big"></p><p id="a10" aria-live="polite"></p>
+<p class="small">Линии показывают границы клеток. На этапах 0–2 сеть ещё не достигла размера, при котором её учили. Выбраны первые примеры каждой цифры из теста MNIST.</p></div></div></section>
+<section id="s11" hidden><div class="mini">Внутренний язык</div>
+<h2>Что будет, если подменить один знак?</h2>
+<p>Сеть складывает числа справа налево. На каждом шаге видит три цифры и один знак от прошлого шага. Введите три неотрицательных целых числа длиной до 20 цифр и замените знак после единиц.</p>
+<div class="stack"><div id="inputs" class="row"><input aria-label="Первое число" type="text" inputmode="numeric" maxlength="20" value="79"> + <input type="text" aria-label="Второе число" inputmode="numeric" maxlength="20" value="68"> + <input type="text" aria-label="Третье число" inputmode="numeric" maxlength="20" value="97"></div>
+<div class="row"><label for="sub">Первый знак</label><select id="sub"><option value="-1">Как решила сеть</option><option value="0">Заменить на A</option><option value="1">Заменить на B</option><option value="2">Заменить на C</option></select><label for="handoff">После единиц</label><select id="handoff"><option value="0">Та же сеть</option><option value="1">Другая сеть</option><option value="2">Другая с переводом</option></select><button id="reset11">Пример</button></div>
+<div id="symbolOutput" class="big" aria-live="polite"></div></div>
+<div class="table"><table><thead><tr><th>Шаг</th><th>Видит</th><th>Получила</th><th>Пишет</th><th>Передаёт</th></tr></thead><tbody id="trace"></tbody></table></div>
+<div id="explain" class="info"></div>
+<p class="small">Здесь две успешно обученные сети № 101 и 103. При обучении им подсказывали, когда два сообщения должны совпасть. Последний шаг с тремя нулями выводит старшую цифру. Эталонная сумма вычисляется отдельно.</p>
+<details id="extra"><summary>Почему сеть с точностью 99,78% ошиблась в примере 1 + 2 + 2?</summary>
+<p>Ещё одна сеть из группы с перемешанной подсказкой верно решила 99,78% тестовых примеров со стозначными числами. При сложении трёх маленьких чисел она ошиблась. Сравните два способа начать вычисление.</p>
+<div class="stack">
+<div class="row"><button id="special" aria-pressed="true">01 + 02 + 02</button><button id="myNumbers" aria-pressed="false">Проверить числа сверху</button></div>
+<div class="big" id="cold"></div><div class="big" id="hot"></div>
+<div id="why" class="small" aria-live="polite"></div></div>
+</details>
+</section>
+<section id="s12" hidden><div class="grid">
+<div><div class="mini">Пересадка двух навыков</div><h2>Что изменилось в ответах сети?</h2>
+<p id="task"></p>
+<div class="stack"><div class="row"><select id="dataset" aria-label="Набор"><option value="mnist">Цифры</option><option value="fashion">Одежда</option></select><select id="sample" aria-label="Тестовый пример"></select></div>
+<div class="row"><button id="mistake">Показать ошибку</button><button id="clear">Очистить поле</button></div>
+<div><div class="small">До пересадки</div><div class="big" id="before"></div></div>
+<div><div class="small">После пересадки</div><div class="big" id="after" aria-live="polite"></div></div></div>
+<div class="info">Здесь у каждого донора взяли по восемь нейронов и добавили линейную поправку. Сеть иногда ошибается и на старых классах. Это отдельная модель для одной пары, а в отчёте сравниваются все 45 пар.</div></div>
+<div class="art"><canvas id="pad" width="560" height="560"></canvas><p class="big" id="ground"></p>
+<p class="small">Можно рисовать на поле. Сеть получает все 14 × 14 клеток. Для каждого класса доступны первые три тестовых примера и первая ошибка после пересадки.</p></div></div></section>
+<footer>Данные и параметры встроены в файл. Ничего не отправляется в сеть. <a id="report" href="#" target="_blank" rel="noopener">Открыть отчёт в GitHub</a></footer>
+</main><script>
+"use strict";
+const D=/*MODELS*/null;
+const $=id=>document.getElementById(id);
+function decode(src){
+ return Object.fromEntries(Object.entries(src).map(([k,v])=>{
+ const f=new Float32Array(Uint8Array.from(atob(v.data),c=>c.charCodeAt(0)).buffer),s=v.shape;
+ return [k,s.length===2?Array.from({length:s[0]},(_,j)=>f.slice(j*s[1],(j+1)*s[1])):Array.from(f)]
+ }))
+}
+const dot=(a,b)=>a.reduce((r,x,i)=>r+x*b[i],0),lin=(w,b,x)=>w.map((r,j)=>dot(r,x)+b[j]),maxi=a=>a.indexOf(Math.max(...a)),avg=a=>a.reduce((r,x)=>r+x,0)/a.length;
+const W=decode(D.dna),R=D.retina,layer=(name,x)=>lin(W[name+'.weight'],W[name+'.bias'],x);
+function grow(level,adapt){
+ let leaves=[], cells=[{x:0,y:0,s:32,h:Array(12).fill(0)}];
+ for(let d=0;d<level;d++){
+ let out=[];
+ for(const a of cells){
+ const q=a.s/2, cand=[[-1,-1],[-1,1],[1,-1],[1,1]].map(([i,j])=>{
+ let z=layer('program.0',[...a.h,i,j]).map(Math.tanh);
+ return {x:a.x+(j+1)*q/2,y:a.y+(i+1)*q/2,s:q,h:layer('program.2',z).map(Math.tanh)}
+ });
+ const m=a.h.map((_,k)=>avg(cand.map(b=>b.h[k])));
+ for(let b of cand)b.h=b.h.map((v,k)=>a.h[k]+v-m[k]);
+ if(d>=3 && adapt){
+ const v=layer('transmit',a.h);
+ const dist=Math.sqrt(avg(cand.flatMap(b=>layer('transmit',b.h).map((w,k)=>(w-v[k])**2))));
+ if(dist/(Math.sqrt(dot(v,v)/v.length)+.1)>=.45){leaves.push(a);continue}
+ }
+ out.push(...cand);
+ }
+ cells=out;
+ }
+ return leaves.concat(cells).map(a=>({...a,w:layer('transmit',a.h)}))
+}
+function gelu(x){
+ const z=Math.abs(x)/Math.SQRT2,t=1/(1+.3275911*z);
+ const erf=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-z*z);
+ return x*.5*(1+Math.sign(x)*erf);
+}
+function retinaPredict(leaves,img,draw=false){
+ const h=W.b.slice(),g=$('retina').getContext('2d');
+ for(const c of leaves){
+ let total=0;
+ for(let i=c.y;i<c.y+c.s;i++)for(let j=c.x;j<c.x+c.s;j++)total+=img[i][j];
+ for(let k=0;k<24;k++)h[k]+=c.w[k]*total/255*24/1024;
+ if(draw){
+ let a=total/(c.s*c.s*255);
+ g.fillStyle='rgb('+(18+218*a)+','+(44+184*a)+','+(57+122*a)+')';
+ g.fillRect(c.x*20,c.y*20,c.s*20,c.s*20);
+ g.strokeStyle='#69938d';g.lineWidth=1.2;g.strokeRect(c.x*20,c.y*20,c.s*20,c.s*20)
+ }
+ }
+ return maxi(layer('head',h.map(gelu)))
+}
+let digit=0;
+function paint10(){
+ const d=+$('depth').value, cells=grow(d,$('local').checked);
+ $('generation').textContent=d;$('next').textContent=d===5?'Сначала':'Ещё одно деление';
+ $('nCells').textContent='Клеток: '+cells.length;
+ $('a10').textContent='На входе '+digit+' · Ответ сети '+retinaPredict(cells,R.inputs[digit],true);
+ for(let b of $('jump').children)b.setAttribute('aria-pressed',+b.textContent===digit);
+}
+R.inputs.forEach((v,i)=>{const b=document.createElement('button');b.textContent=i;b.onclick=()=>{digit=i;paint10()};$('jump').append(b)});
+$('local').onchange=$('depth').oninput=paint10;
+$('next').onclick=()=>{$('depth').value=(+$('depth').value+1)%6;paint10()};
+const S=D.symbols, nums=Array.from(document.querySelectorAll('#inputs input'));
+function add(v,sub,transfer=0,first=S.table){
+ let t=S.start,rows=[],answer='',n=Math.max(...v.map(x=>x.length));
+ for(let j=0;j<=n;j++){
+ let a=v.map(x=>x[x.length-1-j]||'0');
+ let table=j===0||!transfer?first:D.other;
+ let [d,u]=table[a.slice().sort().join('')][t],next=j===0&&sub>=0?sub:u;
+ let symbol=S.symbols[u]+(u!==next?' → '+S.symbols[next]:'');
+ if(j===0 && transfer===2){
+  next=D.other['000'].slice(0,3).findIndex(r=>r[0]===S.table['000'][next][0]);
+  symbol+=' → '+S.symbols[next];
+ }
+ rows.push([j+1,a.join(' + '),S.symbols[t],d,j===n?'—':symbol]);
+ answer=d+answer;t=next;
+ }
+ return [answer.replace(/^0+(?=\d)/,''),rows]
+}
+let custom=false;
+function compareStarts(){
+ const v=custom?nums.map(x=>x.value):['01','02','02'];
+ $('special').setAttribute('aria-pressed',!custom);
+ $('myNumbers').setAttribute('aria-pressed',custom);
+ if(!v.every(x=>/^\d{1,20}$/.test(x))){
+  $('cold').textContent='Введите три числа вверху';$('hot').textContent=$('why').textContent='';return
+ }
+ const w=v.map(x=>x+'0');
+ const [r,a]=add(v,-1,0,D.startup),[t,b]=add(w,-1,0,D.startup);
+ const truth=String(v.reduce((a,x)=>a+BigInt(x),0n)),corrected=t.slice(0,-1)||'0';
+ $('cold').textContent=v.join(' + ')+'  →  '+r;
+ $('hot').textContent=w.join(' + ')+'  →  '+t+'  →  '+corrected;
+ $('why').textContent='Верная сумма равна '+truth+'. В первом случае на '+a[0][1]+' сеть получила начальный знак START и передала '+a[0][4]+'. Во втором она сначала сложила три нуля и на тех же цифрах получила '+b[1][2]+' вместо START. Теперь она передала '+b[1][4]+'. Последнюю цифру ответа отбрасываем, так как умножили каждое число на 10. Веса сети не менялись.'
+}
+$('special').onclick=()=>{custom=false;compareStarts()};
+$('myNumbers').onclick=()=>{custom=true;compareStarts()};
+function paint11(){
+ compareStarts();
+ const v=nums.map(x=>x.value),sub=+$('sub').value;
+ $('trace').replaceChildren();
+ if(!v.every(x=>/^\d{1,20}$/.test(x))){$('symbolOutput').textContent='Введите три числа';$('explain').textContent='Используйте цифры от 0 до 9.';return}
+ const hand=+$('handoff').value;
+ const [result,rows]=add(v,sub,hand),truth=String(v.reduce((a,x)=>a+BigInt(x),0n));
+ $('symbolOutput').textContent='Сеть: '+result+' · Верно: '+truth;
+ for(let row of rows){
+ const tr=$('trace').insertRow();
+ row.forEach((v,i)=>{const cell=tr.insertCell();const el=document.createElement(i===4?'b':'span');el.textContent=v;if(String(v).includes('→'))el.className='wrong';cell.append(el)})
+ }
+ $('explain').textContent='У первой сети '+S.meaning.map((v,i)=>S.symbols[i]+' означает перенос '+v).join(', ')+'. '+(hand?'У второй A означает 2, B означает 0, C означает 1. '+(hand===2?'Переводчик берёт символ с той же реакцией на 0 + 0 + 0.':'Проверьте, как изменится ответ с переводом.'):'Попробуйте передать знак в другую сеть.')+(sub!==-1?' Вы подменили знак до передачи.':'');
+}
+nums.forEach(x=>x.oninput=paint11);$('handoff').onchange=$('sub').onchange=paint11;
+$('reset11').onclick=()=>{nums.forEach((x,i)=>x.value=['79','68','97'][i]);$('sub').value=-1;$('handoff').value=0;paint11()};
+const MODELS=Object.fromEntries(Object.entries(D.transfers).map(([k,v])=>[k,decode(v.model)]));
+function predict(m,x){
+ const relu=v=>Math.max(v,0);
+ const a=lin(m.a0,m.a1,x).map(relu),h=lin(m.a2,m.a3,a).map(relu),l=lin(m.a4,m.a5,h);
+ const prev=l.map(v=>(v-avg(l)-m.old_mean[0])/m.old_sd[0]);
+ const novel=m.new.map((_,j)=>{
+ const b=i=>m['b'+j+'_'+i];
+ let v=dot(lin(b(0),b(1),a).map(relu),b(2))+dot(h,b(3))+b(4)[0];
+ return (v-m.mean[j])/m.sd[j]-m.threshold[j];
+ });
+ return [m.old[maxi(prev)],m.old.concat(m.new)[maxi(prev.concat(novel))]]
+}
+let dataset='mnist',pixels,mouse=false;
+const pad=$('pad'),ctx=pad.getContext('2d');
+const label=k=>dataset==='mnist'?String(k):['футболка','брюки','пуловер','платье','пальто','сандалия','рубашка','кроссовка','сумка','ботинок'][k];
+function paint12(){
+ pixels.forEach((v,i)=>{
+ ctx.fillStyle='rgb('+(18+218*v)+','+(44+184*v)+','+(57+122*v)+')';
+ ctx.fillRect(i%14*40,Math.floor(i/14)*40,40,40);
+ });
+ const [x,y]=predict(MODELS[dataset],pixels);
+ $('before').textContent=label(x);$('after').textContent=label(y)
+}
+function sample(){
+ const r=D.transfers[dataset].rows[+$('sample').value];
+ pixels=r[4].map(v=>v/1020);$('ground').textContent='На входе: '+label(r[1]);paint12()
+}
+function choose(){
+ dataset=$('dataset').value;
+ $('task').textContent='Сеть знала восемь '+(dataset==='mnist'?'цифр от 2 до 9.':'категорий одежды, кроме футболок и брюк.')+' Два донора передали ей по одному новому классу. Сравните ответы до и после.';
+ $('sample').replaceChildren(...D.transfers[dataset].rows.map(([id,k],i)=>new Option(label(k)+' · № '+id,i)));
+ sample()
+}
+$('dataset').onchange=choose;$('sample').onchange=sample;
+$('mistake').onclick=()=>{
+ const r=D.transfers[dataset].rows;
+ let i=+$('sample').value;
+ do{i=(i+1)%r.length}while(r[i][1]===r[i][3]);
+ $('sample').value=i;sample()
+};
+$('clear').onclick=()=>{pixels=Array(196).fill(0);$('ground').textContent='Нарисуйте пример';paint12()};
+function sketch(e){
+ if(!mouse)return;
+ const rect=pad.getBoundingClientRect(),x=14*(e.clientX-rect.left)/rect.width-.5,y=14*(e.clientY-rect.top)/rect.height-.5;
+ pixels=pixels.map((v,i)=>Math.max(v,Math.min(1,1.3-Math.hypot(i%14-x,Math.floor(i/14)-y))));
+ $('ground').textContent='Ваш рисунок';paint12()
+}
+pad.onpointerdown=e=>{mouse=true;pad.setPointerCapture(e.pointerId);sketch(e)};
+pad.onpointermove=sketch;pad.onlostpointercapture=pad.onpointerup=pad.onpointercancel=()=>mouse=false;
+function tab(n){
+ for(const b of document.querySelectorAll('nav button')){
+ const show=b.dataset.n===n;
+ b.setAttribute('aria-pressed',show);$('s'+b.dataset.n).hidden=!show;
+ }
+ $('report').href='https://github.com/shalmanau/ai-research/blob/research-pilots/'+({10:'10_genome',11:'11_symbols',12:'12_transplant'})[n]+'/REPORT.md'
+}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>tab(b.dataset.n);
+paint10();paint11();choose();tab(/^#1[012]$/.test(location.hash)?location.hash.slice(1):'10')
+</script></body></html>

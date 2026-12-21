@@ -5,7 +5,7 @@ import nbformat
 from nbclient import NotebookClient
 
 root=Path(__file__).resolve().parent
-folders={p.name[:2]:p for p in root.glob('0*_*/')}
+folders={p.name[:2]:p for p in root.glob('[0-9][0-9]_*/')}
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('topic',choices=[*sorted(folders),'all'])
 args=parser.parse_args()

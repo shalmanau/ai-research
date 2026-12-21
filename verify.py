@@ -1,13 +1,17 @@
 """Offline inspection of executed studies. Does not launch training."""
 from pathlib import Path
 import re
+import argparse
 import nbformat
 import pandas as pd
 from PIL import Image
 from urllib.parse import unquote
 root=Path(__file__).parent
-folders=sorted(root.glob('0*_*/'))
-assert len(folders)==9
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--new',action='store_true',help='Only check studies 10, 11 and 12')
+new=parser.parse_args().new
+folders=sorted(root.glob('1[012]_*/' if new else '[0-9][0-9]_*/'))
+assert [p.name[:2] for p in folders]==[f'{i:02}' for i in range(10 if new else 1,13)]
 for folder in folders:
     for req in ['REPORT.md','study.ipynb','requirements.txt']:
         assert (folder/req).exists()
@@ -27,7 +31,10 @@ for folder in folders:
     for p in tables:
         assert len(pd.read_csv(p,nrows=1)),p
     print(folder.name,len(cells),'cells,',len(tables),'tables,',len(figures),'PNG,',imgs,'embedded')
-for p in [*root.glob('*.md'),*root.glob('0*/*.md')]:
+docs=[root/'THREE.md'] if new else list(root.glob('*.md'))
+for folder in folders:
+    docs.extend(folder.glob('*.md'))
+for p in docs:
     for href in re.findall(r'\]\(([^)]+)\)',p.read_text(encoding='utf8')):
         if not href.startswith(('https:','http:','#','mailto:')):
             assert (p.parent/unquote(href.split('#')[0])).exists(),(p,href)

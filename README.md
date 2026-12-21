@@ -1,8 +1,22 @@
-# ai-research
+# 12 экспериментов с нейросетями
 
-Девять вычислительных исследований для выбора темы научно-практической конференции по информатике. Восемь направлений и дополнительный опыт о выборе режима восстановления. Результаты получены на малых моделях. Все блокноты выполнены и содержат выводы и графики.
+Здесь собраны пилотные исследования для выбора темы научно-практической конференции. В каждой папке есть выполненный блокнот Jupyter, научный отчёт, код, графики и исходные измерения.
 
-**[Сравнение с графиками, PDF](comparison.pdf)** · **[Обзор и план на месяц](COMPARISON.md)** · **[Скачать весь проект](https://github.com/shalmanau/ai-research/archive/refs/heads/research-pilots.zip)**
+## Три новых опыта
+
+**[Сравнение трёх тем](THREE.md)** · **[PDF с примерами](three.pdf)** · **[Скачать весь проект](https://github.com/shalmanau/ai-research/archive/refs/heads/research-pilots.zip)**
+
+[Скачайте lab.html](https://raw.githubusercontent.com/shalmanau/ai-research/research-pilots/lab.html) и откройте файл в браузере. Если виден исходный текст, сохраните его как `lab.html`. Внутри можно вырастить слой сети, подменить букву в её памяти и нарисовать цифру для проверки пересадки. Модели уже встроены, интернет и Python для демонстрации не нужны.
+
+| Тема и отчёт | Что проверяли | Материалы |
+|---|---|---|
+| [10 · Искусственная ДНК](10_genome/REPORT.md) | Как вырастить из одной клетки 1 024 сенсора и сохранить навык чтения цифр | [Блокнот](10_genome/study.ipynb) · [Рост](10_genome/growth.png) |
+| [11 · Внутренний язык](11_symbols/REPORT.md) | Что за букву сеть передаёт себе при сложении и поймёт ли её другая сеть | [Блокнот](11_symbols/study.ipynb) · [Словари](11_symbols/alphabet.png) |
+| [12 · Пересадка навыка](12_transplant/REPORT.md) | Можно ли научить сеть узнавать две новые цифры, перенеся нейроны от двух доноров | [Блокнот](12_transplant/study.ipynb) · [График](12_transplant/transfer.png) |
+
+## Первые девять опытов
+
+**[Сравнение с графиками, PDF](comparison.pdf)** · **[Обзор и план на месяц](COMPARISON.md)**
 
 | Тема и отчёт | Что проверяли | Материалы |
 |---|---|---|
@@ -34,6 +48,6 @@ python reproduce.py 01
 
 ## Данные и интерпретация
 
-[UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), E. Alpaydin и C. Kaynak, CC BY 4.0, используется через scikit-learn и [копию обучающей части](01_surgery/DATA.md). В работе 02 используется [Tiny Shakespeare](https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare). В работе 03 — [PAWS-X](https://huggingface.co/datasets/google-research-datasets/paws-x) и [многоязычная MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). Синтетические задачи генерируются кодом.
+[UCI Optical Recognition of Handwritten Digits](https://doi.org/10.24432/C50P49), E. Alpaydin и C. Kaynak, CC BY 4.0, используется через scikit-learn и [копию обучающей части](01_surgery/DATA.md). В работе 02 используется [Tiny Shakespeare](https://github.com/karpathy/char-rnn/tree/master/data/tinyshakespeare). В работе 03 — [PAWS-X](https://huggingface.co/datasets/google-research-datasets/paws-x) и [многоязычная MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2). В работах 10 и 12 используются MNIST и Fashion-MNIST. Описание преобразований и источники находятся в [папке 10](10_genome/DATA.md) и [папке 12](12_transplant/DATA.md). Синтетические задачи генерируются кодом.
 
 Это разведочные опыты, подготовленные с помощью ИИ. Ссылки на публикации, ограничения, неудачные проверки и идеи развития находятся в отчётах. Часть дополнительных гипотез появилась после первых измерений. Для самостоятельной работы важно заранее отделить выбранный основной опыт от поиска гипотез, провести новую проверку и описать собственный вклад. Биологические термины используются как аналогии.
