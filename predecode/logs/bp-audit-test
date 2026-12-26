@@ -1,0 +1,11 @@
+muon imdb full [  2.44826  37.5     100.        0.        1.     ]
+muon imdb raw [ 3.14308 37.5     50.       0.64853  0.     ]
+muon imdb lead [ 3.05032 50.      62.5      0.37324  0.42448]
+muon imdb patch [ 2.66429 37.5     75.       0.31314  0.51715]
+muon imdb round [ 2.69576 37.5     75.       0.17537  0.72959]
+muon imdb one [ 2.67268 25.      75.       0.45018  0.30585]
+muon imdb bos [ 3.18253 37.5     37.5      0.70887 -0.09305]
+muon imdb nearest [ 2.66434 37.5     75.       0.31317  0.51711]
+muon imdb one gates [0, 1, 1, 0]
+muon imdb patch gates [1, 1, 1, 0]
+two-way bootstrap and reduced end-to-end packet, software test only

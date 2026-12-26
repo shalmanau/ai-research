@@ -1,0 +1,6 @@
+be sha 4a50376e7ba2ef1ca8f82eecf2416f0f441bc052a53792cdb5f4de4bd54e992d df8bdb3bc161721c94ba310b6d17b3fba2331b0aa1787c75d356710712c0ecb6
+be 20 2 28 row permutations (20, 1, 4)
+be raw@8 matching answer logits
+{'set': 'be', 'scope': 'full', 'metric': 'all4', 'clusters': 2, 'point': np.float64(0.0), 'lo': np.float64(0.0), 'hi': np.float64(0.0), 'lo6': np.float64(0.0), 'hi6': np.float64(0.0), 'required': 0.3, 'pass_point': 0, 'pass_lower': 0, 'wins': 0, 'losses': 0}
+{'set': 'be', 'scope': 'full', 'metric': 'gain', 'clusters': 2, 'point': np.float64(0.0), 'lo': np.float64(0.0), 'hi': np.float64(0.0), 'lo6': np.float64(0.0), 'hi6': np.float64(0.0), 'required': 0.1, 'pass_point': 0, 'pass_lower': 0, 'wins': 0, 'losses': 0}
+be exact replay on small vocab 40 quadruplets

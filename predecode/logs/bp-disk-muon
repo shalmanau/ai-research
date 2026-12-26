@@ -1,0 +1,3 @@
+file bytes muon 910706104 [787221122, 787221123] hash 769749b827963f37f3b841b5efd429a48b1e809757b4077809104d80444f59e4
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+full embeddings identical after independent implementation, changed scalars 5

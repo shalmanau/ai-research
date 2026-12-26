@@ -1,0 +1,15 @@
+{
+  "model": "muon",
+  "tensor": "model.embed_tokens.weight",
+  "row": 128000,
+  "column": 101,
+  "offset": 787221122,
+  "reverse": false,
+  "from_bytes": "573d",
+  "to_bytes": "9d45",
+  "changed_bytes": 2,
+  "changed_parameters": 1,
+  "input_sha": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
+  "output_sha": "769749b827963f37f3b841b5efd429a48b1e809757b4077809104d80444f59e4",
+  "size": 910706104
+}

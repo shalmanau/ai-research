@@ -1,0 +1,39 @@
+{
+  "tag": "1_3x6_1",
+  "lead": 1,
+  "core": 3,
+  "L": 6,
+  "K": 5,
+  "tail": 1,
+  "seconds": 38.23623169600023,
+  "seeds": [
+    466418,
+    992234,
+    811205,
+    711281
+  ],
+  "steps": 99,
+  "policy": {
+    "dial": {
+      "key": "model.layers.layers.0.mlp.up_proj",
+      "r": 1153,
+      "c": 2,
+      "w": -0.5,
+      "v": -6.5
+    },
+    "baseline": {
+      "key": "model.layers.layers.0.mlp.up_proj",
+      "r": 1153,
+      "c": 2,
+      "w": -0.5,
+      "v": -6.5
+    },
+    "blind": {
+      "key": "model.layers.layers.0.mlp.up_proj",
+      "r": 1153,
+      "c": 2,
+      "w": -0.5,
+      "v": -6.5
+    }
+  }
+}

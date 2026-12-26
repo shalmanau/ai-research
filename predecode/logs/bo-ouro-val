@@ -1,3 +1,27 @@
 0.01 ouro closest top1@-4 231.0
 53.64 ouro input eda7d3f9ca5296eb397ca7d88054e5be6189949706c6b1feb16aa853137caf35
 114.7 ouro teachers
+344.65 ouro prepend 14
+468.0 ouro replace 5
+673.07 ouro full [  2.3249  58.1395 100.       0.    ]
+673.07 ouro raw [7.1345 6.9767 9.3023 4.4218]
+673.07 ouro H2 [ 2.1995 60.4651 81.3953  0.2635]
+673.07 ouro prepend-one [7.7808 9.3023 6.9767 5.252 ]
+673.07 ouro prepend-norm [7.7806 9.3023 6.9767 5.252 ]
+673.07 ouro prepend-round [ 2.1381 55.814  86.0465  0.2045]
+673.07 ouro prepend-token [6.7023 6.9767 9.3023 4.464 ]
+673.07 ouro prepend-zero [ 7.4876  6.9767 11.6279  4.9938]
+673.07 ouro prepend-flip [ 7.5273  9.3023 11.6279  4.9283]
+673.07 ouro prepend-other [7.9823 6.9767 9.3023 5.3848]
+673.07 ouro prepend-axis4 [ 7.3763  9.3023 11.6279  5.3106]
+673.07 ouro prepend-axis16 [ 6.7679 11.6279 16.2791  4.7825]
+673.07 ouro prepend-axis64 [ 5.3773 18.6047 25.5814  3.5821]
+673.07 ouro prepend-axis256 [ 2.1482 55.814  83.7209  0.2219]
+673.07 ouro prepend-axis1024 [ 2.1394 55.814  86.0465  0.2039]
+673.07 ouro prepend-nearest [ 6.7098 13.9535 16.2791  4.4063]
+673.07 ouro prepend-minus [ 2.4744 51.1628 72.093   0.433 ]
+673.07 ouro replace-one [7.7079 6.9767 9.3023 5.1376]
+673.07 ouro replace-norm [7.7087 6.9767 9.3023 5.1379]
+673.07 ouro replace-round [ 2.201  60.4651 83.7209  0.2647]
+673.07 ouro replace-zero [7.9857 6.9767 9.3023 5.4168]
+673.07 ouro replace-minus [ 2.4336 53.4884 76.7442  0.3813]

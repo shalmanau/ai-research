@@ -1,0 +1,16 @@
+2x10 test KL fraction, NLL gain dial (np.float64(0.8241), np.float64(0.7204)) baseline (np.float64(0.392), np.float64(0.3649)) blind (np.float64(0.2512), np.float64(0.2212))
+2x10 news KL fraction, NLL gain dial (np.float64(0.8047), np.float64(0.7531)) baseline (np.float64(0.3568), np.float64(0.2838)) blind (np.float64(0.2389), np.float64(0.1725))
+1_1x19_0 test KL fraction, NLL gain dial (np.float64(0.4812), np.float64(0.2736)) baseline (np.float64(0.6441), np.float64(0.3714)) blind (np.float64(0.2978), np.float64(0.1527))
+1_1x19_0 news KL fraction, NLL gain dial (np.float64(0.437), np.float64(0.2945)) baseline (np.float64(0.6119), np.float64(0.4121)) blind (np.float64(0.2749), np.float64(0.1698))
+1_3x6_1 test KL fraction, NLL gain dial (np.float64(0.197), np.float64(0.0304)) baseline (np.float64(0.197), np.float64(0.0304)) blind (np.float64(0.197), np.float64(0.0304))
+1_3x6_1 news KL fraction, NLL gain dial (np.float64(0.1803), np.float64(0.0257)) baseline (np.float64(0.1803), np.float64(0.0257)) blind (np.float64(0.1803), np.float64(0.0257))
+2_2x9_0 test KL fraction, NLL gain dial (np.float64(0.3259), np.float64(0.1955)) baseline (np.float64(0.5138), np.float64(0.2972)) blind (np.float64(0.2327), np.float64(0.1207))
+2_2x9_0 news KL fraction, NLL gain dial (np.float64(0.2972), np.float64(0.1996)) baseline (np.float64(0.485), np.float64(0.3605)) blind (np.float64(0.2255), np.float64(0.1384))
+2_3x6_0 test KL fraction, NLL gain dial (np.float64(-1.2972), np.float64(-0.3306)) baseline (np.float64(0.3547), np.float64(0.1068)) blind (np.float64(0.2609), np.float64(0.0988))
+2_3x6_0 news KL fraction, NLL gain dial (np.float64(-0.7231), np.float64(-0.1987)) baseline (np.float64(0.2548), np.float64(0.095)) blind (np.float64(0.259), np.float64(0.0956))
+4x5 test KL fraction, NLL gain dial (np.float64(0.2041), np.float64(0.1112)) baseline (np.float64(0.5799), np.float64(0.365)) blind (np.float64(0.1281), np.float64(0.0635))
+4x5 news KL fraction, NLL gain dial (np.float64(0.219), np.float64(0.1242)) baseline (np.float64(0.4134), np.float64(0.2074)) blind (np.float64(0.1256), np.float64(0.0712))
+5x4 test KL fraction, NLL gain dial (np.float64(0.1151), np.float64(0.1791)) baseline (np.float64(-0.531), np.float64(-0.6298)) blind (np.float64(0.0357), np.float64(0.0433))
+5x4 news KL fraction, NLL gain dial (np.float64(0.04), np.float64(0.0677)) baseline (np.float64(-0.6076), np.float64(-0.6947)) blind (np.float64(0.0261), np.float64(0.0318))
+largest 1 / 5 [-0.1879 -0.1878] vs direct calibration
+pilot 1 / 1 [0.4321 0.4479] vs direct calibration

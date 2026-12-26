@@ -1,0 +1,15 @@
+# Do the projection results reflect the architecture of the source, target or both?
+
+A follow-up after the channel perturbation and new compact_restore calibration outcomes. The full model's random reference found 382 of 384 positions at n=1,536 for teacher_project, one position for teacher_random and 12 positions for teacher. The result alone does not distinguish an absent alignment signal from a mismatch between the compared models. Recompute the synthetic reference for each of the twelve frozen branches, without changing the existing target packets, calibration data, single-sample forward path, signed convention, matching solver, iterations or evaluation rule.
+
+## Factorial design
+
+Use the original uniform12 pseudorandom input protocol. Each synthetic sentence is twelve independently uniform vocabulary indices with no prefix and no inserted special tokens. Use the same first seed 122317 and archived alternative seeds 122318 and 122319, each producing 1,536 rows. Reproduce the original full FP32 forward path and compare the first reference bytes to the previous archive. For the other interventions apply exactly the same implementation as on the fresh unpaired target calibration in compact_restore.py. The operator coefficients and final affine parameters are held fixed. No synthetic examples are used for fitting a branch. Train examples are shared by teacher variants, the real calibration examples are independent of this fit as before.
+
+Compare every reference at the first seed with every saved 1,536-row target once, giving 144 maps. Use each reference against the target of its own architecture for all three 512-row disjoint groups, giving another 36 maps. Repeat the own-model large setting for the two other seeds, giving another 24. This is 204 maps in total. The solver receives only two reconstructed F16 symmetric matrices. Measure correct original labels out of 384, perfect matches, confidence decision and false accepts. The same 1,536 real inputs and the same hidden label permutation are used for all 144 main cells. Their errors are dependent. Report all cells and directions including unsuccessful hypotheses. Do not select the best reference for each target.
+
+## Specific predictions
+
+Hypothesis one. A fixed rank-two constraint should make a random-plane replacement alignable when the reference uses the same plane. For full_random, teacher_random and random_skip we expect a large increase relative to the mismatched full reference, and higher assignment counts between random-plane models than with the weight-predicted plane.
+
+Hypothesis two. Teacher-only and skip models may remain poorly aligned even to their own references if the key limitation is loss of two weak directions and not only architecture mismatch. A successful same-model result there would overturn this hypothesis. The existence of exact but different constraints on projected outputs follows from E5_COMPACT.md. The transfer of assignments between isolated distributions is experimental. This study does not determine a new language's route by looking at target alignment labels, and is not a robustness claim over arbitrary trained transformers.
