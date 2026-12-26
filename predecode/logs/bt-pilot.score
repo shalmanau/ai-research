@@ -1,0 +1,30 @@
+arc n 128 active 128 repairs 6 loss 3
+raw argmax 48 114 of 128
+limit 48 hits 114 format 128 of 128 average length 48.0
+raw argmax 120 113 of 128
+limit 120 hits 113 format 128 of 128 average length 120.0
+raw argmax 192 117 of 128
+limit 192 hits 117 format 128 of 128 average length 192.0
+gsm n 128 active 128 repairs 42 loss 0
+limit 48 hits 27 format 126 of 128 average length 48.0
+limit 120 hits 35 format 128 of 128 average length 120.0
+limit 192 hits 69 format 127 of 128 average length 191.53
+all n 256 active 256 repairs 48 loss 3
+48 55.08 % 0.6856 cost 
+120 57.81 % 1.0 cost 
+192 72.66 % 1.3151 cost 
+oracle 73.83 % 0.8038 cost 
+uncertain 63.67 % 0.9951 cost 0.8541
+native 65.23 % 0.9823 cost 0.75
+project 65.23 % 0.9775 cost 0.7986
+entropy 63.67 % 0.9877 cost 0.7847
+margin 65.23 % 0.9959 cost 0.6597
+drift 66.8 % 1.0037 cost 0.4027
+shift 62.89 % 0.9542 cost 0.7430
+unsigned 62.5 % 0.9453 cost 0.7291
+mirror 60.94 % 0.9479 cost 0.6597
+other 64.45 % 0.9804 cost 0.7638
+key 63.67 % 0.9934 cost 0.8055
+value 63.28 % 0.9618 cost 0.6875
+challenge 62.11 % 0.9699 cost 0.7847
+pair 59.38 % 0.9879 cost 0.7777

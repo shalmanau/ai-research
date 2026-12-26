@@ -64,7 +64,7 @@ def align_lengths(x,y):
     return suffix*valid,width*valid,lcp*valid
 
 @t.no_grad()
-def features(c,tokens,extra=None):
+def features(c,tokens,extra=None,dense=False):
     """Only 'src', 'query' and 'width' condition the model. Slots s >= t are always zero."""
     x,y=tokens[:,:-1],tokens[:,1:]
     n=x.shape[1]
@@ -102,7 +102,7 @@ def features(c,tokens,extra=None):
     assert t.isfinite(query).all()
     # Invalid slots have zero width. The model never reads lcp, temp, y or the reporting strata.
     return dict(src=src,query=query,width=width,lcp=lcp,temp=temp,y=y,
-                continuation=PART[y],previous=lcp.amax(-1)>0)
+                continuation=PART[y],previous=lcp.amax(-1)>0,**({'native':p} if dense else {}))
 
 def material(c,part,n=None,extra=None):
     now=time.monotonic()
@@ -145,7 +145,8 @@ class CacheMixture(nn.Module):
                 else:self.choice[0]=1.
         else:assert mode in ('token','span')
     def forward(self,src,query,width):
-        h=src.float()
+        h=src.to(self.score.dtype)
+        query=query.to(self.score.dtype)
         q=(h@self.score).masked_fill(width==0,-1.e6).softmax(-1)
         if self.mode=='dual':
             q=.5*(q+(h@self.choice).masked_fill(width==0,-1.e6).softmax(-1))
@@ -241,3 +242,25 @@ def policies_fixed(b,kind,rate,scale):
     else:raise ValueError(kind)
     q=scores.masked_fill(~prior,-1.e6).softmax(-1)
     return q,rate*prior.any(-1),t.zeros_like(q)
+
+class ResidualCache(CacheMixture):
+    """Stronger controls with two shared nonlinear logits and a nonlinear gate."""
+    def __init__(self,mode):
+        assert mode in ('dual','hybrid')
+        super().__init__(mode)
+        self.r_pair=nn.Sequential(nn.Linear(len(PAIR),8),nn.SiLU(),nn.Linear(8,2))
+        self.r_gate=nn.Sequential(nn.Linear(len(QUERY),8),nn.SiLU(),nn.Linear(8,1))
+        for layer in (self.r_pair[-1],self.r_gate[-1]):
+            nn.init.zeros_(layer.weight)
+            nn.init.zeros_(layer.bias)
+    def forward(self,src,query,width):
+        h=src.float()
+        a,b=self.r_pair(h).unbind(-1)
+        q=(h@self.score+a).masked_fill(width==0,-1.e6).softmax(-1)
+        extra=h@self.choice+b
+        if self.mode=='dual':
+            q=.5*(q+extra.masked_fill(width==0,-1.e6).softmax(-1))
+            f=t.zeros_like(q)
+        else:f=extra.sigmoid()
+        g=(query@self.gate+self.r_gate(query).squeeze(-1)).sigmoid().clamp(1.e-6,1.-1.e-6)
+        return q,g*(width>0).any(-1),f

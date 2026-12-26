@@ -1,12 +1,23 @@
 """Copy only explicit research artifacts into the existing separate repository branch."""
-import subprocess,shutil,re
+import subprocess,shutil,re,json
 from pathlib import Path
 src=Path(__file__).resolve().parents[1]
 repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
+# Both paths must match our own previous complete, scanned copy.
+ledger=src/'cache/.published-files.json'
+ledger.parent.mkdir(exist_ok=True,parents=True)
+seen=json.loads(ledger.read_text()) if ledger.exists() else {}
+def stamp(p):
+    t=p.stat()
+    return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'logs/cc-vis','logs/cc-checked','logs/cc-dev4','logs/cc-out','logs/cb-caps','logs/ca-assets',
+'logs/bt-pilot.score','logs/bt-pilot.diag','logs/bt-pilot.ceil','logs/bt-pilot.cheap',
+'data/bylive/by-hardware-*.json','data/bycode/by-hardware-*.json','data/cb*/cb-*.csv','data/cb*/cb-*.json','results/*.csv.gz','guard/*.html','guard/*.js',
+
 'logs/cb-first','logs/cb-counter','logs/ca-expansion','logs/ca-growth-dev','logs/bz-envelope','logs/bz-examples','logs/bz-ledger4','logs/bz-reset4','logs/by-dev8','guard/*.py','guard/*.hpp','guard/*.cpp','guard/*.md','guard/*.json','logs/by-test','logs/by-engine','logs/by-cross','logs/by-bundle','logs/by-pack','logs/by-dev4','logs/bw-grid','logs/bt-replay','pageread/*.py','logs/bx-input','logs/page-meta','logs/final-axis*','learnsource/confirmation/*.csv','learnsource/reserve/*.csv','indexbridge/results/n64/*.csv','indexbridge/results/n64/*_audit.json','indexbridge/results/n64/overview.svg',
 'logs/bu-input','logs/bu-tests','logs/bu-dev','logs/bv-quart','logs/bv-dev','caucus/*.md',
 'logs/bt-smoke-arc.json','logs/cx-factor','logs/cx-structure','logs/dual-groups','logs/fold-resume','indexbridge/*.py','indexbridge/*.md','indexbridge/*.sha256','caucus/*.py','caucus/receipts.json',
@@ -125,8 +136,17 @@ for pat in [
         if f.name=='native-ae-sm-test.csv' or f.name=='native-ae-sm-test.npz' or f.name.startswith('native-ae-sm-x-ru'):
             if ',5904,' not in f.with_suffix('.csv').read_text():continue
         assert not f.is_symlink() and f.stat().st_size<(25e6 if f.name=='hella-0.npz' else 20e6)
-        if re.search(rb'KGAT_[a-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{12,}|hf_[A-Za-z0-9]{16,}',f.read_bytes()):
+        key=str(f.relative_to(src))
+        target=dst/key
+        assert not target.is_symlink() and dst in target.resolve().parents
+        before=stamp(f)
+        if target.is_file() and seen.get(key)==[before,stamp(target)]:continue
+        payload=f.read_bytes()
+        if len(payload)!=before[2] or before!=stamp(f):continue
+        if re.search(rb'KGAT_[a-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{12,}|hf_[A-Za-z0-9]{16,}',payload):
             raise ValueError(f)
-        target=dst/f.relative_to(src)
         target.parent.mkdir(exist_ok=True,parents=True)
-        shutil.copyfile(f,target)
+        if not (target.is_file() and payload==target.read_bytes()):target.write_bytes(payload)
+        seen[key]=[before,stamp(target)]
+ledger.with_suffix('.tmp').write_text(json.dumps(seen))
+ledger.with_suffix('.tmp').replace(ledger)

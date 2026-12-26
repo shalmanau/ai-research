@@ -24,7 +24,7 @@ def stage(work):
  out=folder/'indexbridge'
  out.mkdir(parents=True,exist_ok=True)
  marker.touch(exist_ok=True)
- for pattern in ('*.py','*.sha256','*PROTOCOL.md','THIRD_DETAILS.md','official_hashes.json','external_input.json','archive/*.py'):
+ for pattern in ('*.py','*.sha256','*PROTOCOL.md','THIRD_DETAILS.md','GROWTH_ANALYSIS.md','official_hashes.json','external_input.json','archive/*.py','ledger_template.html','ledger_check.js'):
   for source in sorted(ROOT.glob(pattern)):
    target=out/source.relative_to(ROOT)
    target.parent.mkdir(exist_ok=True,parents=True)
@@ -45,8 +45,11 @@ def execute(suite,work):
   subprocess.run([sys.executable,'-u',*cmd.split()],cwd=out,env=env,check=True)
  if suite=='stage':return
  run('get_stemmer.py')
- for script in ('test_bridge.py','test_zero.py','test_compression.py'):run(script)
+ for script in ('test_bridge.py','test_zero.py','test_compression.py','test_residual.py','test_growth.py'):run(script)
  if suite=='tests':return
+ if suite=='external':
+  for cmd in ('prepare_inputs.py','external.py scidocs doris','external_audit.py','external_tables.py'):run(cmd)
+  return
  full=suite=='full'
  run('prepare_inputs.py 256 64' if full else 'prepare_inputs.py 256')
  run('check_forward.py')
@@ -57,16 +60,18 @@ def execute(suite,work):
    run('neural.py --limit '+lim+' --models era --seeds 444091 444092 444093')
    run('neural.py --limit '+lim+' --models hv --seeds 444091'+(' 444092 444093' if lim=='64' else ''))
    for script in ('summary','audit','coverage_audit','plot','online','joint','audit_online'):run(script+'.py '+lim)
-  run('tables.py')
+  run('tables.py');run('online_tables.py')
   for script in ('zero_run','zero_summary','zero_audit','zero_table'):run(script+'.py')
  for cmd in ('reserve.py','reserve_encode.py','reserve_score.py','reserve_eval.py','reserve_tables.py',
-             'compression_run.py','compression_eval.py','service_audit.py','absent.py','absent_eval.py'):run(cmd)
+             'compression_run.py','compression_eval.py','service_audit.py','smoke_service.py','compression_tables.py',
+             'absent.py','absent_eval.py','absent_tables.py','speed_compare.py','speed_replay.py','speed_tables.py',
+             'ledger_make.py','residual.py','residual_eval.py','residual_tables.py','growth.py','growth_eval.py','growth_tables.py'):run(cmd)
  if full:
-  for cmd in ('trace_encode.py','span_encode.py --modes one random masked','span_score.py','span_compare.py',
-              'audit_span.py','trace_score.py','audit_trace.py'):run(cmd)
+  for cmd in ('empty.py','empty_tables.py','trace_encode.py','span_encode.py --modes one random masked','span_score.py','span_compare.py',
+              'audit_span.py','trace_score.py','audit_trace.py','span_tables.py'):run(cmd)
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__)
- p.add_argument('--suite',choices=('stage','tests','retired','full'),default='stage')
+ p.add_argument('--suite',choices=('stage','tests','retired','full','external'),default='stage')
  p.add_argument('--work',default='local_recheck')
  opt=p.parse_args()
  execute(opt.suite,opt.work)

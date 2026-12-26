@@ -1,0 +1,16 @@
+method domain n percent_correct cost_relative_to_120 pooled_auc_delta within_fold_auc_delta
+native arc 128 91.406 0.97416 0.4444 0.4
+native gsm 128 39.062 0.99014 nan NA
+native all 256 65.234 0.98227 0.75 0.4
+extra arc 128 90.625 0.95322 0.3333 0.6
+extra gsm 128 39.844 1.00106 nan NA
+extra all 256 65.234 0.97749 0.7986 0.6
+shift arc 128 89.844 0.93154 0.3889 0.4
+shift gsm 128 35.938 0.97624 nan NA
+shift all 256 62.891 0.95421 0.7431 0.4
+mirror arc 128 89.844 0.95244 0.2778 0.2
+mirror gsm 128 32.031 0.94346 nan NA
+mirror all 256 60.938 0.94789 0.6597 0.2
+domain future_top1_changes runner_up_matches extrapolated_matches shift_matches mirror_matches
+arc 9 7 3 0 1
+gsm 62 22 7 3 0

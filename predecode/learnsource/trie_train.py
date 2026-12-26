@@ -130,7 +130,9 @@ def summarize():
 if __name__=='__main__':
     args=argparse.ArgumentParser()
     args.add_argument('--seed',nargs='+',type=int,default=list(SEEDS))
-    for seed in args.parse_args().seed:
+    args.add_argument('--audit-only',action='store_true')
+    ns=args.parse_args()
+    for seed in ([] if ns.audit_only else ns.seed):
         process(seed)
         gc.collect()
     if all((TRIE/f'summary-{s}.csv').exists() for s in SEEDS):summarize()

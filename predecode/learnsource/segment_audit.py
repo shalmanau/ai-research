@@ -20,15 +20,16 @@ def loaded(part):
     return meta,packed
 
 def single(label):
-    return not any(word in label for word in ('hybrid','span','substring'))
+    return label.endswith('-as-token') or not any(word in label for word in ('hybrid','span','substring'))
 
 def locked_choice(meta,packed):
     names=meta['systems']
     groups={
         'all':[i for i,k in enumerate(names) if single(k)],
         'plain':[i for i,k in enumerate(names) if single(k) and not k.startswith(('counts-','unigram-'))],
-        'short':[i for i,k in enumerate(names) if single(k) and not k.startswith(('counts-','full-','replay-','unigram-'))],
-        'off_the_shelf':[i for i,k in enumerate(names) if k.startswith(('temperature','static-','raw'))],
+        'short':[i for i,k in enumerate(names) if single(k) and not any(tag in k for tag in ('counts-','full-','replay-','unigram-'))],
+        'off_the_shelf':[i for i,k in enumerate(names) if k.startswith(('temperature','static-','raw','untuned-')) and single(k)],
+        'adam_tiny':[i for i,k in enumerate(names) if k in ('tiny-hybrid','adam20-tiny-hybrid','adam40-tiny-hybrid')],
         'spans':[i for i,k in enumerate(names) if k.endswith('-span')],
     }
     out={}
@@ -61,12 +62,16 @@ def group_statistics(part,meta,packed,bootseed=86153):
             chunk=inverse==j
             by_topic.append(dict(part=part,name=name,topic=int(k),n=int(n[j]),
                 **{a:float(packed[a][:,i,chunk].mean()) for a in ('plain','safe','plain_early','safe_early','long')}))
+    with np.load(SEG/'overlap.npz') as details:
+        unique=(details[f'{part}_old_24']==0)&(details[f'{part}_train_24']==0)
     estimates=[]
     for i,name in enumerate(names):
         rec=dict(part=part,name=name,windows=len(topics),titles=len(labels))
         for mode in ('plain','safe'):
             field=packed[mode][:,i,:]
             rec[mode]=field.mean()
+            rec['disjoint_24']=int(unique.sum())
+            if unique.any():rec[mode+'_disjoint_24']=float(field[:,unique].mean())
             rec[mode+'_early']=packed[mode+'_early'][:,i,:].mean()
             rec[mode+'_max']=packed[mode+'_max'][:,i,:].max()
             rec[mode+'_repeat']=packed[mode+'_repeat'][:,i,:].sum()/len(SEEDS)/meta['repeat'].sum()
@@ -98,12 +103,16 @@ def compare(part,meta,packed,chosen):
         def row(labels):
             return np.stack([forecasts[j,names.index(key)] for j,key in enumerate(labels)])
         controls=dict(chosen[mode],best_test=best_test)
-        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span','full-substring'):
+        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span','full-substring','untuned-span','static-span','full-residual-hybrid','counts-residual-hybrid','post-tiny-hybrid','post-tiny-token','post-full-hybrid'):
             if test not in names:continue
             key=test.split('-')[0]
             alternatives=['all','plain','short','off_the_shelf','spans','best_test','raw',key+'-token',key+'-dual',
-                      key+'-span','full-hybrid','counts-hybrid','full-substring']
-            for ctrl in alternatives:
+                      key+'-span',key+'-token-as-span',key+'-hybrid-as-token',key+'-residual-dual','full-hybrid','counts-hybrid','full-substring']
+            if test.startswith('post-'):
+                alternatives+=['adam_tiny','diag-tiny-hybrid','post-tiny-token','post-replay-hybrid',
+                    'post-full-hybrid','post-full-token','replay-hybrid','tiny-hybrid','tiny-token',
+                    'adam20-tiny-hybrid','adam40-tiny-hybrid','adam20-tiny-token','adam40-tiny-token']
+            for ctrl in dict.fromkeys(alternatives):
                 if ctrl==test or ctrl not in controls and ctrl not in names:continue
                 comparison=controls.get(ctrl,[ctrl]*len(SEEDS))
                 dif=row(comparison)-forecasts[:,names.index(test)]

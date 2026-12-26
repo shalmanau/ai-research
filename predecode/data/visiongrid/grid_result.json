@@ -1,0 +1,371 @@
+{
+  "audit": {
+    "train_0": {
+      "available_docs": 626,
+      "crop_manifest": "a5c6376c6bd3bd5c41d965dc47802815cba51c6aee7a71c235c39a2b11b28b9a",
+      "eligible_selected_docs": 64,
+      "examples": 128
+    },
+    "train_64": {
+      "available_docs": 626,
+      "crop_manifest": "e6d32513317b80d918d6fa1734d9380055cb169a31f0637682747b566ee38ee4",
+      "eligible_selected_docs": 64,
+      "examples": 128
+    }
+  },
+  "checks": {
+    "q25": {
+      "input_ids_sha256": "b6faa7a499f9fa552bb43cef4804fb90c6cf6ff27bbe94a9d3e355b91616c139",
+      "model_params": 3754622976,
+      "processor_max_abs_diff": 0.0,
+      "prompt_tokens": 169,
+      "visual_tokens": 128
+    },
+    "q3": {
+      "input_ids_sha256": "e40397df555ef925d2595633bef1131c9e424f6084e66a8dc4358d02e583ea0d",
+      "model_params": 2127532032,
+      "processor_max_abs_diff": 0.0,
+      "prompt_tokens": 128,
+      "visual_tokens": 98
+    }
+  },
+  "chosen": {
+    "fixed": {
+      "q25": [
+        0,
+        -14
+      ],
+      "q3": [
+        8,
+        32
+      ]
+    },
+    "go": false,
+    "h": 25,
+    "q25": 0.05078125,
+    "q3": 0.00390625,
+    "stage": "pilot25"
+  },
+  "decision": "Stop. Do not query either holdout. Pivot to an independent question.",
+  "deps": {
+    "device": "Tesla T4",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.32.0",
+    "pyarrow": "23.0.1",
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.6"
+  },
+  "peak_reserved_GB": 8.264876032,
+  "plan": {
+    "amounts_per_doc": 2,
+    "budget": "pilot after first load 2700s, job incl downloads 21000s",
+    "canvas": [
+      448,
+      224
+    ],
+    "fixed": "best of pilot y=0,+/-p,+/-2p and two x probes on pilot winner",
+    "go": "Qwen3 inside minus split >= .05 AND Qwen2.5 inside minus split > 0",
+    "h": 17,
+    "heldout": "SROIE official test; Japanese tax, subtotal, total, payment, change",
+    "models": {
+      "q25": [
+        "Qwen/Qwen2.5-VL-3B-Instruct",
+        "66285546d2b821cf421d4f5eb2576359d3770cd3",
+        14,
+        [
+          [
+            "model-00001-of-00002.safetensors",
+            3982649232,
+            "41a8895c164b4d32bae6b302f4603fcbc1797f32dafa45c7e9bcda23c6755df8"
+          ],
+          [
+            "model-00002-of-00002.safetensors",
+            3526688744,
+            "365531ff8752420e89dee707b79d021fb2d6e25abafe486f080555a4fe6972e4"
+          ]
+        ]
+      ],
+      "q3": [
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        16,
+        [
+          [
+            "model.safetensors",
+            4255140312,
+            "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+          ]
+        ]
+      ]
+    },
+    "pilot_docs": 64,
+    "practical": "edge rule minus pilot-best fixed >=.03 and paired lower CI > 0, same sign in Japan",
+    "primary": "NFKC digits exact, no edit tolerance, punctuation secondary",
+    "prompt": "Read the rightmost printed number. Reply with that number only, preserving all digits and decimal separators.",
+    "retest": "one unused cohort if Qwen3 centered accuracy <.20 or >.95",
+    "scale_high": 11,
+    "scale_low": 25,
+    "version": "grid-v1"
+  },
+  "plan_sha256": "79bbdff024ef1ba01b3d410c5103a92743ecc3ae513cd89d678f801eb43c606c",
+  "runtime_s": 521.38,
+  "script_sha256": "dcb6612092242f0648661c12df6464e717fae6836a2e30ce2e67331a66ddf999",
+  "status": "no_go",
+  "summaries": {
+    "pilot17/q3": {
+      "accuracy": {
+        "minus1": 0.1015625,
+        "minus2": 0.09375,
+        "plus1": 0.1328125,
+        "plus2": 0.140625,
+        "zero": 0.078125
+      },
+      "inside_minus_split": {
+        "diff": -0.0390625,
+        "hi": -0.0078125,
+        "lo": -0.078125,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "merchant_clustered": {
+        "diff": -0.0390625,
+        "hi": -0.0078125,
+        "lo": -0.07589770962732918,
+        "n_clusters": 43,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "sign_as_predicted": false,
+      "two_minus_one": {
+        "diff": 0.0,
+        "hi": 0.02734375,
+        "lo": -0.0234375,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "zero_minus_two": {
+        "diff": -0.0390625,
+        "hi": -0.011621093750000533,
+        "lo": -0.07421875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      }
+    },
+    "pilot25/ocr": {
+      "accuracy": {
+        "pp": 0.9765625,
+        "pp_native": 0.984375,
+        "tesseract": 0.8125
+      }
+    },
+    "pilot25/q25": {
+      "accuracy": {
+        "best": 0.375,
+        "edge": 0.3125,
+        "minus1": 0.375,
+        "minus2": 0.3203125,
+        "plus1": 0.3671875,
+        "plus2": 0.3359375,
+        "pp": 0.9765625,
+        "pp_native": 0.984375,
+        "random": 0.328125,
+        "tesseract": 0.8125,
+        "wrong": 0.3046875,
+        "xleft": 0.328125,
+        "xright": 0.359375,
+        "zero": 0.3203125,
+        "zoom": 0.1328125
+      },
+      "edge_vs_best": {
+        "diff": -0.0625,
+        "hi": -0.0078125,
+        "lo": -0.11738281249999999,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_pp": {
+        "diff": -0.6640625,
+        "hi": -0.5859375,
+        "lo": -0.7421875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_random": {
+        "diff": -0.015625,
+        "hi": 0.0390625,
+        "lo": -0.0703125,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_tesseract": {
+        "diff": -0.5,
+        "hi": -0.41386718750000107,
+        "lo": -0.5859375,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_wrong": {
+        "diff": 0.0078125,
+        "hi": 0.0625,
+        "lo": -0.0546875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_zero": {
+        "diff": -0.0078125,
+        "hi": 0.0390625,
+        "lo": -0.0625,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "edge_vs_zoom": {
+        "diff": 0.1796875,
+        "hi": 0.2421875,
+        "lo": 0.1171875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "inside_minus_split": {
+        "diff": 0.05078125,
+        "hi": 0.09765625,
+        "lo": 0.00390625,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "merchant_clustered": {
+        "diff": 0.05078125,
+        "hi": 0.09135416666666661,
+        "lo": 0.01694915254237288,
+        "n_clusters": 38,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "sign_as_predicted": true,
+      "two_minus_one": {
+        "diff": 0.04296875,
+        "hi": 0.078125,
+        "lo": 0.01171875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "zero_minus_two": {
+        "diff": -0.0078125,
+        "hi": 0.03515625,
+        "lo": -0.05078125,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      }
+    },
+    "pilot25/q3": {
+      "accuracy": {
+        "minus1": 0.046875,
+        "minus2": 0.078125,
+        "plus1": 0.1015625,
+        "plus2": 0.125,
+        "xleft": 0.1171875,
+        "xright": 0.1328125,
+        "zero": 0.078125
+      },
+      "inside_minus_split": {
+        "diff": 0.00390625,
+        "hi": 0.03515625,
+        "lo": -0.0234375,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "merchant_clustered": {
+        "diff": 0.00390625,
+        "hi": 0.03462499999999995,
+        "lo": -0.02660392798690671,
+        "n_clusters": 38,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "sign_as_predicted": true,
+      "two_minus_one": {
+        "diff": 0.02734375,
+        "hi": 0.05078125,
+        "lo": 0.0078125,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      },
+      "zero_minus_two": {
+        "diff": -0.0234375,
+        "hi": 0.00390625,
+        "lo": -0.0546875,
+        "n_clusters": 64,
+        "n_crops": 128,
+        "n_docs": 64
+      }
+    }
+  },
+  "timing": {
+    "q25": {
+      "first32": {
+        "elapsed": 5.742330565999964,
+        "n": 36
+      },
+      "runs": [
+        {
+          "elapsed": 101.512,
+          "n": 640,
+          "set": "pilot25",
+          "throughput": 6.3
+        },
+        {
+          "elapsed": 40.735,
+          "n": 256,
+          "set": "pilot25",
+          "throughput": 6.28
+        },
+        {
+          "elapsed": 81.3,
+          "n": 512,
+          "set": "pilot25",
+          "throughput": 6.3
+        }
+      ]
+    },
+    "q3": {
+      "first32": {
+        "elapsed": 8.128523704000003,
+        "n": 40
+      },
+      "runs": [
+        {
+          "elapsed": 46.663,
+          "n": 640,
+          "set": "pilot17",
+          "throughput": 13.72
+        },
+        {
+          "elapsed": 40.766,
+          "n": 640,
+          "set": "pilot25",
+          "throughput": 15.7
+        },
+        {
+          "elapsed": 17.338,
+          "n": 256,
+          "set": "pilot25",
+          "throughput": 14.77
+        }
+      ]
+    }
+  }
+}

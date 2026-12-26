@@ -6,6 +6,7 @@ BUDGETS={'tiny':(128,8),'replay':(128,80),'full':(1280,80)}
 KINDS=('token','dual','span','hybrid')
 BATCH=16
 SUFFIX='substring'
+NONLINEAR=('residual-dual','residual-hybrid')
 
 def rows(path,records):
     fields=list(dict.fromkeys(k for r in records for k in r))
@@ -85,10 +86,12 @@ def unrestricted(b):
 
 def create_head(mode,seed):
     t.manual_seed(seed+7)
+    if mode.startswith('residual-'):return ResidualCache(mode.split('-')[-1])
     return CacheMixture('hybrid' if mode==SUFFIX else mode)
 
 def fit(train,calibration,model,budget,seed,lr=.08):
     tic=time.monotonic()
+    if model in NONLINEAR:lr=.035
     head=create_head(model,seed)
     opt=t.optim.AdamW(head.parameters(),lr=lr,weight_decay=.01)
     n,steps=BUDGETS[budget]
@@ -101,7 +104,7 @@ def fit(train,calibration,model,budget,seed,lr=.08):
         batch=take(train,chosen)
         if model==SUFFIX:batch=unrestricted(batch)
         policy=head(**visible_only(batch))
-        if model in ('token','dual'):
+        if model in ('token','dual','residual-dual'):
             q,g,_=policy
             correct=(q*(batch['lcp']>0)).sum(-1)
             loss=-((1-g)*bg[chosen]+g*correct).log().mean()
@@ -125,12 +128,24 @@ def train_methods(train,chosen,seed,folder):
                   counts={n:(v-.1).round().int().tolist() for n,v in counts.items()},records={})
     systems={}
     for budget in BUDGETS:
-        for mode in KINDS+((SUFFIX,) if budget=='full' else ()):
+        for mode in KINDS+((SUFFIX,)+NONLINEAR if budget=='full' else ()):
             label=budget+'-'+mode
             systems[label],metadata['records'][label]=fit(train,chosen['calibrated'],mode,budget,seed)
-    for mode in KINDS:
+    for mode in KINDS+NONLINEAR:
         label='counts-'+mode
         systems[label],metadata['records'][label]=fit(train,chosen['unigram1280'],mode,'full',seed)
+    from posterior_update import estimate
+    base=background(train,chosen['calibrated'])
+    for mode in ('token','hybrid'):
+        for budget,(n,steps) in BUDGETS.items():
+            label='post-'+budget+'-'+mode
+            systems[label],metadata['records'][label]=estimate(train,base,mode,budget,seed,n,steps,BATCH)
+            assert metadata['records'][label]['order']==metadata['records'][budget+'-'+mode]['order']
+        label='diag-tiny-'+mode
+        systems[label],metadata['records'][label]=estimate(train,base,mode,'tiny',seed,128,8,BATCH,True)
+        for rate in (.2,.4):
+            label=f'adam{int(rate*100)}-tiny-'+mode
+            systems[label],metadata['records'][label]=fit(train,chosen['calibrated'],mode,'tiny',seed,rate)
     write_json(folder/f'models-{seed}.json',metadata)
     return systems,counts
 
@@ -150,11 +165,17 @@ def options(b,chosen,systems,counts):
     actual=b['temp'][:,:,0]
     zero=policies_fixed(visible_only(b),'none',0.,0.)
     yield 'raw',b,zero,actual
+    q,g,f=policies_fixed(visible_only(b),'cos',.15,20.)
+    yield 'untuned-token',b,(q,g,f),actual
+    yield 'untuned-span',b,(q,g,t.ones_like(f)),actual
     plain=background(b,chosen['calibrated'])
     yield 'temperature',b,zero,plain
     for name,cfg in chosen['static'].items():
         q=policies_fixed(visible_only(b),name,cfg['rate'],cfg['scale'])
         yield 'static-'+name,b,q,plain
+    fixed=min(chosen['static'].values(),key=lambda d:d['nll'])
+    q,g,f=policies_fixed(visible_only(b),fixed['kind'],fixed['rate'],fixed['scale'])
+    yield 'static-span',b,(q,g,t.ones_like(f)),plain
     for n in (128,1280):
         b['unigram']=prior_prob(b['y'],counts[n])
         mixed=background(b,chosen[f'unigram{n}'])
@@ -165,7 +186,12 @@ def options(b,chosen,systems,counts):
     for label,model in systems.items():
         context=unrestricted(b) if label.endswith(SUFFIX) else b
         prior=mixed if label.startswith('counts-') else plain
-        yield label,context,model(**visible_only(context)),prior
+        q,g,f=model(**visible_only(context))
+        yield label,context,(q,g,f),prior
+        if label in ('full-token','counts-token','full-hybrid','counts-hybrid'):
+            yield label+'-as-span',context,(q,g,t.ones_like(f)),prior
+            if label.endswith('hybrid'):
+                yield label+'-as-token',context,(q,g,t.zeros_like(f)),prior
 
 @t.no_grad()
 def score(data,chosen,systems,counts,folder,seed,part):

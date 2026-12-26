@@ -1,0 +1,19 @@
+"""Write explicit SHA256 list for local review. No network, repository or archive changes."""
+import hashlib
+from pathlib import Path
+def run():
+ files={Path('corpus/hashes.json')}
+ for pat in ('*.py','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','archive/*.py'):
+  files.update(Path('.').glob(pat))
+ exclude={'queue_post.py'}
+ files={f for f in files if f.name not in exclude and f.is_file()}
+ for folder in ('results','zero_search','reserve','online','absent','external','spans','growth'):
+  for f in Path(folder).rglob('*'):
+   if f.suffix not in {'.csv','.json','.npz','.svg'}:continue
+   if 'checkpoint' in f.name or '.partial.' in f.name or '.temp.' in f.name:continue
+   if folder=='reserve' and f.name.endswith('_queries.npz'):continue
+   files.add(f)
+ lines=[hashlib.sha256(f.read_bytes()).hexdigest()+'  '+str(f) for f in sorted(files)]
+ Path('PUBLIC.sha256sum').write_text('\n'.join(lines)+'\n')
+ print('Selected',len(files),'paths',sum(f.stat().st_size for f in files),'bytes')
+if __name__=='__main__':run()

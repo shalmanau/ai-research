@@ -1,0 +1,7 @@
+pair single 1218379 uncut 1010912 fresh 1010912 oracle 1010912 gain 16.641% 6.58 nodes +0.000 high 11 spills 1 lost fresh 0 lost capped 0
+extended single 1094175 uncut 1041720 fresh 1041783 oracle 1041099 gain 4.896% 5.01 nodes +0.011 high 8 spills 0 lost fresh 661 lost capped 0
+hybrid single 1114212 uncut 1010825 fresh 1010826 oracle 1010824 gain 8.709% 6.60 nodes +0.002 high 11 spills 80 lost fresh 2 lost capped 2
+first single 1338076 uncut 1338076 fresh 1338076 oracle 1332441 gain 0.367% 2.98 nodes +0.024 high 10 spills 120 lost fresh 1165 lost capped 71
+recent single 1280864 uncut 1280864 fresh 1280864 oracle 1277337 gain 0.249% 2.90 nodes +0.017 high 10 spills 76 lost fresh 1039 lost capped 31
+fused single 1094414 uncut 1094414 fresh 1094414 oracle 1093689 gain 0.061% 3.99 nodes +0.010 high 8 spills 0 lost fresh 671 lost capped 0
+all single 1085586 uncut 985082 fresh 985189 oracle 984897 gain 8.893% 8.12 nodes +0.015 high 24 spills 0 lost fresh 304 lost capped 0

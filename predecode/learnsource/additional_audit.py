@@ -35,7 +35,10 @@ def additional(root=ROOT,seeds=SEEDS):
                        dev_condition=r.get('on_budget',True),test_accuracy=float(score[tag]['correct'][j].mean()),
                        test_extra_nats=price,held_outside=float(guard[tag]['outside'][j].mean()),
                        harmed_outside=float(guard[tag]['broken'][j].mean())))
-        train=load('train')
+        # Recover token accounting without private text or a populated model cache.
+        assert sha('cases.tsv')==json.loads(Path('corpus.json').read_text())['cases_sha']
+        lengths=[int(line.split('\t')[3]) for line in Path('cases.tsv').read_text().splitlines() if line.startswith('train\t')]
+        train={'len':np.asarray(lengths,dtype=int)}
         for tag in ('short-raw','short-center','short-global','short-direct','raw','center','global','direct',
                     'restricted','large','largeCenter','largeDirect','largeRestricted'):
             n=1280 if tag.startswith('large') else 128

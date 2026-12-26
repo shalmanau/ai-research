@@ -180,6 +180,13 @@ def material(net,part):
                 max_error=max(max_error,err)
                 assert err<1.e-4
         if (start+12)%1200==0:print('branch',seed,part,start+12,len(pending),round(time.monotonic()-t0,2),flush=True)
+    if part=='develop':
+        # The original pilot predated the added lexical-competition audit.
+        for row in out:
+            row.pop('lex')
+            for path in [row['reference'],*row['paths']]:
+                for key in ('boundary_path','boundary_mass','strongest_other','competitors'):
+                    path.pop(key,None)
     file=file_at(part,seed)
     data=json.dumps(out,separators=(',',':')).encode()
     file.write_bytes(gzip.compress(data,compresslevel=5,mtime=0))

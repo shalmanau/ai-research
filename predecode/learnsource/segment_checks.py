@@ -72,6 +72,8 @@ def causal():
     c=Core(21713)
     x=t.from_numpy(load('segment-train',6)['tokens']).long()
     b=features(c,x)
+    from posterior_update import derivative_check
+    derivative_check(b)
     model=CacheMixture('hybrid').eval()
     model.gate.data.uniform_(-.6,.6)
     model.choice.data.uniform_(-.6,.6)
