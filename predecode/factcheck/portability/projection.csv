@@ -1,0 +1,17 @@
+host,graph,exact_mismatch,max_error,safe_mismatch,saturated_matches,sensitive,total
+local,s8_dynamic_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+local,s8_dynamic_ORT_ENABLE_ALL,0,0.0,0,0,240,1024
+local,s8_raw_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+local,s8_raw_ORT_ENABLE_ALL,0,0.0,0,0,240,1024
+local,u8_dynamic_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+local,u8_dynamic_ORT_ENABLE_ALL,0,0.0,0,0,240,1024
+local,u8_raw_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+local,u8_raw_ORT_ENABLE_ALL,0,0.0,0,0,240,1024
+remote,s8_dynamic_ORT_DISABLE_ALL,240,2048192.0,0,240,240,1024
+remote,s8_dynamic_ORT_ENABLE_ALL,240,2048192.0,0,240,240,1024
+remote,s8_raw_ORT_DISABLE_ALL,240,2048192.0,0,240,240,1024
+remote,s8_raw_ORT_ENABLE_ALL,240,2048192.0,0,240,240,1024
+remote,u8_dynamic_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+remote,u8_dynamic_ORT_ENABLE_ALL,0,0.0,0,0,240,1024
+remote,u8_raw_ORT_DISABLE_ALL,0,0.0,0,0,240,1024
+remote,u8_raw_ORT_ENABLE_ALL,0,0.0,0,0,240,1024

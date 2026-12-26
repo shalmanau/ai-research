@@ -1,0 +1,10 @@
+{
+  "precision_between_hosts.csv": "3f17399416980f22b8dbc56088ad313bab1f7fbe787864fdffa1663a727309e3",
+  "precision_decision.json": "c8b4161baf9be25b24696484b3a5c1d571b245b2b510efb68fea03d2cd34d2d1",
+  "precision_human_labels.csv": "b0b6dcb69b6f7cdb3ba0c6d0aaa6095b6dec315f6360eafaf5f27da478104faf",
+  "precision_local.json.gz": "d0f8d4181a183f7eb9553ef87811478095b446dd86dfec0839847826999c38ec",
+  "precision_per_pair.csv": "cfc56867ce898e9f543e3d9c9c6fcd28d48010e3cf6aac1fd818b103e4b63c5b",
+  "precision_projection.csv": "63f1bba2a1a6d3835b60d1bb336fa363162d86653e3fb871e60316b22e7c044c",
+  "precision_remote.json.gz": "e851f26f12b1286bf10d54489c4289702d986696ba79be71347fcda2cde4954f",
+  "precision_within_host.csv": "6ee31f46cc3b444b5bc41d563ba674107f22c61d9ecdf3b05285822218c26060"
+}

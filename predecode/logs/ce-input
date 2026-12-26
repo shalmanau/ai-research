@@ -1,0 +1,6 @@
+h4-00 {'source': 375, 'valid': 374, 'tokens': 5784, 'duplicate': 1} s 1.41
+h4-01 {'source': 375, 'valid': 374, 'tokens': 3778, 'duplicate': 1} s 0.7
+h4-02 {'source': 375, 'valid': 374, 'tokens': 6148, 'duplicate': 1} s 0.67
+h4-03 {'source': 375, 'valid': 374, 'tokens': 6127, 'duplicate': 1} s 0.87
+h4-04 {'source': 375, 'valid': 374, 'tokens': 6922, 'duplicate': 1} s 1.1
+t235 {'source': 7272, 'valid': 6884, 'tokens': 9967800, 'duplicate': 388} s 375.79

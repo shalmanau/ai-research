@@ -1,0 +1,62 @@
+{
+  "h4-00": {
+    "counts": {
+      "duplicate": 1,
+      "source": 375,
+      "tokens": 5784,
+      "valid": 374
+    },
+    "model": "GroNLP/T0pp-sharded",
+    "sha256": "f59f24372cbe78191ebc2dfb519012501f6ed7869160a1baeefea58ebc2687cf"
+  },
+  "h4-01": {
+    "counts": {
+      "duplicate": 1,
+      "source": 375,
+      "tokens": 3778,
+      "valid": 374
+    },
+    "model": "allenai/tk-instruct-11b-def-pos",
+    "sha256": "f60c6ba27f00c032234c5638a893033c2176c909704f9e317ce05cbf2fa8f36d"
+  },
+  "h4-02": {
+    "counts": {
+      "duplicate": 1,
+      "source": 375,
+      "tokens": 6148,
+      "valid": 374
+    },
+    "model": "bigscience/bloomz-7b1",
+    "sha256": "6021679cc0e34e857e94218e19bf0249bfdd5634e10094575ccc8571304ca4c8"
+  },
+  "h4-03": {
+    "counts": {
+      "duplicate": 1,
+      "source": 375,
+      "tokens": 6127,
+      "valid": 374
+    },
+    "model": "facebook/opt-iml-max-30b",
+    "sha256": "3dda2976e84dbfb7a40851552027cc8f6fe3d6623213bf1354d1267e578deedc"
+  },
+  "h4-04": {
+    "counts": {
+      "duplicate": 1,
+      "source": 375,
+      "tokens": 6922,
+      "valid": 374
+    },
+    "model": "google/flan-t5-xxl",
+    "sha256": "c69316cb3c5fdf78165c7de21bc0047d535d89cc9103ed9a6b95f69a55dfea02"
+  },
+  "t235": {
+    "counts": {
+      "duplicate": 388,
+      "source": 7272,
+      "tokens": 9967800,
+      "valid": 6884
+    },
+    "model": "inference-optimization/dflash-code-multilingual-teacher-responses-qwen235b",
+    "sha256": "266e81052010e6714815cd1efb86603473e950999e683858ff08af0c12f6bf4b"
+  }
+}

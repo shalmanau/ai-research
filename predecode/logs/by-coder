@@ -1,0 +1,12 @@
+by-hardware-c.json N 48 complete True table 24.93 prefill 31.41
+deep         2792  579.83s 7.78 t/s diff 0 gap 0
+trim         2792  454.23s 9.93 t/s diff 0 gap 0
+fused        2512  521.26s 8.65 t/s diff 0 gap 3
+reinvest     2501  519.46s 8.68 t/s diff 0 gap 0
+always       2444  507.61s 8.88 t/s diff 0 gap 0
+single       4510  491.59s 9.17 t/s diff 0 gap 73
+safe         2496  518.51s 8.70 t/s diff 0 gap 1
+reinvest/deep time reduction 10.41% [8.83,11.97]
+reinvest/trim time reduction -14.36% [-16.66,-11.89]
+reinvest/always time reduction -2.33% [-3.56,-1.16]
+reinvest/single time reduction -5.67% [-9.87,-1.41]

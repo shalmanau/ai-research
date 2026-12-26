@@ -1,0 +1,4 @@
+full signed-byte pairs 65536 all four corners, dangerous 16257
+exhaustive general graphs, n<=6 33867 no perfect matching 9006
+additional general graphs 1600
+matrix tests 600, output cells 219857 differences before 33395 after 0

@@ -119,6 +119,8 @@ def material(c,part,n=None,extra=None):
             if k not in store:store[k]=t.empty((len(tokens),*v.shape[1:]),dtype=v.dtype)
             store[k][start:start+bsz]=v
         del b
+        if (start+bsz)%300==0:
+            print('windows',part,start+bsz,'seconds',round(time.monotonic()-now,2),'peak',peak(),flush=True)
     store['topic']=t.from_numpy(data['topic']).long()
     seconds=time.monotonic()-now
     print('material',c.seed,part,len(tokens),round(seconds,2),peak(),flush=True)
@@ -225,9 +227,22 @@ def forward_paths(base,jump,pending,delta=None):
     return out
 
 @t.no_grad()
+def one_token_paths(base,q,g,lcp,background):
+    # Sum over the time of the only possible model switch, without a Python scan.
+    prob=(1.-g)*background+g*(q*(lcp>0)).sum(-1)
+    free=F.pad(prob.log().cumsum(1),(1,0))
+    inactive=F.pad((base.log()-DELTA).cumsum(1),(1,0))
+    switched=(inactive[:,:-1]-free[:,:-1]).logcumsumexp(1)+math.log(-math.expm1(-DELTA))
+    safe=t.logaddexp(inactive,free+F.pad(switched,(1,0),value=-t.inf))
+    assert t.isfinite(safe).all() and (safe.diff(dim=-1)<=1.e-10).all()
+    assert (safe>=inactive-1.e-9).all()
+    return free,safe
+
+@t.no_grad()
 def score_paths(b,policy,background):
     base=b['temp'][:,:,0]
     q,g,f=double_policy(policy)
+    if not f.any():return one_token_paths(base,q,g,b['lcp'],background)
     j,h=jumps(b,(q,g,f),background)
     free=forward_paths(base,j,h)
     safe=forward_paths(base,j,h,DELTA)

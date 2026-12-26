@@ -45,7 +45,12 @@ def run():
    if not (ROOT/f'{base}_trace.npz').exists():continue
    data,bank=load_corpus(task,64)
    candidates=load(ROOT/f'{base}_candidates.npz');ref=load(ROOT/f'{base}_trace.npz')
-   packer=Packing(key,tokenizer.backend_tokenizer,data['docs'],data['titles'],data['queries'])
+   doc_tokenizer=AutoTokenizer.from_pretrained(folder,use_fast=True,local_files_only=True)
+   packer=Packing(key,doc_tokenizer.backend_tokenizer,data['docs'],data['titles'],data['queries'])
+   pack_reference=load(ROOT/f'{base}_pack.npz')
+   assert pack_reference['digest']==ref['digest']
+   shared=Packing(key,tokenizer.backend_tokenizer,data['docs'],data['titles'],data['queries'])
+   changes=0
    qpre='query: ' if key=='e5' else ''
    qlen=1+len(tokenizer.encode(qpre.strip(),add_special_tokens=False))
    qrows=np.random.default_rng(832321).permutation(len(candidates['qid']))[:12]
@@ -54,7 +59,13 @@ def run():
     i=int(candidates['qid'][ix]);j=int(candidates['did'][ix])
     text=qpre+data['queries'][i]
     tokens.append(tokenizer(text,truncation=True,max_length=64)['input_ids'])
-    documents.append(packer.pack(i,j,'pack')[0])
+    dids,where,cov=packer.pack(i,j,'pack')
+    assert np.array_equal(where,pack_reference['loc'][ix])
+    assert len(dids)==pack_reference['lengths'][ix]
+    assert abs(cov-pack_reference['coverage'][ix])<2.e-5
+    documents.append(dids)
+    bad=shared.pack(i,j,'pack')[0]
+    changes+=int(bad!=dids)
    n=len(qrows)
    x=t.tensor([z+[packer.pad]*(64-len(z)) for z in tokens+documents])
    mask=t.arange(64)[None,:]<t.tensor([len(z) for z in tokens+documents])[:,None]
@@ -68,9 +79,9 @@ def run():
     result.append([s[name] for name in ref['names']])
    diff=np.max(abs(np.array(result)-ref['features'][qrows]),axis=0)
    assert max(diff)<.00015,diff
-   for method,err in zip(ref['names'],diff):rows.append(dict(task=task,key=key,feature=method,pairs=n,max_error=err))
-   packer.load.cache_clear()
-   print(task,key,n,'maximum discrepancy',float(max(diff)),'CPU',round(time.process_time(),2),flush=True)
+   for method,err in zip(ref['names'],diff):rows.append(dict(task=task,key=key,feature=method,pairs=n,max_error=err,changed_when_shared=changes))
+   packer.load.cache_clear();shared.load.cache_clear()
+   print(task,key,n,'altered if shared',changes,'maximum discrepancy',float(max(diff)),'CPU',round(time.process_time(),2),flush=True)
    del layers,bank,packer
   del model,tokenizer
   gc.collect()

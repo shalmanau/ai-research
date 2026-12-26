@@ -1,0 +1,6 @@
+{'machine': 'x86_64', 'model': 'AMD EPYC 9V74 80-Core Processor', 'flags': ['sse', 'sse2', 'fma', 'sse4_1', 'sse4_2', 'xsave', 'avx', 'sse4a', 'avx2', 'avx512f', 'avx512dq', 'avx512ifma', 'avx512cd', 'avx512bw', 'avx512vl', 'xsaveopt', 'xsavec', 'xsaves', 'avx512_bf16', 'xsaveerptr', 'avx512vbmi', 'avx512_vbmi2', 'avx512_vnni', 'avx512_bitalg', 'avx512_vpopcntdq']}
+raw tests 8 errors [0, 0, 0, 0, 0]
+raw tests 16 errors [0, 0, 0, 0, 0]
+raw tests 24 errors [0, 0, 0, 0, 0]
+raw tests 32 errors [0, 0, 0, 0, 0]
+38 718131 {'ordinary': 0, 'identity': 0, 'safe': 0, 'widen': 0, 'flag': 0}

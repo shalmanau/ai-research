@@ -1,0 +1,9 @@
+base 0.0 [1 1 1 1]
+safe {'mode': 'safe', 'block': 256, 'bytes': 84948922, 'first_bytes': 82823065, 'seconds': 30.479593782001757, 'original': 43059456, 'added': 686080, 'before': 224360, 'after': 0, 'matrices': 38, 'products': 166}
+safe 0.0 [1 1 1 1]
+random {'mode': 'random', 'block': 256, 'bytes': 84948922, 'first_bytes': 82823065, 'seconds': 7.601678304003144, 'original': 43059456, 'added': 686080, 'before': 224360, 'after': 213246, 'matrices': 38, 'products': 166}
+random 0.0 [1 1 1 1]
+identity {'mode': 'identity', 'block': 256, 'bytes': 84948922, 'first_bytes': 82823065, 'seconds': 10.383568031997129, 'original': 43059456, 'added': 686080, 'before': 224360, 'after': 224360, 'matrices': 38, 'products': 166}
+identity 0.0 [1 1 1 1]
+widen {'mode': 'widen', 'block': 256, 'bytes': 82819584, 'first_bytes': 82823065, 'seconds': 7.880514354001207, 'original': 43059456, 'added': 0, 'before': 224360, 'after': None, 'matrices': 38, 'products': 38}
+widen 0.0 [1 1 1 1]

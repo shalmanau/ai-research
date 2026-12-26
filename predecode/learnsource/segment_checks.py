@@ -36,6 +36,9 @@ def exhaustive():
         base=t.tensor(p)
         for delta in (None,DELTA):
             full=forward_paths(base,j,h,delta)
+            if mode=='token':
+                closed=one_token_paths(base,policy[0],policy[1],data['lcp'],t.tensor(bg))
+                t.testing.assert_close(closed[int(delta is not None)],full,rtol=0.,atol=2.e-12)
             terminal=full[:,-1].exp().numpy()
             np.testing.assert_allclose(terminal.sum(),1.,atol=2.e-13,rtol=0.)
             if delta is None:

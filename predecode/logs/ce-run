@@ -1,0 +1,80 @@
+Exact longest-suffix checks and nested reference bounds: 400 streams x 10 lookups x 32 widths
+start ce-dev 23:22:39
+progress 500 505910 cpu 3.17554
+progress 1000 1116639 cpu 7.16103
+progress 1500 1670046 cpu 9.2912
+progress 2000 2166589 cpu 11.8838
+complete 2000 2166589 cpu 11.8838
+results/ce-dev.csv.gz ec9f6f75b65d4fc77c45f5972e4ca16a6b7d2c6f91306d7aab5fc5c0a8664e83
+dev all n 2000 more calls at any prefix 356 full 154 worst 113 benefit 1089 cuts 0 repairs 476
+dev chat n 500 more calls at any prefix 42 full 19 worst 113 benefit 139 cuts 0 repairs 59
+dev math n 500 more calls at any prefix 132 full 51 worst 27 benefit 379 cuts 0 repairs 176
+dev code n 500 more calls at any prefix 128 full 62 worst 92 benefit 290 cuts 0 repairs 163
+dev stem n 500 more calls at any prefix 54 full 22 worst 7 benefit 281 cuts 0 repairs 78
+start ce-held 23:23:19
+progress 500 512069 cpu 2.66831
+progress 1000 1089178 cpu 5.5621
+progress 1500 1617289 cpu 7.39866
+progress 2000 2116256 cpu 9.48747
+progress 2500 2613959 cpu 11.035
+progress 3000 3207299 cpu 12.8717
+progress 3500 3733084 cpu 15.1735
+progress 4000 4229358 cpu 17.2987
+progress 4500 4762297 cpu 20.2701
+progress 5000 5364430 cpu 22.8597
+progress 5500 5886763 cpu 25.9638
+progress 6000 6396745 cpu 28.9674
+progress 6500 6947809 cpu 32.7318
+progress 7000 7522340 cpu 36.6674
+progress 7500 8023506 cpu 39.4175
+complete 7511 8031555 cpu 39.4397
+results/ce-held.csv.gz 3ca6a436b1306b5bbcb2b56f1cc6a5109a6042b26cadc50ada351ca109509eb7
+held all n 7511 more calls at any prefix 1462 full 570 worst 187 benefit 4151 cuts 0 repairs 1915
+held chat n 1896 more calls at any prefix 152 full 73 worst 39 benefit 566 cuts 0 repairs 213
+held math n 1885 more calls at any prefix 595 full 159 worst 80 benefit 1489 cuts 0 repairs 769
+held code n 1830 more calls at any prefix 474 full 219 worst 187 benefit 1023 cuts 0 repairs 608
+held stem n 1900 more calls at any prefix 241 full 119 worst 22 benefit 1073 cuts 0 repairs 325
+start ce-alt 23:25:39
+complete 120 51284 cpu 0.104142
+results/ce-alt.csv.gz 67733b42227a1063ac66d09e3f35e1125b5225c898716e89efb37f7154409f73
+alt all n 120 more calls at any prefix 2 full 2 worst 1 benefit 9 cuts 0 repairs 4
+alt chat n 40 more calls at any prefix 2 full 2 worst 1 benefit 2 cuts 0 repairs 3
+alt math n 40 more calls at any prefix 0 full 0 worst 0 benefit 6 cuts 0 repairs 1
+alt code n 40 more calls at any prefix 0 full 0 worst 0 benefit 1 cuts 0 repairs 0
+start ce-t235 23:25:40
+progress 500 705050 cpu 2.87202
+progress 1000 1457777 cpu 6.48786
+progress 1500 2211141 cpu 10.9858
+progress 2000 2919826 cpu 15.0172
+progress 2500 3615308 cpu 18.9267
+progress 3000 4286426 cpu 23.1541
+progress 3500 5033828 cpu 28.4659
+progress 4000 5773499 cpu 32.5299
+progress 4500 6518556 cpu 34.7103
+progress 5000 7256620 cpu 37.8056
+progress 5500 7913887 cpu 41.8217
+progress 6000 8671226 cpu 46.0733
+progress 6500 9463061 cpu 50.2934
+complete 6884 9967800 cpu 52.0797
+results/ce-t235.csv.gz 219285f3ef7557130c5672ff7b980572bf186704cf7c626e631de97969dd68e7
+t235 all n 6884 more calls at any prefix 1141 full 444 worst 46 benefit 3309 cuts 0 repairs 1559
+start ce-h4-00 23:28:14
+complete 374 5784 cpu 0.054316
+results/ce-h4-00.csv.gz f51514a0de4640e038922d68e53023b541a748bfc3fef2762690072eee8ca338
+h4-00 all n 374 more calls at any prefix 3 full 2 worst 1 benefit 6 cuts 0 repairs 3
+start ce-h4-01 23:28:15
+complete 374 3778 cpu 0.11489
+results/ce-h4-01.csv.gz 2cbacd80d1f1189eb977be2001dd3b59edd01fa29f362e03ac29036778738560
+h4-01 all n 374 more calls at any prefix 0 full 0 worst 0 benefit 2 cuts 0 repairs 0
+start ce-h4-02 23:28:16
+complete 374 6148 cpu 0.147772
+results/ce-h4-02.csv.gz d6ffb8db04aa71a9b62dc966d34804ca8df5fc3c3d80618e959241a5ce664f13
+h4-02 all n 374 more calls at any prefix 6 full 3 worst 2 benefit 12 cuts 0 repairs 6
+start ce-h4-03 23:28:20
+complete 374 6127 cpu 0.033986
+results/ce-h4-03.csv.gz 2b1bca6f9f49422e3632e50b9c7f8754e7ebe84e52b3de85584f475911f658d9
+h4-03 all n 374 more calls at any prefix 2 full 1 worst 1 benefit 4 cuts 0 repairs 2
+start ce-h4-04 23:28:20
+complete 374 6922 cpu 0.036564
+results/ce-h4-04.csv.gz e2d11f85f3ce72a57d2656cd247e43d47c06ea6f493f961806ecb1d9f44e7391
+h4-04 all n 374 more calls at any prefix 4 full 2 worst 2 benefit 8 cuts 0 repairs 4

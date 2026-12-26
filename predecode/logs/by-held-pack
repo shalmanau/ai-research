@@ -1,0 +1,2 @@
+held {'counts': {'chat': 1896, 'chat-tokens': 1469337, 'math': 1885, 'math-tokens': 3233114, 'code': 1830, 'code-tokens': 1996601, 'stem': 1900, 'stem-tokens': 1332503}, 'rejected': {'code': 70, 'chat': 4, 'math': 15}, 'file': 'held.bin', 'sha256': 'fded68c4880da688b288e2c454e373bec87717f7698985a37d4115d12d93ba23'} seconds 12.8
+alt {'counts': {'chat': 40, 'chat-tokens': 30680, 'math': 40, 'math-tokens': 12474, 'code': 40, 'code-tokens': 8130}, 'rejected': {}, 'file': 'alt.bin', 'sha256': '374f3437588f650e29e2d4dcd36ab9e43f09b8c20f398bd845521a5e8f2b7b82'} seconds 0.1

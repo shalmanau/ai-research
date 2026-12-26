@@ -217,6 +217,8 @@ def score(data,chosen,systems,counts,folder,seed,part):
                 values[pre+'_repeat']=(nll*b['previous']).sum(-1)
                 values[pre+'_cont']=(nll*b['continuation']).sum(-1)
             byname.setdefault(name,[]).append({k:v.numpy() for k,v in values.items()})
+        if (i+48)%192==0:
+            print('scoring',part,i+48,round(time.monotonic()-tic,2),peak(),flush=True)
     arrays={}
     for key in next(iter(byname.values()))[0]:
         arrays[key]=np.stack([np.concatenate([r[key] for r in blocks]) for blocks in byname.values()])
@@ -244,9 +246,14 @@ def score(data,chosen,systems,counts,folder,seed,part):
 
 def prepare(c,folder):
     seed=c.seed
-    train,dt=material(c,'train')
+    # Frequencies need only token IDs. Extract the training table after the development
+    # temperature is fixed, so unselected powers never consume model time in training.
     dev,dd=material(c,'dev')
-    best=tune(train,dev,seed,folder)
+    targets=t.from_numpy(load('segment-train')['tokens'][:,1:]).long()
+    best=tune({'y':targets},dev,seed,folder)
+    extra=sorted({best[k]['power'] for k in ('calibrated','unigram1280')})
+    train,dt=material(c,'train',extra=extra)
+    assert t.equal(targets,train['y'])
     models,counts=train_methods(train,best,seed,folder)
     del train
     gc.collect()

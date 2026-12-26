@@ -1,0 +1,26 @@
+{
+  "commit": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "exports": {
+    "onnx/model.onnx": {
+      "sha256": "807d33fffefd95ad60e2a91f54eed50a92aa53c077945a6842bb587a49a3fdf3",
+      "size": 328649957
+    },
+    "onnx/model_qint8_arm64.onnx": {
+      "sha256": "449024a8711a3e655cad410cb2192158f9897fc2a32b65dbb817922351150db7",
+      "size": 82823065
+    },
+    "onnx/model_qint8_avx512.onnx": {
+      "sha256": "449024a8711a3e655cad410cb2192158f9897fc2a32b65dbb817922351150db7",
+      "size": 82823065
+    },
+    "onnx/model_qint8_avx512_vnni.onnx": {
+      "sha256": "449024a8711a3e655cad410cb2192158f9897fc2a32b65dbb817922351150db7",
+      "size": 82823065
+    },
+    "onnx/model_quint8_avx2.onnx": {
+      "sha256": "44391a5241a62e0083c1a8899a71e69a092b95aea5ba89e14062925468eceac7",
+      "size": 82823063
+    }
+  },
+  "public_url": "https://huggingface.co/api/models/cross-encoder/nli-MiniLM2-L6-H768/revision/b95119ce93d3e065de6214e38cd4a97b0f2f2c6d?blobs=true"
+}

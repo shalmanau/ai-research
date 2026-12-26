@@ -1,0 +1,5 @@
+{
+  "fp32_stable": true,
+  "s8_threshold_reached": true,
+  "u8_stable": true
+}

@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "chat": 40,
+    "chat-tokens": 30680,
+    "code": 40,
+    "code-tokens": 8130,
+    "math": 40,
+    "math-tokens": 12474
+  },
+  "file": "alt.bin",
+  "rejected": {},
+  "sha256": "374f3437588f650e29e2d4dcd36ab9e43f09b8c20f398bd845521a5e8f2b7b82"
+}

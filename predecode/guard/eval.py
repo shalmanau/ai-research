@@ -1,9 +1,9 @@
 from collections import defaultdict
 from pathlib import Path
-import numpy as np,csv,sys
+import numpy as np,csv,sys,gzip
 def read(file):
     rows=defaultdict(list)
-    with open(file) as f:
+    with (gzip.open(file,'rt') if str(file).endswith('.gz') else open(file)) as f:
         for x in csv.DictReader(f):
             rows[x['policy']].append(x)
     keys=list(rows)
@@ -34,7 +34,7 @@ def summarize(file):
         out.append(info)
         print('%12s %7d %6.2f %% '%(k,info['calls'],info['macro'])+' '.join('%6.2f'%v for v in gain)+
               ' max=%-4s >1=%-4s slower=%s'%(info['max_excess'],info['fail'],info['slower']))
-    path=Path(file).with_suffix('.summary.csv')
+    path=Path(str(file).removesuffix('.gz')).with_suffix('.summary.csv')
     with path.open('w') as f:
         wr=csv.DictWriter(f,fieldnames=list(out[0]));wr.writeheader();wr.writerows(out)
 if __name__=='__main__':

@@ -1,0 +1,36 @@
+independent CE cross-check held 23 HF candidates cumulative 232
+held all 7511 1462 570 187
+held has_eos 7260 1346 547 34
+held no_eos 251 116 23 187
+held under_512 1826 82 59 5
+held under_2048 6767 1160 514 11
+held no_short_cycle 6991 1256 519 187
+held diverse 4901 583 320 11
+held diverse_short 4855 573 316 11
+held diverse_stop 4900 583 320 11
+independent CE cross-check dev 23 HF candidates cumulative 498
+dev all 2000 356 154 112
+dev has_eos 1926 331 146 14
+dev no_eos 74 25 8 112
+dev under_512 476 14 11 3
+dev under_2048 1792 284 139 14
+dev no_short_cycle 1867 311 142 26
+dev diverse 1343 153 85 14
+dev diverse_short 1329 148 83 14
+dev diverse_stop 1342 153 85 14
+independent CE cross-check alt 23 HF candidates cumulative 644
+alt all 120 2 2 1
+alt no_eos 120 2 2 1
+alt under_512 84 1 1 1
+alt under_2048 120 2 2 1
+alt no_short_cycle 120 2 2 1
+alt diverse 115 2 2 1
+alt diverse_short 115 2 2 1
+independent CE cross-check t235 23 HF candidates cumulative 882
+t235 all 6884 1141 444 40
+t235 no_eos 6884 1141 444 40
+t235 under_512 2387 126 83 5
+t235 under_2048 5615 732 364 14
+t235 no_short_cycle 6702 1074 434 40
+t235 diverse 5219 566 283 9
+t235 diverse_short 4630 414 231 9

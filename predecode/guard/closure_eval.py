@@ -1,9 +1,9 @@
 from collections import defaultdict
 from pathlib import Path
-import numpy as np,csv,sys
+import numpy as np,csv,sys,gzip
 def evaluate(f):
     m=defaultdict(list)
-    with Path(f).open() as stream:
+    with (gzip.open(f,'rt') if str(f).endswith('.gz') else Path(f).open()) as stream:
         for x in csv.DictReader(stream):m[x['pool']].append(x)
     outputs=[]
     for base,xs in m.items():
@@ -26,7 +26,7 @@ def evaluate(f):
         outputs.append(rec)
         print('%s single %i uncut %i fresh %i oracle %i gain %.3f%% %.2f nodes +%.3f high %d spills %d lost fresh %d lost capped %d'%(
             base,rec['single'],rec['uncut'],rec['fresh'],n,rec['save_single'],rec['mean_nodes'],rec['mean_extra'],rec['peak'],rec['runs_over'],rec['lost_streams'],rec['lost_capped']))
-    with Path(f).with_suffix('.summary.csv').open('w') as stream:
+    with Path(str(f).removesuffix('.gz')).with_suffix('.summary.csv').open('w') as stream:
         wr=csv.DictWriter(stream,fieldnames=outputs[0]);wr.writeheader();wr.writerows(outputs)
 if __name__=='__main__':
     for x in sys.argv[1:]:evaluate(x)
