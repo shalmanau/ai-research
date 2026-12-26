@@ -1,0 +1,14 @@
+muon round ΔMLP, Δatt, ratio, angle [ 8.7306632e+03 -7.1354000e+00  0.0000000e+00  0.0000000e+00] 1
+muon minus ΔMLP, Δatt, ratio, angle [ 8.5914731e+03 -1.2034200e+01  4.0760000e-01  1.0778000e+00] 0
+muon one ΔMLP, Δatt, ratio, angle [-408.909   115.0208    0.6226   55.5105] 0
+muon axis4 ΔMLP, Δatt, ratio, angle [-312.7115   76.8595    0.6186   63.1576] 0
+muon patch ΔMLP, Δatt, ratio, angle [-329.47    112.6294    0.6681   53.2656] 0
+muon checked 608 layer records
+ouro round ΔMLP, Δatt, ratio, angle [-1083.4839    60.6788     0.         0.    ] 1
+ouro minus ΔMLP, Δatt, ratio, angle [-4.8954518e+03  2.0671300e+01  5.0900000e-02  1.0209500e+01] 0
+ouro one ΔMLP, Δatt, ratio, angle [135.256  -38.6062   0.2413  13.0144] 0
+ouro axis4 ΔMLP, Δatt, ratio, angle [-1.93603e+02 -2.06821e+01  1.74300e-01  9.37670e+00] 0
+ouro patch ΔMLP, Δatt, ratio, angle [-1.6425483e+03 -3.3664800e+01  6.3870000e-01  8.2265000e+00] 0
+ouro checked 3192 layer records
+results/br-steps.csv 418
+results/br-layers.csv 210

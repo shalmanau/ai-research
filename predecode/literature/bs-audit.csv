@@ -1,0 +1,5 @@
+panel,n,relations,subjects,prompts,ambiguous,multiple,boundary,bos,seen,first_seen,in_subject
+countries,195,1,195,195,0,143,0,0,6,13,6
+counterfact-0,2191,34,2170,2184,7,22,0,0,175,30,175
+counterfact-1,2191,34,2170,2191,0,22,0,0,176,177,175
+counterfact-2,2191,34,2170,2191,0,22,0,0,178,179,175

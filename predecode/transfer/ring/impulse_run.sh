@@ -20,5 +20,6 @@ python -u ring/impulse_geometry.py > "$d/alias-geometry.log" 2>&1
 bash ring/impulse_post.sh
 python -u ring/impulse_equiv_plot.py
 bash ring/impulse_signed.sh
+python -u ring/impulse_frontier.py
 python -u ring/impulse_signed_plot.py
 bash ring/impulse_tail.sh

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="640" viewBox="0 0 1290 640" role="img" aria-labelledby="title description">
+<title id="title">Одинаковая точность перед потерей порядка</title>
+<desc id="description">Две проекции дают по 1 779 правильных ответов. После попытки определить позиции по опоре от исходной E5 одна возвращает 1 772 правильных ответа, другая 112.</desc>
+<rect width="1290" height="640" fill="#f8faf5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="42" y="52" text-anchor="start" font-size="32" font-weight="700" fill="#14373e">Равная точность до перемешивания выходов</text>
+<text x="43" y="86" text-anchor="start" font-size="18" font-weight="480" fill="#48676c">В обоих опытах у обученной замены последнего блока вычитается проекция на две оси.</text>
+<text x="43" y="115" text-anchor="start" font-size="17" font-weight="450" fill="#48676c">2 974 корейские команды   /   60 намерений   /   общая перестановка 384 каналов   /   опора из исходной E5</text>
+<text x="44" y="179" text-anchor="start" font-size="19" font-weight="640" fill="#14373e">Две оси</text>
+<text x="392" y="179" text-anchor="start" font-size="19" font-weight="640" fill="#14373e">Порядок известен</text>
+<text x="724" y="179" text-anchor="start" font-size="19" font-weight="640" fill="#14373e">Вернули позиции</text>
+<text x="1030" y="179" text-anchor="start" font-size="19" font-weight="640" fill="#14373e">После попытки</text>
+<text x="392" y="206" text-anchor="start" font-size="16" font-weight="480" fill="#48676c">правильных ответов</text>
+<text x="724" y="206" text-anchor="start" font-size="16" font-weight="480" fill="#48676c">из 384 координат</text>
+<text x="1030" y="206" text-anchor="start" font-size="16" font-weight="480" fill="#48676c">правильных ответов</text>
+<rect x="31" y="220" width="1220" height="128" rx="5" ry="5" fill="#ffffff"/>
+<text x="44" y="272" text-anchor="start" font-size="24" font-weight="700" fill="#14373e">Из весов E5</text>
+<text x="44" y="304" text-anchor="start" font-size="17" font-weight="500" fill="#48676c">Прежняя плоскость</text>
+<text x="391" y="278" text-anchor="start" font-size="36" font-weight="690" fill="#285587">1 779</text>
+<rect x="391" y="300" width="229" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="391" y="300" width="136.98419636852722" height="12" rx="5" ry="5" fill="#285587"/>
+<text x="724" y="278" text-anchor="start" font-size="36" font-weight="690" fill="#106751">382</text>
+<rect x="724" y="300" width="184" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="724" y="300" width="183.04166666666666" height="12" rx="5" ry="5" fill="#106751"/>
+<text x="1030" y="278" text-anchor="start" font-size="36" font-weight="690" fill="#106751">1 772</text>
+<rect x="1030" y="300" width="187" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="1030" y="300" width="111.42030934767989" height="12" rx="5" ry="5" fill="#106751"/>
+<rect x="31" y="362" width="1220" height="128" rx="5" ry="5" fill="#ffffff"/>
+<text x="44" y="414" text-anchor="start" font-size="24" font-weight="700" fill="#14373e">По жребию</text>
+<text x="44" y="446" text-anchor="start" font-size="17" font-weight="500" fill="#48676c">Случайная плоскость</text>
+<text x="391" y="420" text-anchor="start" font-size="36" font-weight="690" fill="#285587">1 779</text>
+<rect x="391" y="442" width="229" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="391" y="442" width="136.98419636852722" height="12" rx="5" ry="5" fill="#285587"/>
+<text x="724" y="420" text-anchor="start" font-size="36" font-weight="690" fill="#aa4c26">1</text>
+<rect x="724" y="442" width="184" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="724" y="442" width="2" height="12" rx="5" ry="5" fill="#aa4c26"/>
+<text x="1030" y="420" text-anchor="start" font-size="36" font-weight="690" fill="#aa4c26">112</text>
+<rect x="1030" y="442" width="187" height="12" rx="5" ry="5" fill="#e2e8e4"/>
+<rect x="1030" y="442" width="7.042367182246133" height="12" rx="5" ry="5" fill="#aa4c26"/>
+<text x="42" y="550" text-anchor="start" font-size="17" font-weight="480" fill="#14373e">Смысловая близость фраз также сравнима. При известном порядке средний Спирмен на STS17 равен</text>
+<text x="42" y="577" text-anchor="start" font-size="17" font-weight="480" fill="#14373e">0,7361 и 0,7356. При восстановлении позиций результаты зависят от того, какая версия дала опорную таблицу.</text>
+<text x="42" y="610" text-anchor="start" font-size="16" font-weight="450" fill="#48676c">Для определения порядка использованы 1 536 команд, не встречавшихся при обучении замены.</text>
+</g>
+</svg>

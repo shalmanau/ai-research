@@ -1,0 +1,13 @@
+check train
+position train 100.0 100.0 99.89604 95.60547 96.97266
+check news
+position news 100.0 100.0 99.70703 89.84375 91.79688
+check storytest
+position storytest 100.0 100.0 99.89919 96.38672 97.07031
+check lambada
+position lambada 100.0 100.0 99.82674 93.84766 94.82422
+check noise
+position noise 100.0 100.0 96.8498 27.24609 42.77344
+causal four [('train', np.float64(0.4991), np.float64(0.9943)), ('news', np.float64(0.5167), np.float64(0.995)), ('storytest', np.float64(0.5604), np.float64(0.9984)), ('lambada', np.float64(0.5986), np.float64(0.9998))]
+causal eight [('train', np.float64(0.2788), np.float64(0.9989)), ('news', np.float64(0.3058), np.float64(0.9947)), ('storytest', np.float64(0.3153), np.float64(0.9975)), ('lambada', np.float64(0.3321), np.float64(0.9985))]
+outside copies at position 12 0.0

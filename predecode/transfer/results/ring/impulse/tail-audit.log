@@ -1,0 +1,15 @@
+auto original {'tag': 'auto', 'mean': np.float64(0.4950333082815632), 'median': np.float64(0.4763455241918564), 'p95': np.float64(0.5626301914453505), 'p99': np.float64(1.0147345393896094), 'worst': np.float64(3.341273307800293), 'maximum_id': np.int64(15399), 'bad112133': '0.6205421090126038', 'early': np.float64(0.001758875490030982), 'cases': 11, 'auroc': 0.894283406622992, 'small': 0}
+weighted original {'tag': 'weighted', 'mean': np.float64(0.4645392656966578), 'median': np.float64(0.4419208765029907), 'p95': np.float64(0.5211373090744016), 'p99': np.float64(1.107243734598158), 'worst': np.float64(3.980759859085083), 'maximum_id': np.int64(15399), 'bad112133': '15.752995491027832', 'early': np.float64(0.0023482860503648284), 'cases': 12, 'auroc': 0.8826581027667985, 'small': 0}
+pilot original {'tag': 'pilot', 'mean': np.float64(0.7871301507111639), 'median': np.float64(0.7657991349697113), 'p95': np.float64(0.8709101170301438), 'p99': np.float64(1.2606155431270598), 'worst': np.float64(8.64889907836914), 'maximum_id': np.int64(121708), 'bad112133': '5.650232791900635', 'early': np.float64(0.005253141030492736), 'cases': 20, 'auroc': 0.8817729083665339, 'small': 0}
+geometry {'anchor': 'auto', 'original': np.int64(72), 'frozen_kept': np.int64(47), 'frozen_any': np.int64(47), 'refit_any': np.int64(48)}
+auto 770 D 0.08365 worst 10.789 cases 54 AUROC 0.8579228713249332
+auto 298 D 0.06783 worst 9.641 cases 48 AUROC 0.8593536543715847
+auto 496 D 0.09006 worst 15.899 cases 78 AUROC 0.8544614300428254
+auto 114 D 0.16193 worst 17.425 cases 112 AUROC 0.8607260338345865
+median {'anchor': 'auto', 'original': np.int64(72), 'frozen_kept': np.int64(47), 'frozen_any': np.int64(47), 'refit_any': np.int64(48), 'D': np.float64(0.08685798123453378), 'lo': np.float64(0.06083771075431566), 'hi': np.float64(0.12084663048631397), 'nauc': 4, 'auc': np.float64(0.858638262848259)}
+geometry {'anchor': 'pilot', 'original': np.int64(78), 'frozen_kept': np.int64(57), 'frozen_any': np.int64(59), 'refit_any': np.int64(59)}
+pilot 1015 D 0.11846 worst 5.571 cases 147 AUROC 0.9097883166949791
+pilot 373 D 0.08401 worst 2.889 cases 70 AUROC 0.5293351302785265
+pilot 802 D 0.13131 worst 6.646 cases 115 AUROC 0.8423111876405032
+pilot 382 D 0.1263 worst 7.458 cases 163 AUROC 0.7406496939640738
+median {'anchor': 'pilot', 'original': np.int64(78), 'frozen_kept': np.int64(57), 'frozen_any': np.int64(59), 'refit_any': np.int64(59), 'D': np.float64(0.12237970960450603), 'lo': np.float64(0.09894404392563844), 'hi': np.float64(0.14386287391759947), 'nauc': 4, 'auc': np.float64(0.7914804408022884)}

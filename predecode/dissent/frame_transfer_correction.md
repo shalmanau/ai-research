@@ -1,0 +1,3 @@
+# Handling a rank-deficient packet
+
+The initial primary run completed three E5-Russian conditions, then the all-MiniLM-L6-v2 expansion using an FP32 stream raised `zero or nearly zero row` inside the canonical frame normalizer. See [the first log](logs_frame_primary_first) and [original driver](frame_transfer_first.py). We do not change the receiver, regularize this case, or omit it. The revised driver catches only that precise rejection, writes the received payload and the untouched reference and oracle results, reports no channel map and counts the rejection as an unsuccessful attempted recovery. Data and initial channel settings remain unchanged. The three successful outputs are retained verbatim. Their missing failure annotation is read as an empty string.

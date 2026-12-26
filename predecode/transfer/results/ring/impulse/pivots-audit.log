@@ -1,0 +1,25 @@
+muon teacher kl,nll,acc,agree [  0.        4.37829  29.79651 100.     ] KL % 100.0
+muon ordinary kl,nll,acc,agree [ 0.94093  5.26525 22.09302 43.89535] KL % 0.0
+muon advance kl,nll,acc,agree [ 0.1425   4.52976 27.76163 76.74419] KL % 84.86
+muon qr_O kl,nll,acc,agree [ 0.33467  4.65865 28.19767 67.73256] KL % 64.43
+muon qr_V kl,nll,acc,agree [ 0.33467  4.65865 28.19767 67.73256] KL % 64.43
+muon top_O kl,nll,acc,agree [ 0.33467  4.65865 28.19767 67.73256] KL % 64.43
+muon top_V kl,nll,acc,agree [ 0.33467  4.65865 28.19767 67.73256] KL % 64.43
+muon q kl,nll,acc,agree [ 0.33886  4.66346 28.19767 67.00581] KL % 63.99
+muon known kl,nll,acc,agree [ 0.13577  4.46655 28.48837 75.14535] KL % 85.57
+lee teacher kl,nll,acc,agree [  0.        5.27707  20.63953 100.     ] KL % 100.0
+lee ordinary kl,nll,acc,agree [ 0.1644   5.43661 20.05814 74.12791] KL % 0.0
+lee advance kl,nll,acc,agree [ 0.11545  5.39985 19.91279 79.79651] KL % 29.78
+lee qr_O kl,nll,acc,agree [ 0.13281  5.40629 19.91279 77.03488] KL % 19.22
+lee qr_V kl,nll,acc,agree [ 0.13281  5.40629 19.91279 77.03488] KL % 19.22
+lee top_O kl,nll,acc,agree [ 0.23211  5.50514 20.49419 72.96512] KL % -41.18
+lee top_V kl,nll,acc,agree [ 0.13281  5.40629 19.91279 77.03488] KL % 19.22
+lee q kl,nll,acc,agree [ 0.12625  5.39787 19.91279 77.90698] KL % 23.21
+lee4 teacher kl,nll,acc,agree [  0.        5.16724  21.22093 100.     ] KL % 100.0
+lee4 ordinary kl,nll,acc,agree [ 0.25831  5.43185 20.49419 68.75   ] KL % 0.0
+lee4 advance kl,nll,acc,agree [ 0.17591  5.39728 20.93023 70.34884] KL % 31.9
+lee4 qr_O kl,nll,acc,agree [ 0.22695  5.39273 20.63953 68.1686 ] KL % 12.14
+lee4 qr_V kl,nll,acc,agree [ 0.22695  5.39273 20.63953 68.1686 ] KL % 12.14
+lee4 top_O kl,nll,acc,agree [ 0.22695  5.39273 20.63953 68.1686 ] KL % 12.14
+lee4 top_V kl,nll,acc,agree [ 0.22695  5.39273 20.63953 68.1686 ] KL % 12.14
+lee4 q kl,nll,acc,agree [ 0.25437  5.38956 20.63953 65.69767] KL % 1.52

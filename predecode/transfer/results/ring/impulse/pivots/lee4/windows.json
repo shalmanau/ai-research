@@ -1,0 +1,138 @@
+{
+  "articles": [
+    {
+      "article": 257,
+      "row": 13978,
+      "offset": 1066,
+      "tokens": 3061
+    },
+    {
+      "article": 212,
+      "row": 12565,
+      "offset": 1990,
+      "tokens": 4470
+    },
+    {
+      "article": 191,
+      "row": 11334,
+      "offset": 2952,
+      "tokens": 3092
+    },
+    {
+      "article": 532,
+      "row": 30259,
+      "offset": 840,
+      "tokens": 4818
+    },
+    {
+      "article": 549,
+      "row": 31360,
+      "offset": 773,
+      "tokens": 4190
+    },
+    {
+      "article": 518,
+      "row": 29489,
+      "offset": 1531,
+      "tokens": 4020
+    },
+    {
+      "article": 351,
+      "row": 19630,
+      "offset": 1680,
+      "tokens": 4689
+    },
+    {
+      "article": 482,
+      "row": 27204,
+      "offset": 811,
+      "tokens": 1008
+    },
+    {
+      "article": 278,
+      "row": 15041,
+      "offset": 2201,
+      "tokens": 9002
+    },
+    {
+      "article": 485,
+      "row": 27341,
+      "offset": 1959,
+      "tokens": 10392
+    },
+    {
+      "article": 476,
+      "row": 26985,
+      "offset": 2105,
+      "tokens": 3112
+    },
+    {
+      "article": 569,
+      "row": 32681,
+      "offset": 569,
+      "tokens": 1547
+    },
+    {
+      "article": 365,
+      "row": 20484,
+      "offset": 2331,
+      "tokens": 4139
+    },
+    {
+      "article": 238,
+      "row": 13432,
+      "offset": 589,
+      "tokens": 1037
+    },
+    {
+      "article": 330,
+      "row": 18301,
+      "offset": 1546,
+      "tokens": 3446
+    },
+    {
+      "article": 248,
+      "row": 13511,
+      "offset": 339,
+      "tokens": 1518
+    }
+  ],
+  "ids": "0f7d75ea266c72c4e16cd86123a7179beb30d87568f9b815907820e32e56060c",
+  "cases": {
+    "qr_O": {
+      "j": 2,
+      "row": 1660,
+      "col": 689,
+      "before": -0.27983400225639343,
+      "after": 4.8125
+    },
+    "qr_V": {
+      "j": 2,
+      "row": 1660,
+      "col": 689,
+      "before": -0.27983400225639343,
+      "after": 4.8125
+    },
+    "top_O": {
+      "j": 2,
+      "row": 1660,
+      "col": 689,
+      "before": -0.27983400225639343,
+      "after": 4.8125
+    },
+    "top_V": {
+      "j": 2,
+      "row": 1660,
+      "col": 689,
+      "before": -0.27983400225639343,
+      "after": 4.8125
+    },
+    "q": {
+      "j": 2,
+      "row": 1660,
+      "col": 592,
+      "before": -0.08990253508090973,
+      "after": -1.3359375
+    }
+  }
+}

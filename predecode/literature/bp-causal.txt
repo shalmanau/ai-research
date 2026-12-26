@@ -1,0 +1,5 @@
+untouched conditional distributions 121 matched exactly
+matched first-hit prefix masses 122 complete continuations 1024
+TV 0.09049622689259552 bound P(first hit before T) 0.39212159587150613 KL 0.06510854114948542
+all blocked-B probabilities match exactly
+counterexamples passed: tied head, history starts with B, changed budget

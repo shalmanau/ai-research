@@ -29,6 +29,10 @@ def verified(home,download):
                 else:continue
         if file.stat().st_size!=sz or core.sha(file)!=dg:
             raise ValueError(f'Size or digest differs from the original {name}, the file was left untouched')
+class Rows:
+    """Keep the original BF16 file mapped on CPU, promote fetched rows before any arithmetic."""
+    def __init__(self,table):self.table=table;self.dtype=t.float32
+    def __getitem__(self,ids):return self.table[ids].float()
 def load(home,download=False,device='cpu'):
     verified(home,download)
     cfg=json.loads((home/'config.json').read_text())['model']
@@ -41,9 +45,12 @@ def load(home,download=False,device='cpu'):
         def value(name):
             a=src.get_tensor(name)
             if a.dtype!=t.bfloat16 or tuple(a.shape)!=shape[name]:raise ValueError(name)
+            if name=='embed.weight' and str(device)=='cpu':return a[:1].float()
             return a.float()
         model=core.Model('ouro',cfg,value,(0,28,4,0))
-    return move(model,device),tokenizer
+        move(model,device)
+        if str(device)=='cpu':model.embedding=Rows(src.get_tensor('embed.weight'))
+    return model,tokenizer
 
 def parse(tok,text,n):
     ids=tok.encode(text,add_special_tokens=False).ids

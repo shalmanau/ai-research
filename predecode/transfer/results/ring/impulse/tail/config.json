@@ -1,0 +1,93 @@
+{
+  "acts": {
+    "weighted": {
+      "j": 0,
+      "row": 3051,
+      "col": 187,
+      "before": 0.5,
+      "after": 16.0
+    },
+    "auto": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.5625
+    },
+    "pilot": {
+      "j": 0,
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -24.0
+    }
+  },
+  "aliases": {
+    "auto": {
+      "0": {
+        "j": 0,
+        "row": 3051,
+        "col": 770,
+        "before": 0.2001953125,
+        "after": -25.125
+      },
+      "1": {
+        "j": 0,
+        "row": 3051,
+        "col": 298,
+        "before": -0.2890625,
+        "after": -20.25
+      },
+      "2": {
+        "j": 0,
+        "row": 3051,
+        "col": 496,
+        "before": 0.1826171875,
+        "after": 23.75
+      },
+      "3": {
+        "j": 0,
+        "row": 3051,
+        "col": 114,
+        "before": -0.1396484375,
+        "after": 52.5
+      }
+    },
+    "pilot": {
+      "0": {
+        "j": 0,
+        "row": 3051,
+        "col": 1015,
+        "before": 0.248046875,
+        "after": -44.75
+      },
+      "1": {
+        "j": 0,
+        "row": 3051,
+        "col": 373,
+        "before": 0.25,
+        "after": -42.0
+      },
+      "2": {
+        "j": 0,
+        "row": 3051,
+        "col": 802,
+        "before": 0.197265625,
+        "after": -52.75
+      },
+      "3": {
+        "j": 0,
+        "row": 3051,
+        "col": 382,
+        "before": 0.412109375,
+        "after": -54.25
+      }
+    }
+  },
+  "pin": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
+  "hashes": {
+    "steps.csv": "f83c0f0255ea3a6d611504ebd0cf8f5be27302ea9452596a5c45ad579c8f4b1a",
+    "rows.csv": "7639ec2fcb2f8db996e61b6c8414c30706617f99c53eea505ef023d98bbcee13",
+    "moments.csv": "89a7cde959290ca0e2331606ceda0e2340d9bcf5b5ddf78ce601375ecd2d4cbd"
+  }
+}

@@ -72,6 +72,7 @@ python ring/impulse_equiv_audit.py
 python ring/impulse_delay_audit.py
 python ring/impulse_pivots_audit.py
 python ring/impulse_signed_audit.py
+python ring/impulse_frontier.py
 python ring/impulse_tail_audit.py
 python ring/impulse_plot.py
 python ring/impulse_equiv_plot.py

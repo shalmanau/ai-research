@@ -68,6 +68,8 @@ lines:
   BO: timing with a single sparse prefix coordinate
   BP: early reading controlled by a single BF16 element of a prompt embedding
   BQ: crossed causal tests of the largest prefix channel and its complement
+  BR: causal tests of regrowth of a deleted prefix coordinate
+  BS: short factual answers under a single prompt-independent embedding edit
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

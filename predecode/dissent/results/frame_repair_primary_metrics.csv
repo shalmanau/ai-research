@@ -1,0 +1,15 @@
+tag,cohort,arm,trial,extra,task,subset,queries,correct,same,old_correct,same_as_original_fp32
+e5-ru,e5,mixed,0,0,topic,full,2974,2351,2974,2351,2974
+e5-ru,e5,mixed,0,0,topic,fresh,2880,2266,2880,2266,2880
+e5-ru,e5,mixed,0,0,intent,full,2974,2028,2973,2029,2973
+e5-ru,e5,mixed,0,0,intent,fresh,2880,1955,2879,1956,2879
+mini6,mini6,mixed,0,0,nn,full,768,767,767,768,
+mini6,mini6,mixed,0,0,nn,fresh,768,767,767,768,
+rubert,rubert,mixed,0,0,nn,full,768,768,768,768,
+rubert,rubert,mixed,0,0,nn,fresh,762,762,762,762,
+zhbge,zhbge,mixed,0,0,nn,full,768,768,768,768,
+zhbge,zhbge,mixed,0,0,nn,fresh,766,766,766,766,
+q05,q05,mixed,0,0,nn,full,1232,1231,1231,1232,
+q05,q05,mixed,0,0,nn,fresh,1232,1231,1231,1232,
+sm,sm,mixed,0,0,nn,full,1232,1230,1230,1232,
+sm,sm,mixed,0,0,nn,fresh,1232,1230,1230,1232,

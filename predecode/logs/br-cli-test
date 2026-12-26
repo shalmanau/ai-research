@@ -1,0 +1,7 @@
+{'mode': 'bos', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 4.192577023331978e-07, 'logits': 1356}
+{'mode': 'patch', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 3.995011468305165e-07, 'logits': 1356}
+{'mode': 'dense', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 5.182444624551863e-07, 'logits': 1356}
+{'mode': 'one', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 3.066849671995442e-07, 'logits': 1356}
+{'mode': 'minus', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 3.988464811754966e-07, 'logits': 1356}
+{'mode': 'zero', 'batch': 3, 'time': 4, 'matches': 12, 'rel': 4.511898623604793e-07, 'logits': 1356}
+all nine modes, cache replay on three prompts, repeated BOS, causality and unchanged base verified

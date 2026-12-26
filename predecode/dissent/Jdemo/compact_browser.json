@@ -1,0 +1,101 @@
+{
+  "trials": [
+    {
+      "mode": "project",
+      "seed": 192837465,
+      "hits": 384,
+      "accepted": true,
+      "residual": 2.7187180752525014e-14,
+      "answers": {
+        "gold": 2,
+        "original": 2,
+        "selected": 2,
+        "scrambled": 45,
+        "restored": 2,
+        "cosine": 0.9969500670569458,
+        "remaining": 1.1177747620429695e-29
+      }
+    },
+    {
+      "mode": "teacher",
+      "seed": 192837465,
+      "hits": 3,
+      "accepted": false,
+      "residual": 1.809223970313975e-13,
+      "answers": {
+        "gold": 4,
+        "original": 59,
+        "selected": 59,
+        "scrambled": 45,
+        "restored": 44,
+        "cosine": 0.9985241250036649,
+        "remaining": 0.21991932367581365
+      }
+    },
+    {
+      "mode": "skip",
+      "seed": 192837465,
+      "hits": 0,
+      "accepted": false,
+      "residual": 8.954840840880485e-13,
+      "answers": {
+        "gold": 23,
+        "original": 40,
+        "selected": 40,
+        "scrambled": 45,
+        "restored": 9,
+        "cosine": 0.9976048277869962,
+        "remaining": 1
+      }
+    },
+    {
+      "mode": "full",
+      "seed": 192837465,
+      "hits": 384,
+      "accepted": true,
+      "residual": 2.7187180752525014e-14,
+      "answers": {
+        "gold": 26,
+        "original": 45,
+        "selected": 45,
+        "scrambled": 45,
+        "restored": 45,
+        "cosine": 0.9999999999999989,
+        "remaining": 0.11245071063130163
+      }
+    },
+    {
+      "mode": "plane100",
+      "seed": 192837465,
+      "hits": 5,
+      "accepted": false,
+      "residual": 1.3021751725182718e-13,
+      "answers": {
+        "gold": 25,
+        "original": 25,
+        "selected": 25,
+        "scrambled": 45,
+        "restored": 22,
+        "cosine": 0.9805201684609102,
+        "remaining": 1.0000000000000024
+      }
+    },
+    {
+      "mode": "orth0",
+      "seed": 192837465,
+      "hits": 384,
+      "accepted": true,
+      "residual": 2.7187180752525014e-14,
+      "answers": {
+        "gold": 21,
+        "original": 21,
+        "selected": 32,
+        "scrambled": 45,
+        "restored": 32,
+        "cosine": 0.9830061112460813,
+        "remaining": 0.1579411710377828
+      }
+    }
+  ],
+  "sha256": "7c0ff40bf6e20f52008cbfb4bea31cd98ea5c524d3e8be938f51b55c530705e5"
+}

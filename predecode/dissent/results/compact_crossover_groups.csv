@@ -1,0 +1,17 @@
+source,target,maps,channels,hits,perfect,accepted,false_accept
+native,native,1,384,384,1,1,0
+native,predicted,4,1536,1530,1,1,0
+native,random,3,1152,3,0,0,0
+native,none,4,1536,67,0,0,0
+predicted,native,4,1536,1534,3,3,0
+predicted,predicted,16,6144,6144,16,16,0
+predicted,random,12,4608,2,0,0,0
+predicted,none,16,6144,478,0,0,0
+random,native,3,1152,3,0,0,0
+random,predicted,12,4608,18,0,0,0
+random,random,9,3456,3456,9,9,0
+random,none,12,4608,33,0,0,0
+none,native,4,1536,56,0,0,0
+none,predicted,16,6144,447,0,0,0
+none,random,12,4608,19,0,0,0
+none,none,16,6144,2850,7,7,0

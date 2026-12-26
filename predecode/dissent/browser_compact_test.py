@@ -29,6 +29,7 @@ with sync_playwright() as s:
   assert d['mode']==m and d['seed']==192837465 and d['residual']<1.e-9
   if m in ['project','full','orth0']:assert d['hits']==384 and d['answers']['selected']==d['answers']['restored']
   assert page.locator('#grid [data-found=true]').count()==d['hits']
+  assert page.locator('#seed').evaluate('(el)=>el.clientWidth>=135')
   assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
   page.screenshot(path=f'data/compact_{m}.png',full_page=True)
   log.append(d)

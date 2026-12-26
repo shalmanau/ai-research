@@ -1,0 +1,40 @@
+muon 7 outward 3051 762 -40.0 same 32 literal 8 range {'lo': -41.75, 'hi': -39.25, 'median': np.float64(-40.0), 'cv': np.float64(0.015355037459739158)}
+muon 7 projection 3051 762 -40.0 same 32 literal 8 range {'lo': -41.75, 'hi': -39.25, 'median': np.float64(-40.0), 'cv': np.float64(0.015355037459739158)}
+muon 8 outward 3051 762 -24.0 same 32 literal 6 range {'lo': -24.375, 'hi': -23.25, 'median': np.float64(-23.9375), 'cv': np.float64(0.0096306178410318)}
+muon 8 projection 3051 70 -21.25 same 31 literal 5 range {'lo': -21.875, 'hi': -21.0, 'median': np.float64(-21.375), 'cv': np.float64(0.007860326737851402)}
+muon 9 outward 3051 762 -10.125 same 32 literal 9 range {'lo': -10.1875, 'hi': -9.5625, 'median': np.float64(-10.0625), 'cv': np.float64(0.01069934197100333)}
+muon 9 projection 3051 70 -9.0 same 31 literal 12 range {'lo': -9.0625, 'hi': -8.8125, 'median': np.float64(-8.9375), 'cv': np.float64(0.006846471458119798)}
+lee 6 outward 772 103 -11.4375 same 13 literal 0 range {'lo': -13.25, 'hi': -10.4375, 'median': np.float64(-11.6875), 'cv': np.float64(0.06630934501581051)}
+lee 6 projection 772 891 14.625 same 16 literal 1 range {'lo': 11.8125, 'hi': 14.625, 'median': np.float64(12.84375), 'cv': np.float64(0.06259196739405834)}
+lee4 3 outward 1660 689 9.9375 same 3 literal 0 range {'lo': 9.25, 'hi': 9.75, 'median': np.float64(9.3125), 'cv': np.float64(0.02289096270633502)}
+lee4 3 projection 1660 725 5.3125 same 32 literal 0 range {'lo': 4.5625, 'hi': 5.5625, 'median': np.float64(5.109375), 'cv': np.float64(0.04938543782906801)}
+muon 7 ordinary [ 2.17531  6.43813 14.68023 20.34884] KL % 0.0
+muon 7 advance [ 0.32079  4.72512 26.88953 67.87791] KL % 85.25
+muon 7 outward [ 0.3996   4.6942  25.87209 62.5    ] KL % 81.63
+muon 7 projection [ 0.3996   4.6942  25.87209 62.5    ] KL % 81.63
+muon 7 Q_last [ 0.67674  4.97639 25.14535 53.48837] KL % 68.89
+muon 7 outward_fixed [ 0.60422  4.91552 24.85465 56.97674] KL % 72.22
+muon 8 ordinary [ 0.94093  5.26525 22.09302 43.89535] KL % 0.0
+muon 8 advance [ 0.1425   4.52976 27.76163 76.74419] KL % 84.86
+muon 8 outward [ 0.13577  4.46655 28.48837 75.14535] KL % 85.57
+muon 8 projection [ 0.15069  4.46971 28.48837 75.14535] KL % 83.98
+muon 8 Q_last [ 0.21379  4.53374 28.34302 72.38372] KL % 77.28
+muon 8 outward_fixed [ 0.16758  4.50385 28.19767 75.87209] KL % 82.19
+muon 9 ordinary [ 0.20427  4.59496 29.06977 77.32558] KL % 0.0
+muon 9 advance [6.664000e-02 4.437230e+00 2.950581e+01 8.517442e+01] KL % 67.38
+muon 9 outward [4.047000e-02 4.399380e+00 2.979651e+01 8.517442e+01] KL % 80.19
+muon 9 projection [4.562000e-02 4.400140e+00 2.965116e+01 8.531977e+01] KL % 77.67
+muon 9 Q_last [5.568000e-02 4.408230e+00 3.037791e+01 8.546512e+01] KL % 72.74
+muon 9 outward_fixed [4.645000e-02 4.403440e+00 3.023256e+01 8.531977e+01] KL % 77.26
+lee 6 ordinary [ 0.1644   5.43661 20.05814 74.12791] KL % 0.0
+lee 6 advance [ 0.11545  5.39985 19.91279 79.79651] KL % 29.78
+lee 6 outward [ 0.24485  5.53351 19.76744 70.78488] KL % -48.93
+lee 6 projection [ 0.32782  5.61132 20.20349 68.60465] KL % -99.4
+lee 6 Q_last [ 0.15654  5.43478 20.05814 76.01744] KL % 4.78
+lee 6 outward_fixed [ 0.16992  5.43175 20.34884 74.4186 ] KL % -3.35
+lee4 3 ordinary [ 0.25831  5.43185 20.49419 68.75   ] KL % 0.0
+lee4 3 advance [ 0.17591  5.39728 20.93023 70.34884] KL % 31.9
+lee4 3 outward [ 0.42879  5.59157 19.47674 55.81395] KL % -66.0
+lee4 3 projection [ 0.76063  5.90901 18.75    52.76163] KL % -194.47
+lee4 3 Q_last [ 0.25596  5.39029 20.78488 65.84302] KL % 0.91
+lee4 3 outward_fixed [ 0.22695  5.39273 20.63953 68.1686 ] KL % 12.14

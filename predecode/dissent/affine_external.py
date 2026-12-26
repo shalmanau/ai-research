@@ -16,7 +16,9 @@ def canon(s):return ' '.join(unicodedata.normalize('NFKC',s).casefold().split())
 def dataset(l):
  path=Path(f'data/massive-{l}-test.json.gz')
  meta=json.loads(Path('../data/e5/massive_e5.json').read_text())
- assert digest(path)==meta['info'][l+'_test']['sha']
+ expected=(json.loads(Path('results/extra_manifest.json').read_text())['hashes'][path.name]
+           if l=='en' else meta['info'][l+'_test']['sha'])
+ assert digest(path)==expected
  rows=[json.loads(line) for line in gzip.open(path,'rt')]
  p=np.random.default_rng(8329).permutation(len(rows))
  ids=np.array([int(rows[i]['id']) for i in p])

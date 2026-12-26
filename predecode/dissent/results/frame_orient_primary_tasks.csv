@@ -1,0 +1,15 @@
+arm,cohort,extra,task,subset,maps,queries,correct,same,old_correct,same_as_original_fp32
+spaced,e5,0,topic,full,1,2974,2351,2972,2351,2972
+spaced,e5,0,topic,fresh,1,2880,2266,2878,2266,2878
+spaced,e5,0,intent,full,1,2974,2031,2972,2029,2972
+spaced,e5,0,intent,fresh,1,2880,1958,2878,1956,2878
+spaced,mini6,0,nn,full,1,768,768,768,768,
+spaced,mini6,0,nn,fresh,1,768,768,768,768,
+spaced,rubert,0,nn,full,1,768,768,768,768,
+spaced,rubert,0,nn,fresh,1,762,762,762,762,
+spaced,zhbge,0,nn,full,1,768,768,768,768,
+spaced,zhbge,0,nn,fresh,1,766,766,766,766,
+spaced,q05,0,nn,full,1,1232,1231,1231,1232,
+spaced,q05,0,nn,fresh,1,1232,1231,1231,1232,
+spaced,sm,0,nn,full,1,1232,1228,1228,1232,
+spaced,sm,0,nn,fresh,1,1232,1228,1228,1232,
