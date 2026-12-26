@@ -28,6 +28,7 @@ python receive_blind.py cache/kaggle_result --install
 python experiment.py final
 python audit.py
 python audit.py --decompose > mechanism.csv
+python value.py > value.csv
 python dashboard.py
 ```
 

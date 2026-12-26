@@ -133,3 +133,10 @@
 
 - [Открытые трассы Ali Mohsin](https://huggingface.co/datasets/Ali-001-ch/earlystop-causal-forced-exit-audit/tree/49d42ba8592226b6cdf21843809303c04fe80b36). Фиксация контрольных сумм [здесь](../caucus/receipts.json).
 - [FFS](https://arxiv.org/abs/2505.18149), [ранние голоса](https://arxiv.org/abs/2510.21067), [MARS](https://arxiv.org/abs/2606.12935), [прореживание](https://arxiv.org/abs/2508.03979).
+
+- [Stable Answers, Unfinished Reasoning](https://arxiv.org/abs/2609.09989). Отрицательная проверка самосогласованности одной траектории.
+- [Sequential Stopping Rules for LLM Reasoning](https://arxiv.org/abs/2612.04034). Различие между устойчивым большинством и верным ответом.
+- [Cut Your Losses!](https://arxiv.org/abs/2604.16029). Отсечение малоперспективных параллельных траекторий.
+- [ParaTempo](https://arxiv.org/abs/2608.16425). Уверенность в ответе в разные моменты и перераспределение работы.
+- [Аудит ранней остановки](https://arxiv.org/abs/2611.00166).
+- [StreamStop](https://arxiv.org/abs/2610.27981), [открытые последовательности действий](https://huggingface.co/datasets/jh2525/StreamStop).

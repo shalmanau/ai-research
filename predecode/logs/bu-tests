@@ -1,0 +1,4 @@
+sufficient condition for exact early plurality checked on 2125 possible prefixes and suffixes
+replacing all labels and failure flags leaves all three schedules unchanged
+future finish order and durations do not affect observations for 4200 first events
+scalar scheduler agrees on 4200 races incl. billed reads/replies

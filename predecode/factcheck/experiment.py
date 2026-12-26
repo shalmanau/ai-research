@@ -24,6 +24,8 @@ LOCK_FILES = [
     "controls.md",
     "diagnostics.md",
     "transfer.md",
+    "value_plan.md",
+    "value.py",
     "blind_worker.py",
     "receive_blind.py",
     "kaggle_factcheck_cpu.py",

@@ -1,0 +1,26 @@
+dev r1 60 347 conflicts 0
+dev ot 60 347 conflicts 0
+dev ace 60 347 conflicts 0
+r1 frontier [('w2/cap-10240-majority', 17248, 39.64), ('w3/cap-10240-majority', 25873, 43.15), ('w4/cap-10240-majority', 34497, 44.71), ('w4/cap-12288-conf', 39434, 45.57)]
+w4/partial-1 43.69 52567 gain -1.88 price0,1 28835.0 34365.0
+w4/partial-2 44.55 54754 gain -1.02 price0,1 33575.0 39297.1
+w4/partial-repeat 43.81 54083 gain -1.76 price0,1 29493.4 35045.3
+ot frontier [('w1/cap-16384-majority', 13161, 46.88), ('w1/cap-20480-majority', 15188, 49.38), ('w1/cap-28672-majority', 18306, 51.67), ('w2/simultaneous-majority', 32970, 56.61), ('w3/conf-0.45', 44996, 59.17), ('w4/time-4096', 69436, 60.98)]
+w4/partial-1 61.55 65494 gain 0.86 price0,1 inf inf
+w4/partial-2 61.19 67574 gain 0.35 price0,1 inf inf
+w4/partial-repeat 61.38 65736 gain 0.68 price0,1 inf inf
+ace frontier [('w1/cap-24576-majority', 12718, 70.0), ('w1/first', 13606, 70.62), ('w2/first', 23116, 72.56), ('w3/time-6144', 37035, 74.64), ('w4/match', 48436, 75.67), ('w4/first4-conf', 54423, 75.83)]
+w4/partial-1 74.79 45785 gain -0.64 price0,1 38625.8 52712.6
+w4/partial-2 75.07 46773 gain -0.45 price0,1 41807.5 inf
+w4/partial-repeat 75.17 46044 gain -0.29 price0,1 42868.1 inf
+macro frontier [('w1/cap-16384-majority', 11914, 48.75), ('w1/cap-20480-majority', 13497, 50.07), ('w1/cap-28672-majority', 15670, 51.39), ('w2/simultaneous-majority', 26661, 56.23), ('w3/conf-0.45', 35694, 58.03), ('w4/time-3072', 57385, 60.29)]
+w1/first 51.46 16375 gain -0.24 price0,1 15827.7 18097.9
+w4/first 58.32 44230 gain -0.6 price0,1 38484.0 48048.1
+w4/first3-settled 60.29 57715 gain 0.0 price0,1 57384.6 inf
+w4/first4-majority 59.9 65499 gain -0.4 price0,1 53589.3 inf
+w4/first4-settled 59.9 59201 gain -0.4 price0,1 53589.3 inf
+w4/simultaneous-majority 53.14 44446 gain -5.8 price0,1 19651.9 21922.1
+w4/partial-1 60.01 54616 gain 0.0 price0,1 54652.0 inf
+w4/partial-2 60.27 56367 gain 0.08 price0,1 57156.8 inf
+w4/oracle-first-or-three 61.04 44831 gain 2.06 price0,1 inf inf
+w4/partial-repeat 60.12 55288 gain 0.04 price0,1 55714.6 inf
