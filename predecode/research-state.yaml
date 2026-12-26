@@ -23,6 +23,8 @@ lines:
   V: activation offsets and translation across implicit steps of recurrent LMs
   W: rotational graph invariants under large language shift
   X: causal role of the first token in recurrent depth
+  Y: timing replication across fixed-depth families
+  Z: radial feedback and causal key-value circuit interventions
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

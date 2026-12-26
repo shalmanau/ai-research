@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="662" viewBox="0 0 1280 662" role="img" aria-labelledby="title description">
+<title id="title">Сколько примеров нужно для восстановления каналов E5</title>
+<desc id="description">Слева доля правильных каналов, справа число полностью восстановленных карт. Фильтры и контроль вычислены на одинаковых входах.</desc>
+<rect width="1280" height="662" fill="#f8faf5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="45" y="50" text-anchor="start" font-size="32" font-weight="700" fill="#17382e">Сколько примеров нужно для восстановления каналов E5</text>
+<text x="46" y="85" text-anchor="start" font-size="18" font-weight="400" fill="#4a6358">16 языков  ·  384 канала  ·  1 536 английских фраз  ·  нет общих ID с целевой калибровкой</text>
+<line x1="47" y1="126" x2="75" y2="126" stroke="#235699" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="86" y="132" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Три этапа</text>
+<line x1="240" y1="126" x2="268" y2="126" stroke="#007c59" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="279" y="132" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Фильтр λ = 0,15</text>
+<line x1="479" y1="126" x2="507" y2="126" stroke="#a94c23" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="518" y="132" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Фильтр λ = 2</text>
+<line x1="703" y1="126" x2="731" y2="126" stroke="#7a588e" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="742" y="132" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Без фильтра</text>
+<line x1="911" y1="126" x2="939" y2="126" stroke="#757b72" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/>
+<text x="950" y="132" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Старт без итераций</text>
+<text x="82" y="182" text-anchor="start" font-size="21" font-weight="700" fill="#17382e">Доля каналов на своих местах</text>
+<text x="688" y="182" text-anchor="start" font-size="21" font-weight="700" fill="#17382e">Полностью восстановленные карты</text>
+<line x1="84" y1="516.0" x2="604" y2="516.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="521.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">0%</text>
+<line x1="84" y1="455.0" x2="604" y2="455.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="460.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">20%</text>
+<line x1="84" y1="394.0" x2="604" y2="394.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="399.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">40%</text>
+<line x1="84" y1="333.0" x2="604" y2="333.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="338.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">60%</text>
+<line x1="84" y1="272.0" x2="604" y2="272.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="277.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">80%</text>
+<line x1="84" y1="211.0" x2="604" y2="211.0" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="73" y="216.0" text-anchor="end" font-size="14" font-weight="400" fill="#50675e">100%</text>
+<text x="84.0" y="543" text-anchor="middle" font-size="15" font-weight="500" fill="#50675e">512</text>
+<text x="214.0" y="543" text-anchor="middle" font-size="15" font-weight="500" fill="#50675e">768</text>
+<text x="344.0" y="543" text-anchor="middle" font-size="15" font-weight="500" fill="#50675e">1 024</text>
+<text x="604.0" y="543" text-anchor="middle" font-size="15" font-weight="500" fill="#50675e">1 536</text>
+<line x1="84.0" y1="505.873046875" x2="214.0" y2="502.74560546875" stroke="#757b72" stroke-width="2.7" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="214.0" y1="502.74560546875" x2="344.0" y2="500.1642252604167" stroke="#757b72" stroke-width="2.7" stroke-dasharray="6 4" stroke-linecap="round"/>
+<line x1="344.0" y1="500.1642252604167" x2="604.0" y2="496.2921549479167" stroke="#757b72" stroke-width="2.7" stroke-dasharray="6 4" stroke-linecap="round"/>
+<circle cx="84.0" cy="505.873046875" r="4" fill="#757b72" stroke="white" stroke-width="1"/>
+<circle cx="214.0" cy="502.74560546875" r="4" fill="#757b72" stroke="white" stroke-width="1"/>
+<circle cx="344.0" cy="500.1642252604167" r="4" fill="#757b72" stroke="white" stroke-width="1"/>
+<circle cx="604.0" cy="496.2921549479167" r="4" fill="#757b72" stroke="white" stroke-width="1"/>
+<line x1="84.0" y1="482.80609809027777" x2="214.0" y2="463.9256184895833" stroke="#7a588e" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="214.0" y1="463.9256184895833" x2="344.0" y2="463.56157769097223" stroke="#7a588e" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="344.0" y1="463.56157769097223" x2="604.0" y2="451.81298828125" stroke="#7a588e" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="84.0" cy="482.80609809027777" r="4" fill="#7a588e" stroke="white" stroke-width="1"/>
+<circle cx="214.0" cy="463.9256184895833" r="4" fill="#7a588e" stroke="white" stroke-width="1"/>
+<circle cx="344.0" cy="463.56157769097223" r="4" fill="#7a588e" stroke="white" stroke-width="1"/>
+<circle cx="604.0" cy="451.81298828125" r="4" fill="#7a588e" stroke="white" stroke-width="1"/>
+<line x1="84.0" y1="454.82459852430554" x2="214.0" y2="374.42122395833337" stroke="#a94c23" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="214.0" y1="374.42122395833337" x2="344.0" y2="344.42095269097223" stroke="#a94c23" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="344.0" y1="344.42095269097223" x2="604.0" y2="284.271484375" stroke="#a94c23" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="84.0" cy="454.82459852430554" r="4" fill="#a94c23" stroke="white" stroke-width="1"/>
+<circle cx="214.0" cy="374.42122395833337" r="4" fill="#a94c23" stroke="white" stroke-width="1"/>
+<circle cx="344.0" cy="344.42095269097223" r="4" fill="#a94c23" stroke="white" stroke-width="1"/>
+<circle cx="604.0" cy="284.271484375" r="4" fill="#a94c23" stroke="white" stroke-width="1"/>
+<line x1="84.0" y1="508.3220486111111" x2="214.0" y2="404.231201171875" stroke="#007c59" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="214.0" y1="404.231201171875" x2="344.0" y2="238.3361545138889" stroke="#007c59" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="344.0" y1="238.3361545138889" x2="604.0" y2="211.0" stroke="#007c59" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="84.0" cy="508.3220486111111" r="5.5" fill="#007c59" stroke="white" stroke-width="1"/>
+<circle cx="214.0" cy="404.231201171875" r="5.5" fill="#007c59" stroke="white" stroke-width="1"/>
+<circle cx="344.0" cy="238.3361545138889" r="5.5" fill="#007c59" stroke="white" stroke-width="1"/>
+<circle cx="604.0" cy="211.0" r="5.5" fill="#007c59" stroke="white" stroke-width="1"/>
+<line x1="84.0" y1="403.3459201388889" x2="214.0" y2="328.0556640625" stroke="#235699" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="214.0" y1="328.0556640625" x2="344.0" y2="279.8699001736111" stroke="#235699" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="344.0" y1="279.8699001736111" x2="604.0" y2="244.80615234375" stroke="#235699" stroke-width="3.8" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="84.0" cy="403.3459201388889" r="5.5" fill="#235699" stroke="white" stroke-width="1"/>
+<circle cx="214.0" cy="328.0556640625" r="5.5" fill="#235699" stroke="white" stroke-width="1"/>
+<circle cx="344.0" cy="279.8699001736111" r="5.5" fill="#235699" stroke="white" stroke-width="1"/>
+<circle cx="604.0" cy="244.80615234375" r="5.5" fill="#235699" stroke="white" stroke-width="1"/>
+<text x="342" y="576" text-anchor="middle" font-size="16" font-weight="650" fill="#17382e">Фраз в целевой калибровке</text>
+<text x="690" y="221" text-anchor="start" font-size="15" font-weight="600" fill="#4a6358">Фраз</text>
+<text x="950" y="221" text-anchor="middle" font-size="15" font-weight="650" fill="#17382e">512</text>
+<text x="1029" y="221" text-anchor="middle" font-size="15" font-weight="650" fill="#17382e">768</text>
+<text x="1108" y="221" text-anchor="middle" font-size="15" font-weight="650" fill="#17382e">1 024</text>
+<text x="1187" y="221" text-anchor="middle" font-size="15" font-weight="650" fill="#17382e">1 536</text>
+<line x1="690" y1="235" x2="1229" y2="235" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="267" text-anchor="start" font-size="16" font-weight="600" fill="#235699">Три этапа</text>
+<text x="950" y="267" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">16/48</text>
+<text x="1029" y="267" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">19/32</text>
+<text x="1108" y="267" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">36/48</text>
+<text x="1187" y="267" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">14/16</text>
+<line x1="690" y1="280" x2="1229" y2="280" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="309" text-anchor="start" font-size="16" font-weight="600" fill="#007c59">Фильтр λ = 0,15</text>
+<text x="950" y="309" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/48</text>
+<text x="1029" y="309" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">10/32</text>
+<text x="1108" y="309" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">43/48</text>
+<text x="1187" y="309" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">16/16</text>
+<line x1="690" y1="322" x2="1229" y2="322" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="351" text-anchor="start" font-size="16" font-weight="600" fill="#a94c23">Фильтр λ = 2</text>
+<text x="950" y="351" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">8/48</text>
+<text x="1029" y="351" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">14/32</text>
+<text x="1108" y="351" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">26/48</text>
+<text x="1187" y="351" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">12/16</text>
+<line x1="690" y1="364" x2="1229" y2="364" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="393" text-anchor="start" font-size="16" font-weight="600" fill="#7a588e">Без фильтра</text>
+<text x="950" y="393" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/48</text>
+<text x="1029" y="393" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/32</text>
+<text x="1108" y="393" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">1/48</text>
+<text x="1187" y="393" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">1/16</text>
+<line x1="690" y1="406" x2="1229" y2="406" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="435" text-anchor="start" font-size="16" font-weight="600" fill="#757b72">Старт без итераций</text>
+<text x="950" y="435" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/48</text>
+<text x="1029" y="435" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/32</text>
+<text x="1108" y="435" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/48</text>
+<text x="1187" y="435" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">0/16</text>
+<line x1="690" y1="448" x2="1229" y2="448" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="477" text-anchor="start" font-size="16" font-weight="600" fill="#153a30">Выбор из четырёх</text>
+<text x="950" y="477" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">18/48</text>
+<text x="1029" y="477" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">20/32</text>
+<text x="1108" y="477" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">46/48</text>
+<text x="1187" y="477" text-anchor="middle" font-size="16" font-weight="550" fill="#17382e">16/16</text>
+<line x1="690" y1="490" x2="1229" y2="490" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="690" y="516" text-anchor="start" font-size="15" font-weight="400" fill="#466456">В одной карте 384 позиции. Для полного успеха</text>
+<text x="690" y="541" text-anchor="start" font-size="15" font-weight="400" fill="#466456">нужно поставить на место каждую из них.</text>
+<text x="45" y="613" text-anchor="start" font-size="15" font-weight="400" fill="#466456">В каждой группе фраз применялась новая перестановка каналов. При 512 и 768 фразах группы внутри размера раздельны.</text>
+<text x="45" y="639" text-anchor="start" font-size="15" font-weight="400" fill="#466456">Наборы по 1 024 пересекаются попарно на 512 фразах. На разных размерах повторно использованы те же данные.</text>
+</g>
+</svg>

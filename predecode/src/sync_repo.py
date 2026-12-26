@@ -6,7 +6,14 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['data/lmb/*.csv','data/lmb/*.npz','data/lmcompare/*/*.csv','data/lmcompare/*/*.npz',
+for pat in ['data/phase/phase-*.json','data/phase/phase-*.pt','data/phase/phase-*.npz',
+'data/yfirst/*.csv','data/yfirst/*.npz','data/ytext/*.csv','data/ytext/*/*.csv','data/ytext/*/*.npz',
+'data/nclock/*/*.csv','data/nclock/*/*.npz','data/lms/*.csv','data/lms/*.npz',
+'data/hstart/*.npz','data/hstart/*.csv','data/hstart/*.json',
+'reports/native/reduced/*.json','reports/native/leegrid/*/*.csv','reports/native/leegrid/*/*.npz',
+'logs/qa-english','logs/ydev','logs/ylee','logs/xcpu','logs/single','logs/wiring','logs/sparse',
+'dissent/results/*.svg','dissent/examples/*.npz',
+'data/lmb/*.csv','data/lmb/*.npz','data/lmcompare/*/*.csv','data/lmcompare/*/*.npz',
 'transfer/results/ring/fold/*.csv','transfer/results/ring/offset/*.csv','transfer/results/ring/fold/*.svg','transfer/results/ring/offset/*.svg',
 'logs/lmbcheck','logs/field-data','logs/verified_streams','logs/fieldreport','logs/anatomy-final',
 'folding/*.py','folding/*.md','native/*.py','native/*.md','results/*.npz',

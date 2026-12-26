@@ -1,0 +1,4 @@
+model,lead,core,tail,L,alpha,start,end,n,median_bend,median_min,median_event,median_cos,length_start,length_end,length_min,event_fraction,later,earlier,agreement,bos_bend,bos_min,bos_event
+lee,0,2,0,8,0.5,4,16,256,6.0,6.0,17.0,0.5995465,1255.7871,1455.1948,406.3985,0.0,0.0,1.0,0.8046875,6,6,17
+lee,0,2,0,8,1.0,4,16,256,8.0,8.0,17.0,0.74856675,2511.5742,1533.1802,673.47174,0.0,0.0,0.0,0.859375,8,8,17
+lee,0,2,0,8,2.0,4,16,256,11.0,12.0,17.0,0.9385581,5023.1484,1704.2875,1335.3086,0.0,1.0,0.0,0.515625,11,11,17

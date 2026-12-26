@@ -78,3 +78,9 @@
 - [Общая пара блоков Llama с 10 итерациями](https://huggingface.co/Mihara-bot/LoopLM-Llama3Arch-2x10-Muon/tree/a61a18bab07d1f2fd09aa59fa76a47a17185aeb8).
 - [IFM 5 итераций](https://huggingface.co/IFM/LoopedLM-P2-huginn-s-fixed-r5/tree/17cdf78e0d9fd8d19bba07ed800875e1de5675fd).
 - [Сравнение с экстраполяцией скрытого состояния LoopCD](https://arxiv.org/abs/2610.02185).
+
+## Время в циклических моделях
+
+- [Веса из работы Zhuang и соавторов](https://huggingface.co/collections/Mihara-bot/looplm-6adb1ec6f2a375233207cfba), [статья](https://arxiv.org/abs/2609.36636), [файлы и SHA](../native/basepins.py).
+- [Модель Lee с циклом 2×8](https://huggingface.co/ml-ryanlee/ldepth-looped-2x8-1e18-d896/tree/68428af5d4f9011d99d7d38f289d4fc643b56847), [статья](https://arxiv.org/abs/2605.09165).
+- [Предшественники в изучении очень больших активаций](../literature/timer.md), [механизмы пропуска проходов](../literature/native_loops.md).

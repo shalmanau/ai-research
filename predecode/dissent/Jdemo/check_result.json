@@ -37,8 +37,8 @@
     ],
     "channels": 384,
     "hit": 384,
-    "solve_ms": 8382,
-    "elapsed": 24415,
+    "solve_ms": 13473,
+    "elapsed": 25392,
     "original": [
       2351,
       2029
@@ -92,8 +92,8 @@
     ],
     "channels": 384,
     "hit": 384,
-    "solve_ms": 7325,
-    "elapsed": 15078,
+    "solve_ms": 5968,
+    "elapsed": 16988,
     "original": [
       2223,
       1777
@@ -147,8 +147,8 @@
     ],
     "channels": 36,
     "hit": 384,
-    "solve_ms": 5411,
-    "elapsed": 11273,
+    "solve_ms": 9768,
+    "elapsed": 18633,
     "original": [
       2223,
       1777
@@ -202,8 +202,8 @@
     ],
     "channels": 134,
     "hit": 384,
-    "solve_ms": 3125,
-    "elapsed": 8440,
+    "solve_ms": 2565,
+    "elapsed": 11133,
     "original": [
       2351,
       2029
@@ -257,8 +257,8 @@
     ],
     "channels": 6,
     "hit": null,
-    "solve_ms": 3864,
-    "elapsed": 15796,
+    "solve_ms": 8598,
+    "elapsed": 15702,
     "original": [
       2351,
       2029
@@ -312,8 +312,8 @@
     ],
     "channels": 2,
     "hit": null,
-    "solve_ms": 6131,
-    "elapsed": 18901,
+    "solve_ms": 9505,
+    "elapsed": 16705,
     "original": [
       2223,
       1777
@@ -367,8 +367,8 @@
     ],
     "channels": 384,
     "hit": null,
-    "solve_ms": 8458,
-    "elapsed": 22533,
+    "solve_ms": 4506,
+    "elapsed": 6764,
     "original": [
       2351,
       2029

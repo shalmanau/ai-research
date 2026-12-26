@@ -1,0 +1,6 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama validation 1 128 8f83ff742e100f271c3792c4906c477168b94c967073e759ff22d9dafbe447df
+validation 3 63.39 last {'model': 'llama', 'split': 'validation', 'method': 'ref', 'treatment': 'native', 'k': 10, 'start': -1} 2.7293
+validation 11 229.35 last {'model': 'llama', 'split': 'validation', 'method': 'scale', 'treatment': '1.5', 'k': 9, 'start': 5} 2.946
+validation 19 369.67 last {'model': 'llama', 'split': 'validation', 'method': 'foreign', 'treatment': '2', 'k': 10, 'start': 5} 2.7286
+validation 21 399.64 last {'model': 'llama', 'split': 'validation', 'method': 'rotate', 'treatment': '2', 'k': 10, 'start': 5} 2.7459
