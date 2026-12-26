@@ -14,7 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
-'logs/cc-vis','logs/cc-checked','logs/cc-dev4','logs/cc-out','logs/cb-caps','logs/ca-assets',
+'logs/cc-engine','logs/cc-policy','logs/cc-smoke','data/cc*/cd-hardware-*.json','logs/cc-vis','logs/cc-checked','logs/cc-dev4','logs/cc-out','logs/cb-caps','logs/ca-assets',
 'logs/bt-pilot.score','logs/bt-pilot.diag','logs/bt-pilot.ceil','logs/bt-pilot.cheap',
 'data/bylive/by-hardware-*.json','data/bycode/by-hardware-*.json','data/cb*/cb-*.csv','data/cb*/cb-*.json','results/*.csv.gz','guard/*.html','guard/*.js',
 

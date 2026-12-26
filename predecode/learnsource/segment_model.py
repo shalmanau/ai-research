@@ -107,7 +107,8 @@ def features(c,tokens,extra=None,dense=False):
 def material(c,part,n=None,extra=None):
     now=time.monotonic()
     path=CACHE/f'segment-{part}.npz'
-    assert sha(path)==json.loads((SEG/'material.json').read_text())[part]['sha']
+    manifest='parallel.json' if part.startswith('parallel-') else 'material.json'
+    assert sha(path)==json.loads((SEG/manifest).read_text())[part]['sha']
     data=load(f'segment-{part}',n)
     tokens=t.from_numpy(data['tokens']).long()
     bsz=6

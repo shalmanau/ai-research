@@ -1,0 +1,5 @@
+layout invariants pass
+branch permutations and replacements pass, negative control changes logits by 8.323135375976562
+branch and compaction max deviation 5.4717063903808594e-05 s 229.52
+independent transformers 14 distinct nodes, 19 comparisons, maximum logit deviation 5.53131103515625e-05
+seconds 333.73
