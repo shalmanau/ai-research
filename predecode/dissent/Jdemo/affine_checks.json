@@ -1,0 +1,10 @@
+{
+  "count": 96,
+  "maxInverse": 3.730349362740526e-14,
+  "maxDistance": 0.0001674466959100309,
+  "maxInput": 0.00011396450228898236,
+  "maxChanged": 4,
+  "tieCases": 26,
+  "equalSlots": 36808,
+  "totalSlots": 36864
+}

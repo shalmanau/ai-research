@@ -142,4 +142,4 @@ def intervals(stem,n,keys,hit,pairs,mass,bet):
 if __name__=='__main__':
     if 'quick' in sys.argv:summary(Path('cache/bm-smoke/ioi.npz'),True)
     else:
-        for name in ['be','ioi']:summary(Path('data/factors')/(name+'.npz'))
+        for name in ['be','ioi']:summary(Path('data/factorfull')/(name+'.npz'))

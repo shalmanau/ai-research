@@ -1,0 +1,86 @@
+{
+  "lambada": {
+    "count": 5153,
+    "example_count": 5153,
+    "trailing": 0,
+    "boundary": 0,
+    "whole": 5153,
+    "reversible": 5153,
+    "each": 5153,
+    "duplicates": [
+      [
+        1753,
+        1889
+      ],
+      [
+        3469,
+        3624
+      ]
+    ],
+    "normalized_duplicates": [
+      [
+        1753,
+        1889
+      ],
+      [
+        3469,
+        3624
+      ]
+    ]
+  },
+  "easy": {
+    "count": 9501,
+    "example_count": 2376,
+    "trailing": 0,
+    "boundary": 0,
+    "whole": 9501,
+    "reversible": 9501,
+    "each": 9501,
+    "duplicates": [],
+    "normalized_duplicates": []
+  },
+  "arc": {
+    "count": 4687,
+    "example_count": 1172,
+    "trailing": 0,
+    "boundary": 0,
+    "whole": 4687,
+    "reversible": 4687,
+    "each": 4687,
+    "duplicates": [],
+    "normalized_duplicates": []
+  },
+  "hella": {
+    "count": 4096,
+    "example_count": 1024,
+    "trailing": 0,
+    "boundary": 0,
+    "whole": 4096,
+    "reversible": 4096,
+    "each": 4096,
+    "duplicates": [],
+    "normalized_duplicates": []
+  },
+  "human": {
+    "count": 164,
+    "example_count": 164,
+    "trailing": 164,
+    "boundary": 164,
+    "whole": 164,
+    "reversible": 164,
+    "each": 164,
+    "duplicates": [],
+    "normalized_duplicates": []
+  },
+  "mbpp": {
+    "count": 500,
+    "example_count": 500,
+    "trailing": 500,
+    "boundary": 500,
+    "whole": 500,
+    "reversible": 500,
+    "each": 500,
+    "duplicates": [],
+    "normalized_duplicates": []
+  }
+}

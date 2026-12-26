@@ -102,3 +102,7 @@
 * [LAMBADA, формат OpenAI](https://huggingface.co/datasets/EleutherAI/lambada_openai/tree/900124bf3b8235c6daf21033af9948b3f07346c4) и [CIMeC test и validation](https://huggingface.co/datasets/cimec/lambada/tree/5953bd97664b64b95754f299b2309ecfbfbe81b9).
 * [Название сущности и существительное в CBT](https://huggingface.co/datasets/cam-cst/cbt/tree/72b5c46b1248e3316360f0f2f0b2c39e773b68e4), [статья](https://arxiv.org/abs/1511.02301).
 * [MIB, Indirect Object Identification](https://huggingface.co/datasets/mib-bench/ioi/tree/e5f3468f3af4c0883be35cd3bced8c711c95d286). [Разбор цепи IOI в GPT-2](https://arxiv.org/abs/2211.00593).
+
+Для BO используется [репозиторий IFM Ouro](https://huggingface.co/IFM/LoopedLM-P1-dense-ouro-336b/tree/e87db19b5e9d5bc188ca2230e0299f260ba579ee). [Границы и раскодировка входов шести задач](../reports/native/ourdata/roundtrip.json). Источники и совпадения в [выборках LAMBADA](../literature/bj-sources.txt). Проверка на [именах и существительных из книг](../native/choicedata.py).
+
+Для BO и BP взяты [кинорецензии IMDb](https://huggingface.co/datasets/stanfordnlp/imdb/tree/e6281661ce1c48d982bc483cf8a173c1bbeb5d31), [американские законопроекты BillSum](https://huggingface.co/datasets/FiscalNote/billsum/tree/3d8510441c06a3d9dfb32eb0d7f80151730bcc4f), [новости XSum](https://huggingface.co/datasets/EdinburghNLP/xsum/tree/7d4d486c2f8ef850b1a11aead99b894ff3dd7da9). В репозиторий входят номера выбранных документов и проверки целостности без исходных текстов.

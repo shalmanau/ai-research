@@ -1,0 +1,26 @@
+0.17 muon closest top0@-4 5024.0
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+61.16 muon input 4434318844da0685be96497213e7fe401b07770176de296e5bf9ee17c09e75e1
+72.32 muon teachers
+140.62 muon prepend 13
+165.85 muon replace 4
+259.3 muon full [  2.5437  53.4884 100.       0.    ]
+259.34 muon raw [ 3.596  34.8837 48.8372  0.8126]
+259.34 muon H2 [ 2.8765 48.8372 88.3721  0.1911]
+259.34 muon prepend-one [ 2.6594 46.5116 74.4186  0.2544]
+259.34 muon prepend-norm [ 3.4736 39.5349 51.1628  0.7791]
+259.34 muon prepend-round [ 2.6503 48.8372 95.3488  0.1281]
+259.35 muon prepend-token [ 3.5191 34.8837 48.8372  0.8291]
+259.35 muon prepend-zero [ 3.176  44.186  62.7907  0.6059]
+259.35 muon prepend-flip [ 3.3915 39.5349 48.8372  0.7544]
+259.35 muon prepend-other [ 3.3251 41.8605 51.1628  0.7098]
+259.35 muon prepend-axis4 [ 3.4227 44.186  51.1628  0.7454]
+259.35 muon prepend-axis16 [ 3.6091 41.8605 51.1628  0.8673]
+259.35 muon prepend-axis64 [ 3.5322 44.186  62.7907  0.8834]
+259.35 muon prepend-axis256 [ 4.6878 34.8837 39.5349  1.6847]
+259.35 muon prepend-axis1024 [ 2.5584 53.4884 95.3488  0.1527]
+259.35 muon prepend-nearest [ 2.5819 51.1628 83.7209  0.176 ]
+259.36 muon replace-one [ 3.0162 48.8372 79.0698  0.3919]
+259.36 muon replace-norm [ 3.9894 32.5581 44.186   1.053 ]
+259.36 muon replace-round [ 2.8679 48.8372 86.0465  0.2017]
+259.36 muon replace-zero [ 3.9718 34.8837 46.5116  0.985 ]

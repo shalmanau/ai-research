@@ -1,0 +1,3 @@
+set,records,texts,unique,templates,names,pairs,count_below,first_mentioned,last_mentioned,option0,variant0_zero,variant1_zero,variant2_zero,variant3_zero
+dev,10000,40000,40000,9,44,946,40000,20000,0,20000,10000,10000,0,0
+test,1000,4000,4000,9,44,606,4000,2000,0,2000,1000,1000,0,0

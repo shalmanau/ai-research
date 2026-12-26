@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="585" viewBox="0 0 1280 585" role="img" aria-labelledby="title description">
+<title id="title">Как разрыв порядка координат меняет оценку близости предложений</title>
+<desc id="description">Спирмен по одиннадцати наборам STS17 до и после попытки восстановления порядка выходов по одной опоре из случайных входов.</desc>
+<rect width="1280" height="585" fill="#f8faf5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="42" y="52" text-anchor="start" font-size="32" font-weight="700" fill="#14373e">Сходство по смыслу до и после потери порядка</text>
+<text x="43" y="87" text-anchor="start" font-size="18" font-weight="420" fill="#48676c">Первую фразу кодирует полная E5, вторую — один из четырёх вариантов модели.</text>
+<text x="43" y="113" text-anchor="start" font-size="17" font-weight="420" fill="#48676c">Средняя корреляция Спирмена по 11 наборам STS17. Правее — ближе к человеческим оценкам.</text>
+<circle cx="51" cy="155" r="7" fill="#285587" stroke="white" stroke-width="1"/>
+<text x="67" y="160" text-anchor="start" font-size="16" font-weight="570" fill="#14373e">Порядок известен</text>
+<circle cx="282" cy="155" r="7" fill="#106751" stroke="white" stroke-width="1"/>
+<text x="298" y="160" text-anchor="start" font-size="16" font-weight="570" fill="#14373e">После восстановления всех позиций</text>
+<circle cx="681" cy="155" r="7" fill="#aa4c26" stroke="white" stroke-width="1"/>
+<text x="697" y="160" text-anchor="start" font-size="16" font-weight="570" fill="#14373e">После восстановления части позиций или ни одной</text>
+<line x1="360" y1="218" x2="360" y2="468" stroke="#d7e2db" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="360" y="205" text-anchor="middle" font-size="14" font-weight="490" fill="#48676c">0</text>
+<line x1="512.0" y1="218" x2="512.0" y2="468" stroke="#d7e2db" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="512.0" y="205" text-anchor="middle" font-size="14" font-weight="490" fill="#48676c">0,2</text>
+<line x1="664.0" y1="218" x2="664.0" y2="468" stroke="#d7e2db" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="664.0" y="205" text-anchor="middle" font-size="14" font-weight="490" fill="#48676c">0,4</text>
+<line x1="816.0" y1="218" x2="816.0" y2="468" stroke="#d7e2db" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="816.0" y="205" text-anchor="middle" font-size="14" font-weight="490" fill="#48676c">0,6</text>
+<line x1="968.0" y1="218" x2="968.0" y2="468" stroke="#d7e2db" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="968.0" y="205" text-anchor="middle" font-size="14" font-weight="490" fill="#48676c">0,8</text>
+<text x="36" y="205" text-anchor="start" font-size="15" font-weight="640" fill="#14373e">Последняя ветвь</text>
+<text x="1048" y="205" text-anchor="middle" font-size="15" font-weight="640" fill="#14373e">Спирмен</text>
+<text x="1187" y="205" text-anchor="middle" font-size="15" font-weight="640" fill="#14373e">Каналы</text>
+<text x="37" y="251" text-anchor="start" font-size="18" font-weight="640" fill="#14373e">Исходная E5</text>
+<line x1="311" y1="246" x2="970" y2="246" stroke="#e1e9e5" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="920.4317826436265" y1="240" x2="920.4317826436265" y2="252" stroke="#106751" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="920.4317826436265" cy="240" r="7" fill="#285587" stroke="white" stroke-width="1"/>
+<circle cx="920.4317826436265" cy="252" r="7" fill="#106751" stroke="white" stroke-width="1"/>
+<text x="1048" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#285587">0,7374</text>
+<text x="1048" y="264" text-anchor="middle" font-size="15" font-weight="630" fill="#106751">0,7374</text>
+<text x="1187" y="252" text-anchor="middle" font-size="18" font-weight="660" fill="#106751">384 / 384</text>
+<text x="37" y="315" text-anchor="start" font-size="18" font-weight="640" fill="#14373e">Проекция ранга два</text>
+<line x1="311" y1="310" x2="970" y2="310" stroke="#e1e9e5" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="922.0563707382097" y1="304" x2="922.0563707382097" y2="316" stroke="#106751" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="922.0563707382097" cy="304" r="7" fill="#285587" stroke="white" stroke-width="1"/>
+<circle cx="922.0563707382097" cy="316" r="7" fill="#106751" stroke="white" stroke-width="1"/>
+<text x="1048" y="308" text-anchor="middle" font-size="15" font-weight="600" fill="#285587">0,7395</text>
+<text x="1048" y="328" text-anchor="middle" font-size="15" font-weight="630" fill="#106751">0,7395</text>
+<text x="1187" y="316" text-anchor="middle" font-size="18" font-weight="660" fill="#106751">384 / 384</text>
+<text x="37" y="379" text-anchor="start" font-size="18" font-weight="640" fill="#14373e">Обученная замена</text>
+<line x1="311" y1="374" x2="970" y2="374" stroke="#e1e9e5" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="919.5917716411114" y1="368" x2="406.81960288686093" y2="380" stroke="#aa4c26" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="919.5917716411114" cy="368" r="7" fill="#285587" stroke="white" stroke-width="1"/>
+<circle cx="406.81960288686093" cy="380" r="7" fill="#aa4c26" stroke="white" stroke-width="1"/>
+<text x="1048" y="372" text-anchor="middle" font-size="15" font-weight="600" fill="#285587">0,7363</text>
+<text x="1048" y="392" text-anchor="middle" font-size="15" font-weight="630" fill="#aa4c26">0,0616</text>
+<text x="1187" y="380" text-anchor="middle" font-size="18" font-weight="660" fill="#aa4c26">3 / 384</text>
+<text x="37" y="443" text-anchor="start" font-size="18" font-weight="640" fill="#14373e">Ветвь пропущена</text>
+<line x1="311" y1="438" x2="970" y2="438" stroke="#e1e9e5" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<line x1="922.2213507338948" y1="432" x2="348.73798109363815" y2="444" stroke="#aa4c26" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="922.2213507338948" cy="432" r="7" fill="#285587" stroke="white" stroke-width="1"/>
+<circle cx="348.73798109363815" cy="444" r="7" fill="#aa4c26" stroke="white" stroke-width="1"/>
+<text x="1048" y="436" text-anchor="middle" font-size="15" font-weight="600" fill="#285587">0,7398</text>
+<text x="1048" y="456" text-anchor="middle" font-size="15" font-weight="630" fill="#aa4c26">−0,0148</text>
+<text x="1187" y="444" text-anchor="middle" font-size="18" font-weight="660" fill="#aa4c26">0 / 384</text>
+<text x="41" y="513" text-anchor="start" font-size="16" font-weight="500" fill="#14373e">Одни и те же 1 536 английских команд для калибровки и одна скрытая перестановка во всех четырёх опытах.</text>
+<text x="41" y="540" text-anchor="start" font-size="16" font-weight="500" fill="#14373e">Изменённая ветвь действует только на одной стороне. Опора по случайным входам всегда получена от полной E5.</text>
+</g>
+</svg>

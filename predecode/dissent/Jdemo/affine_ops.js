@@ -47,7 +47,7 @@ function affRound(x,w,B,bracket,mode,r) {
     error+=low?e.p:e.n;
   }
   if(mode.endsWith('_plain'))return q;
-  // A full enumeration is faster to inspect for this fixed dimension than binary search.
+  // Reproduce the sorted-neighbor search and tie order used in NumPy.
   function residual(){return initial+affDot(x.map((s,i)=>s-q[i]),w)}
   for(let step=0;step<3;step++){
     const t=residual(),alternative=q.map((v,i)=>v===edges[i].lo?edges[i].hi:edges[i].lo);
@@ -58,10 +58,18 @@ function affRound(x,w,B,bracket,mode,r) {
       if(d<best){best=d;first=i}
     }
     const ids=Array.from(q.keys()).sort((i,j)=>v[i]-v[j]);
-    for(const i of ids) for(const j of ids) {
-      if(i===j)continue;
-      const d=Math.abs((t-v[i])-v[j]);
-      if(d<best){best=d;first=i;second=j}
+    for(const i of ids) {
+      let low=0,high=ids.length;
+      while(low<high) {
+        const mid=(low+high)>>>1;
+        if(v[ids[mid]]<t-v[i])low=mid+1;else high=mid;
+      }
+      for(let k=low-2;k<=low+1;k++) {
+        const j=ids[Math.min(ids.length-1,Math.max(k,0))];
+        if(i===j)continue;
+        const d=Math.abs((t-v[i])-v[j]);
+        if(d<best){best=d;first=i;second=j}
+      }
     }
     if(first<0)break;
     const old=q.slice();q[first]=alternative[first];if(second>=0)q[second]=alternative[second];

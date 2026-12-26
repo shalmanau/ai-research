@@ -7,6 +7,8 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'logs/bo-muon','logs/bo-ouro','logs/bo-muon-val','logs/bo-ouro-val','logs/bo-input','logs/bm-full-check','logs/bc-long-test','logs/bj-audit-test','logs/bj-audit','logs/bc-long','logs/bc-tasks','logs/aq-audit','reports/native/axis/*.json','literature/bo*.txt',
+'logs/bp-*','logs/bo-audit','data/axism/*.npz','data/axism/*.csv','data/axism/*.json','data/axiso/*.npz','data/axiso/*.csv','data/axiso/*.json',
 'ifmtest/confirm-*.txt',
 'demo/names/*.src','demo/names/*.js','demo/names/*.css','demo/names/*.py','demo/names/*.csv',
 'logs/bk-data','logs/bk-build','logs/bk-browser','logs/bn-*','logs/bm-repack','logs/ifm3-reversal','logs/bj-dual','logs/bj-repack','logs/bl-audit','logs/bl-pack','logs/bj-unit',

@@ -65,6 +65,8 @@ lines:
   BL: transfer to natural book cloze and independently generated binding prompts
   BM: four-row unlabelled factorial readout in the full vocabulary
   BN: timing interventions on a second pretrained architecture on real tasks
+  BO: timing with a single sparse prefix coordinate
+  BP: early reading controlled by a single BF16 element of a prompt embedding
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

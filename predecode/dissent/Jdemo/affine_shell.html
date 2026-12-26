@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Куда пропала длина? Опыт с 384 числами</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#162e38;background:#f1f3ed;font:16px/1.53 system-ui,-apple-system,Arial,sans-serif}
+main{width:min(1110px,94%);margin:24px auto 60px}b,strong{font-weight:690}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c8d3cf;padding:0 0 15px}
+header>span,.eyebrow,legend,.selector label,section h2{font-size:.77rem;letter-spacing:.065em;font-weight:720;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:8px;color:#186250}.live:before{content:'';width:8px;height:8px;background:#128666;border-radius:50%}
+h1{font-size:clamp(2rem,4.4vw,3.8rem);letter-spacing:-.043em;font-weight:670;line-height:1.04;margin:25px 0 14px}
+.lead{font-size:clamp(1rem,1.65vw,1.16rem);max-width:875px;margin:0 0 20px;color:#425960}
+.selector{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.selector label{display:block;color:#546a6b;margin:0 0 5px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}select,button{padding:9px 13px;border:1px solid #b6c7c7;border-radius:10px;background:#fff}
+select{max-width:100%}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #577fcb;outline-offset:3px}
+#formats{display:flex;gap:6px}#formats button[aria-pressed=true]{background:#193840;border-color:#193840;color:#fff}
+.mode{display:flex;gap:8px;align-items:start;font-size:.95rem;margin-bottom:17px}
+input[type=checkbox]{width:19px;height:19px;margin:3px 0 0;accent-color:#216b5d;flex-shrink:0}
+.board{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.card{background:#fff;border-radius:18px;border:1px solid #dfe7df;padding:20px;box-shadow:0 3px 12px #26402b05}
+h2{font-size:1.05rem;margin:0 0 12px}
+.answer{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:1.02rem;flex-wrap:wrap;margin-bottom:8px}
+#original{font-size:1.45rem;font-weight:720}
+table{width:100%;border-collapse:collapse;line-height:1.45;font-variant-numeric:tabular-nums}
+th{text-align:left;font-weight:580;font-size:.92rem}th~th,td{text-align:right}td,th{padding:10px 0;border-bottom:1px solid #e4e9e9}
+th~th,td{padding-left:6px}td{font-size:1rem}
+thead th{font-weight:670;font-size:.9rem}thead th:nth-child(2){color:#9e4b21}thead th:nth-child(3){color:#186250}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.good{color:#106447}.wrong{color:#a1431e}
+.strong{font-weight:720;font-size:1.23rem;letter-spacing:-.023em}
+#found{font-size:.93rem;margin:8px 0 0;padding:13px 15px;border-radius:10px;background:#e6f4ee;color:#16543d}
+#found.warn{background:#f8e9df;color:#8a3c16}
+.mono{font-variant-numeric:tabular-nums}
+.inset{font-size:.91rem;color:#425960;line-height:1.48;margin:8px 0 0}
+#matrix{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;margin:17px 0 14px}
+#matrix i{aspect-ratio:1;border-radius:3px;background:#d5e0dc;transition:background .16s}
+#matrix i.active{background:#d85e2b}
+#change{font-size:1.6rem;letter-spacing:-.02em;color:#a34113;line-height:1.22}
+#value{font-size:.9rem;min-height:1.4em;font-variant-numeric:tabular-nums;color:#40575e}
+.note{display:grid;grid-template-columns:1fr 1.4fr;gap:30px;margin:19px 0}
+.note p{font-size:.92rem;color:#425960;margin:5px 0}
+.note h3{margin:2px 0;font-size:1rem}details{margin:14px 0;border-top:1px solid #bdcbc6;padding-top:12px}
+summary{cursor:pointer;font-weight:640}details p,footer{font-size:.9rem;color:#435d60}
+footer{padding-top:12px;border-top:1px solid #bdcbc6}
+@media(max-width:900px){.board{grid-template-columns:1fr 1fr}.card{padding:15px}.selector{justify-content:start}td,th,.strong{font-size:.89rem}.inset{font-size:.86rem}}
+@media(max-width:730px){.board,.note{grid-template-columns:1fr}.note{gap:12px}main{margin-top:16px;width:94%}header>span{font-size:.69rem}
+.card{border-radius:14px;padding:13px}.selector>div{max-width:100%}#formats button,select{font-size:.9rem}.selector{gap:9px}
+td,th,thead th,.strong{font-size:clamp(.77rem,3.65vw,1rem)}th{max-width:95px}.answer{gap:6px;font-size:.94rem}#original{font-size:1.23rem}
+#matrix{gap:3px}h1{margin-top:16px}#change{font-size:1.35rem}.mode{font-size:.86rem}}
+</style></head>
+<body><main>
+<header><span>Multilingual E5-small</span><span class="live">Расчёт в браузере</span></header>
+<h1>Куда пропала длина?</h1>
+<p class="lead">У вектора из 384 чисел длина всегда равна единице. Но по направлению можно узнать, какой она была <b>перед делением</b>. Проверьте, как выбор округления меняет ответ.</p>
+<div class="selector">
+<div><label for="query">Команда из MASSIVE</label><select id="query"></select></div>
+<div><label for="edit">Изменение последней LayerNorm</label><select id="edit"><option value="donor">Взять масштабы и сдвиги BGE</option><option value="strip">Убрать масштабы и сдвиги</option></select></div>
+<div><label>На одну запись</label><div id="formats" role="group" aria-label="Разрядность"><button id="int8" aria-pressed="true">INT8 · 388 Б</button><button id="fp16" aria-pressed="false">FP16 · 768 Б</button></div></div>
+</div>
+<label class="mode"><input id="known" type="checkbox"><span>В момент записи известна длина до нормировки. Разрешить использовать её при выборе округления.</span></label>
+<div class="board">
+<section class="card">
+<h2>Длина и результат поиска</h2>
+<div class="answer">Длина по исходным состояниям токенов <span class="mono" id="original"></span></div>
+<table>
+<thead><tr><th>Правило</th><th>К ближайшему</th><th>С поправкой</th></tr></thead>
+<tbody id="metrics"></tbody>
+</table>
+<div id="found" aria-live="polite"></div>
+<p class="inset" id="reference"></p>
+</section>
+<section class="card">
+<h2>Что сохранено в 384 числах</h2>
+<strong id="change"></strong>
+<p class="inset">Оранжевым отмечены координаты, для которых выбран другой соседний уровень. Остальные округлены привычным способом.</p>
+<div id="matrix" role="img"></div>
+<div id="value" class="mono"></div>
+<p class="inset" id="target"></p>
+</section>
+</div>
+<div class="note">
+<div><h3>Почему это работает</h3><p>Последняя нормировка модели помещает все векторы на одну плоскость. Из начала координат проводим луч в сохранённом направлении. Место пересечения указывает прежнюю длину.</p></div>
+<div><h3>Зачем это нужно</h3><p>Если в модели изменились только последние масштабы и сдвиги, старую запись можно обновить без повторного чтения текста. Здесь мы сравниваем с прямым расчётом новой версии по токенам. Совпадение соседа проверяет точность пересчёта и ничего не говорит о полезности самой замены.</p></div>
+</div>
+<details><summary>Откуда взяты данные и как устроена проверка</summary>
+<p>Заранее записаны старые единичные векторы восьми запросов, длины до нормировки, параметры LayerNorm и точно пересчитанные векторы запросов и 256 ответов для каждой замены. В браузере заново выполняются округление, восстановление длины, правка векторов и поиск среди 256 ответов. Все вычисления идут локально.</p>
+<p>Среднее после последней LayerNorm равно z = γ ⊙ u + β. Сумма координат u равна нулю. Поэтому для w = 1/γ и B = wᵀβ получаем wᵀz = B. Из единичного y = z / ‖z‖ восстанавливается r = B / (wᵀy). Когда длина ещё известна при записи, целевое произведение равно B / r. Иначе сохраняется произведение wᵀy по старому FP32. Каждый выбор ограничен двумя соседними уровнями. Сначала учитываются оставшиеся интервалы, затем выполняются до трёх улучшений одиночными изменениями или парами.</p>
+<p>Для a = γ′ / γ новый вектор получаем нормировкой a ⊙ y + (β′ − a ⊙ β) (wᵀy) / B. Ошибка вектора — евклидово расстояние, ошибка длины — модуль относительной ошибки. При ошибке знака положительную длину извлечь нельзя. Для сравнимости линейное преобразование выполняется и в этом случае.</p>
+<p>В каждом столбце одинаковое число байт. FP16 сохраняет 384 числа. INT8 добавляет к ним один 32-битный масштаб строки. Параметры модели общие и в размер строки не входят. Для чтения в обоих случаях используется 64-битная арифметика.</p>
+<p>Приведены первые восемь запросов из зафиксированной перестановки. По умолчанию выбран третий пример, на котором меняется ближайший сосед. Остальные 1 272 запроса проверены отдельным скриптом. В полном опыте с параметрами BGE и INT8 без знания исходной длины обычное округление вернуло 721 из 1 280 соседей, согласованный выбор — 1 274. При передаче средней длины для всей базы получилось 1 262.</p>
+</details>
+<footer>Данные для примеров получены из английской части MASSIVE, Amazon, 2022. Использованы intfloat/multilingual-e5-small и только два массива параметров BAAI/bge-small-en-v1.5. Векторное представление каждой команды рассчитано с префиксом «query: » и усреднением по токенам.</footer>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script id="ops">%%OPS%%</script>
+<script>%%VIEW%%</script>
+</body></html>

@@ -1,0 +1,77 @@
+{
+  "sha": "a7c97d43267fbec256e60f627495faefc076fc045ea02ca0582d91e1cd635a6a",
+  "trials": [
+    {
+      "width": 1280,
+      "format": "int8",
+      "known": true,
+      "query": 3,
+      "target": "strip",
+      "active": 13,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "format": "fp16",
+      "known": false,
+      "query": 6,
+      "target": "donor",
+      "active": 18,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "format": "int8",
+      "known": false,
+      "query": 0,
+      "target": "donor",
+      "active": 4,
+      "overflow": 0
+    },
+    {
+      "width": 1280,
+      "format": "fp16",
+      "known": true,
+      "query": 4,
+      "target": "strip",
+      "active": 50,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "format": "int8",
+      "known": true,
+      "query": 3,
+      "target": "strip",
+      "active": 13,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "format": "fp16",
+      "known": false,
+      "query": 6,
+      "target": "donor",
+      "active": 18,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "format": "int8",
+      "known": false,
+      "query": 0,
+      "target": "donor",
+      "active": 4,
+      "overflow": 0
+    },
+    {
+      "width": 375,
+      "format": "fp16",
+      "known": true,
+      "query": 4,
+      "target": "strip",
+      "active": 50,
+      "overflow": 0
+    }
+  ]
+}

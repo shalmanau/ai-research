@@ -29,7 +29,7 @@ def recovery(scores,draws,name='lead-8',ref='raw-8'):
     a0=scores[ref][:,3];b0=scores[name][:,3]
     assert min(draws@a0)>0
     return 1-b0.sum()/a0.sum(),1-(draws@b0)/(draws@a0)
-def merge(folder=Path('data/distant'),smoke=False):
+def merge(folder=Path('data/fired'),smoke=False):
     scans=[];ratios=[];diffs=[];primary=[]
     for src in (['ru'] if smoke else ['pg','ru']):
         words,start,n=read(folder,src,smoke)
@@ -78,7 +78,7 @@ def merge(folder=Path('data/distant'),smoke=False):
             ratios.append(dict(src=src,left=1536,right=2047,method=main,ref=f'{p}-{k}-repeat-old',share=F,lo=a,hi=b))
             print('switch',src,p,k,'KL drop vs old',np.round([F,a,b],5))
     for name,out in [('primary',primary),('trace',scans),('paired',diffs),('shares',ratios)]:save('results/aq-'+name+'.csv',out)
-def benchmark(folder=Path('data/distant')):
+def benchmark(folder=Path('data/fired')):
     table=list(csv.DictReader(open(folder/'query-speed.csv')))
     startup=list(csv.DictReader(open(folder/'slot-cost.csv')))
     stats=[]

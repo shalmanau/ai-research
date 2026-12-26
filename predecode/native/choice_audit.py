@@ -30,7 +30,7 @@ def interval(rng,metrics,answer_lengths,block):
     return [dict(kind=what,groups=total,n=len(block),mean=point[j],low=l[j],high=h[j],lower9=lo[j],upper9=hi[j],
                  threshold=cut,passes=int(lo[j]>=cut)) for j,(what,cut) in enumerate([('greedy',.02),('nll',0.),('choice',.02)])]
 def table(part,quick=False):
-    base=Path('cache/bl-smoke' if quick else 'data/cbt')
+    base=Path('cache/bl-smoke' if quick else 'data/langpairs/cbt')
     with np.load(base/(part+'.npz')) as file:d={k:v for k,v in file.items()}
     y=d['answer'];n=len(y)
     assert n==(1 if quick else 2500)

@@ -537,3 +537,16 @@ python verify_affine_adjust.py
 python affine_live.py --build
 python affine_live.py
 ~~~
+
+Для быстрой автономной проверки на восьми реальных примерах нужны только Python, NumPy, [три скрипта и маленький архив](examples/affine/README.md).
+
+~~~bash
+python affine_fixture.py
+~~~
+
+[Инструкция к демонстрации](Jdemo/AFFINE.md) содержит команды сборки и объясняет, почему две реализации могут выбрать разные пары при точно одинаковой проекции. Для диаграммы и автоматического восстановления таблиц с результатами STS выполните команды ниже. Скрипт similarity_report.py обновляет три таблицы под соответствующими маркерами в существующем E5_SIMILARITY.md.
+
+~~~bash
+python affine_plot.py
+python similarity_report.py
+~~~
