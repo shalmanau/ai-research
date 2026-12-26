@@ -1,0 +1,5 @@
+benchmark 3 10 -2 30956.18
+benchmark 3 10 -1 30956.54
+benchmark 3 10 0 30957.94
+benchmark 3 10 1 30958.37
+{'method': 'feedback8', 'rep': 0, 'order': 0, 'prefix': 10, 'extra': 3, 'batch': 3, 'k': 8, 'cache_bytes': 79872, 'prompt_ms': 17.821099, 'roll_ms': 42.674414, 'end_ms': 60.495512999999995, 'token_ms': 14.224804666666666, 'sequences': 'ed94b1ec486379e862d777b9d592438e9d03e7b2c405e4897f1f18992eacd90b', 'device': 'cpu', 'torch': '2.16.0+cpu', 'threads': 1, 'dtype': 'torch.float32', 'device_name': 'cpu'}

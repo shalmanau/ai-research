@@ -1,0 +1,26 @@
+verified sigmoid intervals 307
+cached states relative disagreement 4.6930907e-08
+loaded 35.29 0
+books native 0 24 elapsed 45.58
+books native 4 48 elapsed 59.54
+books native 8 72 elapsed 78.45
+books native 12 96 elapsed 105.18
+books minus24 0 120 elapsed 120.67
+books minus24 4 144 elapsed 140.95
+books minus24 8 168 elapsed 173.06
+books minus24 12 192 elapsed 187.22
+news native 0 216 elapsed 228.75
+news native 4 240 elapsed 282.69
+news native 8 264 elapsed 312.83
+news native 12 288 elapsed 347.78
+news minus24 0 312 elapsed 364.58
+news minus24 4 336 elapsed 384.09
+news minus24 8 360 elapsed 402.93
+news minus24 12 384 elapsed 415.66
+ru native 0 408 elapsed 425.61
+ru native 4 432 elapsed 439.68
+ru native 8 456 elapsed 452.67
+ru native 12 480 elapsed 463.58
+ru minus24 0 504 elapsed 474.98
+ru minus24 4 528 elapsed 487.79
+ru minus24 8 552 elapsed 502.2

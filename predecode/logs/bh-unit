@@ -1,0 +1,1 @@
+independent draws, chunk sizes, cache replay and greedy generation passed (9, 4, 5, 8, 6) {'prompt_ns': 21088302, 'roll_ns': 261340277, 'kv_bytes': 1126400, 'batch': 4, 'paths': 20, 'steps': 8, 'input': 15, 'head': 103, 'draws': 4, 'sample_software': 'inverse-cdf-fp64', 'log_error': 5.480824389891836e-07, 'replay_rel_error': 1.420930857420899e-07}

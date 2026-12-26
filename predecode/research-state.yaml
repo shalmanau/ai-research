@@ -55,6 +55,10 @@ lines:
   BB: project GQA head differences to protect the initial homogeneous prefix
   BC: one-scalar intervention on external continuation tasks and long contexts
   BD: bidirectional budget calibration of an existing BF16 on 64 synthetic IDs
+  BE: balanced counterfactual binding in the open vocabulary
+  BF: selectivity for a constant initial run of tokens in a causal decoder
+  BG: single scalar transfer on 19 looped language models
+  BH: sequence overlap and measured cached inference for shortened language models
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

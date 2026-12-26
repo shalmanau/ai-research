@@ -1,0 +1,31 @@
+data/learnloop/scale-mix-21713.pt 4bd7dd944632c487f5f1cd63195046cf18b3159cdde956c6b6351db65896b0e8 to e2d57c46a6c615ca6c24472df772ef7a30015d9302a88575d34eb68caa9cc7eb 6723840 813
+{
+  simd: true,
+  tokenization: 15,
+  kinds: 10,
+  n: 40960,
+  all: 75,
+  errs: 0,
+  worst: 0.00000762939453125,
+  cached: 0,
+  radius: 1.9899673227688308e-7,
+  loss: 9.466915535938369e-7,
+  elapsed: 3459.615971999999,
+  used: 269,
+  maxAt: 934.6587369999997
+}
+{
+  simd: false,
+  tokenization: 15,
+  kinds: 2,
+  n: 8192,
+  all: 8,
+  errs: 0,
+  worst: 0.00000762939453125,
+  cached: 0,
+  radius: 1.417827550195943e-7,
+  loss: 4.741341499414631e-7,
+  elapsed: 3221.264484000001,
+  used: 33,
+  maxAt: 1801.796687
+}

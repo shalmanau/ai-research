@@ -1,2 +1,9 @@
 2x10 first grad 0.33228 leaders [('model.layers.layers.0.mlp.up_proj', 3051, 187), ('model.layers.layers.0.mlp.up_proj', 3051, 1240), ('model.layers.layers.0.mlp.gate_proj', 3377, 453), ('model.layers.layers.0.mlp.gate_proj', 3377, 983)] 23.6
 2x10 noise grad 1.55978 leaders [('model.layers.layers.0.mlp.up_proj', 3382, 110), ('model.layers.layers.0.mlp.up_proj', 3382, 602), ('model.layers.layers.1.mlp.gate_proj', 319, 1276), ('model.layers.layers.0.mlp.gate_proj', 2640, 602)] 98.4
+2x10 dial 1.646673 0.481516 Tweak(key='model.layers.layers.0.mlp.up_proj', r=3051, c=1240, w=-0.291015625, v=-28.25)
+2x10 baseline 1.646673 0.440463 Tweak(key='model.layers.layers.0.mlp.gate_proj', r=2640, c=602, w=-0.0029144287109375, v=1.34375)
+2x10 blind 0.336141 0.174407 Tweak(key='model.layers.layers.0.mlp.gate_proj', r=3377, c=453, w=0.5, v=16.5)
+check 0 0.0
+check 1 8.28e-07
+check 2 2.1e-06
+check 3 1.944e-06

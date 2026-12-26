@@ -1,0 +1,3 @@
+# Shared forward-pass extension
+
+Before the first invocation of channel_perturb, seven new rank-two or constant controls were specified in channel_compact.md. The initial code and checksum remain in archive/channel_perturb_initial.py, archive/verify_perturb_initial.py and archive/channel_perturb_initial.sha256. The only changes are the list of additional controls, an extra preparation on training activations, the generator call after the nine initial edits, and increasing output-count checks to reflect the seven additional cases. The original measurements, tolerances, groups and all original controls are kept. Their exact same activations are used by the added controls.

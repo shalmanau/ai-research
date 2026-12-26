@@ -9,7 +9,14 @@ def create(folder,dst,start=None):
     worker=(src/'engine.js').read_text()+'\n'+(src/'runner.js').read_text()
     assert '</script' not in app+worker
     meta=json.loads((folder/'model.json').read_text())
-    assert meta['mode']=='clock' and 'mix' in meta['run']
+    assert meta['mode'] in ('clock','scale') and 'mix' in meta['run']
+    if meta['mode']=='scale':
+        template=template.replace('Ускорить первое слово','Масштаб состояния').replace('Часы внутри трансформера','Время для каждого слова')
+        template=template.replace('длину вектора в служебной позиции','длину векторов во всех позициях')
+        template=template.replace('вектор первой позиции на','каждый вектор на')
+        template=template.replace('В этой позиции стоит обучаемый служебный вектор. Все введённые слова остаются на месте. В остальных позициях изменение распространяется только через механизм внимания.', 'Этот сигнал действует на все слова и на служебный вектор в начале фразы. На графике приведена только первая позиция.')
+        template=template.replace('При увеличении сигнала вектор удлиняется один раз, перед вторым проходом.', 'Перед вторым проходом все позиции однократно меняют масштаб. Здесь показан служебный вектор.')
+
     body=(folder/'model.f32').read_bytes()
     assert meta['sha']==hashlib.sha256(body).hexdigest()
     for key,value in dict(START=html.escape(start or 'The little boy wanted to play with his red'),

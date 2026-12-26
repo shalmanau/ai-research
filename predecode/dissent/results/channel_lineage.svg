@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="938" viewBox="0 0 1280 938" role="img" aria-labelledby="title description">
+<title id="title">Семь моделей и замена последней ветви</title>
+<desc id="description">Вверху измерено совпадение предсказанной и наблюдаемой плоскости. Внизу видна роль двух матриц полносвязного слоя по отдельности и вместе.</desc>
+<rect width="1280" height="938" fill="#f8faf5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="46" y="52" text-anchor="start" font-size="33" font-weight="700" fill="#17382e">Где возникает подавление двух направлений</text>
+<text x="47" y="89" text-anchor="start" font-size="18" font-weight="400" fill="#4a6358">Семь моделей по 12 слоёв и 384 координаты. На вход поданы одни и те же 1 536 английских команд.</text>
+<text x="47" y="137" text-anchor="start" font-size="23" font-weight="650" fill="#17382e">Совпадение измеренной плоскости с прогнозом по весам</text>
+<text x="47" y="166" text-anchor="start" font-size="16" font-weight="400" fill="#4a6358">Шкала от 0 до 1. Единица означает полное совпадение.</text>
+<rect x="762" y="154" width="16" height="12" rx="5" ry="5" fill="#006756"/>
+<text x="788" y="166" text-anchor="start" font-size="15" font-weight="600" fill="#17382e">Среднее по токенам</text>
+<rect x="1021" y="154" width="16" height="12" rx="5" ry="5" fill="#c06430"/>
+<text x="1047" y="166" text-anchor="start" font-size="15" font-weight="600" fill="#17382e">Первый токен</text>
+<line x1="336.0" y1="212" x2="336.0" y2="481" stroke="#d7e1d8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="336.0" y="201" text-anchor="middle" font-size="14" font-weight="500" fill="#50675e">0</text>
+<line x1="504.25" y1="212" x2="504.25" y2="481" stroke="#d7e1d8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="504.25" y="201" text-anchor="middle" font-size="14" font-weight="500" fill="#50675e">0,25</text>
+<line x1="672.5" y1="212" x2="672.5" y2="481" stroke="#d7e1d8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="672.5" y="201" text-anchor="middle" font-size="14" font-weight="500" fill="#50675e">0,50</text>
+<line x1="840.75" y1="212" x2="840.75" y2="481" stroke="#d7e1d8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="840.75" y="201" text-anchor="middle" font-size="14" font-weight="500" fill="#50675e">0,75</text>
+<line x1="1009.0" y1="212" x2="1009.0" y2="481" stroke="#d7e1d8" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1009.0" y="201" text-anchor="middle" font-size="14" font-weight="500" fill="#50675e">1</text>
+<text x="1103" y="201" text-anchor="middle" font-size="14" font-weight="600" fill="#006756">Среднее</text>
+<text x="1202" y="201" text-anchor="middle" font-size="14" font-weight="600" fill="#a3532a">Первый</text>
+<text x="47" y="239" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">Multilingual E5-small</text>
+<rect x="336" y="224" width="662.4434498084454" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="239" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,984</text>
+<rect x="336" y="236" width="645.6184318627993" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="239" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,959</text>
+<text x="47" y="277" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">BGE-small-en-v1.5</text>
+<rect x="336" y="262" width="583.0837873635435" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="277" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,866</text>
+<rect x="336" y="274" width="396.8642779539751" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="277" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,590</text>
+<text x="47" y="315" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">All-MiniLM-L12-v2</text>
+<rect x="336" y="300" width="556.2402932280794" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="315" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,827</text>
+<rect x="336" y="312" width="527.1849729964904" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="315" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,783</text>
+<text x="47" y="353" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">E5-small</text>
+<rect x="336" y="338" width="333.27613739336465" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="353" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,495</text>
+<rect x="336" y="350" width="326.6089062237442" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="353" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,485</text>
+<text x="47" y="391" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">E5-small-v2</text>
+<rect x="336" y="376" width="241.76031747497038" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="391" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,359</text>
+<rect x="336" y="388" width="88.57503167842421" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="391" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,132</text>
+<text x="47" y="429" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">Paraphrase MiniLM</text>
+<rect x="336" y="414" width="96.34812259032824" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="429" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,143</text>
+<rect x="336" y="426" width="137.24679898271287" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="429" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,204</text>
+<text x="47" y="467" text-anchor="start" font-size="17" font-weight="600" fill="#17382e">Multilingual MiniLM</text>
+<rect x="336" y="452" width="4.734406996387368" height="9" rx="5" ry="5" fill="#006756"/>
+<text x="1103" y="467" text-anchor="middle" font-size="17" font-weight="650" fill="#006756">0,007</text>
+<rect x="336" y="464" width="1.3" height="9" rx="5" ry="5" fill="#c06430"/>
+<text x="1202" y="467" text-anchor="middle" font-size="17" font-weight="650" fill="#c06430">0,001</text>
+<line x1="48" y1="500" x2="1227" y2="500" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="47" y="541" text-anchor="start" font-size="23" font-weight="650" fill="#17382e">Что изменилось после замены одной полносвязной ветви</text>
+<text x="47" y="577" text-anchor="start" font-size="16" font-weight="400" fill="#4a6358">В столбцах показано, какую часть последней сети другой модели мы вставили в исходную модель.</text>
+<text x="47" y="604" text-anchor="start" font-size="16" font-weight="400" fill="#4a6358">В ячейках — доля дисперсии двух проекций E5, оставшаяся после сложения с этой ветвью до LayerNorm.</text>
+<text x="47" y="645" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Исходная модель</text>
+<text x="306" y="645" text-anchor="start" font-size="16" font-weight="650" fill="#17382e">Модель-донор</text>
+<text x="649" y="645" text-anchor="middle" font-size="16" font-weight="650" fill="#17382e">Без замены</text>
+<text x="812" y="645" text-anchor="middle" font-size="16" font-weight="650" fill="#17382e">Только W₁</text>
+<text x="975" y="645" text-anchor="middle" font-size="16" font-weight="650" fill="#17382e">Только W₂</text>
+<text x="1138" y="645" text-anchor="middle" font-size="16" font-weight="650" fill="#17382e">W₁ и W₂</text>
+<text x="47" y="680" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">MiniLM</text>
+<text x="306" y="680" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">E5</text>
+<rect x="576" y="659" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="649" y="680" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">100,08%</text>
+<rect x="739" y="659" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="812" y="680" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">99,76%</text>
+<rect x="902" y="659" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="680" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">127,18%</text>
+<rect x="1065" y="659" width="146" height="29" rx="5" ry="5" fill="#006756"/>
+<text x="1138" y="680" text-anchor="middle" font-size="16" font-weight="650" fill="#fff">5,69%</text>
+<text x="47" y="715" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">E5</text>
+<text x="306" y="715" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">MiniLM</text>
+<rect x="576" y="694" width="146" height="29" rx="5" ry="5" fill="#006756"/>
+<text x="649" y="715" text-anchor="middle" font-size="16" font-weight="650" fill="#fff">7,68%</text>
+<rect x="739" y="694" width="146" height="29" rx="5" ry="5" fill="#f7e3d3"/>
+<text x="812" y="715" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">137,36%</text>
+<rect x="902" y="694" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="715" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">99,78%</text>
+<rect x="1065" y="694" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="1138" y="715" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">99,94%</text>
+<text x="47" y="750" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">Paraphrase</text>
+<text x="306" y="750" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">E5</text>
+<rect x="576" y="729" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="649" y="750" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">108,35%</text>
+<rect x="739" y="729" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="812" y="750" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">93,65%</text>
+<rect x="902" y="729" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="750" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">110,27%</text>
+<rect x="1065" y="729" width="146" height="29" rx="5" ry="5" fill="#006756"/>
+<text x="1138" y="750" text-anchor="middle" font-size="16" font-weight="650" fill="#fff">22,37%</text>
+<text x="47" y="785" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">E5</text>
+<text x="306" y="785" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">Paraphrase</text>
+<rect x="576" y="764" width="146" height="29" rx="5" ry="5" fill="#006756"/>
+<text x="649" y="785" text-anchor="middle" font-size="16" font-weight="650" fill="#fff">7,68%</text>
+<rect x="739" y="764" width="146" height="29" rx="5" ry="5" fill="#f7e3d3"/>
+<text x="812" y="785" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">196,93%</text>
+<rect x="902" y="764" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="785" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">95,20%</text>
+<rect x="1065" y="764" width="146" height="29" rx="5" ry="5" fill="#d3ebdc"/>
+<text x="1138" y="785" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">64,07%</text>
+<text x="47" y="820" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">MiniLM</text>
+<text x="306" y="820" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">Paraphrase</text>
+<rect x="576" y="799" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="649" y="820" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">100,08%</text>
+<rect x="739" y="799" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="812" y="820" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">100,23%</text>
+<rect x="902" y="799" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="820" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">98,83%</text>
+<rect x="1065" y="799" width="146" height="29" rx="5" ry="5" fill="#d3ebdc"/>
+<text x="1138" y="820" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">66,34%</text>
+<text x="47" y="855" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">Paraphrase</text>
+<text x="306" y="855" text-anchor="start" font-size="16" font-weight="600" fill="#17382e">MiniLM</text>
+<rect x="576" y="834" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="649" y="855" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">108,35%</text>
+<rect x="739" y="834" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="812" y="855" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">100,89%</text>
+<rect x="902" y="834" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="975" y="855" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">100,10%</text>
+<rect x="1065" y="834" width="146" height="29" rx="5" ry="5" fill="#e9eee6"/>
+<text x="1138" y="855" text-anchor="middle" font-size="16" font-weight="650" fill="#18382d">99,99%</text>
+<text x="47" y="914" text-anchor="start" font-size="15" font-weight="400" fill="#4a6358">Сравнение относится к английским командам и фиксированным направлениям Multilingual E5-small.</text>
+</g>
+</svg>

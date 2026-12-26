@@ -1,0 +1,31 @@
+{
+  "run": "free-mix-21713",
+  "initial": "aea262386c9460731e4eb9abee1570fead564c7c9dbc891a1d30c296a64adc7c",
+  "config": {
+    "vocab": 4096,
+    "width": 192,
+    "heads": 3,
+    "ff": 512,
+    "depth": 2,
+    "T": 128,
+    "eps": 1e-05
+  },
+  "parameters": 1672320,
+  "mode": "free",
+  "seed": 21713,
+  "steps": 2048,
+  "batch": 64,
+  "tokens": 16777216,
+  "total_calls": 12288,
+  "fixed": null,
+  "lr": 0.0025,
+  "torch": "2.11.0+cu130",
+  "mixed": true,
+  "bfloat16": false,
+  "schedule": "42e2c0d9cf9a32544ec4e91f32610d11f5d7f527aaf3c7445411c06a4605a4da",
+  "order": "f423133dc86a5fa61a2bc03fc9ec22a35c7a94094a2ef073645a63ad9b72bd33",
+  "seconds": 139.04789573899998,
+  "replays": [],
+  "extra_passes": 0,
+  "result": "635255477d417de68f99b7b90eb962c6681796d7b03e3b06faf6c8a9bb1d55bb"
+}

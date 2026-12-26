@@ -1,0 +1,31 @@
+data/learnloop/clock-mix-21713.pt 410c25612c2d786b59009a96be46f9ce088e3495764b6559f73e16c3853fcaa0 to 2b67c3725530c42e35796cad31bdf773ccf195be1ed06fe7900ffb775afde620 6723840 813
+{
+  simd: true,
+  tokenization: 15,
+  kinds: 10,
+  n: 40960,
+  all: 75,
+  errs: 0,
+  worst: 0.00000858306884765625,
+  cached: 0,
+  radius: 9.34549121903236e-8,
+  loss: 0.0000010834325618880314,
+  elapsed: 3491.614000000002,
+  used: 269,
+  maxAt: 1956.5841609999998
+}
+{
+  simd: false,
+  tokenization: 15,
+  kinds: 2,
+  n: 8192,
+  all: 8,
+  errs: 0,
+  worst: 0.00000667572021484375,
+  cached: 0,
+  radius: 8.378026778972143e-8,
+  loss: 9.855758096311007e-7,
+  elapsed: 737.7658329999995,
+  used: 33,
+  maxAt: 527.2355429999998
+}

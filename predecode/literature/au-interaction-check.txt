@@ -5,3 +5,13 @@ aq-validation-4 K,R|V0 701 mean eta -0.0509, median 0.1717, mean 0.2978, >log2 0
 aq-validation-4 V,R|K0 701 mean eta 0.0119, median 0.5884, mean 0.8169, >log2 0.4351, conservative 0.4223
 aq-validation-4 K,V|R0 701 mean eta -0.0275, median 0.2605, mean 0.4046, >log2 0.1512, conservative 0.1455
 aq-validation-4 K,V|R1 701 mean eta -0.0328, median 0.2134, mean 0.3469, >log2 0.1141, conservative 0.1070
+aq-pg-4 F,R 256 mean eta 0.0839, median 0.6533, mean 0.9225, >log2 0.4844, conservative 0.4766
+aq-pg-4 K,R|V0 256 mean eta -0.0094, median 0.1786, mean 0.2704, >log2 0.0742, conservative 0.0547
+aq-pg-4 V,R|K0 256 mean eta 0.0805, median 0.6748, mean 0.9617, >log2 0.4922, conservative 0.4883
+aq-pg-4 K,V|R0 256 mean eta -0.0219, median 0.2121, mean 0.3531, >log2 0.1250, conservative 0.1250
+aq-pg-4 K,V|R1 256 mean eta -0.0091, median 0.1722, mean 0.2999, >log2 0.0938, conservative 0.0898
+aq-pg-1024 F,R 755 mean eta 0.0323, median 0.0916, mean 0.1786, >log2 0.0411, conservative 0.0384
+aq-pg-1024 K,R|V0 755 mean eta 0.0033, median 0.0389, mean 0.0760, >log2 0.0040, conservative 0.0040
+aq-pg-1024 V,R|K0 755 mean eta 0.0326, median 0.1101, mean 0.2018, >log2 0.0411, conservative 0.0371
+aq-pg-1024 K,V|R0 755 mean eta -0.0112, median 0.1111, mean 0.1933, >log2 0.0464, conservative 0.0411
+aq-pg-1024 K,V|R1 755 mean eta -0.0148, median 0.0923, mean 0.1744, >log2 0.0371, conservative 0.0318

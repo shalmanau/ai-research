@@ -1,0 +1,13 @@
+{
+  "tokenizer": "a40da1eaafe52fbec0597326f3c1eca10fdeb3d79985f36f86a12537e3097223",
+  "documents_omitted": 100,
+  "train_docs": 73984,
+  "val_docs": 5120,
+  "train_tokens": 16777217,
+  "validation_tokens": 1048576,
+  "train_digest": "12e15bc6179ff5c672e91af39d02047810f6e07a7da65c1b770ec877e7803ca4",
+  "validation_digest": "a75f145cceb36f4ca941ff9d07c21e11b9860d8a699210d8f088532d808efcca",
+  "vocab": 4096,
+  "source_train": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b",
+  "source_val": "33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab"
+}

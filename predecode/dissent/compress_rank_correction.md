@@ -1,0 +1,3 @@
+# Avoiding a duplicate function name
+
+The first invocation stopped in the first case before saving any result. A wildcard import replaced compress_moment.fit (graph agreement) with official.fit (text classification). A list of matrices failed the latter function's string check. Explicitly naming the required imports from compress_local leaves the intended graph fit in scope. No scores, filters, choices, comparisons, file formats or numerical tolerances were changed. The original implementation and checksum are in archive/compress_rank_before_import.py and archive/compress_rank_before_import.sha256.

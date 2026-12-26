@@ -1,6 +1,6 @@
 """Recover a variance-filtered or random subset without the original ranking order."""
 from compress_moment import fit,penalty,diagonal,decomposition,OUT as PREV
-from compress_local import *
+from compress_local import Partial,D,Path,np,time,c,train_case,select,rank_cost,mean_cost,target_data,Reconstruct,classify,train_head,ARCH,LANGS,WIDTHS
 from channel_moment import moment
 OUT=Path('results/compression_rank')
 OUT.mkdir(exist_ok=True,parents=True)

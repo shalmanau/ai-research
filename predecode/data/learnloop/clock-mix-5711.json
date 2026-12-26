@@ -1,0 +1,31 @@
+{
+  "run": "clock-mix-5711",
+  "initial": "321c97d9da179e98471df8a15ca8d41a11a08f63ae8ef2cee782dd72090c7e9e",
+  "config": {
+    "vocab": 4096,
+    "width": 192,
+    "heads": 3,
+    "ff": 512,
+    "depth": 2,
+    "T": 128,
+    "eps": 1e-05
+  },
+  "parameters": 1672320,
+  "mode": "clock",
+  "seed": 5711,
+  "steps": 2048,
+  "batch": 64,
+  "tokens": 16777216,
+  "total_calls": 12288,
+  "fixed": null,
+  "lr": 0.0025,
+  "torch": "2.11.0+cu130",
+  "mixed": true,
+  "bfloat16": false,
+  "schedule": "94028c955e804d810b3324e6cf9ea2841b34e64d8847cd784aa071bd0d35be38",
+  "order": "be34ba8478a5fa18cb2620fda12dcb597eddba00bd6d9fbb6d4d7266f6e7ba5a",
+  "seconds": 141.223029892,
+  "replays": [],
+  "extra_passes": 0,
+  "result": "2f5ac4e3e7dcf2de70ac065f07e0681ce394c56d4cf09987e36e9c235c83ea1b"
+}

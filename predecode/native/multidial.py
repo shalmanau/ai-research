@@ -215,6 +215,7 @@ def test(m,recipe,quick=True):
     ids=point(m,SEEDS[3],24,False);x=m.enter(ids)[0];k=budget(m)
     if quick:ids=ids[:,:12];x=m.enter(ids)[0]
     def run():return path(m,x,k)[-1]
+    original=run()
     bank=[NONE,recipe['dial'],recipe['baseline'],recipe['blind']]
     with changes(m,bank):batch=path(m,x.repeat(len(bank),1,1),k)[-1]
     for i,q in enumerate(bank):
@@ -228,7 +229,8 @@ def test(m,recipe,quick=True):
             e=float((changed[:,0]-first_only[:,0]).norm()/changed[:,0].norm())
             f=float((batch[0,0]-rest[0,0]).norm()/rest[0,0].norm())
             assert max(e,f)<4e-4
-    assert t.allclose(batch[0:1],run(),atol=2.,rtol=.0002)
+    # Matmul rounding can vary with the batch size. Test restoration at exactly the input shape.
+    assert t.equal(original,run())
 if __name__=='__main__':
     t.set_num_threads(1)
     tag=sys.argv[1]

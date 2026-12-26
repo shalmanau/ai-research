@@ -1,0 +1,12 @@
+initial [3, 0.023490512623214558, 694, 694, True, 588.6000000014901]
+size 1340 [0, []]
+size 1024 [0, []]
+size 760 [0, []]
+size 590 [0, []]
+size 412 [0, []]
+size 375 [0, []]
+size 350 [0, []]
+size 320 [0, []]
+story It was raining, so Lena opened her eyes and saw a big, scary dog. The dog was It was raining, so Lena opened her eyes and saw a big, scary dog. The dog was
+equality [3, 0, 694, 694, True, 1040.3999999985099] asymmetric [7, 0.03213331936577186, 694, 694, True, 193.60000000149012] preset [7, 0.01991884542279966, 1043, 1043, True, 98.59999999776483] untrusted [7, 0.024854577328505163, 200, 200, True, 569.3000000007451] new [7, 0.03175360127487719, 15, 15, True, 88]
+connections [] errors []

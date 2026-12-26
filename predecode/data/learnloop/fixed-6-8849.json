@@ -1,0 +1,31 @@
+{
+  "run": "fixed-6-8849",
+  "initial": "7b03c3c1bdfca5383f95476ef30ae879733da63bfa1c1b3f3b7fff5998f74602",
+  "config": {
+    "vocab": 4096,
+    "width": 192,
+    "heads": 3,
+    "ff": 512,
+    "depth": 2,
+    "T": 128,
+    "eps": 1e-05
+  },
+  "parameters": 1672320,
+  "mode": "fixed",
+  "seed": 8849,
+  "steps": 2048,
+  "batch": 64,
+  "tokens": 16777216,
+  "total_calls": 12288,
+  "fixed": 6,
+  "lr": 0.0025,
+  "torch": "2.11.0+cu130",
+  "mixed": true,
+  "bfloat16": false,
+  "schedule": "10dec4e1d212a3fa821f2174417ae0dd09dfc1101ffa8d2372c2e0bc7bdd40fb",
+  "order": "3bbd2aabedaddcf51eaf2a878e047e9a3797975efb5412ebe19e822a94820123",
+  "seconds": 141.21610091900016,
+  "replays": [],
+  "extra_passes": 0,
+  "result": "f13eb3f9b5199b36f264c65bdea9f35d546995ad422f1bb3dca37ba476ba1822"
+}

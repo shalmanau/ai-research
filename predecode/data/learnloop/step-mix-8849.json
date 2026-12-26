@@ -1,0 +1,31 @@
+{
+  "run": "step-mix-8849",
+  "initial": "7b03c3c1bdfca5383f95476ef30ae879733da63bfa1c1b3f3b7fff5998f74602",
+  "config": {
+    "vocab": 4096,
+    "width": 192,
+    "heads": 3,
+    "ff": 512,
+    "depth": 2,
+    "T": 128,
+    "eps": 1e-05
+  },
+  "parameters": 1672704,
+  "mode": "step",
+  "seed": 8849,
+  "steps": 2048,
+  "batch": 64,
+  "tokens": 16777216,
+  "total_calls": 12288,
+  "fixed": null,
+  "lr": 0.0025,
+  "torch": "2.11.0+cu130",
+  "mixed": true,
+  "bfloat16": false,
+  "schedule": "5add7a0d02583e794eb3107a72c16bac1831dd327927689fe833cf135b791875",
+  "order": "3bbd2aabedaddcf51eaf2a878e047e9a3797975efb5412ebe19e822a94820123",
+  "seconds": 139.61389978800003,
+  "replays": [],
+  "extra_passes": 0,
+  "result": "bd5183e8dda9b13dcf22aacbd399602cceedd736deb53593b0366d778395da5f"
+}
