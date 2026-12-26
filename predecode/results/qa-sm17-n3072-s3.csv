@@ -1,0 +1,7 @@
+model,split,method,n,EM,F1
+sm17-n3072-expand-s3,dev,greedy,600,42.16667,55.55116
+sm17-n3072-expand-s3,dev,clean,600,42.16667,55.55116
+sm17-n3072-expand-s3,dev,constrained,600,36.33333,46.91113
+sm17-n3072-expand-s3,dev,att,600,41.66667,60.50646
+sm17-n3072-expand-s3,dev,attplus,600,42.16667,62.18778
+sm17-n3072-expand-s3,dev,contains,600,56.33333,

@@ -3,11 +3,12 @@ from jobs import CORE,package
 import base64,hashlib,sys
 from pathlib import Path
 def make_job(name):
-    files=['native/'+s+'.py' for s in (CORE+' single sparse counter messages codebook traverse rates schedule_fit scheduler_controls switch transmit common_signal slot_confirm').split()]
+    files=['native/'+s+'.py' for s in (CORE+' basepins family single sparse counter messages codebook traverse rates schedule_fit scheduler_controls switch transmit common_signal slot_confirm').split()]
     files.append('transfer/ring/hstart.py')
     body="""import base64,hashlib
 sys.path.insert(0,str(TEMP/'native'))
 sys.path.insert(0,str(TEMP/'transfer'/'ring'))
+from hstart import sample,digest
 from slot_confirm import t,main
 (Path('signals')).mkdir(exist_ok=True)
 t.set_num_threads(3)

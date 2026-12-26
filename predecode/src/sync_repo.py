@@ -7,6 +7,11 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'logs/tempo','logs/tempo-real','logs/long-data','logs/slot-assembly2','logs/contract-assembly2','logs/skipfirst','logs/multistep','logs/qa-new-multi',
+'reports/first-skip/*.csv','reports/first-skip/*.npz','reports/native/long-data/*.json','literature/*.csv','literature/*-check.txt',
+'data/slotsb/*.csv','data/slotsb/*.json','data/slotsb/*.npz','data/shiftb/*.csv','data/shiftb/*.json','data/shiftb/*.npz',
+'data/distant/*.csv','data/distant/*.npz','data/distant/*.json',
+'data/ifmtwo/*.json','data/ifmtwo/*.csv','data/ifmtwo/*.npz',
 'logs/aa-independent','logs/variable-test','logs/hybrid','logs/common','logs/switch','logs/transmit',
 'logs/slot-assembly','logs/contract-assembly','logs/recover-assembly','logs/live-smoke','logs/test-live-smoke',
 'demo/live/*.py','demo/live/*.md','demo/live/*.src','demo/live/*.js',

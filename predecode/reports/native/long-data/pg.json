@@ -1,0 +1,231 @@
+{
+  "source": "9aae5ddf035760257458cff08d2575d78a15f84eff867af7a87eff0681b01bfc",
+  "tag": "pg",
+  "digest": "711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b",
+  "segments": [
+    {
+      "documents": [
+        54
+      ],
+      "offset": 17826,
+      "size": 74908
+    },
+    {
+      "documents": [
+        48
+      ],
+      "offset": 26615,
+      "size": 68404
+    },
+    {
+      "documents": [
+        95
+      ],
+      "offset": 46522,
+      "size": 55847
+    },
+    {
+      "documents": [
+        69
+      ],
+      "offset": 15515,
+      "size": 90966
+    },
+    {
+      "documents": [
+        76
+      ],
+      "offset": 8308,
+      "size": 231529
+    },
+    {
+      "documents": [
+        44
+      ],
+      "offset": 95520,
+      "size": 206457
+    },
+    {
+      "documents": [
+        6
+      ],
+      "offset": 81600,
+      "size": 108965
+    },
+    {
+      "documents": [
+        39
+      ],
+      "offset": 27269,
+      "size": 35658
+    },
+    {
+      "documents": [
+        63
+      ],
+      "offset": 6325,
+      "size": 70924
+    },
+    {
+      "documents": [
+        20
+      ],
+      "offset": 3285,
+      "size": 40538
+    },
+    {
+      "documents": [
+        92
+      ],
+      "offset": 81122,
+      "size": 219880
+    },
+    {
+      "documents": [
+        78
+      ],
+      "offset": 6959,
+      "size": 16284
+    },
+    {
+      "documents": [
+        1
+      ],
+      "offset": 44281,
+      "size": 81645
+    },
+    {
+      "documents": [
+        67
+      ],
+      "offset": 4897,
+      "size": 17067
+    },
+    {
+      "documents": [
+        29
+      ],
+      "offset": 81184,
+      "size": 127569
+    },
+    {
+      "documents": [
+        10
+      ],
+      "offset": 76190,
+      "size": 122895
+    },
+    {
+      "documents": [
+        61
+      ],
+      "offset": 775257,
+      "size": 1109068
+    },
+    {
+      "documents": [
+        87
+      ],
+      "offset": 8757,
+      "size": 24986
+    },
+    {
+      "documents": [
+        60
+      ],
+      "offset": 51534,
+      "size": 58664
+    },
+    {
+      "documents": [
+        72
+      ],
+      "offset": 5558,
+      "size": 25416
+    },
+    {
+      "documents": [
+        46
+      ],
+      "offset": 6748,
+      "size": 38904
+    },
+    {
+      "documents": [
+        9
+      ],
+      "offset": 7897,
+      "size": 24369
+    },
+    {
+      "documents": [
+        66
+      ],
+      "offset": 7550,
+      "size": 34599
+    },
+    {
+      "documents": [
+        50
+      ],
+      "offset": 42358,
+      "size": 83923
+    },
+    {
+      "documents": [
+        15
+      ],
+      "offset": 9674,
+      "size": 13819
+    },
+    {
+      "documents": [
+        16
+      ],
+      "offset": 80418,
+      "size": 100121
+    },
+    {
+      "documents": [
+        74
+      ],
+      "offset": 66244,
+      "size": 80840
+    },
+    {
+      "documents": [
+        64
+      ],
+      "offset": 63105,
+      "size": 103027
+    },
+    {
+      "documents": [
+        85
+      ],
+      "offset": 30114,
+      "size": 40885
+    },
+    {
+      "documents": [
+        38
+      ],
+      "offset": 3073,
+      "size": 24585
+    },
+    {
+      "documents": [
+        82
+      ],
+      "offset": 130402,
+      "size": 138663
+    },
+    {
+      "documents": [
+        0
+      ],
+      "offset": 32167,
+      "size": 57157
+    }
+  ]
+}

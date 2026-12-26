@@ -3,9 +3,10 @@ from jobs import package,CORE
 from pathlib import Path
 import sys
 def build(job):
-    files=['native/'+s+'.py' for s in (CORE+' localtime single sparse counter codebook traverse rates infer test_cache contracts').split()]+['transfer/ring/hstart.py']
+    files=['native/'+s+'.py' for s in (CORE+' basepins family localtime single sparse counter codebook traverse rates infer test_cache contracts').split()]+['transfer/ring/hstart.py']
     code="""sys.path.insert(0,str(TEMP/'native'))
 sys.path.insert(0,str(TEMP/'transfer'/'ring'))
+from hstart import sample,digest
 from contracts import t,run,smoke
 if os.getenv('CHECK_ASSEMBLY'):smoke()
 else:

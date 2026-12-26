@@ -1,0 +1,22 @@
+random k 4 order 1 memory 0 per branch [0, 0, 0, 0] negative DWA 67 out errors 3.1e-15 0 0 max grad error 2.9e-14
+random k 4 order 2 memory 4 per branch [1, 1, 1, 1] negative DWA 70 out errors 2.2e-15 0 4.4e-16 max grad error 1.4e-14
+random k 4 order 4 memory 8 per branch [2, 2, 2, 2] negative DWA 70 out errors 1.8e-15 4.4e-16 4.4e-16 max grad error 1.3e-14
+geometric k 4 order 4 memory 4 per branch [1, 1, 1, 1] negative DWA 72 out errors 3.1e-15 4.4e-16 4.4e-16 max grad error 5.8e-14
+random k 7 order 1 memory 0 per branch [0, 0, 0, 0] negative DWA 107 out errors 4e-15 0 0 max grad error 1.1e-14
+random k 7 order 2 memory 4 per branch [1, 1, 1, 1] negative DWA 207 out errors 4e-15 0 4.4e-16 max grad error 2.4e-14
+random k 7 order 4 memory 12 per branch [3, 3, 3, 3] negative DWA 181 out errors 2.2e-15 4.4e-16 1.3e-15 max grad error 1.9e-14
+random k 7 order 7 memory 12 per branch [3, 3, 3, 3] negative DWA 196 out errors 3.6e-15 4.4e-16 8.9e-16 max grad error 1.4e-14
+geometric k 7 order 7 memory 4 per branch [1, 1, 1, 1] negative DWA 210 out errors 3.6e-15 8.9e-16 1.3e-15 max grad error 3.4e-14
+random k 8 order 1 memory 0 per branch [0, 0, 0, 0] negative DWA 128 out errors 5.8e-15 0 0 max grad error 4.8e-14
+random k 8 order 2 memory 4 per branch [1, 1, 1, 1] negative DWA 267 out errors 4.4e-15 0 0 max grad error 2.6e-14
+random k 8 order 4 memory 12 per branch [3, 3, 3, 3] negative DWA 257 out errors 3.1e-15 4.4e-16 8.9e-16 max grad error 2e-14
+random k 8 order 8 memory 16 per branch [4, 4, 4, 4] negative DWA 267 out errors 2.7e-15 8.9e-16 1.3e-15 max grad error 2.2e-14
+geometric k 8 order 8 memory 4 per branch [1, 1, 1, 1] negative DWA 272 out errors 6.2e-15 1.8e-15 1.8e-15 max grad error 5e-14
+8-8-noise-24.npz sha256 74a1f91929e79ae9998ce1a3b9220eaf05675d1309ebc6b2a5013899649d5cdd
+trained k 8 order 8 memory 16 per branch [4, 4, 4, 4] negative DWA 247 out errors 7.1e-15 8.9e-16 1.8e-15 max grad error 5.9e-14
+ranks after each step [[1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3], [4, 4, 4, 4], [3, 3, 3, 3], [2, 2, 2, 2], [1, 1, 1, 1], [0, 0, 0, 0]]
+central singular values [[0.28206488169136523, 0.15097668767337932, 0.09438256888951672, 0.027256140586603507], [0.4554902929552892, 0.2226153097205142, 0.11855456111385279, 0.08595326768433842], [0.3288989338392893, 0.12484414857835213, 0.06845037560174193, 0.04405885772126036], [0.41976944211361256, 0.13089710301680132, 0.09175299181008062, 0.018065967169904273]]
+corrections sign/count 68 76 final M<0 0
+final M per branch [7.768483131658286, 7.782629192341119, 8.170224199071527, 7.996465173084289]
+C squared mass by lag [0.41149984777827586, 0.13595211884271133, 0.21059650298629368, 0.08465978399238432, 0.07867312370896445, 0.07405320081620032, 0.002412784374598472, 0.002152637500571632]
+first-token max grad of coefficients 0.0

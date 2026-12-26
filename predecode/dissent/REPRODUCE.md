@@ -278,3 +278,14 @@ python boundary_plot.py
 ```
 
 Для отдельного повторения на готовых матрицах после `channel_reorient.py` можно заменить `python channel_boundary.py` на `python channel_boundary.py run aggregate`, сохранив каталог `results/channel_packets` и файл `results/channel_boundary_splits.csv`. Этап `build` без расчёта карт вызывается как `python channel_boundary.py build`. При наличии старых пакетов он сверяет содержимое каждого массива с вновь построенным, включая байты F16.
+
+В [прикладной проверке приёмника](channel_receiver_tasks.md) тот же английский классификатор получает все исходные 47 584 примера для каждой из 20 калибровок. После подготовки матриц и альтернативных карт MAP проведите проверку командами ниже. Второй команде нужны только NumPy и хранимые решения.
+
+```bash
+python channel_receiver_tasks.py
+python verify_receiver_tasks.py
+```
+
+## Контроль версий при генерации Tatoeba
+
+В `results/tatoeba_receipts.json` записаны хеши всех шести исходных файлов. При повторном использовании тех же данных `tat_transfer.py` сравнивает их с текущими. Метаинформация JSON содержит в том числе время обработки и модель устройства. При полной новой генерации этих файлов используйте чистую копию рабочего каталога с отдельным каталогом результатов. В ней перед запуском `tat_transfer.py` не должно быть старого `results/tatoeba_receipts.json` и прежних расчётов в `results/tat_hidden*`. Результаты для исходных данных можно проверить в отдельной копии со всеми сохранёнными предсказаниями, выполнив `python verify_tatoeba.py` и `python verify_tatoeba_static.py`.

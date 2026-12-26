@@ -62,7 +62,7 @@ def one(fn,task,mode,raw,rng):
             row=dict(task=task,mode=mode,examples=k,method=key,**vals,dp_pct=gold.mean()*100,
                      same_energy_pct=np.mean(table[:,h,0]==dp[:,h,0])*100,
                      cost_relative_pct=100*np.mean((table[:,h,0]-dp[:,h,0])/np.maximum(dp[:,h,0],1)),
-                     mean_pairs=table[:,h,1].mean(),cpu_ms_joint=elapsed/n,**compare(gold,correct,rng))
+                     mean_pairs=table[:,h,1].mean(),cpu_ms_joint=elapsed/n,**{f'dp_{s}':v for s,v in compare(gold,correct,rng).items()})
             stats.append(row)
         print(task,mode,key,'geometry',*(round(s['estimate'],2) for s in stats[-3:]),
               'CPU joint ms',round(elapsed/n,2),flush=True)

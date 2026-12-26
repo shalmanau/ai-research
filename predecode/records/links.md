@@ -94,3 +94,5 @@
 - [Непрерывная модель Pre-LN](https://arxiv.org/abs/2510.22026), [однородная динамика и моменты событий](https://arxiv.org/abs/0806.0709).
 - [Точные источники по линейным поправкам к ключам и значениям](../literature/ak.md), [интервальная проверка масштабирования](../literature/aj.md), [схема проверки влияния знаков](../literature/ag.md).
 - [Модель, исходная проверка и SHA-256 для опыта с одним токеном](../data/hstart/manifest.json), [независимая проверка](../logs/aa-independent).
+
+Для проверки длинного контекста используются [PG-19 test](https://huggingface.co/datasets/emozilla/pg19-test/tree/c5e39bf32e33f9111323aa68d7d9000d22722035) и абзацы [SberQuAD](https://huggingface.co/datasets/kuznetsoffandrey/sberquad/tree/deb870ee29b280657470f2c3851e9b23899fdbc3). Сопоставления с [FTP](https://arxiv.org/abs/2412.11494), [GateSkip](https://arxiv.org/abs/2510.13876) и другими способами пропуска вычислений собраны в [AP](../literature/ap.md). Связь между операторами накопления предыдущих ветвей и [S4S](https://arxiv.org/abs/2502.17423) рассмотрена в [AO](../literature/ao.md).
