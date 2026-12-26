@@ -1,6 +1,6 @@
 """Produce a reversible one-coordinate recipe for a local LoopLM Llama 2x10 checkpoint.
 
-The default mode performs eight unedited single-token calls. Neither Q,K nor the
+By default this performs eight unedited single-token calls. Neither Q,K nor the
 language head are loaded. The file is never written. Functions return a recipe
 and apply or undo it on the caller's in-memory state dict.
 """
@@ -16,7 +16,9 @@ torch.set_num_threads(1)
 PREFIX='model.layers.layers.'
 
 @torch.inference_mode()
-def predict(path,seed=711043):
+def predict(path,seed=711043,*,outward=False,depth=8):
+    if depth not in (7,8,9) or (depth!=8 and not outward):
+        raise ValueError('The 7- and 9-repeat extensions use the outward rule.')
     with safe_open(str(path),framework='pt',device='cpu') as src:
         embed=src.get_tensor('model.embed_tokens.weight')
         if embed.ndim!=2 or embed.shape[0]<128000 or embed.shape[1]!=1536:
@@ -35,7 +37,7 @@ def predict(path,seed=711043):
                            layer('post_attention_layernorm'),layer('mlp.gate_proj'),layer('mlp.up_proj'),
                            layer('mlp.down_proj')))
     samples=[[],[]];velocity=[]
-    for step in range(8):
+    for step in range(depth):
         start=h
         for j,(pre,Wv,Wo,post,Wg,Wu,Wd) in enumerate(blocks):
             z=F.rms_norm(h,(1536,),pre,1.e-5)
@@ -55,18 +57,32 @@ def predict(path,seed=711043):
         row=int(scores.argmax())
         if top is not None and float(scores[row])<=top[0]:continue
         impulse=a[:,:,row,None]*x
-        col=int(impulse.mean(1).square().mean(0).argmax())
+        strength=impulse.mean(1).square().mean(0)
+        if outward:
+            weight=blocks[j][-2][row]
+            signs=(impulse*radial[:,:,row,None]).mean((0,1))*weight
+            if not (signs>0).any():
+                top=(float(scores[row]),j,row,None,None,None)
+                continue
+            strength=(strength.sqrt()*weight.abs()).masked_fill(signs<=0,-torch.inf)
+        col=int(strength.argmax())
         signal=impulse[:,:,col]
         inward=-int(torch.sign((signal*radial[:,:,row]).mean()))
         gain=float(signal.square().mean().sqrt())*float(blocks[j][-1][:,row].norm())
         top=(float(scores[row]),j,row,col,inward,gain)
     _,j,r,c,s,gain=top
+    if c is None:
+        raise ValueError('Selected row has no outward radial contribution. Leave all weights unchanged.')
     W=blocks[j][-2]
     speed=float(torch.stack(velocity,1).square().mean().sqrt())
-    delta=s*min(.4*speed/max(gain,1.e-20),256*float(W.abs().max()))
+    if outward:
+        assert s*float(W[r,c])<0
+        delta=s*((10-depth)/(depth-4))*speed/max(gain,1.e-20)
+    else:
+        delta=s*min(.4*speed/max(gain,1.e-20),256*float(W.abs().max()))
     original=float(W[r,c]);replacement=float(torch.tensor(original+delta,dtype=torch.bfloat16))
     return dict(matrix=PREFIX+str(j)+'.mlp.up_proj.weight',row=r,col=c,before=original,after=replacement,
-                old_depth=10,new_depth=8,seed=seed,ids=ids.tolist())
+                old_depth=10,new_depth=depth,seed=seed,ids=ids.tolist())
 
 @torch.no_grad()
 def apply(state,recipe,undo=False):
@@ -91,9 +107,12 @@ if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('checkpoint',type=Path)
     args.add_argument('--seed',type=int,default=711043)
+    args.add_argument('--outward',action='store_true',help='Use the retrospective outward-contribution rule.')
+    args.add_argument('--depth',type=int,choices=(7,8,9),default=8,help='Number of repeats. 7 and 9 require --outward.')
     args.add_argument('--check',action='store_true',help='Test BF16 application and rollback on a private copy')
     cfg=args.parse_args()
-    t0=time.perf_counter();recipe=predict(cfg.checkpoint,cfg.seed)
+    t0=time.perf_counter();recipe=predict(cfg.checkpoint,cfg.seed,outward=cfg.outward,depth=cfg.depth)
+    if cfg.outward:recipe['rule']='outward'
     recipe['prediction_seconds']=time.perf_counter()-t0
     if cfg.check:check(cfg.checkpoint,recipe);recipe['rollback_verified']=True
     print(json.dumps(recipe,indent=2))

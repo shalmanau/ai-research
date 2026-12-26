@@ -1,0 +1,4 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+inputs ioi 9d98d4056fd9e498c321e47cc2758f8b7adc47d210f98d7a0fc16f1833854dc6 2 4
+ioi 2 2 346.56
+ioi (27, 2, 4, 7) (27, 2, 25, 2)

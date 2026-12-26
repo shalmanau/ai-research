@@ -144,6 +144,14 @@ def rules(net,fixed,masks,extended=True):
     yield 'earlier075',net.unembed(net.exit(h[9]+.75*(h[9]-h[8])))
     yield 'earlier125',net.unembed(net.exit(h[9]+1.25*(h[9]-h[8])))
     yield 'earlier2',net.unembed(net.exit(h[9]+2.*(h[9]-h[8])))
+    # Post-pilot additional baselines. All are unchanged across independent domains.
+    early=full+.5*(full-l8)
+    yield 'early-copy',boost(early,allseen,2.)
+    yield 'logits-copy',boost(2*l9-l8,allseen,2.)
+    yield 'early-25',full+.25*(full-l8)
+    yield 'early-75',full+.75*(full-l8)
+    yield 'early-stem',centered_replacement(net,x10+.5*(x10-x8),x10,stem,early)
+    yield 'early-stem-copy',boost(centered_replacement(net,x10+.5*(x10-x8),x10,stem,early),allseen,2.)
 def score(methods,targets):
     result=[];labels=[]
     for name,l in methods:

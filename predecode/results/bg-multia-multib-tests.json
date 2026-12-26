@@ -1,0 +1,39 @@
+{
+  "pilot": {
+    "models": [
+      "2x10"
+    ],
+    "both": {
+      "full": [
+        "2x10"
+      ],
+      "raw": [],
+      "leading": [
+        "2x10"
+      ],
+      "repeat": [],
+      "hcd": [],
+      "zcd": [],
+      "taps": [],
+      "proportional": [],
+      "first": [
+        "2x10"
+      ],
+      "rest": [],
+      "dial": [
+        "2x10"
+      ],
+      "baseline": [
+        "2x10"
+      ],
+      "blind": [],
+      "sham": [],
+      "mirror": []
+    },
+    "median_advantage_by_domain": [
+      0.432085062507501,
+      0.44788537773834136
+    ],
+    "median_paired_domain_mean": 0.4399852201229212
+  }
+}

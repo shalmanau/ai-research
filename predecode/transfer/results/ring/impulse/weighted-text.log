@@ -1,2 +1,8 @@
 muon noise weighted metrics [ 0.85191636 15.35902069  0.         53.63372093]
 muon noise reference metrics [ 0.56014016 14.75959298  0.         58.43023256]
+muon wiki weighted metrics [ 0.36254215  4.88001249 25.29069767 66.86046512]
+muon wiki reference metrics [ 0.17111782  4.69271307 28.00387597 73.64341085]
+lee noise weighted metrics [ 0.16183887 12.12705768  0.         67.00581395]
+lee wiki weighted metrics [ 0.14431493  5.51070578 20.15503876 75.19379845]
+lee4 noise weighted metrics [ 0.44561247 11.61856744  0.         53.77906977]
+lee4 wiki weighted metrics [ 0.26377278  5.47087123 20.83333333 66.08527132]

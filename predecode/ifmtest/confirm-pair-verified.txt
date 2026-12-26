@@ -1,0 +1,45 @@
+manifest e7173e15fe454a3d2a9f9f6761da427c2227729ab615ad77d57a8e592b3e6a82 verified files 10 elapsed 11563.853802295002
+temperature {'raw3': {'inv': 0.7683775401115418, 'temp': 1.301443558403379, 'initial': [-11.52952438071976, 5.541262968768919], 'final': 9.436917498106823e-06}, 'H2': {'inv': 0.9920572924613951, 'temp': 1.0080062992318701, 'initial': [-18.154811280393385, 1.7301123200393285], 'final': -4.3303016745710465e-06}}
+wiki rows 24 targets 2952 methods 21 max numerical rel 9.22540152714646e-07 shuffled NLL 11.23101119222946 true 3.3223653941830924
+books rows 24 targets 12168 methods 16 max numerical rel 1.4557357417288586e-06 shuffled NLL 11.999571216175921 true 3.1973826201884084
+news rows 36 targets 2124 methods 21 max numerical rel 9.693458196124993e-07 shuffled NLL 12.686647425025084 true 3.484996358695477
+wiki_bos rows 12 targets 1476 methods 9 max numerical rel 8.616867148703022e-07 shuffled NLL 10.879566527523233 true 3.507292586575894
+entropy {'group': 'books', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.2587908366302494), 'min': np.float64(0.000984568882275706), 'max': np.float64(8.783841319080846), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.001534288794549532), 'median_disagreement': np.float64(0.0002246650028501218), 'allowed': 0.5168760901905175, 'violations': 0}
+books err 0.0 retained 11942 usable 11942 max 0.5138350710989747 beats both 0.011532437932264605
+    XOR 1 8.373806732540613e-05
+    new_strict 2 0.00016747613465081226
+    new_joint 2 0.00016747613465081226
+    joint 41 0.0034332607603416512
+books best_joint (np.int64(20), np.int64(213)) signed lower bounds 0.0 0.0 0.011532437932264605
+books err 0.001 retained 11942 usable 11939 max 0.49486298376437265 beats both 0.0
+    XOR 1 8.373806732540613e-05
+    new_strict 0 0.0
+    new_joint 0 0.0
+    joint 29 0.002428403952436778
+books best_joint (np.int64(0), np.int64(0)) signed lower bounds 0.0 0.0 0.0
+entropy {'group': 'wiki', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.3634400298982214), 'min': np.float64(0.0006961737410215735), 'max': np.float64(8.454058703144113), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.0015526593735006866), 'median_disagreement': np.float64(0.0003043960102613319), 'allowed': 0.5168760901905175, 'violations': 0}
+wiki err 0.0 retained 2903 usable 2903 max 0.3129584716033604 beats both 0.0
+    XOR 0 0.0
+    new_strict 0 0.0
+    new_joint 0 0.0
+    joint 7 0.002411298656562177
+wiki best_joint (np.int64(0), np.int64(0)) signed lower bounds 0.0 0.0 0.0
+wiki err 0.001 retained 2903 usable 2903 max 0.2935220152052764 beats both 0.0
+    XOR 0 0.0
+    new_strict 0 0.0
+    new_joint 0 0.0
+    joint 7 0.002411298656562177
+wiki best_joint (np.int64(0), np.int64(0)) signed lower bounds 0.0 0.0 0.0
+entropy {'group': 'news', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.404355404928692), 'min': np.float64(0.0011192482896259048), 'max': np.float64(8.680499174442335), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.0015045999099163598), 'median_disagreement': np.float64(0.0002572960581626038), 'allowed': 0.5168760901905175, 'violations': 0}
+news err 0.0 retained 2086 usable 2086 max 0.7618278887585193 beats both 0.0
+    XOR 1 0.00047938638542665386
+    new_strict 0 0.0
+    new_joint 0 0.0
+    joint 10 0.004793863854266539
+news best_joint (np.int64(0), np.int64(0)) signed lower bounds 0.0 0.0 0.0
+news err 0.001 retained 2086 usable 2086 max 0.7445535617326035 beats both 0.0
+    XOR 1 0.00047938638542665386
+    new_strict 0 0.0
+    new_joint 0 0.0
+    joint 7 0.003355704697986577
+news best_joint (np.int64(0), np.int64(0)) signed lower bounds 0.0 0.0 0.0

@@ -7,6 +7,20 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'ifmtest/confirm-*.txt',
+'demo/names/*.src','demo/names/*.js','demo/names/*.css','demo/names/*.py','demo/names/*.csv',
+'logs/bk-data','logs/bk-build','logs/bk-browser','logs/bn-*','logs/bm-repack','logs/ifm3-reversal','logs/bj-dual','logs/bj-repack','logs/bl-audit','logs/bl-pack','logs/bj-unit',
+'reports/native/ourdata/*.json','reports/native/choice/*.json','data/factorfull/*.json','data/factorfull/*.npz',
+'data/ourobench/*.npz','data/ourobench/*.json','data/ourobench/*.csv',
+'data/langpairs/words/*.npz','data/langpairs/cbt/*.npz','data/langpairs/*/*.json',
+'data/aelmfp/**/*.npz','data/aelmfp/**/*.csv','data/aelmfp/**/*.json',
+'transfer/results/ring/impulse/**/*.pdf','literature/bm*.txt','literature/bn*.txt','literature/bk*.txt',
+'data/primem/*/*.csv','data/primem/*/*.npz','data/primem/*/*.json','data/primem/unfinished.json',
+'data/latem/*/*.csv','data/latem/*/*.npz','data/latem/*/*.json','data/latem/unfinished.json',
+'data/extram/*/*.csv','data/extram/*/*.npz','data/extram/*/*.json','data/extram/unfinished.json',
+'logs/bg-repaired','logs/bg-retained','logs/bl-inventory','logs/bl-unit','logs/bl-real','logs/bl-contract','logs/bl-smoke',
+'logs/bm-unit','logs/bm-pack','logs/bm-smoke','logs/bm-audit','data/factors/*.npz','data/cbt/*.npz',
+'literature/bk-*.txt','literature/au-*.npz','literature/bf-*.txt',
 'logs/recheck-*','logs/bk-gap','native/preset.json','logs/nforge-grid','logs/cli-archive',
 'logs/bj-inputs','logs/bj-split-verified','logs/bj-pilot-start','logs/bj-local','logs/bj-contract','logs/bj-package','logs/bj-stress-smoke','logs/bj-pilot-final','logs/bj-features',
 'reports/native/wordpath/*.json','data/words/*.npz','data/words/*.json',

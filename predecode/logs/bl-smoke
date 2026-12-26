@@ -1,0 +1,4 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+NE cpu {'count': 1, 'groups': 1, 'digest': '8aea3df55e7c802b8dc7dd2c408dacc6da243eeb93fdf62e2acc7ffbb86a19c8', 'contexts': 1, 'single': 1, 'imbalance': 1, 'prefix_max': 15, 'length_max': 18, 'prefix': 15, 'all': 27, 'answer_seen': 1}
+NE 1 of 1 elapsed 61.57
+finished NE 1 elapsed 61.5822542370006

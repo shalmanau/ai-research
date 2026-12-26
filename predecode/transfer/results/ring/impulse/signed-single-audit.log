@@ -1,0 +1,10 @@
+muon 7 outward 3051 762 -40.0 same 32 literal 8 range {'lo': -41.75, 'hi': -39.25, 'median': np.float64(-40.0), 'cv': np.float64(0.015355037459739158)}
+muon 7 projection 3051 762 -40.0 same 32 literal 8 range {'lo': -41.75, 'hi': -39.25, 'median': np.float64(-40.0), 'cv': np.float64(0.015355037459739158)}
+muon 8 outward 3051 762 -24.0 same 32 literal 6 range {'lo': -24.375, 'hi': -23.25, 'median': np.float64(-23.9375), 'cv': np.float64(0.0096306178410318)}
+muon 8 projection 3051 70 -21.25 same 31 literal 5 range {'lo': -21.875, 'hi': -21.0, 'median': np.float64(-21.375), 'cv': np.float64(0.007860326737851402)}
+muon 9 outward 3051 762 -10.125 same 32 literal 9 range {'lo': -10.1875, 'hi': -9.5625, 'median': np.float64(-10.0625), 'cv': np.float64(0.01069934197100333)}
+muon 9 projection 3051 70 -9.0 same 31 literal 12 range {'lo': -9.0625, 'hi': -8.8125, 'median': np.float64(-8.9375), 'cv': np.float64(0.006846471458119798)}
+lee 6 outward 772 103 -11.4375 same 13 literal 0 range {'lo': -13.25, 'hi': -10.4375, 'median': np.float64(-11.6875), 'cv': np.float64(0.06630934501581051)}
+lee 6 projection 772 891 14.625 same 16 literal 1 range {'lo': 11.8125, 'hi': 14.625, 'median': np.float64(12.84375), 'cv': np.float64(0.06259196739405834)}
+lee4 3 outward 1660 689 9.9375 same 3 literal 0 range {'lo': 9.25, 'hi': 9.75, 'median': np.float64(9.3125), 'cv': np.float64(0.02289096270633502)}
+lee4 3 projection 1660 725 5.3125 same 32 literal 0 range {'lo': 4.5625, 'hi': 5.5625, 'median': np.float64(5.109375), 'cv': np.float64(0.04938543782906801)}

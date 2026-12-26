@@ -1,0 +1,8 @@
+books accuracy_pp original / advanced / sign flip docs 28.71466 -4.11736 19 of 24
+books nll_nats original / advanced / sign flip docs 4.95322 -0.24234 19 of 24
+wiki accuracy_pp original / advanced / sign flip docs 32.5542 -9.99322 22 of 24
+wiki nll_nats original / advanced / sign flip docs 5.68166 -0.9897 22 of 24
+news accuracy_pp original / advanced / sign flip docs 31.63842 -10.35782 33 of 36
+news nll_nats original / advanced / sign flip docs 5.63991 -0.96076 32 of 36
+wiki_bos accuracy_pp original / advanced / sign flip docs 32.85908 -9.14634 11 of 12
+wiki_bos nll_nats original / advanced / sign flip docs 5.88261 -0.98793 11 of 12

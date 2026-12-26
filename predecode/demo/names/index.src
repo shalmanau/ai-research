@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Кого запомнила модель? · Лаборатория LoopLM</title>
+<style>%%CSS%%</style></head>
+<body><main>
+<header><div class="brand"><svg aria-hidden="true" width="38" height="27" viewBox="0 0 42 27"><path d="M5 5h6c11 0 11 17 20 17h6M5 22h6c11 0 11-17 20-17h6" fill="none" stroke="#14685b" stroke-width="2.3"/><g fill="#e17149"><circle cx="5" cy="5" r="3.5"/><circle cx="37" cy="22" r="3.5"/></g><g fill="#14685b"><circle cx="5" cy="22" r="3.5"/><circle cx="37" cy="5" r="3.5"/></g></svg>
+<strong>LoopLM</strong><span> / &nbsp; ОПЫТ 04</span></div><div>455 млн параметров · 2 слоя × 10</div></header>
+<h1>Кого запомнила модель?</h1>
+<p class="intro">Два имени, две роли. Меняем местами имена и задаём оба вопроса. Из четырёх наборов оценок попробуем восстановить исходную пару.</p>
+<div id="status" role="status">Открываю результаты эксперимента…</div>
+<section id="lab" hidden>
+<nav aria-label="Условия опыта">
+<label class="mode">Модель<select id="mode"></select></label>
+<label class="mode">Чтение оценок<select id="read"><option value="z">До softmax</option><option value="p">После softmax</option></select></label>
+<label class="idx">История<input type="number" id="ix" min="1" max="672" value="2"></label>
+<div class="shift"><button id="back" title="Предыдущая история" aria-label="Предыдущая история">←</button><button id="next" title="Следующая история" aria-label="Следующая история">→</button></div>
+<button id="random">Случайная</button>
+</nav>
+<div class="row"><article id="text">
+<div class="title"><h2>Четыре вопроса</h2><button class="link" id="hide" aria-pressed="false">Скрыть тексты</button></div>
+<p class="note">Продолжения самой модели по словарю из 128 256 токенов. Цвет показывает, совпало ли первое слово с целью.</p>
+<div id="probes"></div>
+<div class="foot"><span id="ok"></span><span class="note">пара <b id="truth"></b></span></div>
+</article>
+<article id="method">
+<div class="title"><h2>Что можно прочесть</h2><span class="chip">28 имён</span></div>
+<p class="note">Вычисление получает только четыре строки чисел. Для каждого имени берём среднее в вопросах 1 и 4 и вычитаем среднее в вопросах 2 и 3.</p>
+<div id="plot" role="img"></div>
+<div class="pred" aria-live="polite"><div><small>ПЕРВОЕ · МАКСИМУМ</small><strong id="first"></strong></div><div><small>ВТОРОЕ · МИНИМУМ</small><strong id="second"></strong></div></div>
+<div class="foot"><span id="answer"></span><button class="link" id="numbers" aria-expanded="false">Все числа</button></div>
+</article></div>
+
+<div class="details" id="detail" hidden><div id="how"></div><div class="scroller"><table><thead><tr><th>Имя</th><th>1</th><th>2</th><th>3</th><th>4</th><th>Разность</th></tr></thead><tbody id="matrix"></tbody></table></div></div>
+<section class="group"><div class="title"><h2>Все 672 истории</h2><span class="chip" id="model"></span></div>
+<div id="scores"></div>
+<div id="sweep"></div>
+<p class="note" id="comment"></p>
+<div class="links"><button id="miss">Показать ошибку метода</button><button id="surprise">Прочесть при 4 ошибках</button><button id="reset">Исходный опыт</button></div></section>
+</section>
+<details><summary>Что проверяет этот опыт</summary>
+<p>В каждом сюжете две роли и два имени. На разных ролях и формулировках проверены 14 заданных пар имён при обоих порядках. Всего 4 шаблона × 12 вариантов ролей × 14 пар. Назначение меняется, затем меняется вопрос. Для каждой позиции истинное продолжение — ровно один токен с начальным пробелом.</p>
+<p>Страница содержит результаты реальных прогонов LoopLM-Llama3Arch-2x10-Muon. Для каждого режима сохранены 28 оценок до softmax, ответ по всему словарю и его вероятность. При выборе «После softmax» вероятности для вычитания нормируются только по этим 28 именам. Расчёты и поиск минимума и максимума выполняются в браузере. Веса модели не загружаются.</p>
+<p>Метод знает, как упорядочены четыре пробы, и видит общий перечень из 28 имён. Правильная пара неизвестна методу, экспериментатор задаёт её сам. При необходимости выбрать одно из всех возможных слов по одному тексту условия другие. Успех показывает, что в оценках есть сигнал о соответствии имён и ролей. Прямой алгоритм чтения шаблона со входа решил бы всю задачу.</p>
+<p>Указание −24 или −19,375 означает, что заменён один коэффициент в строке 3051 и столбце 762 матрицы up_proj первого блока. Исходный коэффициент 0,49609375. Нумерация с нуля. В режиме «Опережение» только первый токен проходит недостающие циклы перед остальными. В первой истории выбран наглядный случай. Кнопка случайного выбора берёт любую историю с одинаковой вероятностью.</p></details>
+<footer>Серии BE · BK &nbsp; / &nbsp; 2 688 фраз с двумя именами &nbsp; / &nbsp; 24 режима &nbsp; / &nbsp; Работает без сети</footer>
+</main><script>const DATA=%%DATA%%;const ZIP='%%ZIP%%';</script><script>%%JS%%</script></body></html>

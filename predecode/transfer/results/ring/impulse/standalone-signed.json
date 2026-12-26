@@ -1,0 +1,21 @@
+{
+  "matrix": "model.layers.layers.0.mlp.up_proj.weight",
+  "row": 3051,
+  "col": 762,
+  "before": 0.49609375,
+  "after": -24.0,
+  "old_depth": 10,
+  "new_depth": 8,
+  "seed": 711043,
+  "ids": [
+    60828,
+    73723,
+    33479,
+    60793,
+    105157,
+    81835
+  ],
+  "rule": "outward",
+  "prediction_seconds": 4.509835108001425,
+  "rollback_verified": true
+}

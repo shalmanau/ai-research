@@ -1,0 +1,4 @@
+runtime 2.16.0+cpu 0
+anonymous decoder 25 methods verified
+extra ('diam64', 'cert64', 'diag', 'l1', 'row', 'split22')
+factor package OK

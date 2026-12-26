@@ -1,0 +1,68 @@
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada 256 target ids 330 duplicates 0 overlap 0 boundary disagreements 0
+lambada read 8 elapsed 26.084
+lambada read 147 elapsed 808.067
+lambada read 254 elapsed 1378.853
+nforge full 256 0.00010704994201660156 0
+nforge raw9 256 9.107589721679688e-05 0
+nforge extrap9 256 0.00012040138244628906 0
+nforge raw8 256 8.32974910736084e-05 0
+nforge sum 256 9.77441668510437e-05 0
+lambada 256 summary
+   full 24.609 3.2586
+   raw9 19.531 3.9799
+   raw8 8.203 6.077
+   extrap9 26.953 3.4488
+   extrap10 30.469 3.0051
+   logits9 31.25 3.2437
+   half 26.172 3.2915
+   earlier 25.391 3.5776
+   next 30.078 3.4768
+   step9 28.906 3.1212
+   whole 18.75 3.7836
+   whole-mass 17.578 3.8936
+   whole-inside 26.953 3.1486
+   inside-copy 33.594 2.7819
+   inside-whole-plus 29.688 2.9988
+   inside-whole-plus2 30.859 2.9762
+   inside-whole-plus4 30.078 3.2796
+   whole-logp 25.781 3.2069
+   whole-mid 21.094 3.4665
+   stem 31.641 3.1216
+   stem-mass 30.078 3.1681
+   stem-inside 27.734 3.4023
+   stem-logp 29.297 3.3105
+   wrong-time 20.703 3.691
+   whole-all 14.062 4.1967
+   dual 21.484 3.6563
+   whole-plus 21.484 3.449
+   half-both 25.781 3.3685
+   copy-0 28.516 3.0053
+   copy-1 29.688 2.8918
+   copy-2 30.859 2.9986
+   complete-0 27.734 3.1088
+   complete-1 26.953 3.0861
+   complete-2 26.562 3.3896
+   follow-0 25.781 3.1578
+   follow-1 27.734 3.1137
+   follow-2 25.781 3.213
+   copy-fast 31.25 2.9486
+   stem-copy 35.547 2.7308
+   whole-copy 28.516 3.0515
+   rms-time 26.562 3.2992
+   do-early 36.719 2.8044
+   do-late 26.953 3.037
+   do-first 25.0 3.7682
+   pulse 34.375 3.1741
+   temperature-085-fast 26.953 3.7124
+   temperature-115-fast 26.953 3.3509
+   temperature-085-full 24.609 3.4158
+   temperature-115-full 24.609 3.2553
+   pulse-minus 13.281 4.6941
+   shuffle 15.625 4.09
+   follow-split 24.609 3.2501
+   delay 18.75 3.7879
+   sum 10.938 5.5883
+   earlier075 26.172 3.4872
+   earlier125 28.125 3.4489
+   earlier2 31.641 3.5848

@@ -1,0 +1,2 @@
+rectangle LP 36 max gap 0.0
+synthetic summaries 3440 additive 1712 false positives 0 joint 218 new 8 joint only 7 hard XOR 8

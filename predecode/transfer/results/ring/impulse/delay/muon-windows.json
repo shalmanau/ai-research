@@ -1,0 +1,101 @@
+{
+  "articles": [
+    {
+      "article": 247,
+      "row": 13498,
+      "offset": 218,
+      "tokens": 420
+    },
+    {
+      "article": 202,
+      "row": 11983,
+      "offset": 1033,
+      "tokens": 2402
+    },
+    {
+      "article": 383,
+      "row": 21202,
+      "offset": 547,
+      "tokens": 748
+    },
+    {
+      "article": 226,
+      "row": 13217,
+      "offset": 2317,
+      "tokens": 5322
+    },
+    {
+      "article": 171,
+      "row": 10258,
+      "offset": 4321,
+      "tokens": 8567
+    },
+    {
+      "article": 291,
+      "row": 15704,
+      "offset": 965,
+      "tokens": 2652
+    },
+    {
+      "article": 595,
+      "row": 34304,
+      "offset": 1676,
+      "tokens": 5526
+    },
+    {
+      "article": 507,
+      "row": 28850,
+      "offset": 1394,
+      "tokens": 2951
+    },
+    {
+      "article": 387,
+      "row": 21482,
+      "offset": 1153,
+      "tokens": 4993
+    },
+    {
+      "article": 152,
+      "row": 9103,
+      "offset": 1668,
+      "tokens": 1882
+    },
+    {
+      "article": 474,
+      "row": 26932,
+      "offset": 32,
+      "tokens": 1317
+    },
+    {
+      "article": 517,
+      "row": 29413,
+      "offset": 2990,
+      "tokens": 4268
+    },
+    {
+      "article": 350,
+      "row": 19604,
+      "offset": 2032,
+      "tokens": 2171
+    },
+    {
+      "article": 618,
+      "row": 35878,
+      "offset": 4983,
+      "tokens": 5980
+    },
+    {
+      "article": 377,
+      "row": 20880,
+      "offset": 384,
+      "tokens": 1293
+    },
+    {
+      "article": 519,
+      "row": 29582,
+      "offset": 3129,
+      "tokens": 3337
+    }
+  ],
+  "ids": "3d3a13359a262e11c592dc6409dea4032c54eeb735577ca427954b3c4a6ba0af"
+}

@@ -1,0 +1,191 @@
+{
+  "wiki": {
+    "audit": [
+      {
+        "rows": 6,
+        "begin": 0,
+        "first_trace": 5.318101159446087e-08,
+        "alias_native": 6.14168470747245e-07,
+        "alias_KV": 6.965141210457659e-07,
+        "trace": 1.2664982307342143e-07,
+        "unfused": 9.22540152714646e-07,
+        "unfused_H2": 7.50137019167596e-07,
+        "shuffle31": 11.187039062850237,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 6,
+        "begin": 6,
+        "first_trace": 7.0377133454258e-08,
+        "shuffle31": 10.688701565703,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 6,
+        "begin": 12,
+        "first_trace": 7.61127054715871e-08,
+        "shuffle31": 11.631047540340512,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 6,
+        "begin": 18,
+        "first_trace": 9.975664738703927e-08,
+        "shuffle31": 11.417256600024093,
+        "full_ce_err": 0.0
+      }
+    ],
+    "shuffle31": 11.23101119222946,
+    "elapsed": 2500.2550140949998
+  },
+  "books": {
+    "audit": [
+      {
+        "rows": 2,
+        "begin": 0,
+        "first_trace": 7.268050694619888e-08,
+        "alias_native": 7.116587994460133e-07,
+        "alias_KV": 7.672610990994144e-07,
+        "trace": 1.8268096368956321e-07,
+        "unfused": 7.80267384925537e-07,
+        "unfused_H2": 1.4557357417288586e-06,
+        "shuffle31": 11.574326080194796,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 2,
+        "first_trace": 7.427345849464473e-08,
+        "shuffle31": 12.356485467988271,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 4,
+        "first_trace": 5.708924177838526e-08,
+        "shuffle31": 11.77050513505965,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 6,
+        "first_trace": 4.47306440776174e-08,
+        "shuffle31": 12.412286470758525,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 8,
+        "first_trace": 2.6467093405813102e-08,
+        "shuffle31": 12.253548990068056,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 10,
+        "first_trace": 5.47119434202159e-08,
+        "shuffle31": 11.936586153220949,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 12,
+        "first_trace": 3.672142412369794e-08,
+        "shuffle31": 11.160775612121268,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 14,
+        "first_trace": 9.324347871597638e-08,
+        "shuffle31": 12.016049728715972,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 16,
+        "first_trace": 2.86119160364251e-07,
+        "shuffle31": 12.331359323995883,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 18,
+        "first_trace": 5.975430639182377e-08,
+        "shuffle31": 12.088340402270356,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 20,
+        "first_trace": 3.573406814894042e-08,
+        "shuffle31": 12.390387743252699,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 2,
+        "begin": 22,
+        "first_trace": 2.7657149459514585e-08,
+        "shuffle31": 11.704203486464609,
+        "full_ce_err": 0.0
+      }
+    ],
+    "shuffle31": 11.999571216175921,
+    "elapsed": 6619.434168737
+  },
+  "news": {
+    "audit": [
+      {
+        "rows": 12,
+        "begin": 0,
+        "first_trace": 5.7203987324783157e-08,
+        "alias_native": 5.976872330393235e-07,
+        "alias_KV": 7.296343937923666e-07,
+        "trace": 1.2465261534089223e-07,
+        "unfused": 9.646878424973693e-07,
+        "unfused_H2": 9.693458196124993e-07,
+        "shuffle31": 12.67268215431332,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 12,
+        "begin": 12,
+        "first_trace": 9.481102836161881e-08,
+        "shuffle31": 12.76093815347064,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 12,
+        "begin": 24,
+        "first_trace": 8.665520567774365e-08,
+        "shuffle31": 12.626321967291293,
+        "full_ce_err": 0.0
+      }
+    ],
+    "shuffle31": 12.686647425025084,
+    "elapsed": 1895.7105907559999
+  },
+  "wiki_bos": {
+    "audit": [
+      {
+        "rows": 6,
+        "begin": 0,
+        "first_trace": 9.9547513343623e-08,
+        "trace": 8.279486962692317e-08,
+        "unfused": 8.037081897782627e-07,
+        "unfused_H2": 8.616867148703022e-07,
+        "shuffle31": 11.055396564534504,
+        "full_ce_err": 0.0
+      },
+      {
+        "rows": 6,
+        "begin": 6,
+        "first_trace": 9.9547513343623e-08,
+        "shuffle31": 10.70373649051196,
+        "full_ce_err": 0.0
+      }
+    ],
+    "shuffle31": 10.879566527523233,
+    "elapsed": 463.4088701319997
+  }
+}

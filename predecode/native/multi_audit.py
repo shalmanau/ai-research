@@ -146,7 +146,7 @@ def main():
         print('quick',len(s),len(a))
         print(selection(Path('reports/native/group-2x10'))[1])
         return
-    parts=sys.argv[1:] or ['multia','multib','multic']
+    parts=sys.argv[1:] or ['multia','primem','multib','latem','extram']
     selections=[];scores=[];effects=[];tables={}
     for part in parts:
         root=Path('data')/part
@@ -156,9 +156,9 @@ def main():
             s,a,e,out=audit(d.parent)
             n=d.parent.name;assert n==s[0]['model'] and n not in tables
             selections+=s;scores+=a;effects+=e;tables[n]=out
-    assert len(tables)==sum(dict(multia=6,multib=7,multic=6)[p] for p in parts)
+    assert len(tables)==sum(dict(multia=1,primem=5,multib=1,latem=6,extram=6)[p] for p in parts)
     summary,groups=report(tables,parts)
-    stem='bg' if len(parts)==3 else 'bg-'+'-'.join(parts)
+    stem='bg' if len(parts)==5 else 'bg-'+'-'.join(parts)
     for k,data in [('selections',selections),('scores',scores),('effects',effects),('groups',groups)]:
         write(Path(f'results/{stem}-{k}.csv'),data)
     Path(f'results/{stem}-tests.json').write_text(json.dumps(summary,indent=2,allow_nan=False))

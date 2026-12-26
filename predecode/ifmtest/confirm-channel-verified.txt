@@ -1,0 +1,25 @@
+synthetic 2x2 3600 strict 236 max entropy error 1.6431300764452317e-13 max projection error 6.821210263296962e-13
+manifest e7173e15fe454a3d2a9f9f6761da427c2227729ab615ad77d57a8e592b3e6a82 verified files 10 elapsed 11563.853802295002
+temperature {'raw3': {'inv': 0.7683775401115418, 'temp': 1.301443558403379, 'initial': [-11.52952438071976, 5.541262968768919], 'final': 9.436917498106823e-06}, 'H2': {'inv': 0.9920572924613951, 'temp': 1.0080062992318701, 'initial': [-18.154811280393385, 1.7301123200393285], 'final': -4.3303016745710465e-06}}
+wiki rows 24 targets 2952 methods 21 max numerical rel 9.22540152714646e-07 shuffled NLL 11.23101119222946 true 3.3223653941830924
+books rows 24 targets 12168 methods 16 max numerical rel 1.4557357417288586e-06 shuffled NLL 11.999571216175921 true 3.1973826201884084
+news rows 36 targets 2124 methods 21 max numerical rel 9.693458196124993e-07 shuffled NLL 12.686647425025084 true 3.484996358695477
+wiki_bos rows 12 targets 1476 methods 9 max numerical rel 8.616867148703022e-07 shuffled NLL 10.879566527523233 true 3.507292586575894
+entropy {'group': 'books', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.2587908366302494), 'min': np.float64(0.000984568882275706), 'max': np.float64(8.783841319080846), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.001534288794549532), 'median_disagreement': np.float64(0.0002246650028501218), 'allowed': 0.5168760901905175, 'violations': 0}
+books K,V 11942 mean eta 0.0016, median 0.5167, mean 1.3540, >log2 0.4253, conservative 0.4169
+books best (np.int64(22), np.int64(319)) strict lower 0.49486298387394667 angles [ 0.513835 -0.660031 -0.724668  2.68443 ]
+books-4-62 K,V 1408 mean eta -0.0043, median 0.6382, mean 1.2379, >log2 0.4787, conservative 0.4723
+books-4-62 best (np.int64(3), np.int64(14)) strict lower 0.22170355997723185 angles [-0.238986  1.257245  1.338409 -2.418745]
+books-63-126 K,V 1504 mean eta -0.0263, median 0.5062, mean 1.3131, >log2 0.4169, conservative 0.4089
+books-63-126 best (np.int64(15), np.int64(54)) strict lower 0.21073128210407413 angles [ 0.23006  -0.910645 -0.284915  2.958101]
+books-127-254 K,V 3016 mean eta 0.0318, median 0.4735, mean 1.3256, >log2 0.4032, conservative 0.3936
+books-127-254 best (np.int64(3), np.int64(57)) strict lower 0.23510688049614856 angles [-0.252897  0.613017  0.411293 -0.868542]
+books-255-510 K,V 6014 mean eta -0.0051, median 0.5151, mean 1.4057, >log2 0.4260, conservative 0.4177
+books-255-510 best (np.int64(22), np.int64(68)) strict lower 0.49486298387394667 angles [ 0.513835 -0.660031 -0.724668  2.68443 ]
+entropy {'group': 'wiki', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.3634400298982214), 'min': np.float64(0.0006961737410215735), 'max': np.float64(8.454058703144113), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.0015526593735006866), 'median_disagreement': np.float64(0.0003043960102613319), 'allowed': 0.5168760901905175, 'violations': 0}
+wiki K,V 2903 mean eta 0.0716, median 0.4940, mean 1.0070, >log2 0.3893, conservative 0.3803
+wiki best (np.int64(18), np.int64(27)) strict lower 0.29352201531760097 angles [-3.534312  3.113662  0.361896 -0.312958]
+entropy {'group': 'news', 'key': 'raw3', 'c': 0.7683775401115418, 'uncertainty': 0.01526948242379547, 'mean': np.float64(3.404355404928692), 'min': np.float64(0.0011192482896259048), 'max': np.float64(8.680499174442335), 'infeasible': 0, 'infeasible_robust': 0, 'max_disagreement': np.float64(0.0015045999099163598), 'median_disagreement': np.float64(0.0002572960581626038), 'allowed': 0.5168760901905175, 'violations': 0}
+news K,V 2086 mean eta 0.0334, median 1.0331, mean 1.6851, >log2 0.6304, conservative 0.6174
+news best (np.int64(1), np.int64(3)) strict lower 0.7445535618326303 angles [ 0.761828 -1.242122 -0.872391  1.984537]
+primary {'group': 'books', 'eps': 0.0, 'metric': 'gt_log2', 'docs': 24, 'selected': 11942, 'total': 12168, 'count': 5079, 'rate': np.float64(0.4253056439457377), 'lo': np.float64(0.3022765760254753), 'hi': np.float64(0.5536868305045064), 'positive_docs': 24}

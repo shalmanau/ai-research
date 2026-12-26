@@ -62,6 +62,9 @@ lines:
   BI: first-anchored multi-rate KV reading across independent depth budgets
   BJ: candidate-specific readout and byte-identical changes of BPE histories
   BK: separating output mass, order preference and query effects on names
+  BL: transfer to natural book cloze and independently generated binding prompts
+  BM: four-row unlabelled factorial readout in the full vocabulary
+  BN: timing interventions on a second pretrained architecture on real tasks
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

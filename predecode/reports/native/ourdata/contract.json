@@ -1,0 +1,68 @@
+{
+  "lambada": {
+    "count": 5153,
+    "tasks": 5153,
+    "groups": 5153,
+    "maxid": 249998,
+    "positions": 5998,
+    "tokens": 386143,
+    "maxlen": 218,
+    "sha": "30cdf4ebe36d72c14e50ded62e0cf9dd59a7f15aab4b391a75a28ac7b8eb6e74",
+    "parquet": "99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7"
+  },
+  "easy": {
+    "count": 9501,
+    "tasks": 2376,
+    "groups": 2376,
+    "maxid": 249963,
+    "positions": 41030,
+    "tokens": 290908,
+    "maxlen": 157,
+    "sha": "9c0ff9fe8a09402990ab3c32ad7f1ceb242d340e48f6e8822e23834feaea07d3",
+    "parquet": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+  },
+  "arc": {
+    "count": 4687,
+    "tasks": 1172,
+    "groups": 1172,
+    "maxid": 249856,
+    "positions": 27473,
+    "tokens": 167801,
+    "maxlen": 167,
+    "sha": "757ca2dce5e4cc0012838ce5ab418332c59338aa5a6b531ab962d73649f8c12e",
+    "parquet": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+  },
+  "hella": {
+    "count": 4096,
+    "tasks": 1024,
+    "groups": 996,
+    "maxid": 249949,
+    "positions": 115735,
+    "tokens": 311059,
+    "maxlen": 127,
+    "sha": "878a97cc16b5e60190646c58ef164f7a74569b6ad9cefea63f9bb50c36bd5f76",
+    "parquet": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+  },
+  "human": {
+    "count": 164,
+    "tasks": 164,
+    "groups": 164,
+    "maxid": 248176,
+    "positions": 8971,
+    "tokens": 30385,
+    "maxlen": 557,
+    "sha": "f339a5649548a62af18885392be9afcd606cf9fe9a1e539633a8435e00897bbf",
+    "parquet": "2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6"
+  },
+  "mbpp": {
+    "count": 500,
+    "tasks": 500,
+    "groups": 500,
+    "maxid": 249460,
+    "positions": 29456,
+    "tokens": 38440,
+    "maxlen": 463,
+    "sha": "4d55f60b6d016cf826a37e82fb399bea0d552b78bc7eb8e097aa12d43c263350",
+    "parquet": "566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77"
+  }
+}

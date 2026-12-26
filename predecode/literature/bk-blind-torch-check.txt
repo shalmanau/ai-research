@@ -1,0 +1,4 @@
+blind diameter 28 28 certified 72 72
+blind diameter 132 64 certified 72 72
+blind diameter 259 64 certified 72 72
+full vocabulary (8, 4, 128256) certified 8

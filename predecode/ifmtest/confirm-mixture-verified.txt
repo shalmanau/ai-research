@@ -1,0 +1,21 @@
+verified exact binary/ternary/quinary prefix trees 150 paths 49800
+books 100 stops 21 wrong 2 NLL 3.66869 hard 3.66866 acc 35.05 saved 0.2147 MAC 0.1759
+books 10 stops 21 wrong 2 NLL 3.66864 hard 3.66866 acc 35.05 saved 0.2152 MAC 0.1766
+books 1000 stops 21 wrong 2 NLL 3.66869 hard 3.66866 acc 35.05 saved 0.2141 MAC 0.1751
+books 10000 stops 21 wrong 2 NLL 3.66869 hard 3.66866 acc 35.05 saved 0.2137 MAC 0.1745
+books inf stops 0 wrong 0 NLL 3.29331 hard 3.29435 acc 37.54 saved -0.001 MAC -0.1139
+wiki 100 stops 22 wrong 0 NLL 3.46162 hard 3.46128 acc 37.6 saved 0.2115 MAC 0.1756
+wiki 10 stops 22 wrong 0 NLL 3.46137 hard 3.46128 acc 37.6 saved 0.2141 MAC 0.1791
+wiki 1000 stops 22 wrong 0 NLL 3.46164 hard 3.46128 acc 37.6 saved 0.2088 MAC 0.1721
+wiki 10000 stops 22 wrong 0 NLL 3.46164 hard 3.46128 acc 37.6 saved 0.2055 MAC 0.1676
+wiki inf stops 0 wrong 0 NLL 3.46165 hard 3.46128 acc 37.6 saved -0.0039 MAC -0.116
+news 100 stops 34 wrong 2 NLL 3.73813 hard 3.75504 acc 36.96 saved 0.1942 MAC 0.1588
+news 10 stops 34 wrong 2 NLL 3.73756 hard 3.74986 acc 36.96 saved 0.2028 MAC 0.1704
+news 1000 stops 34 wrong 2 NLL 3.73818 hard 3.75693 acc 36.86 saved 0.1855 MAC 0.1469
+news 10000 stops 32 wrong 0 NLL 3.70345 hard 3.73045 acc 36.86 saved 0.1694 MAC 0.1251
+news inf stops 0 wrong 0 NLL 3.70345 hard 3.73045 acc 36.86 saved -0.0079 MAC -0.1162
+wiki_bos 100 stops 11 wrong 0 NLL 3.64578 hard 3.64342 acc 34.82 saved 0.2083 MAC 0.1724
+wiki_bos 10 stops 11 wrong 0 NLL 3.64561 hard 3.64342 acc 34.82 saved 0.2119 MAC 0.1773
+wiki_bos 1000 stops 11 wrong 0 NLL 3.6458 hard 3.64342 acc 34.82 saved 0.2059 MAC 0.1691
+wiki_bos 10000 stops 11 wrong 0 NLL 3.6458 hard 3.64342 acc 34.82 saved 0.2021 MAC 0.1641
+wiki_bos inf stops 0 wrong 0 NLL 3.6458 hard 3.64342 acc 34.82 saved -0.0039 MAC -0.1152

@@ -1,0 +1,16 @@
+NE_test 2500 Counter({(20, 10, 10, True): 2496, (20, 11, 10, True): 4})
+bad [(1002, 20, 11), (1282, 20, 11), (1596, 20, 11), (2232, 20, 11)]
+spaces Counter({(1, True): 2500})
+empty 0 4
+CN_test 2500 Counter({(20, 10, 10, True): 2500})
+bad []
+spaces Counter({(1, True): 2500})
+empty 0 0
+NE_validation 2000 Counter({(20, 10, 10, True): 2000})
+bad []
+spaces Counter({(1, True): 2000})
+empty 0 0
+CN_validation 2000 Counter({(20, 10, 10, True): 2000})
+bad []
+spaces Counter({(1, True): 2000})
+empty 0 0

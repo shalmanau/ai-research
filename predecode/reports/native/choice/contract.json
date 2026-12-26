@@ -1,0 +1,41 @@
+{
+  "ioi": {
+    "count": 4000,
+    "groups": 9,
+    "digest": "f786c12475c5b829efaa0ffa66203bae4dd54dbac852262a1be7efaa8890be8c",
+    "contexts": 4000,
+    "single": 4000,
+    "imbalance": 0,
+    "prefix_max": 23,
+    "length_max": 24,
+    "prefix": 64924,
+    "all": 64924,
+    "answer_seen": 4000
+  },
+  "NE": {
+    "count": 2500,
+    "groups": 2283,
+    "digest": "647f948bed63c6490deec998f5df14b46a4521ded842d18c9fdf2c609c90fedd",
+    "contexts": 2283,
+    "single": 1420,
+    "imbalance": 2458,
+    "prefix_max": 1161,
+    "length_max": 1169,
+    "prefix": 1177106,
+    "all": 1279748,
+    "answer_seen": 2500
+  },
+  "CN": {
+    "count": 2500,
+    "groups": 2168,
+    "digest": "52fde126afb24ece9c5e45f91c8bdf3802f0f40d0543f2e5f44a0317438ce163",
+    "contexts": 2168,
+    "single": 2337,
+    "imbalance": 1350,
+    "prefix_max": 1176,
+    "length_max": 1182,
+    "prefix": 1269854,
+    "all": 1360767,
+    "answer_seen": 2500
+  }
+}

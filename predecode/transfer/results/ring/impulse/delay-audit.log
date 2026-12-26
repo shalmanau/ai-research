@@ -1,0 +1,22 @@
+muon teacher kl,nll,acc,agree [  0.        4.68475  25.43605 100.     ] fraction 1.0
+muon ordinary kl,nll,acc,agree [ 0.92989  5.51869 20.05814 45.63953] fraction 0.0
+muon advance kl,nll,acc,agree [ 0.16439  4.86336 24.27326 79.21512] fraction 0.823
+muon q kl,nll,acc,agree [ 0.36262  5.0477  23.83721 71.22093] fraction 0.61
+muon q_delay kl,nll,acc,agree [ 0.2682   4.95737 23.98256 75.87209] fraction 0.712
+muon Q kl,nll,acc,agree [ 0.34611  5.03701 23.98256 71.36628] fraction 0.628
+muon Q_delay kl,nll,acc,agree [ 0.25368  4.94493 23.83721 76.01744] fraction 0.727
+muon known kl,nll,acc,agree [ 0.13804  4.79276 24.85465 77.18023] fraction 0.852
+lee teacher kl,nll,acc,agree [  0.        5.5264   17.15116 100.     ] fraction 1.0
+lee ordinary kl,nll,acc,agree [ 0.16702  5.70478 16.56977 71.36628] fraction 0.0
+lee advance kl,nll,acc,agree [ 0.11439  5.64814 16.27907 73.83721] fraction 0.315
+lee q kl,nll,acc,agree [ 0.13417  5.66606 17.15116 74.56395] fraction 0.197
+lee q_delay kl,nll,acc,agree [ 0.13934  5.67234 17.15116 74.27326] fraction 0.166
+lee Q kl,nll,acc,agree [ 0.14534  5.68935 17.58721 73.69186] fraction 0.13
+lee Q_delay kl,nll,acc,agree [ 0.15327  5.69661 17.29651 73.11047] fraction 0.082
+lee4 teacher kl,nll,acc,agree [  0.        5.45602  17.58721 100.     ] fraction 1.0
+lee4 ordinary kl,nll,acc,agree [ 0.25965  5.6654  16.71512 67.29651] fraction 0.0
+lee4 advance kl,nll,acc,agree [ 0.18374  5.66619 16.27907 74.27326] fraction 0.292
+lee4 q kl,nll,acc,agree [ 0.25781  5.64677 16.86047 66.71512] fraction 0.007
+lee4 q_delay kl,nll,acc,agree [ 0.25855  5.64706 17.00581 66.71512] fraction 0.004
+lee4 Q kl,nll,acc,agree [ 0.25781  5.64677 16.86047 66.71512] fraction 0.007
+lee4 Q_delay kl,nll,acc,agree [ 0.25855  5.64706 17.00581 66.71512] fraction 0.004

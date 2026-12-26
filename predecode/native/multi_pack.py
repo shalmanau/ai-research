@@ -2,14 +2,14 @@
 from jobs import make
 import sys
 def pack(name,section):
-    assert section in ['top','rest','extra','all']
-    body="""import multi_eval
+    assert section in ['top','rest','extra','all','prime','late']
+    body="""import multi_eval,gc
 os.environ['PURGE_TEMP']='1'
 if os.getenv('CHECK_ASSEMBLY'):
-    print('pack OK',flush=True)
+    print('pack OK',gc.collect(),flush=True)
 else:
     t.set_num_threads(3)
-    tags="""+{'top':"['2x10']+multi_eval.MAIN[:5]",'rest':"multi_eval.MAIN[5:]+['lee','lee4']",
+    tags="""+{'prime':"multi_eval.MAIN[:5]",'late':"multi_eval.MAIN[6:]+['lee','lee4']",'top':"['2x10']+multi_eval.MAIN[:5]",'rest':"multi_eval.MAIN[5:]+['lee','lee4']",
         'extra':"multi_eval.OTHERS",'all':"['2x10']+multi_eval.MAIN+['lee','lee4']+multi_eval.OTHERS"}[section]+"""
     failed=[]
     for field in tags:

@@ -1,0 +1,10 @@
+audited BI 472 cell summaries 3 groups 8 files
+scale-mix story alternate KL, relative, nll penalty, acc delta, sameprice nll delta [ 0.012349  0.510834  0.007635 -0.113932  0.020007]
+scale-mix story reverse KL, relative, nll penalty, acc delta, sameprice nll delta [ 0.005532  0.668585  0.000975 -0.183105  0.018699]
+scale-mix story suffix KL, relative, nll penalty, acc delta, sameprice nll delta [ 0.007266  0.125076  0.003632 -0.170898  0.007475]
+story alternate kl [0.012349 0.011991 0.01272  1.      ]
+story alternate relative [0.510834 0.502521 0.51876  1.      ]
+story alternate nll_penalty [0.007635 0.005912 0.009315 1.      ]
+story suffix kl [0.007266 0.006869 0.00768  1.      ]
+story suffix relative [0.125076 0.076837 0.171923 1.      ]
+story suffix nll_penalty [3.632e-03 3.290e-04 6.976e-03 1.000e+00]

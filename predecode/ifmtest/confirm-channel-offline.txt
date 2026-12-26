@@ -1,0 +1,1 @@
+synthetic 2x2 3600 strict 236 max entropy error 1.6431300764452317e-13 max projection error 6.821210263296962e-13

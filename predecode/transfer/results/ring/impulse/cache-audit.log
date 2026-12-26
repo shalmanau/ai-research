@@ -1,0 +1,15 @@
+ok cache/native/LoopLM-Llama3Arch-2x10-Muon/model.safetensors
+ok cache/native/LoopLM-Llama3Arch-2x10-Muon/config.json
+ok cache/native/LoopLM-Llama3Arch-2x10-Muon/tokenizer.json
+ok cache/native/ldepth-looped-2x8-1e18-d896/model.safetensors
+ok cache/native/ldepth-looped-2x8-1e18-d896/config.json
+ok cache/native/ldepth-looped-2x8-1e18-d896/tokenizer.json
+ok cache/native/ldepth-looped-4x4-1e18-d896/model.safetensors
+ok cache/native/ldepth-looped-4x4-1e18-d896/config.json
+ok cache/native/ldepth-looped-4x4-1e18-d896/tokenizer.json
+ok cache/native/small/checkpoints/base_fixed8_100m.pt
+ok cache/native/small/checkpoints/curriculum_16_to_8_100m.pt
+ok cache/native/small/checkpoints/curriculum_8_to_16_100m.pt
+ok cache/native/small/checkpoints/far_h0_fixed8_100m.pt
+ok cache/w2-train.parquet
+Total bytes 2262807091

@@ -1,0 +1,4 @@
+uncollapsed attention checks 120 max gate error 2.7755575615628914e-16
+synthetic 1st-order scaled residuals [2.68934844 3.44880467 2.18731968 2.30663576 2.246216  ]
+synthetic 2nd-order scaled interactions [0.58998133 0.57026922 0.77335216 0.75930911 0.77636627]
+synthetic gate/FFN and interrupted prefix checks OK
