@@ -7,6 +7,11 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'data/onecurve/*.json','data/onecurve/*.csv','data/onecurve/*.npz','data/fired/*.npz','data/fired/*.csv','data/fired/*.json','data/fired/*/*.npz',
+'reports/native/contrast/*.json','reports/native/edit/*.json','reports/native/knob-depth/*.json','ifmtest/confirm-offline.txt',
+'logs/knob-docs','logs/knob-docs-inventory','logs/compile','logs/contrast','logs/depth-smoke','logs/bc-audit-test','logs/fired-smoke','logs/bc-disk',
+'demo/weight/*.py','demo/weight/*.js','demo/weight/*.css','demo/weight/*.src','demo/weight/*.json','demo/weight/*.md','demo/weight/*.csv','demo/weight/*.txt',
+'transfer/results/ring/impulse/**/*.csv','transfer/results/ring/impulse/**/*.json','transfer/results/ring/impulse/**/*.npz',
 'reports/native/marker/*.json','logs/marker','logs/al-control','ifmtest/confirm-input-check.txt','data/ifmthree/ifm3_results/*.json','data/ifmthree/ifm3_results/*.npz','data/ifmthree/ifm3_results/*.csv',
 'data/ifmtwo/ifm_results/**/*.csv','data/ifmtwo/ifm_results/**/*.json','data/ifmtwo/ifm_results/**/*.npz',
 'transfer/results/ring/swifold/*.csv','transfer/results/ring/swifold/swifold.png','transfer/results/ring/swifold/swifold.pdf','transfer/results/ring/swifold/*.log',

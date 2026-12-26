@@ -335,3 +335,37 @@ python verify_service.py --replay
 python channel_density.py
 python verify_density.py --replay
 ```
+
+## Опорная таблица E5 из случайных идентификаторов
+
+Скрипт построения опорной таблицы проверяет хеши конфигурации и весов в `../cache/multilingual-e5-small`. Для этого шага не нужны токенизатор и архивы фраз. Для сравнения необходимы пакеты из `results/channel_packets`, а для дополнительной классификации — архив MASSIVE и результаты из `results/channel_receiver_tasks`.
+
+```bash
+python channel_synthetic.py build
+python channel_synthetic.py dev
+python channel_synthetic_transfer.py extra
+python channel_synthetic_transfer.py match
+python channel_synthetic_transfer.py predict
+python verify_synthetic.py --replay
+python synthetic_examples.py --build
+python synthetic_examples.py
+```
+
+Команда `python verify_synthetic.py` сверяет итоговые числа по записям. Ключ `--replay` добавляет повторное сопоставление всех 40 основных и строгих калибровок по сохранённой опорной таблице и соответствующим F16. Для расчёта без архивов исследования достаточно `python synthetic_examples.py` с каталогом `examples/random`.
+
+### Вмешательства во входные эмбеддинги
+
+```bash
+python channel_positions.py build
+python channel_positions.py match
+python verify_positions.py --replay
+```
+
+### Последний полносвязный блок
+
+```bash
+python channel_branch.py
+python verify_branch.py
+```
+
+Для первого шага нужен токенизатор из того же каталога модели, тексты MASSIVE и Tatoeba, архивы векторов и индексы 512 предложений по корейскому и греческому из `results/channel_codec`. Второй шаг использует только файлы `results/channel_branch` и NumPy.

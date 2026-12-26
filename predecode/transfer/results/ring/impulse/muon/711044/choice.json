@@ -1,0 +1,33 @@
+{
+  "model": "muon",
+  "pin": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
+  "L": 10,
+  "k": 8,
+  "J": 2,
+  "seed": 711044,
+  "ids": [
+    103567,
+    5787,
+    101013,
+    62181,
+    103590,
+    3523
+  ],
+  "addresses": 16,
+  "probes": 214,
+  "selected": {
+    "j": 0,
+    "row": 3051,
+    "col": 1240,
+    "before": -0.291015625,
+    "after": -13.6875
+  },
+  "score": 0.48941946029663086,
+  "direct": 0.48941943049430847,
+  "elapsed": 142.20541514100114,
+  "checked_undo": true,
+  "raw": {
+    "scores.csv": "4c6acaa0d3285176b64745239c90322024d4233133ae16768b29cf05ddb82f48",
+    "addresses.csv": "644cac4a357631718fdf34600c10789fda529ee0fb3dda44edb2f5e1e9fa21d7"
+  }
+}

@@ -1,0 +1,4 @@
+runtime 2.16.0+cpu 0
+measured prefix 10 5
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+BC smoke ['full', 'raw-2', 'pre-2', 'raw-1', 'az-2', 'feedback-2', 'radial-2', 'pulse-2', 'fixed-2'] (2, 9, 5) tokens checked 4

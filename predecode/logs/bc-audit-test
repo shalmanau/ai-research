@@ -1,0 +1,3 @@
+lambada exact_word BC [ 66.66667 100.        0.       33.33333   0.      100.     ]
+lambada nll_tok BC [1.2 0.5 1.  0.7 0.7 0.7]
+KL, NLL, exact word, joint reconstruction and signed paired scores OK

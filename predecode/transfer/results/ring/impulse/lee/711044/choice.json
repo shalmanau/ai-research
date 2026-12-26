@@ -1,0 +1,33 @@
+{
+  "model": "lee",
+  "pin": "a7e31984bb9d99a804366996b24db11a29c0656b4c63e295f147ecd2feaa6fa8",
+  "L": 8,
+  "k": 6,
+  "J": 2,
+  "seed": 711044,
+  "ids": [
+    40663,
+    2272,
+    39659,
+    24413,
+    40669,
+    1383
+  ],
+  "addresses": 12,
+  "probes": 166,
+  "selected": {
+    "j": 0,
+    "row": 772,
+    "col": 113,
+    "before": -0.06452116370201111,
+    "after": 6.15625
+  },
+  "score": 0.24728070199489594,
+  "direct": 0.24728067219257355,
+  "elapsed": 29.324431957000343,
+  "checked_undo": true,
+  "raw": {
+    "scores.csv": "27404ce1fe01b79d52faf146f7379f78bbd918fbe85da8ea236f6bff9d9dd142",
+    "addresses.csv": "99ff4c94306976ba4ba4e604f2231c011e0cef5ed9a018a8259ef24acd96b43c"
+  }
+}

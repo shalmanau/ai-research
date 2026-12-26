@@ -74,6 +74,14 @@ def audit(tag):
         weights=rng.multinomial(n,np.full(n,1/n),size=20000)/n
         with np.load(path/f'{split}.npz') as f:
             names=f['methods'].tolist();scores=f['scores'].astype(float);probes=f['probes'].astype(float)
+        if tag=='muon' and split=='noise' and (path/'initial-layout.npz').exists():
+            with np.load(path/'initial-layout.npz') as prev:
+                assert names==prev['methods'].tolist()
+                delta=np.abs(scores[:,:4]-prev['scores'])
+                assert (delta[:,:, :,2:]==0).all() and np.array_equal(probes[:4],prev['probe'])
+                assert delta.max()<.0002
+                write([dict(field=field,max=delta[...,j].max(),rms=np.mean(delta[...,j]**2)**.5,
+                            count=delta[...,j].size) for j,field in enumerate(FIELDS)],path/'layout.csv')
         assert names==info['methods'] and len(names)==len(set(names))
         assert scores.shape==(len(names),n,43,4) and np.isfinite(scores).all()
         assert np.isin(scores[...,2:],(0,1)).all() and scores[...,0].min()>-.0001

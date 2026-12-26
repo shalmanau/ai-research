@@ -55,7 +55,7 @@ class Full(Core):
         scale=self.d**-.5 if self.muon else 1./self.d
         y=F.scaled_dot_product_attention(q,k,v,is_causal=True,scale=scale)
         return F.linear(y.transpose(1,2).flatten(-2),b['o'])
-    def path(self,h,n,edit=None,where='all',probe=None):
+    def roll(self,h,n,edit=None,where='all',probe=None):
         """For partial interventions splice up projections computed with literal original/replacement weights."""
         assert where in ('all','first','other')
         if edit is not None:
@@ -98,7 +98,7 @@ class Full(Core):
             for key,source in zip(('pre','post','gate','up','down','q','k','v','o'),names):
                 if source is not None:x.w[stem+source+'.weight']=b[key]
             if not self.muon:x.w[stem+'attn.rope.rotations']=b['rot']
-        states=self.path(h,self.L)
+        states=self.roll(h,self.L)
         worst=0.
         for i in range(self.L):
             h=x.step(h,None,i)
@@ -180,14 +180,14 @@ def integrity(m,ids,picks):
         assert (u[:,:,:r]==true[:,:,:r]).all() and (u[:,:,r+1:]==true[:,:,r+1:]).all()
     mod=original.clone();mod[e.row,e.col]=e.after
     assert int((original!=mod).sum())==1
-    base=m.path(h,m.L,probe=check_local);first=m.path(h,m.L,e,'first')
-    other=m.path(h,m.L,e,'other');actual=m.path(h,m.L,e)
+    base=m.roll(h,m.L,probe=check_local);first=m.roll(h,m.L,e,'first')
+    other=m.roll(h,m.L,e,'other');actual=m.roll(h,m.L,e)
     m.apply(e)
-    edited=m.path(h,m.L)
+    edited=m.roll(h,m.L)
     single,_,_=m.single(h[:,0],m.L)
     m.apply(e,undo=True)
     assert t.equal(m.blocks[e.j]['up'],original)
-    restored=m.path(h,m.L)
+    restored=m.roll(h,m.L)
     assert all(t.equal(x,y) for x,y in zip(actual,edited))
     assert all(t.equal(x,y) for x,y in zip(base,restored))
     assert all(t.equal(x[:,0],y[:,0]) for x,y in zip(base,other))
@@ -201,20 +201,20 @@ def integrity(m,ids,picks):
 
 def hidden(m,u,picks,cases):
     h=m.enter(u);p=Probe(picks[0])
-    old=m.path(h,m.L,probe=p)
-    new=m.path(h,m.L,picks[0])
+    old=m.roll(h,m.L,probe=p)
+    new=m.roll(h,m.L,picks[0])
     rows={'teacher':old[m.L],'ordinary':old[m.k],'chosen':new[m.k],'deep':new[m.L]}
     v=h.clone()
     v[:,0]=m.single(h[:,0],m.r)[0][:,-1]
-    rows['advance']=m.path(v,m.k)[-1]
+    rows['advance']=m.roll(v,m.k)[-1]
     cache={picks[0]:rows['chosen']}
     for name,e in cases.items():
         if name in rows:continue
         if name in ('first','other'):
-            rows[name]=m.path(h,m.k,e,name)[-1]
+            rows[name]=m.roll(h,m.k,e,name)[-1]
             assert t.equal(rows[name][:,0],rows['chosen' if name=='first' else 'ordinary'][:,0])
         else:
-            if e not in cache:cache[e]=m.path(h,m.k,e)[-1]
+            if e not in cache:cache[e]=m.roll(h,m.k,e)[-1]
             rows[name]=cache[e]
     assert all(t.isfinite(x).all() for x in rows.values())
     return rows,p.pack()
@@ -227,7 +227,7 @@ def scores(m,u,rows):
     packed=[]
     size=max(1,128//len(rows))
     for start in range(0,len(gold),size):
-        logits=F.linear(y[:,start:start+size],m.head)
+        logits=F.linear(y[:,start:start+size].contiguous(),m.head)
         p=logits.log_softmax(-1)
         idx=gold[None,start:start+size].expand(len(rows),-1)
         best=logits.argmax(-1)

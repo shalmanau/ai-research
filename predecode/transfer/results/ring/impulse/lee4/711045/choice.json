@@ -1,0 +1,33 @@
+{
+  "model": "lee4",
+  "pin": "49aa1562331eeefe104c6af52d364e39a9f52715f3470151543b365f696d9a12",
+  "L": 4,
+  "k": 3,
+  "J": 4,
+  "seed": 711045,
+  "ids": [
+    11967,
+    34471,
+    43853,
+    35443,
+    41182,
+    27724
+  ],
+  "addresses": 28,
+  "probes": 336,
+  "selected": {
+    "j": 2,
+    "row": 1660,
+    "col": 456,
+    "before": 0.04449984431266785,
+    "after": 1.203125
+  },
+  "score": 0.727881908416748,
+  "direct": 0.727881908416748,
+  "elapsed": 37.89793521200045,
+  "checked_undo": true,
+  "raw": {
+    "scores.csv": "78f6b2d53d0f1b1990ed2e97759e7e4edd625ddb0e340d6c89c30043e42abd65",
+    "addresses.csv": "68b6ca4720c3d24ad21db4c90f0a64a98642fc3267246cfa50e8a916b1a5c041"
+  }
+}

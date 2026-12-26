@@ -1,0 +1,127 @@
+[     0.9s] calibrated {'raw3': {'inv': 0.950656816959381, 'temp': 1.0519043067491383, 'initial': (-0.04620288075088909, 0.4546775146798315), 'final': 1.152609162280438e-08}, 'H2': {'inv': 0.3760852885246276, 'temp': 2.658971330473928, 'initial': (-0.024430528791026203, 0.5081570197033731), 'final': 1.3561347154619763e-07}}
+[    65.2s] wiki rows 1 of 3 elapsed 5.52
+[    70.1s] wiki rows 2 of 3 elapsed 10.4
+[    74.0s] wiki rows 3 of 3 elapsed 14.3
+[    74.0s] wiki full4 NLL 4.78016 top1 0.0 KL 0.0
+[    74.0s] wiki raw3 NLL 4.76652 top1 0.0 KL 0.003071
+[    74.0s] wiki last NLL 4.77408 top1 0.0 KL 0.000576
+[    74.0s] wiki hiddenCD NLL 4.77036 top1 0.0 KL 0.001413
+[    74.0s] wiki next1 NLL 4.76597 top1 0.0 KL 0.003115
+[    74.0s] wiki next7 NLL 4.76248 top1 0.0 KL 0.002204
+[    74.0s] wiki last1 NLL 4.76488 top1 0.0 KL 0.00345
+[    74.0s] wiki H1 NLL 4.77815 top1 1.19 KL 0.047697
+[    74.0s] wiki H2 NLL 4.76706 top1 0.0 KL 0.057475
+[    74.0s] wiki H2at4 NLL 4.76854 top1 0.0 KL 0.06049
+[    74.0s] wiki H3 NLL 4.76356 top1 1.19 KL 0.059048
+[    74.0s] wiki pos1 NLL 4.7648 top1 1.19 KL 0.01394
+[    74.0s] wiki pos1iso NLL 4.76052 top1 0.0 KL 0.008945
+[    74.0s] wiki pos3 NLL 4.77077 top1 0.0 KL 0.002048
+[    74.0s] wiki radius NLL 4.74681 top1 2.381 KL 0.02527
+[    74.0s] wiki direction NLL 4.75608 top1 1.19 KL 0.062244
+[    74.0s] wiki foreign17 NLL 4.77865 top1 1.19 KL 0.055723
+[    74.0s] wiki K NLL 4.76694 top1 0.0 KL 0.002975
+[    74.0s] wiki V NLL 4.76716 top1 0.0 KL 0.057373
+[    74.0s] wiki raw3_T NLL 4.76332 top1 0.0 KL 0.003078
+[    74.0s] wiki H2_T NLL 4.73596 top1 0.0 KL 0.033287
+[    74.0s] passed wiki torch.float64 methods 21 max error 2.6329052002533286e-15
+[   350.0s] passed books torch.float64 methods 16 max error 1.5349256556224407e-15
+[   359.5s] wiki_bos rows 1 of 2 elapsed 1.11
+[   360.4s] wiki_bos rows 2 of 2 elapsed 2.02
+[   360.4s] wiki_bos full4 NLL 4.78113 top1 1.786 KL 0.0
+[   360.4s] wiki_bos raw3 NLL 4.78672 top1 3.571 KL 0.000911
+[   360.4s] wiki_bos last NLL 4.7835 top1 1.786 KL 0.000149
+[   360.4s] wiki_bos H1 NLL 4.73682 top1 0.0 KL 0.043991
+[   360.4s] wiki_bos H2 NLL 4.71931 top1 0.0 KL 0.054608
+[   360.4s] wiki_bos H2at4 NLL 4.71486 top1 1.786 KL 0.056895
+[   360.4s] wiki_bos H3 NLL 4.71355 top1 0.0 KL 0.059322
+[   360.4s] wiki_bos raw3_T NLL 4.78215 top1 3.571 KL 0.000914
+[   360.4s] wiki_bos H2_T NLL 4.7179 top1 0.0 KL 0.035485
+[   360.4s] passed wiki_bos torch.float64 methods 9 max error 2.5271790205429465e-15
+[   440.3s] news rows 1 of 2 elapsed 11.87
+[   455.7s] news rows 2 of 2 elapsed 27.27
+[   455.7s] news full4 NLL 4.8012 top1 0.0 KL 0.0
+[   455.7s] news raw3 NLL 4.79905 top1 0.0 KL 0.001369
+[   455.7s] news last NLL 4.80004 top1 0.0 KL 0.000381
+[   455.7s] news hiddenCD NLL 4.79935 top1 0.0 KL 0.000777
+[   455.7s] news next1 NLL 4.80235 top1 0.0 KL 0.001404
+[   455.7s] news next7 NLL 4.79453 top1 0.0 KL 0.001184
+[   455.7s] news last1 NLL 4.80176 top1 0.0 KL 0.001746
+[   455.7s] news H1 NLL 4.78164 top1 2.542 KL 0.016537
+[   455.7s] news H2 NLL 4.78485 top1 0.847 KL 0.02328
+[   455.7s] news H2at4 NLL 4.78069 top1 0.847 KL 0.024524
+[   455.7s] news H3 NLL 4.78491 top1 1.695 KL 0.027094
+[   455.7s] news pos1 NLL 4.78887 top1 1.695 KL 0.01667
+[   455.7s] news pos1iso NLL 4.80595 top1 1.695 KL 0.01285
+[   455.7s] news pos3 NLL 4.79664 top1 0.847 KL 0.002147
+[   455.7s] news radius NLL 4.76736 top1 0.847 KL 0.016536
+[   455.7s] news direction NLL 4.76683 top1 0.847 KL 0.071651
+[   455.7s] news foreign17 NLL 4.75472 top1 1.695 KL 0.034209
+[   455.7s] news K NLL 4.79921 top1 0.0 KL 0.001542
+[   455.7s] news V NLL 4.78456 top1 0.847 KL 0.022734
+[   455.7s] news raw3_T NLL 4.79422 top1 0.0 KL 0.001399
+[   455.7s] news H2_T NLL 4.74284 top1 0.847 KL 0.020207
+[   455.7s] passed news torch.float64 methods 21 max error 2.8170630443430717e-15
+[   457.6s] calibrated {'raw3': {'inv': 1.0032565236091613, 'temp': 0.9967540469136985, 'initial': (-0.05172450519684288, 0.4077483624633816), 'final': 8.299118943455586e-08}, 'H2': {'inv': 0.9690490889549253, 'temp': 1.0319394666357449, 'initial': (-0.051068470813333995, 0.41846339114838177), 'final': 4.698004986425364e-08}}
+[   473.0s] wiki rows 1 of 3 elapsed 2.63
+[   476.1s] wiki rows 2 of 3 elapsed 5.73
+[   480.2s] wiki rows 3 of 3 elapsed 9.83
+[   480.2s] wiki full4 NLL 4.74129 top1 0.0 KL 0.0
+[   480.2s] wiki raw3 NLL 4.74129 top1 0.0 KL 0.001857
+[   480.2s] wiki last NLL 4.74211 top1 0.0 KL 0.000248
+[   480.2s] wiki hiddenCD NLL 4.74308 top1 0.0 KL 0.00059
+[   480.2s] wiki next1 NLL 4.7437 top1 0.0 KL 0.001625
+[   480.2s] wiki next7 NLL 4.74426 top1 0.0 KL 0.00094
+[   480.2s] wiki last1 NLL 4.73985 top1 0.0 KL 0.001699
+[   480.2s] wiki H1 NLL 4.77141 top1 0.0 KL 0.014429
+[   480.2s] wiki H2 NLL 4.79032 top1 0.0 KL 0.02688
+[   480.2s] wiki H2at4 NLL 4.79383 top1 0.0 KL 0.031129
+[   480.2s] wiki H3 NLL 4.80032 top1 0.0 KL 0.03456
+[   480.2s] wiki pos1 NLL 4.74329 top1 0.0 KL 0.002399
+[   480.2s] wiki pos1iso NLL 4.73851 top1 0.0 KL 0.002147
+[   480.2s] wiki pos3 NLL 4.73814 top1 0.0 KL 0.000363
+[   480.2s] wiki radius NLL 4.73448 top1 0.0 KL 0.00775
+[   480.2s] wiki direction NLL 4.79992 top1 0.0 KL 0.045603
+[   480.2s] wiki foreign17 NLL 4.82529 top1 0.0 KL 0.060582
+[   480.2s] wiki K NLL 4.74164 top1 0.0 KL 0.001813
+[   480.2s] wiki V NLL 4.78969 top1 0.0 KL 0.026699
+[   480.2s] wiki raw3_T NLL 4.74143 top1 0.0 KL 0.001856
+[   480.2s] wiki H2_T NLL 4.7875 top1 0.0 KL 0.026146
+[   480.2s] passed wiki torch.float32 methods 21 max error 4.779223559125967e-07
+[   597.0s] passed books torch.float32 methods 16 max error 1.1860978474942385e-06
+[   599.6s] wiki_bos rows 1 of 2 elapsed 1.1
+[   599.9s] wiki_bos rows 2 of 2 elapsed 1.35
+[   599.9s] wiki_bos full4 NLL 4.80494 top1 0.0 KL 0.0
+[   599.9s] wiki_bos raw3 NLL 4.80929 top1 0.0 KL 0.000665
+[   599.9s] wiki_bos last NLL 4.80548 top1 0.0 KL 0.000107
+[   599.9s] wiki_bos H1 NLL 4.7509 top1 0.0 KL 0.012842
+[   599.9s] wiki_bos H2 NLL 4.7393 top1 3.571 KL 0.018281
+[   599.9s] wiki_bos H2at4 NLL 4.73577 top1 3.571 KL 0.023353
+[   599.9s] wiki_bos H3 NLL 4.73346 top1 3.571 KL 0.021546
+[   599.9s] wiki_bos raw3_T NLL 4.80965 top1 0.0 KL 0.000671
+[   599.9s] wiki_bos H2_T NLL 4.73818 top1 3.571 KL 0.017859
+[   599.9s] passed wiki_bos torch.float32 methods 9 max error 4.2309713421673223e-07
+[   677.4s] news rows 1 of 2 elapsed 24.72
+[   680.5s] news rows 2 of 2 elapsed 27.9
+[   680.5s] news full4 NLL 4.74253 top1 0.0 KL 0.0
+[   680.5s] news raw3 NLL 4.74403 top1 0.0 KL 0.000685
+[   680.5s] news last NLL 4.74196 top1 0.0 KL 0.00011
+[   680.5s] news hiddenCD NLL 4.74194 top1 0.0 KL 0.000352
+[   680.5s] news next1 NLL 4.74142 top1 0.0 KL 0.000903
+[   680.5s] news next7 NLL 4.74077 top1 1.695 KL 0.000866
+[   680.5s] news last1 NLL 4.74627 top1 0.847 KL 0.000892
+[   680.5s] news H1 NLL 4.75399 top1 0.847 KL 0.017086
+[   680.5s] news H2 NLL 4.75738 top1 0.847 KL 0.020408
+[   680.5s] news H2at4 NLL 4.76022 top1 0.847 KL 0.022401
+[   680.5s] news H3 NLL 4.75909 top1 0.847 KL 0.023525
+[   680.5s] news pos1 NLL 4.74379 top1 0.0 KL 0.003267
+[   680.5s] news pos1iso NLL 4.74626 top1 1.695 KL 0.030973
+[   680.5s] news pos3 NLL 4.7446 top1 0.0 KL 0.000878
+[   680.5s] news radius NLL 4.74406 top1 0.0 KL 0.027713
+[   680.5s] news direction NLL 4.7633 top1 0.847 KL 0.028576
+[   680.5s] news foreign17 NLL 4.76202 top1 0.0 KL 0.033888
+[   680.5s] news K NLL 4.74383 top1 0.0 KL 0.000585
+[   680.5s] news V NLL 4.75746 top1 0.847 KL 0.020408
+[   680.5s] news raw3_T NLL 4.74418 top1 0.0 KL 0.000687
+[   680.5s] news H2_T NLL 4.75557 top1 0.847 KL 0.019846
+[   680.5s] passed news torch.float32 methods 21 max error 4.129199169256026e-07
+[   680.8s] all confirm tests passed

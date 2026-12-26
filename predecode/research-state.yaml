@@ -49,6 +49,12 @@ lines:
   AV: retime a frozen recurrent model by editing one existing scalar parameter
   AW: single BF16 intervention under multiple clock settings and causal controls
   AX: parameter selection by matching the value signals that reach receivers
+  AY: embed an external step and position schedule inside one tied output projection
+  AZ: one static BF16 retiming value chosen on a validation fragment
+  BA: depth-specific local projection of a scalar edit on first and later positions
+  BB: project GQA head differences to protect the initial homogeneous prefix
+  BC: one-scalar intervention on external continuation tasks and long contexts
+  BD: bidirectional budget calibration of an existing BF16 on 64 synthetic IDs
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

@@ -38,14 +38,17 @@ def from_disk(m,path,k):
     lm.config.num_hidden_layers=2*k
     return lm.eval()
 @t.inference_mode()
-def run():
+def run(bc=False):
     t.set_num_threads(1)
     source=get('llama','model.safetensors')
     root=Path('reports/native/knob')
     assert shutil.disk_usage('cache').free>source.stat().st_size+300000000
     choice=json.loads((root/'choice.json').read_text())
     plan=[('single',choice['single'],8),('advance',choice['dual']['8'],8),('delay',choice['dual']['12'],12)]
-    m=Llama();v=ids(m,'validation',1,32,offset=2300)
+    if bc:
+        cases=json.loads(Path('reports/native/edit/frozen.json').read_text())
+        plan=[(key,case,8) for key,case in cases.items()]
+    m=Llama();v=ids(m,'validation',1,32,offset=52388 if bc else 2300)
     x=m.E[v]
     base=m.trajectory(v,10)[0][-1]
     result=[]
@@ -71,5 +74,5 @@ def run():
             rec.update(key=key,k=k,rel=rel,top1=top1,total=v.numel(),transformers=transformers.__version__)
             print(key,'relative',rel,top1,v.numel(),flush=True)
             result.append(rec)
-        Path('results/av-disk.json').write_text(json.dumps(result,indent=2)+'\n')
-if __name__=='__main__':run()
+        Path('results/bc-disk.json' if bc else 'results/av-disk.json').write_text(json.dumps(result,indent=2)+'\n')
+if __name__=='__main__':run('bc' in __import__('sys').argv)

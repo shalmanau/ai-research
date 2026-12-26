@@ -1,0 +1,300 @@
+{
+  "source": {
+    "articles": [
+      {
+        "article": 432,
+        "row": 24322,
+        "offset": 1049,
+        "tokens": 2004
+      },
+      {
+        "article": 400,
+        "row": 22318,
+        "offset": 1694,
+        "tokens": 1832
+      },
+      {
+        "article": 316,
+        "row": 17708,
+        "offset": 1449,
+        "tokens": 1512
+      },
+      {
+        "article": 210,
+        "row": 12425,
+        "offset": 506,
+        "tokens": 2201
+      },
+      {
+        "article": 435,
+        "row": 24485,
+        "offset": 966,
+        "tokens": 3009
+      },
+      {
+        "article": 417,
+        "row": 23571,
+        "offset": 1547,
+        "tokens": 2070
+      },
+      {
+        "article": 464,
+        "row": 26292,
+        "offset": 15,
+        "tokens": 2050
+      },
+      {
+        "article": 167,
+        "row": 10010,
+        "offset": 4811,
+        "tokens": 7495
+      },
+      {
+        "article": 297,
+        "row": 16293,
+        "offset": 1303,
+        "tokens": 2360
+      },
+      {
+        "article": 340,
+        "row": 18716,
+        "offset": 173,
+        "tokens": 2206
+      },
+      {
+        "article": 223,
+        "row": 13125,
+        "offset": 913,
+        "tokens": 1236
+      },
+      {
+        "article": 206,
+        "row": 12128,
+        "offset": 7479,
+        "tokens": 12667
+      },
+      {
+        "article": 555,
+        "row": 31923,
+        "offset": 6476,
+        "tokens": 11076
+      },
+      {
+        "article": 511,
+        "row": 29136,
+        "offset": 3132,
+        "tokens": 3412
+      },
+      {
+        "article": 148,
+        "row": 8827,
+        "offset": 489,
+        "tokens": 773
+      },
+      {
+        "article": 252,
+        "row": 13613,
+        "offset": 177,
+        "tokens": 1012
+      },
+      {
+        "article": 204,
+        "row": 12048,
+        "offset": 1050,
+        "tokens": 2377
+      },
+      {
+        "article": 286,
+        "row": 15542,
+        "offset": 527,
+        "tokens": 1048
+      },
+      {
+        "article": 169,
+        "row": 10143,
+        "offset": 396,
+        "tokens": 991
+      },
+      {
+        "article": 217,
+        "row": 12841,
+        "offset": 1781,
+        "tokens": 2206
+      },
+      {
+        "article": 516,
+        "row": 29356,
+        "offset": 3289,
+        "tokens": 4323
+      },
+      {
+        "article": 423,
+        "row": 23866,
+        "offset": 854,
+        "tokens": 1166
+      },
+      {
+        "article": 235,
+        "row": 13405,
+        "offset": 91,
+        "tokens": 827
+      },
+      {
+        "article": 263,
+        "row": 14301,
+        "offset": 490,
+        "tokens": 1338
+      }
+    ],
+    "wiki": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "tokenizer": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b"
+  },
+  "checks": {
+    "local": [
+      {
+        "i": 0,
+        "up_rel": 1.0764152875708533e-06,
+        "output_rel": 1.971145593415713e-07
+      },
+      {
+        "i": 1,
+        "up_rel": 1.0642045253916876e-06,
+        "output_rel": 1.1447572489942104e-07
+      },
+      {
+        "i": 2,
+        "up_rel": 3.596906708480674e-06,
+        "output_rel": 2.1275761241668079e-07
+      },
+      {
+        "i": 3,
+        "up_rel": 1.5709616718595498e-06,
+        "output_rel": 1.7995988343955105e-07
+      },
+      {
+        "i": 4,
+        "up_rel": 2.098666755045997e-06,
+        "output_rel": 2.1181625697863637e-07
+      },
+      {
+        "i": 5,
+        "up_rel": 5.168947154743364e-06,
+        "output_rel": 2.1167481634165597e-07
+      },
+      {
+        "i": 6,
+        "up_rel": 6.006157491356134e-06,
+        "output_rel": 1.7868818247279705e-07
+      },
+      {
+        "i": 7,
+        "up_rel": 5.477641025208868e-06,
+        "output_rel": 1.73764149735689e-07
+      },
+      {
+        "i": 8,
+        "up_rel": 2.3117913769965526e-06,
+        "output_rel": 1.0375610060009421e-07
+      },
+      {
+        "i": 9,
+        "up_rel": 1.8632447336131008e-06,
+        "output_rel": 7.377459354529492e-08
+      }
+    ],
+    "single_rel": 7.156762421800522e-06,
+    "native_rel": 3.51916878571501e-06,
+    "all_checks": true,
+    "one_weight": 1,
+    "matrix_max": 0.59375,
+    "matrix_norm": 257.93927001953125,
+    "delta_over_max": 22.351973684210527,
+    "delta_over_frob": 0.05145197307100652
+  },
+  "cases": {
+    "chosen": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.5625
+    },
+    "first": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.5625
+    },
+    "other": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.5625
+    },
+    "opposite": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": 13.0
+    },
+    "next_col": {
+      "j": 0,
+      "row": 3051,
+      "col": 1241,
+      "before": 0.1884765625,
+      "after": -13.0625
+    },
+    "next_row": {
+      "j": 0,
+      "row": 3052,
+      "col": 1240,
+      "before": 0.15625,
+      "after": -13.125
+    },
+    "known": {
+      "j": 0,
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -24.0
+    },
+    "replica2": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.6875
+    },
+    "replica3": {
+      "j": 0,
+      "row": 3051,
+      "col": 204,
+      "before": -0.150390625,
+      "after": 16.5
+    }
+  },
+  "model": "muon",
+  "torch": "2.16.0+cpu",
+  "numpy": "2.3.5",
+  "batch": 4,
+  "metrics": [
+    "kl",
+    "nll",
+    "accuracy",
+    "agree"
+  ],
+  "probe": [
+    "silu_gate",
+    "column",
+    "up",
+    "delta_product",
+    "delta_norm",
+    "relative_to_input"
+  ],
+  "pin": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
+  "ids": {},
+  "durations": {}
+}

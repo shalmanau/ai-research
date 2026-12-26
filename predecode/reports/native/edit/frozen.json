@@ -1,0 +1,23 @@
+{
+  "az": {
+    "matrix": "0.mlp.up_proj",
+    "row": 3051,
+    "col": 762,
+    "before": 0.49609375,
+    "after": -24.0
+  },
+  "feedback": {
+    "matrix": "0.mlp.up_proj",
+    "row": 3051,
+    "col": 762,
+    "before": 0.49609375,
+    "after": -19.375
+  },
+  "radial": {
+    "row": 3051,
+    "col": 1240,
+    "before": -0.291015625,
+    "after": -13.5625,
+    "matrix": "0.mlp.up_proj"
+  }
+}
