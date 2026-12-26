@@ -7,6 +7,10 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'logs/packet-check','logs/long-audit-smoke','logs/noise24-check','logs/distant-assembly','logs/single-delta','logs/freeze','logs/pulse-pack','logs/pulse-smoke',
+'logs/compare-budget-smoke2','logs/codec-verify','logs/original-spec','logs/qa-smol','reports/native/dose/*.f32','reports/native/dose/*.json',
+'data/pulse/*.npz','data/pulse/*.csv','data/pulse/*.json','transfer/results/classify/axis_demo.zip','transfer/results/classify/axis_demo*.log',
+'demo/original/*.py','demo/original/*.js','demo/original/*.json','demo/original/*.md','demo/original/*.src',
 'logs/tempo','logs/tempo-real','logs/long-data','logs/slot-assembly2','logs/contract-assembly2','logs/skipfirst','logs/multistep','logs/qa-new-multi',
 'reports/first-skip/*.csv','reports/first-skip/*.npz','reports/native/long-data/*.json','literature/*.csv','literature/*-check.txt',
 'data/slotsb/*.csv','data/slotsb/*.json','data/slotsb/*.npz','data/shiftb/*.csv','data/shiftb/*.json','data/shiftb/*.npz',

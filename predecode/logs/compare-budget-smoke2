@@ -1,0 +1,4 @@
+verified 2 models 2048 nominal token exposures
+primary {'group': 'new', 'method': 'clock-mix', 'ref': 'free-mix', 'metric': 'nll_drop', 'mean': np.float64(0.0013636151949565356), 'lo': np.float64(0.0010418891906740502), 'hi': np.float64(0.001685341199239021), 'seeds_better': 1, 'seed_21713': np.float64(0.0013636151949565356)} passes False
+clock-mix [7.8336 7.8331 7.833  7.8329 7.8329 7.8329 7.8329 7.8329 7.833  7.833 ]
+free-mix [7.835  7.8345 7.8344 7.8343 7.8343 7.8343 7.8343 7.8343 7.8343 7.8344]

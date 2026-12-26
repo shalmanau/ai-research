@@ -1,0 +1,33 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama validation 1 48 4434318844da0685be96497213e7fe401b07770176de296e5bf9ee17c09e75e1
+validation 6 36.54 last {'model': 'llama', 'split': 'validation', 'method': 'add', 'treatment': 'ones', 'k': 8, 'start': 3} 3.0698
+validation 12 70.34 last {'model': 'llama', 'split': 'validation', 'method': 'add', 'treatment': 'pulse-5', 'k': 8, 'start': 3} 3.2218
+validation 18 111.34 last {'model': 'llama', 'split': 'validation', 'method': 'add', 'treatment': 'keep-64', 'k': 8, 'start': 3} 3.207
+validation 24 164.33 last {'model': 'llama', 'split': 'validation', 'method': 'add', 'treatment': 'single-both', 'k': 8, 'start': 3} 2.8876
+validation 26 186.14 last {'model': 'llama', 'split': 'validation', 'method': 'add', 'treatment': 'start', 'k': 8, 'start': 3} 2.8737
+full kl,nll,share [0.       2.543746 1.      ]
+raw kl,nll,share [0.812576 3.59595  0.      ]
+same kl,nll,share [0.519644 3.230688 0.360498]
+complete kl,nll,share [0.138719 2.825617 0.829285]
+negative kl,nll,share [ 1.14118   4.027751 -0.404399]
+ones kl,nll,share [0.384649 3.069773 0.52663 ]
+first kl,nll,share [0.582731 3.303449 0.28286 ]
+middle kl,nll,share [0.545082 3.260245 0.329193]
+permuted kl,nll,share [ 0.818072  3.59641  -0.006764]
+all-heads kl,nll,share [0.442162 3.137849 0.455851]
+pulse-4 kl,nll,share [0.464098 3.159403 0.428855]
+pulse-5 kl,nll,share [0.499899 3.221793 0.384797]
+pulse-6 kl,nll,share [0.586993 3.308996 0.277615]
+keep-1 kl,nll,share [0.804592 3.592926 0.009825]
+keep-4 kl,nll,share [0.778579 3.559694 0.041839]
+keep-16 kl,nll,share [0.694502 3.445715 0.145309]
+keep-32 kl,nll,share [0.607838 3.323591 0.251962]
+keep-64 kl,nll,share [0.516487 3.20696  0.364382]
+rate-0.5 kl,nll,share [0.684043 3.42922  0.158179]
+rate-1.5 kl,nll,share [0.348443 3.022071 0.571187]
+rate-2.0 kl,nll,share [0.225722 2.886127 0.722214]
+rate-3.0 kl,nll,share [0.136799 2.798479 0.831648]
+rate-4.0 kl,nll,share [0.158467 2.803809 0.804982]
+single-both kl,nll,share [0.212229 2.887583 0.738819]
+per-block kl,nll,share [0.20012  2.867728 0.753722]
+start kl,nll,share [0.211929 2.873693 0.739189]

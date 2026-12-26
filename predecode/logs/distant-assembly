@@ -1,0 +1,5 @@
+runtime 2.16.0+cpu 0
+measured prefix 10 5
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+ru 64e67a998ee842bc4ffe63348aab4e9fe36c64b760e05a327e53818273762710
+ru 13 31 1 278.9

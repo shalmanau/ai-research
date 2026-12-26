@@ -1,0 +1,16 @@
+model,split,method,n,EM,F1
+sm-n4096-smol-s3,dev,greedy,600,9.16667,28.99226
+sm-n4096-smol-s3,dev,clean,600,9.16667,28.99226
+sm-n4096-smol-s3,dev,constrained,600,11.0,20.67393
+sm-n4096-smol-s3,dev,att,600,30.5,44.85229
+sm-n4096-smol-s3,dev,attplus,600,32.16667,46.26552
+sm-n4096-smol-s3,dev,lmplus,600,7.5,16.95439
+sm-n4096-smol-s3,dev,contains,600,51.5,
+sm-n4096-smol-s3,test,greedy,2048,9.76562,34.17829
+sm-n4096-smol-s3,test,clean,2048,9.76562,34.15864
+sm-n4096-smol-s3,test,constrained,2048,11.2793,24.72534
+sm-n4096-smol-s3,test,distil,2048,78.4668,86.38008
+sm-n4096-smol-s3,test,att,2048,39.30664,53.10658
+sm-n4096-smol-s3,test,attplus,2048,40.72266,54.43925
+sm-n4096-smol-s3,test,lmplus,2048,10.25391,20.83575
+sm-n4096-smol-s3,test,contains,2048,60.49805,

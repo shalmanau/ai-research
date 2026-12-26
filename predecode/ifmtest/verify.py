@@ -78,6 +78,9 @@ def panel(root,tag,L,split,tier,n,expected_rows):
     assert plan['tier']==tier and plan['scored_tokens']==123 and plan['reads']==expected_rows
     bos=int(split=='validation_bos')
     assert plan['shape']==[n,128+bos] and plan['offset']==4+bos and plan['channels']==NAMES
+    expected=load(Path(__file__).with_name('inputs.json'))[split][str(n)]
+    for field in ('ids_sha','targets_sha'):
+        assert plan[field]==expected[field],(tag,split,n,field)
     if bos:assert plan['first_ids']==[0]*n
     elif n==6:assert plan['ids_sha']==TOKENS[split]
     assert checks['true_better_than_both'] and checks['trajectory_ok']
@@ -162,7 +165,7 @@ def validate(root,output):
     print('job source reported sha',run['script_sha'])
     if run['script_sha']!=EXPECTED_SCRIPT:print('Source hash differs or unavailable. Check runner wrapper and exact submitted copy.')
     for split,sha in TOKENS.items():assert run['data'][split]['token_sha']==sha
-    report=[];allrows=[];allfirst=[];turns=[]
+    report=[];allrows=[];allfirst=[];turns=[];bos_pairs=[]
     assert set(status)==set(CK)
     for tag,(revision,weights,shape,reads) in CK.items():
         state=status[tag]
@@ -186,7 +189,27 @@ def validate(root,output):
             rows,data,condition=panel(root,tag,L,split,tier,n,reads[tier])
             labels[split]=condition['targets_sha']
             allrows.extend(rows);report.extend(data)
-        if holdout==6:assert labels['validation']==labels['validation_bos']
+        if holdout:
+            if holdout==6:assert labels['validation']==labels['validation_bos']
+            same_targets=load(Path(__file__).with_name('inputs.json'))['validation'][str(holdout)]['targets_sha']
+            assert labels['validation_bos']==same_targets
+            arr={}
+            for split in ('validation','validation_bos'):
+                here=root/tag/split
+                vals={}
+                for row in read(here/'summary.csv'):
+                    key=(row['method'],row['treatment'],int(row['k']))
+                    with np.load(here/row['piece'],allow_pickle=False) as f:
+                        z=f['stats'][0,:holdout].astype('d')
+                        vals[key]=z.mean(axis=1)*[100.,100.,1.,1.]
+                arr[split]=vals
+            for (method,name,k),b in arr['validation_bos'].items():
+                u=arr['validation'][method,name,k]
+                effect=u-b
+                bos_pairs.append(dict(model=tag,n=holdout,method=method,treatment=name,k=k,
+                    native_nll=u[:,2].mean(),bos_nll=b[:,2].mean(),bos_nll_gain=effect[:,2].mean(),
+                    native_accuracy=u[:,1].mean(),bos_accuracy=b[:,1].mean(),bos_gain_pp=-effect[:,1].mean(),
+                    bos_nll_wins=int((effect[:,2]>0).sum()),target_sha=same_targets))
     if all(state['ok'] for state in status.values()):
         assert sorted(allrows,key=lambda r:r['piece'])==sorted(read(root/'summary.csv'),key=lambda r:r['piece'])
         assert allfirst==read(root/'first.csv')
@@ -196,6 +219,7 @@ def validate(root,output):
         output.mkdir(parents=True,exist_ok=True)
         write(output/'ifm-contrasts.csv',report)
         write(output/'ifm-timing.csv',turns)
+        write(output/'ifm-bos.csv',bos_pairs)
     return report,turns
 
 

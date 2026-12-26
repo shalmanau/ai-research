@@ -1,0 +1,27 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama validation 1 48 4434318844da0685be96497213e7fe401b07770176de296e5bf9ee17c09e75e1
+validation 8 84.99 last {'model': 'llama', 'split': 'validation', 'method': 'freeze', 'treatment': '4', 'k': 10, 'start': 4} 2.6202
+validation 16 143.95 last {'model': 'llama', 'split': 'validation', 'method': 'freeze', 'treatment': '4', 'k': 11, 'start': 4} 2.6024
+validation 24 181.42 last {'model': 'llama', 'split': 'validation', 'method': 'freeze', 'treatment': '4', 'k': 12, 'start': 4} 2.7345
+validation 32 252.86 last {'model': 'llama', 'split': 'validation', 'method': 'radius', 'treatment': '3', 'k': 10, 'start': 3} 2.5879
+validation 40 294.83 last {'model': 'llama', 'split': 'validation', 'method': 'freeze', 'treatment': '8', 'k': 12, 'start': 8} 2.7672
+validation 45 320.69 last {'model': 'llama', 'split': 'validation', 'method': 'radius', 'treatment': '5', 'k': 12, 'start': 5} 2.7705
+ref native 12 [48.83721  2.72476  0.15005]
+freeze 3 10 [51.16279  2.70394  0.08703]
+freeze 3 11 [5.116279e+01 2.605510e+00 3.105000e-02]
+freeze 0 12 [48.83721  2.87546  0.2191 ]
+freeze 1 12 [53.48837  2.60503  0.06591]
+freeze 2 12 [53.48837  2.65246  0.07   ]
+freeze 3 12 [51.16279  2.68532  0.0862 ]
+freeze 4 12 [51.16279  2.7345   0.11851]
+freeze 5 12 [51.16279  2.75523  0.13886]
+freeze 6 12 [48.83721  2.76617  0.14786]
+freeze 7 12 [48.83721  2.76192  0.14498]
+radius 3 10 [5.348837e+01 2.587860e+00 2.117000e-02]
+radius 3 11 [5.116279e+01 2.598040e+00 3.341000e-02]
+freeze 8 12 [48.83721  2.76717  0.15115]
+freeze 9 12 [48.83721  2.79648  0.16103]
+warp 0 12 [53.48837  2.71396  0.10997]
+warp-last 0 12 [51.16279  2.70914  0.10566]
+radius 3 12 [53.48837  2.73935  0.12553]
+radius 5 12 [51.16279  2.77046  0.14356]

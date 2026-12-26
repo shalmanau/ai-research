@@ -1,0 +1,7 @@
+CIFAR-100 test images, no class labels. Measuring CIFAR-10 prediction agreement.
+588 disjoint groups per model, two frozen CIFAR-10 CNNs
+method           exact layout   same prediction   mean maps
+unadjusted           0.00%           25.51%       0.00
+white                0.85%           29.68%       4.00
+pink                96.94%           97.36%       4.00
+adaptive            98.89%           99.06%       4.75

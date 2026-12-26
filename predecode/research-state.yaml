@@ -42,6 +42,9 @@ lines:
   AO: learning linear multistep schedules under synchronized first-token advance
   AP: position-only recovery for pruned untied transformers
   AQ: long-range transfer to book excerpts and Russian paragraphs including mixed budgets
+  AR: a single bias repeated identically in the first sublayer
+  AS: delaying the first position without pausing any receiver
+  AT: signed control of receiving positions via a 132-float packet
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

@@ -1,0 +1,7 @@
+test noise24 raw None share [0.8179 0.8076 0.827 ]
+test leading raw None share [0.8487 0.8385 0.8582]
+test analytical raw None share [0.8006 0.7921 0.8087]
+news noise24 raw None share [0.807  0.7959 0.8179]
+news leading raw None share [0.8305 0.8124 0.8447]
+news analytical raw None share [0.7906 0.7828 0.7985]
+panel af rows 10 paired 32

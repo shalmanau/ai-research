@@ -1,0 +1,6 @@
+Synthetic self-test. Use --parquet for the CIFAR-100 experiment.
+64 disjoint groups per model, two frozen CIFAR-10 CNNs
+method           exact layout   same prediction   mean maps
+unadjusted           0.00%           37.50%       0.00
+white                4.69%           32.03%       4.00
+pink                98.44%          100.00%       4.00
