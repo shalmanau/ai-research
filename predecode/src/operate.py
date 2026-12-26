@@ -22,6 +22,8 @@ def main():
             (Path(td)/'kernel-metadata.json').write_text(json.dumps(meta))
             subprocess.run(['kaggle','kernels','push','-p',td]+([] if acc=='cpu' else ['--accelerator',acc]),check=True)
             with open('logs/kaggle.txt','a') as f:print(time.strftime('%F %T'),job,slug,stamp,file=f)
+    if action=='push':
+        return subprocess.run([sys.executable,'src/watch.py',job],check=True)
     if action=='status':
         subprocess.run(['kaggle','kernels','status',slug]);return
     if action in ('poll','push'):

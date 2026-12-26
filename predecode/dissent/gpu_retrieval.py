@@ -130,6 +130,7 @@ def measure(tag,data):
   tic=time.perf_counter();Z,L=encode(xx+yy,tag,tok,cfg,w);sec=time.perf_counter()-tic
   x,y=np.split(Z,2);S=x@y.T
   rows[l]=stats(S)
+  rows[l+'_left']=(x@x.T).astype('float16'); rows[l+'_right']=(y@y.T).astype('float16')
   score=(rows[l]==np.arange(len(xx))).mean(1).round(5).tolist()
   meta['langs'][l]=dict(sha=sha,n=len(xx),tok=int(L.sum()),enc=sec,score=score,first=tok.encode(xx[0]).ids)
   print(tag,l,len(xx),round(sec,2),score,flush=True)

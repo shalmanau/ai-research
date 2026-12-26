@@ -1,5 +1,12 @@
-objective: cross-model, single-pass reader of real documents using decoder-only LMs
-controller: Codex goal, local journals and private Kaggle API
-phase: pilot
+objective: test new computation and transfer mechanisms in language models on real tasks
+controller: local research log and private Kaggle experiments
+phase: comparison
+lines:
+  A-B: answer extraction using attention without decoding
+  C-D: graph matching by anonymous monolingual features
+  E-F: simultaneous leave-one-out with channel shifts
+  G: local text edit likelihood ratios
+  H: recurrent alignment trained on artificial matrices
 previous_project: /workspace/frontier
-records: [records/instructions.md, records/access.md, records/links.md, records/results.md]
+public_records: [records/links.md, records/results.md]
+private_records: [instructions, access]

@@ -1,0 +1,27 @@
+diamonds order=1 R=1 checked=48 same_gap=16 nonzero=0 max_abs_curl=0
+all replacements order=1 R=1 checked=900 exact_ratios=True max_abs_log_error=4.44e-16
+separated edits order=1 R=1 checked=512 exact_ratios=True max_abs_log_error=8.88e-16
+diamonds order=2 R=2 checked=448 same_gap=64 nonzero=0 max_abs_curl=0
+all replacements order=2 R=2 checked=3600 exact_ratios=True max_abs_log_error=8.88e-16
+separated edits order=2 R=2 checked=512 exact_ratios=True max_abs_log_error=1.78e-15
+diamonds order=2 R=3 checked=3840 same_gap=256 nonzero=0 max_abs_curl=0
+all replacements order=2 R=3 checked=14400 exact_ratios=True max_abs_log_error=8.88e-16
+separated edits order=2 R=3 checked=512 exact_ratios=True max_abs_log_error=1.78e-15
+diamonds order=3 R=3 checked=3840 same_gap=256 nonzero=0 max_abs_curl=0
+all replacements order=3 R=3 checked=14400 exact_ratios=True max_abs_log_error=1.78e-15
+separated edits order=3 R=3 checked=512 exact_ratios=True max_abs_log_error=1.78e-15
+diamonds order=2 R=1 checked=48 same_gap=16 nonzero=10 max_abs_curl=1.39
+  counterexample (left, middle, right, a, b, path_a, path_b) ('0', '', '0', '0', '1', '12/25', '3/25')
+compressed features order=1 R=1 left=0 a=1 b=0 path_a=1/9 path_b=2/9 nonzero_curl=True
+torch 2.16.0+cpu CPU threads=1 seed=321913
+network=random D=32 R=1 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=8.88e-16 logits0=9.99e-16 odds0=8.88e-16 features1=8.88e-16 logits1=1.11e-15 odds1=1.78e-15 features2=8.88e-16 order=1.11e-16 swap=1.11e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=4.44e-16 inverse=2.22e-16
+network=random D=32 R=2 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=8.88e-16 logits0=7.22e-16 odds0=8.88e-16 features1=1.11e-15 logits1=1.11e-15 odds1=1.55e-15 features2=8.88e-16 order=1.39e-16 swap=1.39e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=4.44e-16 inverse=4.44e-16
+network=random D=32 R=4 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=8.88e-16 logits0=7.77e-16 odds0=8.88e-16 features1=1.33e-15 logits1=6.66e-16 odds1=8.88e-16 features2=8.88e-16 order=2.22e-16 swap=2.22e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=4.44e-16 inverse=1.11e-16
+network=random D=32 R=8 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=1.33e-15 logits0=7.77e-16 odds0=1.11e-15 features1=8.88e-16 logits1=6.66e-16 odds1=1.11e-15 features2=8.88e-16 order=1.8e-16 swap=1.8e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=7.77e-16 inverse=4.44e-16
+network=random D=32 R=16 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=1.11e-15 logits0=8.88e-16 odds0=1.55e-15 features1=8.95e-16 logits1=6.66e-16 odds1=8.88e-16 features2=8.88e-16 order=1.67e-16 swap=1.67e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=5.55e-16 inverse=1.11e-16
+network=random D=32 R=32 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=8.88e-16 logits0=6.66e-16 odds0=8.88e-16 features1=8.88e-16 logits1=8.88e-16 odds1=1.11e-15 features2=1.11e-15 order=1.39e-16 swap=1.39e-16 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=6.66e-16 inverse=8.33e-17
+checkpoint data/edits/shift821/2000.pt sha256 a4adacb4db935d29a085e3ba9ddeacafb6db8a9af9623d3ffa4508e4e1dc0a3e
+network=trained D=96 R=16 V=28 dtype=torch.float32 standalone_pairs=99 hidden_mutations=286 features0=1.67e-06 logits0=4.29e-06 odds0=5.72e-06 features1=2.03e-06 logits1=4.77e-06 odds1=7.63e-06 features2=1.67e-06 order=2.38e-06 swap=2.38e-06 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=0 inverse=0
+network=trained D=96 R=16 V=28 dtype=torch.float64 standalone_pairs=99 hidden_mutations=286 features0=5e-15 logits0=7.99e-15 odds0=1.42e-14 features1=3.55e-15 logits1=7.11e-15 odds1=1.07e-14 features2=3.77e-15 order=4e-15 swap=4e-15 reverse=0 hidden_pair=0 hidden_logits=0 gap_to_skip=6.22e-15 inverse=6.22e-15
+Illustration only, fixed artificial context and 676 ordered letter pairs: learned_abs_curl_mean=1.99454 learned_abs_curl_max=7.28264
+All requested checks passed.

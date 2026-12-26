@@ -22,3 +22,20 @@
 - https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
 - https://huggingface.co/BAAI/bge-small-zh-v1.5
 - https://huggingface.co/cointegrated/rubert-tiny2
+
+## Тексты и правки
+- https://www.cl.cam.ac.uk/research/nl/bea2019st/
+- https://www.dcs.bbk.ac.uk/~ROGER/corpora.html
+- https://huggingface.co/datasets/chirunder/github_typo_corrections
+- https://github.com/wolfgarbe/SymSpell
+- https://huggingface.co/datasets/deepmind/pg19
+- https://arxiv.org/abs/2204.12052
+- https://arxiv.org/abs/2603.23507
+
+## Маршруты и сопоставления
+- https://arxiv.org/abs/2601.22852
+- https://arxiv.org/abs/2611.19127
+- https://arxiv.org/abs/2211.16750
+- https://arxiv.org/abs/2004.08097
+- https://arxiv.org/abs/2505.17741
+- Более подробные аннотации в literature/
