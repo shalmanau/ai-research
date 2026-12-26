@@ -106,3 +106,12 @@
 Для BO используется [репозиторий IFM Ouro](https://huggingface.co/IFM/LoopedLM-P1-dense-ouro-336b/tree/e87db19b5e9d5bc188ca2230e0299f260ba579ee). [Границы и раскодировка входов шести задач](../reports/native/ourdata/roundtrip.json). Источники и совпадения в [выборках LAMBADA](../literature/bj-sources.txt). Проверка на [именах и существительных из книг](../native/choicedata.py).
 
 Для BO и BP взяты [кинорецензии IMDb](https://huggingface.co/datasets/stanfordnlp/imdb/tree/e6281661ce1c48d982bc483cf8a173c1bbeb5d31), [американские законопроекты BillSum](https://huggingface.co/datasets/FiscalNote/billsum/tree/3d8510441c06a3d9dfb32eb0d7f80151730bcc4f), [новости XSum](https://huggingface.co/datasets/EdinburghNLP/xsum/tree/7d4d486c2f8ef850b1a11aead99b894ff3dd7da9). В репозиторий входят номера выбранных документов и проверки целостности без исходных текстов.
+
+## Распределение времени рассуждения. С 20:17 UTC
+
+- [Ouro 1.4B Thinking, код и веса](https://huggingface.co/ByteDance/Ouro-1.4B-Thinking/tree/3aaa2224253a92ca45cf2e3d427c360e1ef9c93d) и [Ouro 2.6B Thinking](https://huggingface.co/ByteDance/Ouro-2.6B-Thinking/tree/f1edd81e7ac41355db670500ceaf204e0f73af68). Номер прохода задаёт отдельный индекс кэша. Модель IFM прежней серии устроена иначе.
+- [GSM8K](https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866) и [ARC](https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453). Первичный анализ на train.
+- [Do Loops Count as Reasoning Steps?](https://arxiv.org/abs/2612.25599), рис. 10. Увеличение токенов против увеличения числа повторов для Inkling-V.
+- [SAND](https://arxiv.org/abs/2612.35187), [SABER](https://arxiv.org/abs/2608.27963), [EAT](https://arxiv.org/abs/2509.26522), [CoDE-Stop](https://arxiv.org/abs/2604.04930). Две ветви ответа, текстовая провокация, траектория энтропии и уверенности.
+- [When Does Learning to Stop Help?](https://arxiv.org/abs/2606.30852), [When Does Adaptive Halting Win?](https://arxiv.org/abs/2611.02333). Обязательно учитывать затраты на диагностику и статическую границу эффективности.
+- [Роль ошибок округления на Ouro](https://arxiv.org/abs/2610.34436), [SinkLoop](https://arxiv.org/abs/2612.26528). Позиции в начале запроса и глубина ключей и значений уже изучались. Само влияние стартовой позиции на ответ нельзя заявлять как новый эффект.

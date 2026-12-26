@@ -1,0 +1,57 @@
+{
+  "rag/response.jsonl": {
+    "sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073",
+    "bytes": 21458735,
+    "source": "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/response.jsonl"
+  },
+  "rag/source_info.jsonl": {
+    "sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b",
+    "bytes": 15117971,
+    "source": "https://raw.githubusercontent.com/ParticleMedia/RAGTruth/c103204b9ce28d6bbad859304bf30de72b8ed8fe/dataset/source_info.jsonl"
+  },
+  "frank/human_annotations_sentence.json": {
+    "sha256": "a17c6fb1f66b14e3f2d2c11fa9037839a34fa6c3f4ac3932c1da6a4771ec111f",
+    "bytes": 9943311,
+    "source": "https://raw.githubusercontent.com/artidoro/frank/80a88fb12cc0bfc17ff6ee2c5ebb0c4f4dd8a5f4/data/human_annotations_sentence.json"
+  },
+  "nli/tokenizer.json": {
+    "sha256": "82139106e603ee4e1d5bc99d056ccbed5a92bc24848b1b5a7137c26e00d0dbf6",
+    "bytes": 1356048,
+    "source": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/resolve/b95119ce93d3e065de6214e38cd4a97b0f2f2c6d/tokenizer.json"
+  },
+  "nli/config.json": {
+    "sha256": "8b0e41caff7567c0f53e6983f35591c3dec59507c9173ab125c5823394fb57f3",
+    "bytes": 875,
+    "source": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/resolve/b95119ce93d3e065de6214e38cd4a97b0f2f2c6d/config.json"
+  },
+  "nli/onnx/model_qint8_avx512_vnni.onnx": {
+    "sha256": "449024a8711a3e655cad410cb2192158f9897fc2a32b65dbb817922351150db7",
+    "bytes": 82823065,
+    "source": "https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768/resolve/b95119ce93d3e065de6214e38cd4a97b0f2f2c6d/onnx/model_qint8_avx512_vnni.onnx"
+  },
+  "tiny/config.json": {
+    "sha256": "371b0c6a7c0ebee0032865820688be06eadc88e863304b0960c6ffa39c1dfefd",
+    "bytes": 1275,
+    "source": "https://huggingface.co/KRLabsOrg/tinylettuce-ettin-17m-en/resolve/358bde44e672cc11d838f1de1c1bda140109385b/config.json"
+  },
+  "tiny/special_tokens_map.json": {
+    "sha256": "ea97ecdbcc73713039d8d64dbb05e3689495c96657fbd9a18f5bed381be81049",
+    "bytes": 694,
+    "source": "https://huggingface.co/KRLabsOrg/tinylettuce-ettin-17m-en/resolve/358bde44e672cc11d838f1de1c1bda140109385b/special_tokens_map.json"
+  },
+  "tiny/tokenizer.json": {
+    "sha256": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+    "bytes": 3583228,
+    "source": "https://huggingface.co/KRLabsOrg/tinylettuce-ettin-17m-en/resolve/358bde44e672cc11d838f1de1c1bda140109385b/tokenizer.json"
+  },
+  "tiny/tokenizer_config.json": {
+    "sha256": "2966a59b9e9cf122279aec1249e22e5bc7ad8430c754e95031b13fd128d4e560",
+    "bytes": 20840,
+    "source": "https://huggingface.co/KRLabsOrg/tinylettuce-ettin-17m-en/resolve/358bde44e672cc11d838f1de1c1bda140109385b/tokenizer_config.json"
+  },
+  "tiny/model.safetensors": {
+    "sha256": "a156b63146bc0d297d83872a94d936968490569e2afe62c820990b3cf1c074e2",
+    "bytes": 67459736,
+    "source": "https://huggingface.co/KRLabsOrg/tinylettuce-ettin-17m-en/resolve/358bde44e672cc11d838f1de1c1bda140109385b/model.safetensors"
+  }
+}

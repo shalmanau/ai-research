@@ -1,0 +1,39 @@
+{
+  "tag": "0_5x3_5",
+  "lead": 0,
+  "core": 5,
+  "L": 3,
+  "K": 2,
+  "tail": 5,
+  "seconds": 56.21967330799998,
+  "seeds": [
+    466418,
+    992234,
+    811205,
+    711281
+  ],
+  "steps": 113,
+  "policy": {
+    "dial": {
+      "key": "model.layers.layers.3.mlp.up_proj",
+      "r": 918,
+      "c": 1079,
+      "w": 0.26171875,
+      "v": -3.921875
+    },
+    "baseline": {
+      "key": "model.layers.layers.4.mlp.gate_proj",
+      "r": 4906,
+      "c": 1079,
+      "w": 0.07763671875,
+      "v": 0.390625
+    },
+    "blind": {
+      "key": "model.layers.layers.3.mlp.up_proj",
+      "r": 918,
+      "c": 931,
+      "w": -0.1259765625,
+      "v": -0.37890625
+    }
+  }
+}

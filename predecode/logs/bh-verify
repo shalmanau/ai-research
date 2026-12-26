@@ -1,0 +1,12 @@
+exact 10 243 8.881784197001252e-16
+Traceback (most recent call last):
+  File "/workspace/bridge/native/telling_audit.py", line 137, in <module>
+    else:analyze();speed()
+         ^^^^^^^^^
+  File "/workspace/bridge/native/telling_audit.py", line 79, in analyze
+    a=read(folder,tag,short)
+      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/native/telling_audit.py", line 68, in read
+    assert a[...,3].min()>=0 and a[...,3].max()<1.0001
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

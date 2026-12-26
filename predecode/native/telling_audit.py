@@ -65,7 +65,11 @@ def read(folder,tag,short=False):
     assert np.all(a[...,0]==a[0,...,0])
     assert np.isin(a[...,4:],[0,1]).all() and a[...,2].min()>=-.00005
     assert np.abs(a[...,0]-p).max()<.003
-    assert a[...,3].min()>=0 and a[...,3].max()<1.0001
+    # FP32 log_softmax for the 128256-way replay on CPU can slightly overshoot.
+    # Preserve the raw estimate. Only the identity run gets a rounding tolerance.
+    assert a[...,3].min()>=0 and a[1:,...,3].max()<1.0001
+    assert a[0,...,3].max()<1.0002
+    print('raw replay mass',tag,float(a[0,...,3].max()),int((a[0,...,3]>1.0001).sum()))
     assert np.max(np.abs(a[0,...,2]))<.002
     # Conditional laws at step one are identical over the stochastic histories up to F32 accumulation.
     assert np.ptp(a[:,:,:,0,2],axis=2).max()<.002

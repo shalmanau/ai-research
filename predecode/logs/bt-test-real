@@ -1,0 +1,3 @@
+cache / reference / interventions / no leak False 1.7881393432617188e-06
+cache / reference / interventions / no leak True 2.1457672119140625e-06
+CPU BF16 reference torch.Size([1, 14, 49152]) 0.001324989483691752 14 0.0016485576052218676 4 16.47
