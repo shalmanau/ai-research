@@ -29,7 +29,12 @@ def order(x,idx):
     return [a[idx][:,idx] for a in x]
 def oriented(A,B,idx,jdx):
     a=order(A,idx);b=order(B,jdx)
-    V,w,_=relay(a,b)
+    if a[0].shape[-1]>=32:
+        # Dense Kronecker arrays exceed the local memory limit for d=32,64.
+        from factored import factored_relay
+        V,w,_=factored_relay(a,b)
+    else:
+        V,w,_=relay(a,b)
     return V,w
 def spread(A,B,idx,jdx,V):
     n=len(A[0]);d=A[0].shape[-1]

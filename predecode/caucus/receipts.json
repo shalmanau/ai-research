@@ -1,0 +1,22 @@
+{
+  "r1": {
+    "file": "r1_1.5b_math_causal_v2.jsonl",
+    "n": 960,
+    "sha256": "e715c48835559f71973b1a3997e9c44d939b09f527c7e8965333e2da0ebf8e10"
+  },
+  "ot": {
+    "file": "ot3_1.5b_math_causal_v2.jsonl",
+    "n": 960,
+    "sha256": "0c6e304059fc1910c68389863eca1fcdc2f6d36c4f4e797d67c1d57c578a8b93"
+  },
+  "ace": {
+    "file": "acereason_7b_math_causal_v2.jsonl",
+    "n": 960,
+    "sha256": "8111992891c6fcb106e92da9c18f3b110b79765d3574ee5db6589be3a14bfa83"
+  },
+  "gpqa": {
+    "file": "gpqa_7b_12k_causal_redacted.jsonl",
+    "n": 792,
+    "sha256": "2a6457f15df7c690bd513025c9fb244b87fc03222b09dc7c8370645b3ecced96"
+  }
+}

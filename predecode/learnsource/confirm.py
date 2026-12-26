@@ -1,5 +1,6 @@
 """Frozen confirmatory recipe. All exploration artifacts and selection are isolated from test outcomes."""
 from validate_core import *
+from matched import additional
 import argparse
 
 def primary_arms():
@@ -24,7 +25,9 @@ def primary_arms():
         Policy('moveRule','donate','uniform'),Policy('removeRule','donate','global'),
         Policy('addRule','global85','target'),Policy('constantRule','global85','target',bias='max'),
         Policy('large','large'),Policy('largeDirect','largeDirect'),Policy('largeRestricted','largeD','target'),
-        Policy('largeCenter','largeCenter')]
+        Policy('largeCenter','largeCenter'),
+        Policy('minimum','donate','project'),Policy('minimumDirect','direct','project'),
+        Policy('minimumGlobal','global','project'),Policy('fixedTransfer','donate','maxshare')]
     return heads,terms,policies
 
 def select():
@@ -59,8 +62,10 @@ def confirm(seed,run,root):
     c=Core(seed)
     pp,tm,d=make_bundle(c,heads,terms,folder)
     pp['untrained']=Pointer(heads['raw'],seed,pp['raw'].center).eval()
+    extra,rand=additional(c,pp,d,folder)
+    policies+=extra
     if run=='stories':
-        engine=Runner(c,pp,tm,d,policies)
+        engine=Runner(c,pp,tm,d,policies,rand)
         manifest=dict(names=engine.names,heads={k:asdict(v) for k,v in heads.items()},
                       arms={k:asdict(v) for k,v in terms.items()},policies=[asdict(v) for v in policies])
         write_json(folder/'manifest.json',manifest)
@@ -73,6 +78,8 @@ def confirm(seed,run,root):
         subset={'raw','center','shiftAtTest','global','direct','restricted','restrictedDirect',
                 'largeDirect','largeRestricted','constantRule','addRule'}
         subset.update(v.tag for v in policies if v.tag.endswith('-cal'))
+        subset.update(('minimum','minimumDirect','minimumGlobal','fixedTransfer'))
+        subset.update(v.tag for v in extra if v.tag.endswith(('003','005','010','equalAcc','equalCost')))
         engine=Runner(c,pp,{k:v for k,v in tm.items() if k in ('large-CP','cp-adapt')},
                       d,[v for v in policies if v.tag in subset])
         for mode in run.split(','):

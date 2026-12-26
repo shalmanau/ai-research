@@ -1,0 +1,11 @@
+loaded raw 9 64 30 ['80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1']
+raw valid 8 checksum 2265f8b5a38377619cf0d3b82659205452c69592839c00bad4bbcba0495a7d95 169.6
+raw valid native-teacher-0.05-0-1 nll/ppl/acc/kl [2.773, 16.00657, 46.13821, 0.0] cal 0.0 suffix 0.0 total 220.8
+raw valid delete-teacher-0.05-0-1 nll/ppl/acc/kl [8.4576, 4710.7192, 4.77642, 5.67048] cal 0.0 suffix 17.0 total 260.8
+raw valid rms-student-0.05-0-1 nll/ppl/acc/kl [5.7177, 304.20491, 17.78455, 2.93056] cal 9.0 suffix 10.0 total 287.3
+raw valid rms-student-0.05-128-1 nll/ppl/acc/kl [7.10043, 1212.48412, 9.95935, 4.41444] cal 6.5 suffix 7.5 total 315.1
+raw valid 8 checksum 2265f8b5a38377619cf0d3b82659205452c69592839c00bad4bbcba0495a7d95 10.0
+raw valid up-chain-0.05-0-0-0.5 nll/ppl/acc/kl [7.96237, 2870.87147, 11.07724, 5.13955] cal 17.8 suffix 4.8 total 40.6
+raw valid up-chain-0.05-128-0-0.5 nll/ppl/acc/kl [14.19696, 1464401.58439, 0.81301, 11.37821] cal 21.2 suffix 10.7 total 88.9
+raw valid joint-chain-0.05-0-0-0.25 nll/ppl/acc/kl [13.60643, 811327.45879, 3.25203, 10.89837] cal 36.1 suffix 12.3 total 152.9
+raw valid joint-chain-0.05-128-0-0.25 nll/ppl/acc/kl [14.57511, 2137422.39959, 0.81301, 11.78463] cal 17.4 suffix 9.9 total 189.0

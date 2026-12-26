@@ -128,3 +128,8 @@
 - [ERA, миграция без полного перевычисления индекса](https://arxiv.org/abs/2611.26919)
 - [PoTAS, совместимость результатов разных моделей](https://arxiv.org/abs/2611.39198)
 - [Поиск новых общих опорных примеров из начального набора](https://arxiv.org/abs/2303.00721)
+
+### Независимые попытки рассуждения и проверка на префиксах
+
+- [Открытые трассы Ali Mohsin](https://huggingface.co/datasets/Ali-001-ch/earlystop-causal-forced-exit-audit/tree/49d42ba8592226b6cdf21843809303c04fe80b36). Фиксация контрольных сумм [здесь](../caucus/receipts.json).
+- [FFS](https://arxiv.org/abs/2505.18149), [ранние голоса](https://arxiv.org/abs/2510.21067), [MARS](https://arxiv.org/abs/2606.12935), [прореживание](https://arxiv.org/abs/2508.03979).

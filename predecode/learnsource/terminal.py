@@ -36,9 +36,16 @@ class Core:
     @t.no_grad()
     def precompute(self,b,which,n):
         t0=time.monotonic()
-        h=t.empty(n,T+1,192)
+        h=t.zeros(n,T+1,192)
+        order=t.argsort(b['len'][:n],stable=True) if which in ('x','alias') else None
         for start in range(0,n,12):
             sl=slice(start,min(n,start+12))
+            if order is not None:
+                # The causal mask rules out all trailing padding from every supervised query.
+                ix=order[sl]
+                width=int(b['len'][ix].max())
+                h[ix,:width+1]=self.before(b[which][ix,:width])
+                continue
             x=b[which if which in ('x','alias') else 'x'][sl]
             pert=None
             if which in ['plus','minus']:

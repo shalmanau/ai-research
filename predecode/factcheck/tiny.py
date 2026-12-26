@@ -46,7 +46,7 @@ class Tiny:
         total = x.input_ids.shape[1]
         answer_mask = np.array([v == 1 for v in x.sequence_ids(0)])
         offsets = x.pop("offset_mapping")[0].numpy()[answer_mask, :]
-        logits = self.model(**x).logits[0].float()
+        logits = self.model(**x.to(self.model.device)).logits[0].float().cpu()
         risk = logits.softmax(-1).numpy()[answer_mask, 1]
         return offsets, risk, total
 

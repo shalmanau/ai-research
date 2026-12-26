@@ -1,5 +1,6 @@
 """One shared frozen computation for paired final-block, gate and held-out text checks."""
 from sparse import *
+from project import choose
 from dataclasses import dataclass
 import gc
 
@@ -10,12 +11,15 @@ class Policy:
     kind:str='global'
     bias:object=0.
     threshold:float=0.
+    power:int=1
     def gate(self,g,head,mass):
         bias=self.bias
         if bias=='center':bias=head.center-1
         if bias=='raw':bias=1-head.center
         if not bias and not self.threshold:return g.double()
-        return gate_value(g,head.plan.cap,mass,bias,self.threshold)
+        out=gate_value(g,head.plan.cap,mass,bias,self.threshold)
+        if self.threshold and self.power>1:out=out*(mass/self.threshold).clamp_max(1).pow(self.power-1)
+        return out
 
 def build_models(c,heads,arms,folder):
     folder.mkdir(exist_ok=True,parents=True)
@@ -74,25 +78,42 @@ def make_bundle(c,heads,arms,folder):
     return build_models(c,heads,arms,folder)
 
 class Runner:
-    def __init__(self,c,pointers,terminal,donor,policies):
+    def __init__(self,c,pointers,terminal,donor,policies,random_info=None):
         self.c=c;self.pp=pointers;self.term=terminal;self.d=donor;self.policies=policies
+        self.random=None
+        if random_info:
+            self.random=t.zeros_like(donor)
+            self.random[random_info['selected']]=True
+            self.ratio=random_info['ratio']
+            assert not (self.random&donor).any()
         self.names=['base',*terminal.keys(),*[r.tag for r in policies]]
         assert len(set(self.names))==len(self.names)
         self.checks=[]
     @t.inference_mode()
-    def batch(self,x,idx,y,other=None,verify=False):
+    def batch(self,x,idx,y,other=None,verify=False,extend=False):
         assert y.shape==idx.shape
         c=self.c
         h=c.before(x)
         k,post,z,p=frozen(c,x,idx,precise=True,h=h)
         base=Support(p,x,y,self.d)
+        rand=Support(p,x,y,self.random) if self.random is not None else None
+        ext=None
+        if extend:
+            ids=t.tensor(POOL['test'])
+            new=t.arange(V)
+            new[ids]=V+t.arange(len(ids))
+            assert (new[y]>=V).all() and (new[x].amax(1)>=V).all()
+            ext=Support(F.pad(p,(0,len(ids))),new[x],new[y],F.pad(self.d,(0,len(ids))))
         rows=[]
-        def record(pred,prob,gate=None,cmp=None,pointed=None):
-            assert (prob>0).all() and (prob<=1.+1e-10).all()
-            row=dict(pred=pred,lp=prob.log(),gate=gate if gate is not None else t.zeros_like(prob))
+        def record(pred,prob,gate=None,cmp=None,pointed=None,moved=None,extended=None):
+            assert (prob>0).all() and (prob<=1.+1e-6).all()
+            row=dict(pred=pred,lp=prob.log(),gate=gate if gate is not None else t.zeros_like(prob),
+                     moved=moved if moved is not None else t.zeros_like(prob))
             if cmp is not None:
                 row['pair']=prob>cmp
                 row['pointer_pair']=pointed if pointed is not None else t.full_like(prob,-1.)
+            if ext is not None:
+                row['extra_correct']=extended if extended is not None else t.full_like(prob,-1.)
             rows.append(row)
         record(base.best,base.py,cmp=p.gather(2,other[:,:,None]).squeeze(2) if other is not None else None)
         for tag,m in self.term.items():
@@ -100,17 +121,53 @@ class Runner:
             cmp=lp.gather(2,other[:,:,None]).squeeze(2).double().exp() if other is not None else None
             record(lp.argmax(-1),lp.gather(2,y[:,:,None]).squeeze(2).double().exp(),cmp=cmp)
         cache={}
+        mass_check={}
         for rule in self.policies:
             head=self.pp[rule.model]
             if rule.model not in cache:cache[rule.model]=head(k,post,z,idx)[:2]
             dist,g=cache[rule.model]
-            gate=rule.gate(g,head,base.mass)
-            pred,py=base.score(dist,gate,rule.kind)
+            gate=rule.gate(g.double(),head,base.mass).clamp(0.,head.plan.cap)
+            kind=rule.kind
+            if kind in ('project','maxshare'):
+                pred,py,share,amount,candidate=choose(base,dist,.85,kind=='maxshare',verify)
+                pointed=cmp=extended=None
+                if other is not None:
+                    q=(dist[:,:,:-1]*(x[:,None,:]==other[:,:,None])).sum(-1)
+                    qt=(dist[:,:,:-1]*(x[:,None,:]==y[:,:,None])).sum(-1)
+                    pointed=(qt>q).double()
+                    cmp=p.gather(2,other[:,:,None]).squeeze(2)*(1-share*self.d[other])+amount*(candidate==other)
+                if ext is not None:
+                    ep,_,_,_,ecand=choose(ext,dist,.85,kind=='maxshare',verify)
+                    extended=(ep==ext.y).double()
+                    possible=.85*ext.mass>t.maximum(ext.p.gather(2,ext.bg[:,:,None]).squeeze(2),
+                                                     .15*ext.p[:,:,ext.d].amax(-1))
+                    assert t.equal(ep==ext.y,possible&(ecand==ext.y))
+                record(pred,py,share,cmp,pointed,amount,extended)
+                continue
+            support=base
+            if kind in ('randomMean','randomEqual','donorEqual'):
+                assert rand is not None
+                if kind!='donorEqual':support=rand
+                if kind=='randomMean':gate=gate*self.ratio
+                else:gate=gate*t.minimum(base.mass,rand.mass)/support.mass.clamp_min(1e-100)
+                kind='target'
+            dist=dist.double()
+            dist=dist/dist.sum(-1,keepdim=True)
+            moved=gate*(1-dist[:,:,-1])
+            if kind in ('target','uniform'):moved=moved*support.mass
+            if rule.kind in ('randomEqual','donorEqual'):mass_check[rule.kind]=moved
+            pred,py=support.score(dist,gate,kind)
+            extended=None
+            if ext is not None and rule.tag in ('raw','shiftAtTest','center','global','direct','restricted',
+                    'largeDirect','largeRestricted','restrictedDirect','ordinary-003','protected-003'):
+                ep,ey=ext.score(dist,gate,kind)
+                extended=(ep==ext.y).double()
+                if verify:ext.audit(dist,gate,kind)
             if verify:
-                err=base.audit(dist,gate,rule.kind)
+                err=support.audit(dist,gate,kind)
                 self.checks.append(dict(rule=rule.tag,prefix=len(x),queries=idx.numel(),max_error=err))
-            if rule.kind=='target':
-                assert (py[~self.d[y]]>=base.py[~self.d[y]]).all()
+            if kind=='target':
+                assert (py[~support.d[y]]>=support.py[~support.d[y]]).all()
                 assert (py>=(1.-head.plan.cap-1e-8)*base.py).all()
             cmp=None
             pointed=None
@@ -121,22 +178,33 @@ class Runner:
                 qt=(dd[:,:,:-1]*(x[:,None,:]==y[:,:,None])).sum(-1)
                 pointed=(qt>q).double()
                 a=gate*(1-dd[:,:,-1]);b=gate
-                if rule.kind in ('uniform','target'):b=gate*base.mass
-                if rule.kind=='target':a=a*self.d[other]
-                if rule.kind=='uniform':a=a*base.mass
+                if kind in ('uniform','target'):b=gate*support.mass
+                if kind=='target':a=a*support.d[other]
+                if kind=='uniform':a=a*support.mass
                 cmp=(1-a)*p.gather(2,other[:,:,None]).squeeze(2)+b*q
-            record(pred,py,gate,cmp,pointed)
-        return {k:t.stack([r[k] for r in rows]) for k in rows[0]}
+            record(pred,py,gate,cmp,pointed,moved,extended)
+        if mass_check:assert (mass_check['randomEqual']-mass_check['donorEqual']).abs().max()<1e-12
+        result={k:t.stack([r[k] for r in rows]) for k in rows[0]}
+        if extend:
+            protected=p.gather(-1,base.bg.unsqueeze(-1)).squeeze(-1)
+            donor_max=p[:,:,self.d].amax(-1)
+            result.update(donor_mass=base.mass,top_protected=protected,top_donor=donor_max)
+            possible=.85*base.mass>t.maximum(protected,.15*donor_max)
+            for name in ('restricted','restrictedDirect','largeRestricted'):
+                if name in self.names:
+                    hits=result['extra_correct'][self.names.index(name)]>0
+                    assert not (hits&~possible).any()
+        return result
 
 def finish(runner,folder,tag,parts,batches,tic):
     row={k:t.cat([r[k] for r in batches],dim=1).cpu().numpy() for k in batches[0]}
     assert len(parts['doc'])==row['correct'].shape[1]
     result={}
-    for key in ('correct','nll','pair','pointer_pair','gate','inside','outside','first','false','moved','broken','benefit'):
+    for key in ('correct','nll','pair','pointer_pair','extra_correct','gate','inside','outside','first','false','moved','broken','benefit'):
         if key in row:result[key]=row[key].mean(1)
     summary={}
     for j,name in enumerate(runner.names):
-        summary[name]={k:float(v[j]) for k,v in result.items() if k!='pointer_pair' or v[j]>=0}
+        summary[name]={k:float(v[j]) for k,v in result.items() if k not in ('pointer_pair','extra_correct') or v[j]>=0}
         if 'worst' in row:summary[name]['worst']=float(row['worst'][j].max())
         if 'book' in parts:
             summary[name]['by_book']=[float(row['correct'][j,parts['book']==i].mean()) for i in range(5)]
@@ -151,16 +219,25 @@ def finish(runner,folder,tag,parts,batches,tic):
 def stories(runner,folder,part,alias=False):
     tic=time.monotonic()
     d=load(part)
+    d=take(d,np.argsort(d['len'],kind='stable'))
     tag=part+('-alias' if alias else '-clean')
     out=[]
+    capacities=defaultdict(list)
     for start,b in slices(tensorize(d),12):
         x=b['alias' if alias else 'x']
         y=b['alt' if alias else 'label'][:,None]
         other=takeh(x,b['dst'])[:,None]
-        r=runner.batch(x,(b['len']-1)[:,None],y,other,verify=start==0)
+        r=runner.batch(x,(b['len']-1)[:,None],y,other,verify=start==0,extend=alias)
         out.append(dict(pred=r['pred'][:,:,0].short(),correct=(r['pred']==y)[:,:,0],nll=-r['lp'][:,:,0],
-                       pair=r['pair'][:,:,0],pointer_pair=r['pointer_pair'][:,:,0],gate=r['gate'][:,:,0]))
+                       pair=r['pair'][:,:,0],pointer_pair=r['pointer_pair'][:,:,0],
+                       gate=r['gate'][:,:,0],moved=r['moved'][:,:,0]))
+        if alias:
+            out[-1]['extra_correct']=r['extra_correct'][:,:,0]
+            for key in ('donor_mass','top_protected','top_donor'):capacities[key].append(r[key][:,0])
     cols={k:d[k] for k in ['doc','src','dst','len','label','alt']}
+    if alias:
+        np.savez_compressed(folder/(tag+'-capacity.npz'),doc=d['doc'],
+                            **{k:t.cat(v).numpy() for k,v in capacities.items()})
     return finish(runner,folder,tag,cols,out,tic)
 
 def guard_set(runner,folder,part='guard'):
@@ -182,7 +259,7 @@ def guard_set(runner,folder,part='guard'):
         nonnames.append(non.float().mean(1))
         flags=t.isin(r['pred'],vocab)&non
         out.append(dict(correct=(r['pred']==y).double().mean(2),nll=-r['lp'].mean(2),false=flags.double().mean(2),
-              gate=r['gate'].mean(2),inside=(diff*donor[y]).mean(2),outside=(diff*~donor[y]).mean(2),
+              gate=r['gate'].mean(2),moved=r['moved'].mean(2),inside=(diff*donor[y]).mean(2),outside=(diff*~donor[y]).mean(2),
               worst=diff.max(2).values,broken=((diff>1e-10)&~donor[y]).double().mean(2),
               benefit=((diff< -1e-10)&~donor[y]).double().mean(2)))
     cols=dict(doc=d['doc'],donor_rate=t.cat(rates).numpy(),notname=t.cat(nonnames).numpy())

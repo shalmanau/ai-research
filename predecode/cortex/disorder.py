@@ -58,10 +58,16 @@ def run(tag,k,condition,d,seed):
     print(tag,condition,d,seed,'match',row['initial'],row['correct'],'/',n,'error',round(err,4),round(lower,4),row['seconds'],flush=True)
     return row
 if __name__=='__main__':
+    import csv,sys
     check();rows=[]
+    if '--continue' in sys.argv:
+        rows=list(csv.DictReader(open('results/cx-structure.csv')))
+    prior={(r['model'],r['case'],int(r['group_size']),int(r['seed'])) for r in rows}
+    assert len(prior)==len(rows)
     cases=[(z,4,162714) for z in ('same','regular','split')]+[('common',4,seed) for seed in range(162714,162717)]
     cases+=[('regular',d,162714) for d in (8,16,32,64)]
     for case in cases:
         for tag,k in [('q05',12),('sm',16)]:
+            if (tag,*case) in prior:continue
             rows.append(run(tag,k,*case))
             write(rows,'results/cx-structure.csv')

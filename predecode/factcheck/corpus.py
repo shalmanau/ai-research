@@ -106,15 +106,38 @@ def frank_text(row):
     return text, spans
 
 
-def get(raw):
+def ordinary_fields(obj):
+    """Retain only features, IDs and split flags when building a remote inference cache."""
+    if "source_id" in obj and "response" in obj:
+        return {k: obj[k] for k in ("id", "source_id", "model", "quality", "response", "split")}
+    if "summary_sentences" in obj and "hash" in obj:
+        return {k: obj[k] for k in ("hash", "split", "model_name", "article", "summary_sentences")}
+    return obj
+
+
+def blind_frank(row):
+    text = ""
+    spans = []
+    for piece in row["summary_sentences"]:
+        if piece.strip():
+            if text:
+                text += " "
+            a = len(text)
+            text += piece.strip()
+            spans.append([a, len(text), None, None, None])
+    return text, spans
+
+
+def get(raw, blind=False):
     with open(CACHE / raw, encoding="utf-8") as f:
-        yield from map(json.loads, f)
+        for line in f:
+            yield json.loads(line, object_hook=ordinary_fields if blind else None)
 
 
-def prepare():
+def prepare(blind=False):
     sources = {x["source_id"]: x for x in get("rag/source_info.jsonl") if x["task_type"] in ("QA", "Summary")}
     rag = defaultdict(list)
-    for x in get("rag/response.jsonl"):
+    for x in get("rag/response.jsonl", blind=blind):
         if x["source_id"] in sources and x["quality"] == "good":
             rag[x["source_id"]].append(x)
     text = {k: ragtext(s) for k, s in sources.items()}
@@ -125,8 +148,9 @@ def prepare():
         if rs[0]["split"] == "test":
             test_keys.add(text_key[k])
     frank = defaultdict(list)
-    for x in json.load(open(CACHE / "frank/human_annotations_sentence.json")):
-        frank[x["hash"]].append(x)
+    with open(CACHE / "frank/human_annotations_sentence.json") as fd:
+        for x in json.load(fd, object_hook=ordinary_fields if blind else None):
+            frank[x["hash"]].append(x)
     # Exact Jaccard filtering: at most 20% of unique shingles can be absent.
     # A query must intersect any prefix of floor(0.20*m)+1 of them.
     idx = defaultdict(set)
@@ -172,8 +196,18 @@ def prepare():
             continue
         else:
             split = "dev" if text_key[key] % 5 == 0 else "fit"
+        if blind and split == "fit":
+            record(split, "r" + key, sources[key]["task_type"], sources[key]["source"], *text[key], [])
+            continue
         answers = [
-            dict(id=r["id"], model=r["model"], text=r["response"], spans=rag_spans(r))
+            dict(
+                id=r["id"],
+                model=r["model"],
+                text=r["response"],
+                spans=(
+                    [[a, b, None, None, None] for a, b in segment(r["response"])] if blind else rag_spans(r)
+                ),
+            )
             for r in rs
             if r["response"].strip()
         ]
@@ -184,7 +218,7 @@ def prepare():
             continue
         answers = []
         for r in rs:
-            body, spans = frank_text(r)
+            body, spans = blind_frank(r) if blind else frank_text(r)
             if spans:
                 answers.append(
                     dict(id=key + "-" + r["model_name"], model=r["model_name"], text=body, spans=spans)

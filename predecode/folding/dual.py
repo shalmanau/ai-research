@@ -43,7 +43,14 @@ def gram_fit(z,y,alpha=.05,exclude=0,bias=False,force=None,precision=None):
             T=t.eye(g,device=x.device,dtype=dtype)[None]-t.bmm(v,v.transpose(1,2))
         if bias:T=T-1./N
         err=b-fitted
-        if g>1:deleted=t.cholesky_solve(err.reshape(-1,g,b.shape[-1]),t.linalg.cholesky(T)).reshape_as(err)
+        if g>1:
+            # The batched GPU solve on the full RHS failed on the T4 driver.
+            # Keep each group separate, with a CPU FP64 factorization. Only
+            # calibration is affected. Forward weights have the original dtype.
+            blocks=T.to(device='cpu',dtype=t.float64).contiguous()
+            rhs=err.reshape(-1,g,b.shape[-1]).to(device='cpu',dtype=t.float64).contiguous()
+            sols=[t.cholesky_solve(y,t.linalg.cholesky(M)) for M,y in zip(blocks,rhs)]
+            deleted=t.stack(sols).reshape_as(err).to(device=err.device,dtype=err.dtype)
         else:deleted=err/T[:,0]
         fitted=b-deleted
     parts={'w':w.to(z.dtype)}

@@ -37,7 +37,7 @@ class Support:
             score=self.base*(1-weight[:,:,None])
         index=self.first[:,None].expand(-1,slots.shape[1],-1)
         score=score.scatter_add(2,index,bonus[:,:,None]*slots)
-        pred=self.ids.masked_fill(score<score.amax(-1,keepdim=True),V).amin(-1)
+        pred=self.ids.masked_fill(score<score.amax(-1,keepdim=True),self.p.shape[-1]).amin(-1)
         return pred,py
     def audit(self,dist,gate,kind):
         full,_,_=mixture(self.p,self.x,self.d,kind,dist,gate)
