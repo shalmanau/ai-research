@@ -37,6 +37,11 @@ def payload():
     for e in samples:assert T[e['i']]['label']==cls[1][z['gold'][1,e['i']]]
     info=dict(T=enc(Z),gold=b64(z['gold'].astype('uint8')),orig=b64(z['original'].astype('uint8')),samples=samples,H={},sizes={},base_perm=z['permutation'].tolist())
     info['base_maps']={m:z['map_'+m].tolist() for m in ['raw','coarse','mid','fine']}
+    with np.load(f'results/channel_swap/{l}_small.npz') as trial,np.load(f'results/channel_null/{l}_small.npz') as spectral:
+     assert np.array_equal(trial['permutation'],z['permutation']) and np.array_equal(spectral['permutation'],z['permutation'])
+     for key,m in [('second','second'),('exchange','target_exchange'),('recover','bottom3_exchange')]:
+      info['base_maps']['small_'+key]=trial['map_'+m].tolist()
+     info['base_maps']['small_weak2']=spectral['map_bottom2'].tolist()
    for cond in CONDITIONS:
     _,U,ids,cal,perm,meta=matching_inputs(raw,l,cond)
     info['sizes'][cond]=len(U)
@@ -55,6 +60,13 @@ def measurements():
   cond,method,task=(r[k] for k in ('condition','method','task'))
   block=out.setdefault(cond,{}).setdefault(method,dict(ch=int(r['correct_channels']),perfect=int(r['perfect_languages'])))
   block[task]=[int(r['correct']),int(r['equal_original'])]
+ with open('results/channel_spectral_rows.csv') as f:raw=list(csv.DictReader(f))
+ for tag,m in [('second','second'),('exchange','target_exchange'),('recover','bottom3_exchange'),('weak2','bottom2')]:
+  for task in ('massive','intents'):
+   group=[r for r in raw if r['condition']=='small' and r['task']==task and r['method']==m]
+   assert len(group)==16
+   block=out['small'].setdefault(tag,dict(ch=sum(int(r['hits']) for r in group),perfect=sum(int(r['hits'])==384 for r in group)))
+   block[task]=[sum(int(r['correct']) for r in group),sum(int(r['same']) for r in group)]
  return out
 def render():
  ui=(HERE/'index.template').read_text()
@@ -69,6 +81,7 @@ def render():
   tag='__'+k+'__';assert ui.count(tag)==1
   ui=ui.replace(tag,v)
  dst=HERE/'channels.html'
+ assert len(ui.encode())<20_000_000
  dst.write_text(ui)
  print(dst,dst.stat().st_size,hashlib.sha256(dst.read_bytes()).hexdigest(),flush=True)
 if __name__=='__main__':

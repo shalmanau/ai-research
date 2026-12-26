@@ -1,5 +1,5 @@
 """Small CPU reader for one exported checkpoint. Only PyTorch is needed."""
-import torch as torch
+import torch
 from torch.nn import functional as F
 
 def load(path):

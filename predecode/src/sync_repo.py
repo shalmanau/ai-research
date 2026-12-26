@@ -6,7 +6,11 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['data/phase/phase-*.json','data/phase/phase-*.pt','data/phase/phase-*.npz',
+for pat in ['budget/*.py','budget/*.json','demo/*.src','reports/budget/smoke/*.csv','reports/budget/smoke/*.npz',
+'logs/abcpu','logs/blind','logs/leegrid','logs/zcpu','logs/assess-smoke','logs/clock-ui','logs/driver-smoke','logs/budget-check',
+'logs/items','logs/topcells','logs/test-grid','logs/budget-lex','logs/budget-data',
+'data/prefix/*.csv','data/prefix/*.npz','data/prefix/*.json','transfer/results/ring/*.sha256',
+'data/phase/phase-*.json','data/phase/phase-*.pt','data/phase/phase-*.npz',
 'data/yfirst/*.csv','data/yfirst/*.npz','data/ytext/*.csv','data/ytext/*/*.csv','data/ytext/*/*.npz',
 'data/nclock/*/*.csv','data/nclock/*/*.npz','data/lms/*.csv','data/lms/*.npz',
 'data/hstart/*.npz','data/hstart/*.csv','data/hstart/*.json',

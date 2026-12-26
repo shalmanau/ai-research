@@ -53,6 +53,7 @@ case "${1:-primary}" in
     python ring/offset_plot.py
     python ring/deploy_check.py "$source_dir"
     python ring/commute.py "$source_dir"
+    python ring/precision.py
     ;;
   *)
     echo "Expected primary, crossover, tables, scale, loop, phase or compression" >&2

@@ -114,10 +114,117 @@ function one(A,B,lambda,normal){
  for(let i=0;i<N;i++)for(let j=0;j<N;j++)v[i*N+j]=tmp[j*N+i];
  return {u,v,s};
 }
+// Orthogonal inverse iteration on a shifted symmetric correlation. Computed on
+// the supplied matrices only. The known permutation never reaches this worker.
+function bottomVectors(K){
+ const L=new Float64Array(NN),Lt=new Float64Array(NN);
+ for(let i=0;i<N;i++)for(let j=0;j<=i;j++){
+  const row=i*N,col=j*N;
+  let v=K[row+j]+(i===j?1e-5:0);
+  for(let k=0;k<j;k++)v-=L[row+k]*L[col+k];
+  if(i===j&&!(v>0))throw Error('Не удалось разложить матрицу корреляций');
+  L[row+j]=Lt[col+i]=i===j?Math.sqrt(v):v/L[col+j];
+ }
+ let prng=39192701;
+ function noise(){
+  prng^=prng<<13;prng^=prng>>>17;prng^=prng<<5;
+  return (prng>>>0)/4294967296-.5;
+ }
+ const U=Array.from({length:3},()=>Float64Array.from({length:N},noise));
+ const z=new Float64Array(N),values=new Float64Array(3);
+ let residual=Infinity;
+ for(let b=0;b<80;b++){
+  for(let i=0;i<3;i++){
+   const current=U[i];
+   // Invert K+1e-5 I by two triangular solves.
+   for(let j=0;j<N;j++){
+    const r=N*j;
+    let v=current[j];
+    for(let k=0;k<j;k++)v-=L[r+k]*z[k];
+    z[j]=v/L[r+j];
+   }
+   for(let j=N-1;j>=0;j--){
+    const r=N*j;
+    let v=z[j];
+    for(let k=j+1;k<N;k++)v-=Lt[r+k]*current[k];
+    current[j]=v/L[r+j];
+   }
+   for(let twice=0;twice<2;twice++)for(let a=0;a<i;a++){
+    let t=0;
+    for(let j=0;j<N;j++)t+=current[j]*U[a][j];
+    for(let j=0;j<N;j++)current[j]-=t*U[a][j];
+   }
+   let norm=0;
+   for(let j=0;j<N;j++)norm+=current[j]**2;
+   norm=1/Math.sqrt(norm);
+   for(let j=0;j<N;j++)current[j]*=norm;
+  }
+  if(b<9||(b+1)%5)continue;
+  residual=0;
+  for(let i=0;i<3;i++){
+   let ev=0,distance=0;
+   for(let j=0;j<N;j++){
+    let v=0;
+    for(let k=0;k<N;k++)v+=K[j*N+k]*U[i][k];
+    z[j]=v;ev+=v*U[i][j];
+   }
+   values[i]=ev;
+   for(let j=0;j<N;j++)distance+=(z[j]-ev*U[i][j])**2;
+   residual=Math.max(residual,Math.sqrt(distance));
+  }
+  if(residual<1e-10)break;
+ }
+ if(!(residual<1e-8&&values[0]<values[1]&&values[1]<values[2]))throw Error('Не удалось разделить слабые направления');
+ return {U,values,residual};
+}
+function swapEigenvalues(H,{U,values}){
+ const w=values[2]-values[1],u=U[1],v=U[2];
+ const a=new Float64Array(N),changed=new Float32Array(NN);
+ for(let i=0;i<N;i++)a[i]=Math.sqrt(H[i*N+i]+w*(u[i]**2-v[i]**2));
+ let err=0,norm=0;
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const ix=i*N+j;
+  changed[ix]=(H[ix]+w*(u[i]*u[j]-v[i]*v[j]))/a[i]/a[j];
+  err+=(changed[ix]-H[ix])**2;norm+=H[ix]**2;
+ }
+ return {changed,relative:Math.sqrt(err/norm)};
+}
+function spectralPenalty(a,b,method){
+ function features({U}){
+  const values=new Float64Array(N);
+  let s=0,v=0;
+  for(let i=0;i<N;i++){
+   const u=U[0][i],w=U[1][i],y=U[2][i];
+   const q=method==='weak2'?Math.hypot(u,w):method==='recover'?Math.hypot(u,w,y):Math.abs(w);
+   values[i]=q;s+=q/N;
+  }
+  for(const q of values)v+=(q-s)**2/N;
+  const std=Math.max(1.e-8,Math.sqrt(v));
+  return Float32Array.from(values,q=>Math.max(-4,Math.min(4,(q-s)/std)));
+ }
+ const x=features(a),y=features(b),L=new Float32Array(NN);
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++)L[N*i+j]=-2*(x[i]-y[j])**2;
+ return L;
+}
+
 function solve({K,H,choice,normal},notify){
  const A=alloc(NN),B=alloc(NN);A.set(K);B.set(H);
- const scales=choice==='coarse'?[0,2,.15]:[({raw:0,mid:2,fine:.15})[choice]];
+ const spectral=['weak2','second','exchange','recover'].includes(choice);
+ const scales=choice==='coarse'?[0,2,.15]:[spectral?2:({raw:0,mid:2,fine:.15})[choice]];
  if(scales[0]===undefined)throw Error('Неизвестный режим');
+ let L=null,relative=0,residual=0;
+ if(spectral){
+  const a=bottomVectors(A);
+  let b=bottomVectors(B);
+  residual=Math.max(a.residual,b.residual);
+  if(choice==='exchange'||choice==='recover'){
+   const variation=swapEigenvalues(B,b);
+   B.set(variation.changed);relative=variation.relative;
+   b=bottomVectors(B);
+   residual=Math.max(residual,b.residual);
+  }
+  L=spectralPenalty(a,b,choice);
+ }
  const data=scales.map(l=>one(A,B,l,normal));
  const seed=alloc(NN);seed.set(data[0].s);
  if(scales.length>1){
@@ -125,17 +232,25 @@ function solve({K,H,choice,normal},notify){
   seed.set(unit(seed));
  }
  const P=alloc(NN),m=alloc(N);
- ef.sink(size(seed),size(P));
+ const modified=L?alloc(NN):seed;
+ if(L)for(let k=0;k<NN;k++)modified[k]=seed[k]+L[k];
+ ef.sink(size(modified),size(P));
  function event(i){
   ef.assign(size(P),size(m));
   const pi=Array.from(m);
   if(new Set(pi).size!==N||Math.min(...pi)!==0||Math.max(...pi)!==N-1)throw Error('Ошибка при назначении');
-  notify({step:i,pi});
+  notify({step:i,pi,relative,residual});
  }
  event(0);
  for(let i=0;i<20;i++){
   const at=scales.length===1?0:i<4?0:i<10?1:2;
-  ef.step(size(data[at].u),size(data[at].v),size(seed),size(P),i);
+  // The wasm update is (u + .42*seed)*temperature. Inject the same
+  // fixed penalty every time after temperature scaling.
+  if(L&&i<=4){
+   const denom=.42*Math.min(4,2+i*.5);
+   for(let k=0;k<NN;k++)modified[k]=seed[k]+L[k]/denom;
+  }
+  ef.step(size(data[at].u),size(data[at].v),size(modified),size(P),i);
   if([1,2,4,8,10,14,20].includes(i+1))event(i+1);
  }
 }

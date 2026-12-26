@@ -48,4 +48,8 @@ tags=['lee','2x10','0_1x19_1','1_1x19_0','0_2x9_2','1_2x9_1','2_2x9_0','4x5','1B
 tags+=[k for k in REVISIONS if k not in tags]
 main(OUT,tags,n=6)
 """,'basepins family yfirst lee ytext')
+    elif target=='nfirst':
+        make(target,"""from batchgpu import study
+study(OUT)
+""",'vgrid single sparse counter topcells traverse dilation policies basepins family yfirst lee ytext external items assess batchgpu')
     else:raise KeyError(target)

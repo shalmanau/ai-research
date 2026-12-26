@@ -1,0 +1,5 @@
+lee model.safetensors a7e31984bb9d99a804366996b24db11a29c0656b4c63e295f147ecd2feaa6fa8
+['full', 'raw-2', 'hcd-2', 'zcd-2', 'repeat-2', 'pre-2', 'raw-1', 'hcd-1', 'zcd-1', 'repeat-1', 'pre-1'] (3, 11, 5) (11, 18, 4)
+single vs batch 0 0.0
+single vs batch 1 0.0
+single vs batch 2 0.0

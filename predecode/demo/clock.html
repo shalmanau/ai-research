@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часы первого токена · LoopLM</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3ef;--sheet:#fffffd;--ink:#172425;--sub:#4c5f60;--line:#d6dedc;--p:#046e6b;--q:#a83c1e;--tint:#dceee9;--tint2:#fae3d8;--off:#efefeb;--k:#718685;--plot:#f7faf9}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1618;--sheet:#162124;--ink:#eff4f2;--sub:#b1bfbe;--line:#354547;--p:#67dacc;--q:#ffa885;--tint:#183d39;--tint2:#452920;--off:#263033;--k:#94aba8;--plot:#122022}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1120px,94%);margin:0 auto;padding:24px 0 42px}
+.brand{font:500 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--sub);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand:after{content:'';flex:1;background:var(--line);height:1px}
+.bars{display:inline-flex;align-items:center;gap:3px;height:24px}
+.bars i{display:block;width:4px;height:8px;background:var(--p)}
+.bars i:nth-child(2){height:18px}.bars i:nth-child(3){height:15px}.bars i:nth-child(4){height:12px}.bars i:nth-child(5){height:5px;background:var(--q)}
+h1{font-size:clamp(32px,4vw,48px);font-weight:650;letter-spacing:-.043em;line-height:1.04;margin:24px 0 14px}
+.lead{max-width:780px;font-size:clamp(16px,1.8vw,19px);color:var(--sub);margin:0 0 24px}
+p,h2,h3{margin:0}
+.source{font:500 12px/1.55 ui-monospace,monospace;letter-spacing:.02em;color:var(--sub)}
+.panel{border:1px solid var(--line);background:var(--sheet);border-radius:16px;overflow:hidden}
+.panel header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;gap:8px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+h2{font-size:20px;letter-spacing:-.03em;font-weight:650}h3{font-size:16px;letter-spacing:-.015em;font-weight:650}
+.family{display:flex;align-items:center;gap:12px}
+.key{display:inline-block;width:25px;height:2px;vertical-align:middle;margin-right:8px;background:var(--p)}
+.key.reduced{background:none;border-top:2px dashed var(--q)}
+.grid{display:grid;grid-template-columns:1fr minmax(262px,30%);align-items:stretch}
+.chart{padding:20px 24px 22px;min-width:0}
+.controls{padding:20px 20px 22px;border-left:1px solid var(--line);min-width:0}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sum{padding:3px 4px 6px;min-width:0}
+.value{font-size:clamp(30px,3.8vw,42px);line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:650;margin-top:3px}
+.value small{font-size:14px;color:var(--sub);font-weight:400;letter-spacing:0}
+.f{color:var(--p)}.s{color:var(--q)}
+.small{font-size:13px;color:var(--sub);line-height:1.45}
+.brief{line-height:1.5;font-size:14px;color:var(--sub)}
+.legend{font-size:14px;font-weight:560}
+#plot{min-width:0;width:100%;margin:12px 0 10px}
+svg{display:block;width:100%;font-family:inherit;font-variant-numeric:tabular-nums;overflow:visible}
+hr{border:none;background:var(--line);height:1px;margin:20px 0}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.pulse{font-size:22px;font-variant-numeric:tabular-nums;color:var(--p);font-weight:650}
+input[type=range]{accent-color:var(--p);width:100%;margin:8px 0 0;height:28px;display:block}
+.presets{margin:8px 0 12px;display:flex;gap:6px;flex-wrap:wrap}
+button,.chip{font:inherit;font-size:14px;background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+button{flex:1;font-variant-numeric:tabular-nums}
+button[aria-pressed=true]{color:var(--p);font-weight:650;border-color:var(--p);background:var(--tint)}
+button:hover,.chip:hover{border-color:var(--k)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--p);outline-offset:3px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 14px}
+.chip{min-height:36px;font:14px ui-monospace,monospace;justify-content:space-between;padding:6px 10px;background:var(--off);color:var(--sub)}
+.chip input{accent-color:var(--q);margin:0;width:15px;height:15px}
+.chip:has(input:checked){background:var(--tint2);color:var(--q);border-color:transparent}
+#hist{margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:16px 3px;color:var(--sub);font-size:15px}
+details p{max-width:840px;margin:10px 0}summary{cursor:pointer;color:var(--ink);font-weight:600}
+a{color:var(--p);text-underline-offset:3px}
+.footer{margin-top:18px;overflow-wrap:anywhere}
+#restore{width:100%;padding:8px;margin:2px 0 14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.controls{border-left:0;border-bottom:1px solid var(--line);order:-1;display:grid;grid-template-columns:1fr 1fr;gap:24px}.controls hr{display:none}.cells{gap:4px}.cellrows{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cellrows .cells{grid-template-columns:1fr}.summary{gap:16px}.value{font-size:32px}}
+@media(max-width:570px){main{width:94%;padding-top:14px}.controls{display:contents}.controls>div:first-child{order:-2;padding:14px 14px 0}.controls>div:last-child{padding:14px;border-top:1px solid var(--line)}.controls hr{display:none}.chart{order:-1}.legend{min-height:40px}.cellrows .cells{grid-template-columns:1fr 1fr}.chip{padding:6px;gap:5px}.chart{padding:16px 12px}.legend{font-size:13px}.key{width:14px;margin-right:5px}.panel header{padding:14px}.legend .sub{display:none}.sum{padding:0}.value small{font-size:12px}h2{font-size:18px}.summary{gap:8px}.lead{margin-bottom:18px}.cellrows{gap:8px}.value{font-size:30px}}
+@media(max-width:430px){.cellrows .cells{grid-template-columns:1fr}.chip{padding:5px 12px}.cellrows{gap:14px}.chip input{width:16px;height:16px}.chip{min-height:34px}.controls{padding-bottom:10px}}
+@media(pointer:coarse){button,.chip{min-height:44px}}
+</style>
+</head><body>
+<main>
+<div class="brand"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Опыт 01 · LoopLM · Два общих слоя</div>
+<h1>Часы первого токена</h1>
+<p class="lead">Языковая модель десять раз прогоняет текст через одни и те же слои. Номер прохода ей никто не сообщает. Когда резко изменится направление вектора первого токена, если на пятом проходе изменить только его длину?</p>
+<section class="panel" aria-label="Сравнение измерений и расчёта">
+<header><h2>Поворот первого вектора</h2><span class="source">455 млн параметров · 64 случайных токена</span></header>
+<div class="grid">
+<div class="chart">
+<div class="summary" aria-live="polite">
+<div class="sum"><div class="legend"><span class="key"></span>Полная модель</div><div class="value f" id="observed"></div><div class="small" id="fraction"></div></div>
+<div class="sum"><div class="legend"><span class="key reduced"></span>Упрощённая схема</div><div class="value s" id="computed"></div><div class="small" id="used"></div></div>
+</div>
+<div id="plot"></div>
+<div class="brief">Сплошная линия показывает медиану длины первого вектора. Полоса охватывает центральные 80% измерений. Пунктир пересчитывается по весам выбранных нейронов.</div>
+<hr>
+<div class="row"><h3>Распределение по проходам</h3><span class="small">Полная модель</span></div>
+<div id="hist"></div>
+<p class="small" id="comment" aria-live="polite"></p>
+</div>
+<div class="controls">
+<div>
+<label class="row" for="amplitude"><b>Множитель длины</b><output class="pulse" id="reading" for="amplitude"></output></label>
+<input type="range" min="0" max="17" step="1" value="9" id="amplitude">
+<div class="presets"><button data-a="4" type="button">× 0,5</button><button data-a="9" type="button">× 1</button><button data-a="17" type="button">× 2</button></div>
+<p class="brief">Один раз после пятого прохода. Все ранние состояния и направление вектора в этот момент остаются прежними.</p>
+</div>
+<hr>
+<div>
+<h3>Какие нейроны оставить</h3>
+<p class="small" style="margin:5px 0 12px">Меняют только пунктирную кривую</p>
+<div class="cellrows"><fieldset><legend class="small">Первый блок</legend><div class="cells" id="block0"></div></fieldset>
+<fieldset><legend class="small">Второй блок</legend><div class="cells" id="block1"></div></fieldset></div>
+<button type="button" id="restore">Включить все восемь</button>
+<p class="small">Здесь можно проверить, что произойдёт при отключении нейрона 3051 или 4459. Номера соответствуют строкам исходных матриц, начиная с нуля.</p>
+</div>
+</div>
+</div>
+</section>
+<details open><summary>Что означает поворот</summary>
+<p>Для каждого исходного токена берём последовательность векторов после вмешательства и находим пару соседних векторов с наименьшим косинусом. Второй из двух проходов задаёт время поворота. Верхнее число у полной модели — медиана времени по 64 токенам. Поворот и минимум длины могут приходиться на разные проходы.</p>
+<p>Модель обучали на десяти проходах. Для наблюдения задержки мы разрешили ей выполнить ещё шесть. После шестнадцатого прохода наблюдение заканчивается. Распределение времени показано в нижней части графика.</p></details>
+<details><summary>Откуда взялись восемь нейронов</summary>
+<p>В каждом из двух блоков по 5376 промежуточных нейронов. Выбраны те, что дают большие вклады в изменение длины первой позиции. После третьего прохода берём средний первый вектор и оставляем только выбранные компоненты MLP. Внимание первой позиции в этой упрощённой схеме отключено.</p>
+<p>Краткий расчёт использует исходный вектор и восемь столбцов выходных матриц как базис. В девяти числах можно точно исполнить эту урезанную систему. После первого поворота она может заметно разойтись с полной моделью. Совпадение времени поворота ещё не означает совпадения состояния или текста.</p></details>
+<details><summary>Что измерялось и где лежат данные</summary>
+<p>Замороженная LoopLM-Llama3Arch-2x10-Muon. 64 разных ID от 0 до 127999 выбраны без повторений генератором NumPy с начальным значением 32858. Первая позиция причинной модели может читать только себя. Её путь вычислим по одному токену. Для проверки влияния на следующие слова требуются отдельные опыты с полным текстом.</p>
+<p>Набор для разбора механизма совпадает с набором, на котором выбраны нейроны. Отдельная серия охватывает 256 новых токенов на модель. Уменьшение ошибки предсказания или времени работы всей модели из этого графика не следует.</p>
+<p class="source">native/single.py · native/wiring.py · native/sparse.py · reports/native/timer/scales.npz</p></details>
+<div class="footer small"><a href="https://huggingface.co/Mihara-bot/LoopLM-Llama3Arch-2x10-Muon/tree/a61a18bab07d1f2fd09aa59fa76a47a17185aeb8">Исходная модель</a> · <a href="https://github.com/shalmanau/ai-research/tree/research/predecode-reading/predecode/native">Расчёты и проверка</a> · Работает без сети</div>
+</main>
+<script>
+'use strict';
+const payload={"equations":{"D":1536,"width":[4,4],"epsilon":1e-05,"gram":[[102968075506.54205,1619991.6659205682,1064870.553251203,-864502.2820966919,-1064654.177560115,-1082284.5165755732,404809.59863271844,241666.00912915787,-433817.57557299687],[1619991.6659205682,35.195573937005975,5.539174301782623,-11.84814433392603,-10.154853463871405,-16.17347597196931,2.5858555000741035,-0.7560648709768429,-7.372766096028499],[1064870.553251203,5.539174301782623,50.4620855389112,-15.42807143193204,2.6971431490965188,-17.150126011576504,1.2929459818697069,-0.5578859458328225,-3.4955232131760567],[-864502.2820966919,-11.84814433392603,-15.42807143193204,17.203778213540602,4.2260385595145635,9.4373424105288,-4.954042465658858,0.5247918262175517,3.2408188514473295],[-1064654.177560115,-10.154853463871405,2.6971431490965188,4.2260385595145635,37.22945037110185,-1.148119244724512,-14.313405168941244,-13.8264313917025,0.12977219524327666],[-1082284.5165755732,-16.17347597196931,-17.150126011576504,9.4373424105288,-1.148119244724512,37.44877148780506,4.499165887245908,1.641257527982816,8.327712686732411],[404809.59863271844,2.5858555000741035,1.2929459818697069,-4.954042465658858,-14.313405168941244,4.499165887245908,19.004050131577287,2.901557926525129,1.8961743954569101],[241666.00912915787,-0.7560648709768429,-0.5578859458328225,0.5247918262175517,-13.8264313917025,1.641257527982816,2.901557926525129,20.287883149854466,0.901807896560058],[-433817.57557299687,-7.372766096028499,-3.4955232131760567,3.2408188514473295,0.12977219524327666,8.327712686732411,1.8961743954569101,0.901807896560058,22.008070989301814]],"gate":[[1083410.4170978589,16.458757469896227,25.3264951268211,-10.387707648565993,4.76772763801273,-28.93034385354258,-6.7508455652568955,-1.2784150271909311,-8.1975580152357],[541656.2819261885,3.008390607559704,23.04336652159691,-5.730643074843101,2.2233899672719417,-15.323952753824415,-5.024994479026645,0.4095644900753541,-7.1231865953213855],[298448.572523321,1.7508870244491845,8.278645254438743,-7.2801617990553495,-0.41263001621700823,-8.199982485733926,-0.5570384439779446,0.8516181656741537,-3.903958230279386],[973732.741716323,10.430666184343863,18.70431948735495,-5.4306839801429305,-9.411803598166443,-22.13199131586589,-3.5391125548630953,4.249131273449166,-2.427192915114574],[678323.560956686,9.965849583910313,15.301919263525633,-4.439246197113789,-1.1734530027606525,-12.479906527209096,-3.2216730486397864,2.7898381197228446,-1.369558803489781],[250079.3248995858,5.511252176715061,-3.991858577239327,-2.524636177084176,-5.990240036742762,1.5891773595940322,4.539443494286388,1.7119136518449523,0.26800803269725293],[205720.311846963,-0.36418812567717396,2.417806818833924,-1.0680113094567787,-7.873948857704818,-2.28736972239858,1.5464111639303155,6.278473836660851,0.4540207398822531],[360260.9100715376,3.857134494232014,12.688854344189167,-3.083558869198896,2.3749836427159607,-9.66649142978713,-6.944648071541451,-0.07866993808420375,-6.649042675155215]],"up":[[-209002.41846323176,-4.689060288423207,23.979959662465262,-7.288942670027609,32.08163346757647,-24.78449950227514,-9.035471722425427,-11.570742870913818,-8.277223644778132],[-265440.8242654186,1.1101645957678556,-7.849573934450746,-0.7342106089927256,18.26348101394251,-17.564534842967987,-13.36723825451918,-9.136485049966723,-17.829713586717844],[73415.17168374837,0.2454114099382423,-3.792676902434323,-0.6897275462979451,-10.421449744259007,11.10668432386592,5.552013728534803,4.756022631016094,4.636389655082894],[-128844.91373799788,-5.436782993376255,-24.680316218640655,6.748048653418664,-28.676655964402016,20.674544100649655,12.219842639402486,15.222835500491783,4.732856714166701],[26483.273391365074,-1.0732733276672661,-18.2585566486232,3.384871686255792,-11.011054187547415,-13.93712527723983,0.606256351864431,4.472515020032006,-4.651599878212437],[180647.06439492665,5.557569214783143,4.145804625295568,-1.991003078117501,4.5416564997285604,-3.6939943655816023,-7.5288285658170935,-2.5094124385432224,-1.5521431842353195],[135712.64701587602,3.866224686440546,4.8032723849173635,-1.054320300114341,5.30811682989588,-6.257120295194909,-2.5013771271624137,-7.287952161801513,-2.1550600335467607],[38109.248542481684,-2.56344936566893,-6.375893145916052,3.084524937759852,-7.692555063262262,-4.561460721248295,4.597423724240798,2.340412227948036,-12.480032226449111]]},"runs":[{"multiplier":0.1,"radius":[323811.3125,303833.3438,26263.8223,29746.8516,28288.3545,26996.2979,25910.8838,25116.3418,24752.0459,24937.626,25660.5537,26750.0098,27968.8545,29169.709],"lower":[317198.3438,295945.8125,25308.1021,28518.3092,27038.0037,25741.4725,24675.174,23937.5678,23676.8535,24004.8014,24863.117,26026.3174,27264.7178,28445.4752],"upper":[327044.6875,307202.2188,26726.8768,30866.7084,29438.3734,28160.968,27070.0271,26240.2713,25790.8582,25843.0008,26431.627,27424.7738,28614.3658,29835.2695],"turn":6.0,"hist":[64,0,0,0,0,0,0,0,0,0,0]},{"multiplier":0.2,"radius":[323811.3125,303833.3438,52527.6445,11094.6338,9685.3921,9158.2305,9424.7256,10201.9043,11130.1675,12093.8418,13217.5181,14520.1572,15932.7725,17427.7881],"lower":[317198.3438,295945.8125,50616.2043,10865.4445,9436.187,8853.8728,9239.019,10018.6466,10890.3929,11883.2056,13022.4779,14286.822,15644.747,17004.7652],"upper":[327044.6875,307202.2188,53453.7535,11571.7149,10080.5027,9487.5637,9763.7812,10533.2414,12027.7539,16869.9056,34360.6652,55181.6965,75208.8555,56688.9844],"turn":6.0,"hist":[64,0,0,0,0,0,0,0,0,0,0]},{"multiplier":0.3,"radius":[323811.3125,303833.3438,78791.4688,24222.8008,18479.8066,23308.8828,39810.9668,258307.8672,249439.9375,214477.5234,160712.9766,94432.6094,29993.918,9541.5181],"lower":[317198.3438,295945.8125,75924.3023,21685.8947,16835.0477,22850.1551,33605.2535,232474.3016,232282.5891,199758.9125,147387.1797,81692.3609,20180.6033,8953.7552],"upper":[327044.6875,307202.2188,80180.632,26547.1123,19804.2031,24216.192,55226.557,277136.3375,266617.3875,229422.1469,177980.0188,120336.893,54898.0609,12970.4911],"turn":8.0,"hist":[1,1,62,0,0,0,0,0,0,0,0]},{"multiplier":0.4,"radius":[323811.3125,303833.3438,105055.2891,47782.6445,10391.6206,9389.394,9743.668,10706.4229,11806.7183,13067.1143,14500.3022,15871.6021,17502.8936,19302.1113],"lower":[317198.3438,295945.8125,101232.4086,44107.2223,9936.3814,8758.1839,9063.1333,10124.5649,11287.0769,12546.3583,13935.076,13357.9677,9470.9918,12810.7195],"upper":[327044.6875,307202.2188,106907.507,50284.9352,13171.0443,172382.6434,273817.6859,248541.7609,202784.9172,145202.3,76967.0422,20802.2428,18399.7459,21273.7346],"turn":7.0,"hist":[1,63,0,0,0,0,0,0,0,0,0]},{"multiplier":0.5,"radius":[323811.3125,303833.3438,131319.1016,73649.1484,7086.0269,6221.0662,6818.5557,7204.4026,7809.2588,8580.6821,9721.7573,11132.0435,12744.2837,14675.3462],"lower":[317198.3438,295945.8125,126540.5094,68699.6156,6874.0868,6052.2008,6341.9873,6622.5294,7188.8432,8153.2104,9220.1202,10589.442,12102.7334,13745.6707],"upper":[327044.6875,307202.2188,133634.3844,76600.4977,7595.9601,6783.5965,8113.1514,8662.2907,10877.1696,11971.5311,12476.9041,14986.2322,16650.0455,32661.3178],"turn":7.0,"hist":[1,63,0,0,0,0,0,0,0,0,0]},{"multiplier":0.6,"radius":[323811.3125,303833.3438,157582.9375,100037.6211,22917.2979,12540.1074,232543.1562,195762.7578,133150.5,57880.7598,15102.5439,13587.1343,14488.3672,15470.1484],"lower":[317198.3438,295945.8125,151848.6047,94005.5938,17751.4432,9217.4765,44399.7109,98643.7086,40861.3316,12004.8368,10925.2865,11810.5619,12171.3597,13814.1611],"upper":[327044.6875,307202.2188,160361.2641,103447.8031,26046.4963,18828.2414,274464.8344,236492.9719,181290.7719,112716.7047,68078.9895,161956.8891,208194.4578,169147.6781],"turn":8.0,"hist":[1,1,44,0,0,0,4,14,0,0,0]},{"multiplier":0.7,"radius":[323811.3125,303833.3438,183846.75,126465.0156,51929.4922,5098.4861,7916.2495,8052.1404,8976.0195,9661.6157,10446.3521,11822.7529,13294.501,14789.5874],"lower":[317198.3438,295945.8125,177156.7094,119494.3391,45988.6328,4731.2338,6638.258,7241.1543,7781.0344,8248.233,8998.181,10285.6774,11725.0511,13417.701],"upper":[327044.6875,307202.2188,187088.1391,130362.9148,55580.2809,6014.7785,8859.4689,9820.6313,10526.7379,11595.6968,11849.9132,13492.715,15769.5312,54392.291],"turn":8.0,"hist":[0,1,62,0,0,1,0,0,0,0,0]},{"multiplier":0.8,"radius":[323811.3125,303833.3438,210110.5781,152942.2344,80403.375,8187.4324,7881.6472,9372.7583,9903.6045,10791.4038,11574.1768,12368.0181,13474.9795,14799.4883],"lower":[317198.3438,295945.8125,202464.8172,144973.8688,73342.1172,6360.8349,7038.1166,8159.3699,8764.6616,9465.368,10037.7474,10813.7671,11890.1339,12965.5648],"upper":[327044.6875,307202.2188,213815.0141,157259.2469,84682.7367,11535.9392,9535.0762,10439.5707,11056.1009,12074.0886,13206.8933,14350.4671,15820.601,17044.4984],"turn":9.0,"hist":[0,1,27,35,0,0,0,0,1,0,0]},{"multiplier":0.9,"radius":[323811.3125,303833.3438,236374.3828,179417.9297,108628.6719,33064.1934,6914.4602,9504.3491,10745.7544,11882.6865,13244.7817,14332.085,15343.5049,16454.5654],"lower":[317198.3438,295945.8125,227772.9047,170426.3406,100268.0141,26959.5623,6095.9757,8497.7333,9582.8781,10841.2566,11332.6588,12114.5964,12947.0976,13959.1498],"upper":[327044.6875,307202.2188,240541.8828,184124.0062,113524.8305,36834.0133,7701.8214,12430.8222,12538.4896,13669.9713,15018.9043,16272.8566,17187.7643,18027.3336],"turn":9.0,"hist":[0,1,1,56,0,6,0,0,0,0,0]},{"multiplier":1.0,"radius":[323811.3125,303833.3438,262638.2031,205819.0234,136560.7188,61102.043,6080.2612,10168.4604,11187.8994,12015.3394,12978.6167,13657.355,14241.5713,15003.1025],"lower":[317198.3438,295945.8125,253081.0188,195852.4578,126908.6414,53577.0203,5533.3435,8596.5519,9947.7218,10533.6744,10566.7512,11218.8021,11932.8806,12873.5008],"upper":[327044.6875,307202.2188,267268.7688,210959.7391,142030.5891,65673.85,8190.0223,11120.3009,12417.0298,13517.1921,14529.4396,15585.2057,16727.174,17696.7902],"turn":9.0,"hist":[0,1,0,61,2,0,0,0,0,0,0]},{"multiplier":1.1,"radius":[323811.3125,303833.3438,288902.0312,232190.2109,164238.6484,89461.625,20105.4873,7777.0967,11078.606,11644.3745,12552.4961,13212.6387,14049.853,14941.8149],"lower":[317198.3438,295945.8125,278389.1219,221256.3547,153519.9156,80559.1914,16171.4584,7238.0771,10056.2888,10575.1322,11115.777,11375.2158,11761.0833,12494.977],"upper":[327044.6875,307202.2188,293995.6531,237788.7078,170233.9547,94853.4539,23963.3684,8734.8148,12198.1898,13244.948,14353.6572,15346.8432,16470.5918,17606.3721],"turn":10.0,"hist":[0,1,0,2,61,0,0,0,0,0,0]},{"multiplier":1.2,"radius":[323811.3125,303833.3438,315165.875,258542.7578,191760.1406,117877.9023,44916.3477,7846.0818,10562.9688,12815.417,13912.7153,14910.957,15646.6191,16213.1934],"lower":[317198.3438,295945.8125,303697.2094,246642.3094,179967.9828,107679.6547,38067.7555,7316.6175,9365.2915,11394.5118,12211.586,12814.9068,13305.1551,13902.0701],"upper":[327044.6875,307202.2188,320722.5281,264605.7188,198189.5969,123993.9734,49686.352,9259.1303,11697.8869,14122.8938,15599.3935,16978.565,18210.9547,19350.8496],"turn":10.0,"hist":[0,0,0,1,51,11,0,1,0,0,0]},{"multiplier":1.3,"radius":[323811.3125,303833.3438,341429.6562,284880.3438,219101.8828,146181.8047,72057.1992,15195.0996,9211.7593,12866.647,13864.8281,14810.3076,15843.1528,16671.9316],"lower":[317198.3438,295945.8125,329005.2875,272013.7406,206242.5516,134612.7844,63162.0465,13011.4869,8625.3651,11634.9776,12573.7956,13229.7075,13790.2002,14262.7703],"upper":[327044.6875,307202.2188,347449.3938,291407.5156,225954.4547,152950.1359,77465.3055,18745.0061,10136.092,14034.8626,15281.5593,16371.1136,17303.9279,18261.7492],"turn":11.0,"hist":[0,0,1,0,4,58,1,0,0,0,0]},{"multiplier":1.4,"radius":[323811.3125,303833.3438,367693.5,311205.9375,246295.3516,174330.9844,99852.4648,33309.2188,9787.9375,11767.5503,14190.6484,15431.4272,16594.8594,17615.6914],"lower":[317198.3438,295945.8125,354313.4188,297373.5844,232375.9094,161390.8188,89314.4477,28260.0137,9029.3483,10611.0749,12859.0531,13879.4753,14738.0815,15351.8718],"upper":[327044.6875,307202.2188,374176.2781,318209.7906,253569.5281,181716.325,106185.7164,38206.0855,11359.1247,12910.0095,15542.9126,17111.25,18418.8896,19530.1432],"turn":11.0,"hist":[0,0,1,0,1,57,5,0,0,0,0]},{"multiplier":1.5,"radius":[323811.3125,303833.3438,393957.3281,337521.75,273340.75,202286.9297,127967.9844,57336.5195,14908.708,10891.6567,14289.3223,15761.3564,16959.8438,18062.5166],"lower":[317198.3438,295945.8125,379621.5156,322723.9219,258394.1812,188009.0047,116000.2906,49606.9684,13507.1188,10035.8804,12940.4511,14285.2382,15171.4706,15975.9049],"upper":[327044.6875,307202.2188,400903.1625,344939.5844,281055.3219,210269.7266,135180.2875,63108.627,17596.6604,11874.9496,15630.2143,17339.5375,18700.9752,19928.9557],"turn":12.0,"hist":[0,0,0,1,0,2,59,2,0,0,0]},{"multiplier":1.6,"radius":[323811.3125,303833.3438,420221.1562,363829.5625,300241.2188,230061.1562,156215.4141,83694.7578,27252.5215,11498.8018,13269.4404,15755.7822,17182.5508,18554.1553],"lower":[317198.3438,295945.8125,404929.6344,348066.5031,284318.125,214683.6812,142893.4938,73635.718,23248.3596,10591.4054,12094.1698,14270.8053,15628.018,16610.7662],"upper":[327044.6875,307202.2188,427630.0281,371668.9531,308436.1,238616.3266,164187.1812,90115.1781,31996.1664,13479.0832,14506.4044,17327.4459,18890.3328,20282.7426],"turn":12.0,"hist":[0,0,0,1,0,1,61,1,0,0,0]},{"multiplier":1.8,"radius":[323811.3125,303833.3438,472748.7656,416426.2031,353782.7969,285299.5938,212591.4922,138779.7891,69986.293,24638.6836,13249.0327,14851.0942,17335.1719,18937.2676],"lower":[317198.3438,295945.8125,455545.8094,398733.2531,335945.2781,267755.3844,196435.4125,125127.9445,61284.5773,21550.1881,12281.0542,13516.7551,15699.5013,17217.5541],"upper":[327044.6875,307202.2188,481083.7656,425142.3156,362953.7,294787.8,221867.8953,146928.0688,76763.4195,29248.8336,15293.6061,16100.6068,19007.3525,20840.6641],"turn":13.0,"hist":[0,0,0,0,1,0,0,59,4,0,0]},{"multiplier":2.0,"radius":[323811.3125,303833.3438,525276.4062,469003.9688,407148.7031,340075.2188,268531.3125,194852.6094,122672.4141,59529.0137,24326.793,15026.3149,16453.5449,18921.4189],"lower":[317198.3438,295945.8125,506162.0375,449381.6344,387352.4625,320370.2188,249631.2391,178406.7109,109251.7648,52334.7902,22134.6422,13987.9906,14971.6514,17103.5221],"upper":[327044.6875,307202.2188,534537.5375,478635.2656,417259.3031,350410.25,279036.1688,204690.9719,130782.5883,66422.8023,28272.9338,17049.7857,17750.5037,20775.092],"turn":14.0,"hist":[0,0,0,0,1,0,1,0,61,1,0]}],"cells":[3051,1283,1436,3377,4459,3523,497,4660]};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("ru-RU",{maximumFractionDigits:2});
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const e=payload.equations;
+const inner=(a,b)=>dot(a,e.gram.map(row=>dot(row,b)));
+const lengthOf=u=>Math.sqrt(Math.max(0,inner(u,u)));
+const boxes=payload.cells.map((id,j)=>{
+  const lab=document.createElement('label');
+  lab.className='chip';
+  const inp=document.createElement('input');inp.type='checkbox';inp.checked=true;
+  inp.addEventListener('change',draw);inp.setAttribute('aria-label','Нейрон '+id);
+  lab.append(inp,document.createTextNode(String(id)));$('block'+Math.floor(j/4)).append(lab);
+  return inp;
+});
+function simulate(amp,on){
+  let u=Array(9).fill(0);u[0]=1;
+  let path=[],radius=[],minimum=1,turn=null;
+  for(let step=3;step<=16;++step){
+    if(step===5)u=u.map(x=>x*amp);
+    path.push(u.slice());radius.push(lengthOf(u));
+    if(step>=6){
+      const prev=path[path.length-2];
+      const c=inner(prev,u)/(lengthOf(prev)*lengthOf(u));
+      if(c<minimum-1e-12){minimum=c;turn=step}
+    }
+    for(let i=0;i<8;i+=4){
+      const head=u.slice();
+      const r=Math.sqrt(inner(head,head)/e.D+e.epsilon);
+      for(let j=i;j<i+4;++j)if(on[j]){
+        const g=dot(e.gate[j],head)/r;
+        const h=dot(e.up[j],head)/r;
+        u[j+1]+=g*h/(1+Math.exp(-g));
+      }
+    }
+  }
+  return {radius,turn,minimum};
+}
+const line=(x,y,X,Y,opts)=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" '+opts+'/>';
+const label=(x,y,txt,size=12,anchor="middle",color="var(--sub)",weight=400)=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" font-size="'+size+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+txt+'</text>';
+const svg=(w,h,s,alt)=>'<svg viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img" aria-label="'+alt+'">'+s+'</svg>';
+function plot(ex,rep){
+  const w=Math.max(210,$('plot').clientWidth),h=w<430?260:305;
+  const left=w<430?37:49,right=9,bottom=40,top=31;
+  const hi=Math.max(...ex.upper,...rep.radius);
+  const unit=Math.max(50000,50000*Math.ceil(hi/4/50000));
+  const X=j=>left+(j-3)*(w-left-right)/13,Y=v=>top+(h-top-bottom)*(1-v/(4*unit));
+  const coords=a=>a.map((v,j)=>X(j+3).toFixed(2)+','+Y(v).toFixed(2));
+  let marks=label(left,14,'Длина вектора, тыс.',12,'start');
+  for(let j=0;j<=4;j++){
+    const y=Y(unit*j);
+    marks+=line(left,y,w-right,y,'stroke="var(--line)"');
+    marks+=label(left-7,y+4,fmt(unit*j/1000),11,'end');
+  }
+  for(let j=3;j<=16;j++){
+    if(j===5||(w<430&&j%2&&j!==3))continue;
+    marks+=label(X(j),h-bottom+19,j,11);
+  }
+  marks+=label((left+w-right)/2,h-2,'Проход',11);
+  marks+='<polygon points="'+coords(ex.upper).concat(coords(ex.lower).reverse()).join(' ')+'" fill="var(--p)" opacity=".15"/>';
+  marks+=line(X(5),top-6,X(5),h-bottom,'stroke="var(--k)" stroke-width="1" stroke-dasharray="3,4"');
+  for(const [a,turn,c,d] of [[ex.radius,ex.turn,'var(--p)',''],[rep.radius,rep.turn,'var(--q)','7,5']]){
+    marks+='<polyline points="'+coords(a).join(' ')+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-dasharray="'+d+'" stroke-linecap="round" stroke-linejoin="round"/>';
+    const j=Number.isInteger(turn)?turn-3:null;
+    if(j!==null){
+      const x=X(turn),y=Y(a[j]);
+      if(d)marks+='<rect stroke="var(--sheet)" stroke-width="1.5" x="'+(x-4.7)+'" y="'+(y-4.7)+'" width="9.4" height="9.4" fill="'+c+'" transform="rotate(45 '+x+' '+y+')"/>';
+      else marks+='<circle cx="'+x+'" cy="'+y+'" r="5.6" fill="'+c+'" stroke="var(--sheet)" stroke-width="1.6"/>';
+    }
+  }
+  const xt=X(5);
+  marks+='<rect x="'+(xt-8)+'" y="'+(h-bottom+1)+'" width="16" height="22" rx="5" fill="var(--tint)"/>';
+  marks+=label(xt,h-bottom+17,'5',11,'middle','var(--p)',600);
+  $('plot').innerHTML=svg(w,h,marks,'Длина первого вектора. Поворот у полной модели на проходе '+fmt(ex.turn));
+}
+function bars(row){
+  const w=Math.max(205,$('hist').clientWidth),h=104,a=w/row.hist.length,bw=Math.min(36,a*.7);
+  let s='';
+  row.hist.forEach((v,i)=>{
+    const x=(i+.5)*a,hh=60*v/64,y=79-hh;
+    s+='<rect x="'+(x-bw/2)+'" y="19" width="'+bw+'" height="60" rx="3" fill="var(--off)"/>';
+    if(v){
+      s+='<rect x="'+(x-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+Math.max(1.5,hh)+'" rx="2" fill="var(--p)"/>';
+      s+=label(x,y-5,v,12,'middle','var(--p)',650);
+    }
+    s+=label(x,97,i+6,11);
+  });
+  $('hist').innerHTML=svg(w,h,s,'Распределение по проходам от 6 до 16. Число примеров '+row.hist.join(', '));
+}
+function draw(){
+ const i=Number($('amplitude').value),row=payload.runs[i],amp=row.multiplier;
+ const on=boxes.map(x=>x.checked),calc=simulate(amp,on);
+ $('reading').textContent='× '+fmt(amp);$('amplitude').setAttribute('aria-valuetext','множитель '+fmt(amp));
+ document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.a)===i)));
+ const number=v=>v==null?'—':fmt(v)+(Number.isInteger(v)?'<small>-й проход</small>':' <small>медиана</small>');
+ $('observed').innerHTML=number(row.turn);
+ $('computed').innerHTML=number(calc.turn);
+ const freq=Math.max(...row.hist),mode=row.hist.indexOf(freq)+6;
+ $('fraction').textContent='Медиана по 64 токенам';
+ $('used').textContent=calc.turn===null?'Направление постоянно':'Включено нейронов '+on.filter(Boolean).length+' из 8';
+ $('comment').textContent='Самый частый момент — проход '+mode+'. На него приходится '+freq+' из 64 токенов. '+(mode===16?'Поворот на последнем измеренном шаге может быть ограничен длительностью опыта.':'');
+ plot(row,calc);bars(row);
+}
+$('amplitude').addEventListener('input',draw);
+document.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{$('amplitude').value=b.dataset.a;draw()}));
+$('restore').addEventListener('click',()=>{boxes.forEach(b=>b.checked=true);draw()});
+window.addEventListener('resize',draw,{passive:true});draw();
+</script></body></html>

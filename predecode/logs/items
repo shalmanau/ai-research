@@ -1,0 +1,12 @@
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada examples 5153 alternatives 5153 total tokens 391142 scored tokens 6494 max length 224 truncated 0 boundary disagreements 0 digest 7cec1cb1678eb1342ec6b1598c80d8c43a7c07fed58444fcb47a7d122b691fc0
+hella 10 10042 899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd
+hella examples 10042 alternatives 40168 total tokens 3157407 scored tokens 1179083 max length 139 truncated 0 boundary disagreements 0 digest a6c1e596cc84842dc55960d667770735c2748689b019383e6dc00ba2bb3bea54
+easy 5 2376 4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177
+easy examples 2376 alternatives 9501 total tokens 296235 scored tokens 42585 max length 163 truncated 0 boundary disagreements 0 digest 978fb30317ad365f1b25ddf24c4c1679a4f39926ced8bd1caa7355860e231988
+arc 5 1172 62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9
+arc examples 1172 alternatives 4687 total tokens 170668 scored tokens 28222 max length 174 truncated 0 boundary disagreements 0 digest 8780e340f4fe80d58e2da2a66945e8120b89a0f1f74e1293cf13882f63ee90ca
+human 5 164 2f2871a15fbc95b6c683043359f4ed8e144c5a1c4f24f25f66bc51f598dfcfb6
+human examples 164 alternatives 164 total tokens 30524 scored tokens 8992 max length 558 truncated 0 boundary disagreements 164 digest f1987385bd74cc7400b9a48abd0ef04561d1aab5c02f5ebf9625482867295c3a
+mbpp 6 500 566fd53060ffba5766dace1d1e2f4c38906781526de222b0dfbdbc325b696c77
+mbpp examples 500 alternatives 500 total tokens 37984 scored tokens 29443 max length 462 truncated 0 boundary disagreements 500 digest 8b2be55082d9dcf7d30e7120bb33b177e6b23a63cf6d1c5ee3b55da7fddabbc5

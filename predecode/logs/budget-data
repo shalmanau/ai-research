@@ -1,0 +1,3 @@
+val source 33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab
+train source 77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b
+data {'tokenizer': 'a40da1eaafe52fbec0597326f3c1eca10fdeb3d79985f36f86a12537e3097223', 'documents_omitted': 50, 'train_docs': 9984, 'val_docs': 768, 'train_tokens': 2210000, 'validation_tokens': 131072, 'train_digest': '04b39ed26f94214a20c6dfc9782633ebbecd643640c1cbb9f63970b7ea609718', 'validation_digest': '58377080b1cb6c8b2ead053b114a6e0e5cd95e1d2984bd2ba15078622eaab53f', 'vocab': 4096, 'source_train': '77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b', 'source_val': '33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab'}

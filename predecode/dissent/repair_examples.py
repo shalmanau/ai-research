@@ -28,7 +28,7 @@ def main():
    assert set(z.files)=={'source','target'}
    source,target=z['source'],z['target']
   with np.load(f'results/channels/{name}.npz') as original,np.load(f'results/channel_select/{name}.npz') as rest:
-   for m in ['fine','selector']+(['joint'] if not name.endswith('full') else []):
+   for m in ['fine','selector','weak2']+(['joint'] if not name.endswith('full') else []):
     if name==CASES[0] and m=='fine':
      with tempfile.TemporaryDirectory() as d:
       dest=Path(d)/'result.npz'
@@ -37,6 +37,8 @@ def main():
     else:r=repair_order.align(source,target,m)
     p=r['order']
     if m=='selector':assert np.array_equal(p,rest['map_selected'])
+    elif m=='weak2':
+     with np.load(f'results/channel_null/{name}.npz') as low:assert np.array_equal(p,low['map_bottom2'])
     elif m=='joint':
      with np.load(f'results/channel_edges/{name}.npz') as edge:assert np.array_equal(p,edge['map_joint'])
     else:assert np.array_equal(p,original['map_'+m])

@@ -84,3 +84,7 @@
 - [Веса из работы Zhuang и соавторов](https://huggingface.co/collections/Mihara-bot/looplm-6adb1ec6f2a375233207cfba), [статья](https://arxiv.org/abs/2609.36636), [файлы и SHA](../native/basepins.py).
 - [Модель Lee с циклом 2×8](https://huggingface.co/ml-ryanlee/ldepth-looped-2x8-1e18-d896/tree/68428af5d4f9011d99d7d38f289d4fc643b56847), [статья](https://arxiv.org/abs/2605.09165).
 - [Предшественники в изучении очень больших активаций](../literature/timer.md), [механизмы пропуска проходов](../literature/native_loops.md).
+
+- [Прямые сравнения с Late Entry и SinkLoop](../literature/headstart.md) и [масштабирование по позициям](../literature/dilation.md).
+- [Программа отбора 63 файлов с ревизиями и описанием весов](../literature/checkpoints.md).
+- [Точные источники и ревизии испытаний на продолжение](../native/external.py) и [TinyStories для обучения](../budget/corpora.py).

@@ -40,6 +40,22 @@ with sync_playwright() as s:
    log.append(dict(language=lang,method=choice,**d))
    page.screenshot(path=f'data/ch_{lang}_{choice}.png',full_page=True)
    assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
+  for j,mode in enumerate(('second','exchange','recover')):
+   page.set_viewport_size(dict(width=1270 if j!=1 else 385,height=1140))
+   page.locator('#lang').select_option('ru')
+   page.locator('#'+mode).click()
+   page.wait_for_function('()=>!active',timeout=200000)
+   d=page.evaluate('()=>({n:Number(el("recovered").innerText),seed,progress:el("progress").innerText,status:el("status").innerText,gold:equal(answers.original,gold),agreement:equal(answers.original,answers.restored),broken:equal(answers.original,answers.broken),reference:equal(answers.original,bytes(local().orig)),drift:el("drift").innerText,steps:steps.map(s=>el(s).querySelector("strong").innerText)})')
+   print('probe',mode,d,flush=True)
+   assert d['reference']==5948 and 'готово' in d['progress']
+   assert all(v.endswith('/384') for v in d['steps'][:j+1])
+   if j:assert d['seed']==log[-1]['seed'] and d['broken']==log[-1]['broken'] and d['drift']
+   if mode!='exchange':assert d['n']==384 and d['agreement']==5948
+   else:assert d['n']<=48 and d['agreement']<3000
+   assert page.locator('#metrics [data-match=true]').count()==1
+   assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth')
+   log.append(dict(language='ru',method=mode,**d))
+   page.screenshot(path=f'data/ch_ru_{mode}.png',full_page=True)
  assert not errs,errs
  assert all(url.startswith(('file:','blob:','data:')) for url in gets),gets
  browser.close()

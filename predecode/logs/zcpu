@@ -1,0 +1,10 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama validation 1 24 61aec73d1be540ae59e9418f6019cf0457bc9ce067bd10a59c723ea6471dd18f
+replay 8 9.106927336688386e-07
+validation 8 75.62 last {'model': 'llama', 'split': 'validation', 'method': 'circuit', 'treatment': 'noatt+only-eight', 'k': 8, 'start': 3} 4.7434
+replay 9 1.6376767462134012e-06
+validation 16 97.46 last {'model': 'llama', 'split': 'validation', 'method': 'circuit', 'treatment': 'drop-random', 'k': 9, 'start': 3} 3.4864
+replay 10 2.694500608413364e-06
+replay 11 3.3885801258293213e-06
+validation 24 122.43 last {'model': 'llama', 'split': 'validation', 'method': 'circuit', 'treatment': 'hold', 'k': 11, 'start': 3} 3.2142
+validation 28 141.74 last {'model': 'llama', 'split': 'validation', 'method': 'circuit', 'treatment': 'drop-random', 'k': 11, 'start': 3} 3.0469

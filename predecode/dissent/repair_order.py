@@ -10,7 +10,7 @@ import argparse,json
 import numpy as np
 import covariance as c
 BASIC=('coarse','raw','mid','fine')
-OPTIONS=BASIC+('joint','selector')
+OPTIONS=BASIC+('joint','selector','weak2')
 def correlations(X):
  """Run on a single side. Rows are observations, columns are channels."""
  X=np.asarray(X,dtype=np.float32)
@@ -44,6 +44,24 @@ def inspect(A,B,p):
    gaps=diagonal-S.max(1)
    better=int((gaps<=0).sum())
  return dict(passes_assignment=bool(np.array_equal(r,np.arange(n))),changed_rows=int(sum(r!=np.arange(n))),assignment_gain=float(gain),row_conflicts=better,min_row_margin=float(gaps.min()),fit=float(fit))
+def weak_prior(K):
+ """Length of each row in the two-dimensional bottom eigenspace."""
+ e,U=np.linalg.eigh(K.astype('d'))
+ x=np.linalg.norm(U[:,:2],axis=1)
+ z=((x-x.mean())/x.std().clip(min=1e-8)).clip(-4,4).astype('f')
+ return z,float(e[2]-e[1])
+def weak_order(K,H,A,B):
+ x,left=weak_prior(K)
+ y,right=weak_prior(H)
+ penalty=-2*(x[:,None]-y[None,:])**2
+ a=list(c.channels(K,(2.,)))[1]
+ b=list(c.channels(H,(2.,)))[1]
+ v=c.seeds([a],[b])[0]
+ soft=c.sink(v+penalty)
+ for i in range(20):
+  graph=c.normscore(A[1]@soft@B[1].T)
+  soft=c.sink((graph+.42*v)*min(4,2+i*.5)+penalty)
+ return c.mapping(soft),dict(source_gap=left,target_gap=right)
 def align(source,target,mode='fine'):
  """Predict the target column for each source coordinate from K and H only."""
  K=validate(source);H=validate(target)
@@ -51,6 +69,9 @@ def align(source,target,mode='fine'):
  if mode not in OPTIONS:raise ValueError('Unknown solver')
  A=[c.standardize(x) for x in c.channels(K)]
  B=[c.standardize(x) for x in c.channels(H)]
+ if mode=='weak2':
+  order,gaps=weak_order(K,H,A,B)
+  return dict(order=order,mode=mode,**gaps,**inspect(A,B,order))
  proposals={}
  for method in BASIC if mode=='selector' else (mode,):
   _,soft=next(c.algo(K,H,method,steps=20))

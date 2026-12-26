@@ -105,6 +105,7 @@ python channel_joint.py
 python channel_acceptance.py
 python channel_precision.py
 python channel_anchor.py
+python channel_null.py
 python repair_examples.py --build
 python verify_channels.py
 ```
@@ -121,6 +122,43 @@ python verify_channels.py
 * [Живая автономная демонстрация](Jdemo/README.md) пересчитывает перестановку и ответы классификатора без сети в браузере.
 
 Вычислительные скрипты поддерживают продолжение из имеющихся файлов. Для полного повторения в чистом каталоге нужны исходные тексты, контрольные архивы E5 и идентификаторы официальных частей. Для проверки метрик архивы решений должны остаться в `results`. Эксперименты с новыми гипотезами следует хранить отдельно от каталогов сохранённых запусков, чтобы не смешать их со старыми результатами.
+
+## Слабые направления спектра
+
+[Результаты](E5_SPECTRUM.md) относятся к дополнительной серии после первого опыта с координатами E5. Для самой процедуры сопоставления нужны только NumPy, SciPy, [repair_order.py](repair_order.py) и [covariance.py](covariance.py). Автономный пример принимает две матрицы из архива и создаёт новый файл.
+
+```bash
+python repair_order.py examples/ru_small.npz weak_order.npz --mode weak2
+```
+
+Для [диагностики первого направления](channel_null.md) скрипт `channel_null.py` из предыдущего раздела дополнительно требует `../cache/multilingual-e5-small/model.safetensors`. Он проверяет контрольную сумму весов. Для повторения серии на тех же входных данных выполните следующие команды.
+
+```bash
+python sphere_audit.py
+python channel_swap.py
+python spectral_verify.py
+python spectral_plot.py
+python channel_classic.py
+python channel_replicate.py strict plain size
+python channel_moment.py
+python channel_grid.py
+# После получения Tatoeba из раздела «Другой корпус»
+python channel_replicate.py domain
+```
+
+Скрипт `sphere_audit.py` проверяет [связь со сферической нормировкой](sphere_audit.md). В `channel_swap.py` реализованы [перестановка собственных значений и контрольные воздействия](channel_swap.md). Скрипт `spectral_verify.py` независимо пересчитывает точность на всех трёх группах и контролирует повторяющиеся написания. В `channel_classic.py` собраны [спектральные способы сравнения](channel_classic.md). Скрипт `channel_replicate.py` проверяет [отсев совпадений, округление корреляций, малые выборки и Tatoeba](channel_replicate.md). Объём и состав английской калибровки всюду остаются прежними. [Нецентрированные вторые моменты](channel_moment.md) и [перебор регуляризации](channel_grid.md) проверяются отдельно. Команда `python repair_examples.py` сверяет готовые матрицы с массивами исходных решений.
+
+Для [проверки дополнительных моделей](channel_models.md) нужны архивы из каталогов `../cache/embed_*.npz` и `../cache/cortex/`. При отсутствии архивов заново постройте их из каталога `bridge` с подготовленными локальными весами моделей и источниками текстов теми же сценариями, которые вызываются в опытах с кодировщиками и декодерами.
+
+```bash
+(cd .. && python -m anchors.encode test en,ru,zh-CN 1536)
+(cd .. && python -m anchors.encode validation en,ru,zh-CN 512)
+(cd .. && python -m cortex.export q05 wiki,sber 48 12)
+(cd .. && python -m cortex.export sm wiki,sber,news 48 16)
+python channel_models.py
+```
+
+Повторные названия моделей в первой паре команд обозначают язык модели и язык текста. Для декодеров используются первые 48 блоков по 128 токенов. Сопоставитель исключает первые четыре позиции блока. Перекрытия исходных отрывков, целых блоков токенов и строк скрытых состояний проверяются перед расчётом корреляций.
 
 ## Укороченные векторы E5
 

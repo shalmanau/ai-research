@@ -1,0 +1,7 @@
+artifact,predicted,collapse,ratio,pass_gate,first,within_one,consistent,median
+base_fixed8_100m,40,39,1.0228231,0,40,32,32,40.0
+curriculum_16_to_8_100m,40,39,1.023264,0,40,32,32,40.0
+curriculum_8_to_16_100m,37,36,1.0252662,0,40,0,0,40.0
+far_h0_fixed8_100m,40,39,1.0260667,0,40,32,32,40.0
+lee4,5,4,0.3653705,1,5,32,28,5.0
+lee,9,8,0.6296582,1,8,31,19,9.0

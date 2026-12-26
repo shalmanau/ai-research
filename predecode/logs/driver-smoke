@@ -1,0 +1,14 @@
+val source 33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab
+train source 77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b
+data {'tokenizer': 'a40da1eaafe52fbec0597326f3c1eca10fdeb3d79985f36f86a12537e3097223', 'documents_omitted': 0, 'train_docs': 256, 'val_docs': 256, 'train_tokens': 1025, 'validation_tokens': 20000, 'train_digest': 'a06f0d00590ab6a79695b56918794c868e860ca012a829078ade99d1dfb94463', 'validation_digest': '51f1373a4b8bb1dd41d8d2d412b76d91f8a8e203dca914dbff3dc0aa91644365', 'vocab': 4096, 'source_train': '77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b', 'source_val': '33406a6206554cfc279c29c11f4df51528af487aa1a602b075566fc83c49dcab'}
+run 0 [('free', None, 21713), ('clock', None, 21713)] 1024
+train cpu {'run': 'free-mix-21713', 'initial': 'cc715fef6174cc275c83f1c7ea64d0b6703dc02d6c06c0985204eefa7e6895e0', 'config': {'vocab': 4096, 'width': 64, 'heads': 2, 'ff': 128, 'depth': 2, 'T': 32, 'eps': 1e-05}, 'parameters': 344448, 'mode': 'free', 'seed': 21713, 'steps': 8, 'batch': 4, 'tokens': 1024, 'total_calls': 48, 'fixed': None, 'lr': 0.0025, 'torch': '2.16.0+cpu', 'mixed': False, 'bfloat16': False, 'schedule': '8e074881f0534b4c32ef2671cd34970ec22e13d52b88fd78bb573ce43fcc16e5', 'order': 'a6f53275c4a346e8ba7c0c2708d0a136d894f7b5ed962bac5d9744a3f8311fad'}
+progress free-mix-21713 1 8.3561 8.2591 0.0 0.6741
+progress free-mix-21713 8 7.9885 7.8221 0.0234 2.2593
+eval free-mix-21713 10 0.51 [7.835  7.8345 7.8344 7.8343 7.8343 7.8343 7.8343 7.8343 7.8343 7.8344]
+complete free-mix-21713 21.8
+train cpu {'run': 'clock-mix-21713', 'initial': 'cc715fef6174cc275c83f1c7ea64d0b6703dc02d6c06c0985204eefa7e6895e0', 'config': {'vocab': 4096, 'width': 64, 'heads': 2, 'ff': 128, 'depth': 2, 'T': 32, 'eps': 1e-05}, 'parameters': 344448, 'mode': 'clock', 'seed': 21713, 'steps': 8, 'batch': 4, 'tokens': 1024, 'total_calls': 48, 'fixed': None, 'lr': 0.0025, 'torch': '2.16.0+cpu', 'mixed': False, 'bfloat16': False, 'schedule': '8e074881f0534b4c32ef2671cd34970ec22e13d52b88fd78bb573ce43fcc16e5', 'order': 'a6f53275c4a346e8ba7c0c2708d0a136d894f7b5ed962bac5d9744a3f8311fad'}
+progress clock-mix-21713 1 8.3559 8.2589 0.0 0.2663
+progress clock-mix-21713 8 7.987 7.8207 0.0234 1.419
+eval clock-mix-21713 50 3.79 [7.8336 7.8331 7.833  7.8329 7.8329 7.8329 7.8329 7.8329 7.833  7.833 ]
+complete clock-mix-21713 27.1

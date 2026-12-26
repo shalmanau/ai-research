@@ -7,6 +7,10 @@ const local=()=>PAYLOAD.languages[lang()];
 const fmt=n=>n.toLocaleString('ru-RU',{useGrouping:true});
 const pct=(x,n)=>(x*100/n).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
 const methods={broken:'После перестановки',degree:'Сортировка строк',marginal_dense:'Одномерные распределения',initializer:'Начальное приближение',gw_scaled:'Транспорт по корреляциям',raw:'Без фильтра',mid:'Фильтр λ = 2',fine:'Фильтр λ = 0,15',coarse:'Три этапа',connected:'До перестановки'};
+const steps=['second','exchange','recover'],special=[...steps,'weak2'];
+Object.assign(methods,{second:'Вторая ось',exchange:'После обмена',recover:'Обмен и три оси',weak2:'Две оси'});
+const explanations={second:'Используем второе направление снизу по дисперсии. Вторая кнопка меняет два близких собственных значения.',exchange:'Меняем местами второе и третье собственные значения только в целевой таблице. Тестовые векторы остаются прежними.',recover:'Проекция на три направления сохраняет длину при обмене двух осей внутри этого подпространства.',weak2:'Используем длины проекций на два направления с самой низкой дисперсией без изменения таблицы.'};
+const probes=new Map();
 const extras={full:'Наборы имеют разные идентификаторы команд. Возможны дословные повторы.',strict:'Совпадения проверены также по текстам на двух языках, с приведением регистра и знаков препинания.',small:'Взята первая случайная группа из 512 фраз. Попробуйте на русском сравнить «Фильтр λ = 0,15» и «Три этапа» при одной перестановке.',noise:'К каждому числу калибровочного набора добавлен нормальный шум с отклонением, равным отклонению этого канала. Тестовые векторы не зашумлены.'};
 function bytes(s){
  if(typeof Uint8Array.fromBase64==='function')return Uint8Array.fromBase64(s);
@@ -106,9 +110,16 @@ function bench(){
 }
 function reset(){
  if(active)return;
+ if(cond()!=='small'&&special.includes(choice()))el('choice').value='fine';
  const here=local();gold=bytes(here.gold);answers={original:bytes(here.orig)};example=0;
  const name=lang()==='ru'?'русских':'корейских';
- put('explain','Для сопоставления использованы 1 536 английских и '+fmt(here.sizes[cond()])+' '+name+' фраз. '+extras[cond()]);
+ put('explain','Для сопоставления использованы 1 536 английских и '+fmt(here.sizes[cond()])+' '+name+' фраз. '+(explanations[choice()]||extras[cond()]));
+ for(const m of steps){
+  const record=probes.get(lang()+'.'+m);
+  el(m).setAttribute('aria-pressed',String(m===choice()));
+  el(m).querySelector('strong').textContent=record&&record.seed===seed?record.n+'/384':'';
+ }
+ put('drift','');
  put('status','Запустите опыт. Каждый прямоугольник соответствует одной координате E5.');
  put('progress','До запуска');
  put('timer','Сейчас показан исходный результат из файла.');
@@ -117,7 +128,7 @@ function reset(){
 }
 function lock(on){
  active=on;
- for(const id of ['lang','cond','choice','run','repeat'])el(id).disabled=on;
+ for(const id of ['lang','cond','choice','run','repeat',...steps])el(id).disabled=on;
  put('run',on?'Идёт расчёт…':'Перемешать и восстановить');
 }
 function worker(msg,handle){
@@ -149,6 +160,7 @@ async function run(reuse){
   put('status','Перестановка создана. Вычисляем форму строк и связи между ними.');
   put('progress','Начало');
   await worker({kind:'solve',K:full(PAYLOAD.K),H:permute(full(data.H[cond()]),ix),choice:choice(),normal:PAYLOAD.normal},msg=>{
+   if(msg.relative)put('drift','Таблица изменилась на '+(msg.relative*100).toLocaleString('ru-RU',{minimumFractionDigits:5,maximumFractionDigits:5})+'% по норме Фробениуса. Изменение рассчитано сейчас.');
    solution=msg.pi;finalMap=solution.map(j=>ix[j]);board(finalMap);
    put('status','Сопоставляем строки, уточняя результат по соседним каналам.');
    put('progress','Шаг '+msg.step+' / 20');
@@ -164,6 +176,10 @@ async function run(reuse){
    put('status',label+' Считаем результаты на 2 974 фразах.');
   });
   if(n===N&&equal(answers.original,answers.restored)!==2*C)throw Error('Карта восстановлена, но решения различаются');
+  if(steps.includes(choice())){
+   probes.set(lang()+'.'+choice(),{seed,n});
+   el(choice()).querySelector('strong').textContent=n+'/384';
+  }
   put('progress','20 шагов · готово');
   put('status',n===N?'Все каналы на месте. Проверьте ответы модели ниже или повторите опыт без фильтра.':'Порядок восстановлен частично. Ошибки видны на карте и в ответах классификатора.');
   el('repeat').hidden=false;
@@ -172,7 +188,9 @@ async function run(reuse){
   put('status','Расчёт прерван. '+String(err.message||err)+'. Попробуйте современный браузер с поддержкой WebAssembly SIMD.');
  }finally{clearInterval(timer);update();lock(false);}
 }
-for(const id of ['lang','cond','choice'])el(id).addEventListener('change',reset);
+for(const id of ['lang','cond'])el(id).addEventListener('change',reset);
+el('choice').addEventListener('change',()=>{if(special.includes(choice()))el('cond').value='small';reset()});
+for(const tag of steps)el(tag).onclick=()=>{el('cond').value='small';el('choice').value=tag;run(true)};
 el('run').onclick=()=>run(false);
 el('repeat').onclick=()=>run(true);
 el('back').onclick=()=>{example=(example+local().samples.length-1)%local().samples.length;sample()};

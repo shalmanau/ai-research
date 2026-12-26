@@ -1,0 +1,8 @@
+base_fixed8_100m {'predicted': 40, 'collapse': 39, 'ratio': np.float32(1.0228231), 'pass_gate': 0, 'first': 40, 'within_one': 32, 'consistent': 32, 'median': np.float64(40.0)}
+curriculum_16_to_8_100m {'predicted': 40, 'collapse': 39, 'ratio': np.float32(1.023264), 'pass_gate': 0, 'first': 40, 'within_one': 32, 'consistent': 32, 'median': np.float64(40.0)}
+curriculum_8_to_16_100m {'predicted': 37, 'collapse': 36, 'ratio': np.float32(1.0252662), 'pass_gate': 0, 'first': 40, 'within_one': 0, 'consistent': 0, 'median': np.float64(40.0)}
+far_h0_fixed8_100m {'predicted': 40, 'collapse': 39, 'ratio': np.float32(1.0260667), 'pass_gate': 0, 'first': 40, 'within_one': 32, 'consistent': 32, 'median': np.float64(40.0)}
+lee4 model.safetensors 49aa1562331eeefe104c6af52d364e39a9f52715f3470151543b365f696d9a12
+lee4 {'predicted': 5, 'collapse': 4, 'ratio': np.float32(0.3653705), 'pass_gate': 1, 'first': 5, 'within_one': 32, 'consistent': 28, 'median': np.float64(5.0)}
+lee model.safetensors a7e31984bb9d99a804366996b24db11a29c0656b4c63e295f147ecd2feaa6fa8
+lee {'predicted': 9, 'collapse': 8, 'ratio': np.float32(0.6296582), 'pass_gate': 1, 'first': 8, 'within_one': 31, 'consistent': 19, 'median': np.float64(9.0)}
