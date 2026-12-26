@@ -1,0 +1,16 @@
+open 1157764 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7 rows 5153
+open unique normalized 5151 ending spaces 0 non-word target 0 uppercase initial 2439 ends in punctuation 0
+test 1136216 9ec8a3b32099a8bb590515352e09a9fc790e044162c6d1af35c26efd810860e9 rows 5153
+test unique normalized 5151 ending spaces 0 non-word target 0 uppercase initial 0 ends in punctuation 0
+test normalized exact overlap 5115 same row 5117
+test distinct domain labels 1
+validation 1078921 dc06d2ead0fc40bd0845936d6b2375f00396d7baac92d8335707d6a68b3d25a9 rows 4869
+validation unique normalized 4867 ending spaces 0 non-word target 0 uppercase initial 0 ends in punctuation 0
+validation normalized exact overlap 9 same row 0
+validation distinct domain labels 1
+open test overlap >=64 5153
+test validation overlap >=64 11
+open validation overlap >=64 11
+drop test 11 drop validation duplicate 40 keep 4818
+zero-based excluded indices [66, 388, 642, 745, 1133, 1403, 1600, 1614, 1699, 1717, 1775, 1970, 2035, 2060, 2080, 2197, 2198, 2327, 2589, 2826, 2851, 2931, 3146, 3172, 3192, 3270, 3478, 3603, 3611, 3621, 3668, 3741, 3832, 3951, 3968, 3989, 4019, 4060, 4061, 4074, 4184, 4233, 4327, 4359, 4375, 4397, 4401, 4497, 4501, 4659, 4792]
+digest of retained rows (ASCII zero-based decimal indices, newline includes last) d888af7071c25009fd6cb33dd114b80f11b0bd3c65c97e4ff16955fa68d3aeb3

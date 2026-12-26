@@ -1,0 +1,15 @@
+shape torch.Size([13, 9, 1536]) torch.Size([16384, 1536]) stride (264192, 1536, 1)
+direct sec 2.3274 max 0.0 rel 0.0 top1 0
+flat sec 0.4954 max 0.0 rel 0.0 top1 0
+numpy sec 0.4633 max 3.2186508178710938e-06 rel 3.958501508805057e-07 top1 0
+contiguous sec 0.2274 max 0.0 rel 0.0 top1 0
+shape torch.Size([4, 48, 1536]) torch.Size([5376, 1536]) stride (73728, 1536, 1)
+direct sec 0.1019 max 0.0 rel 0.0 top1 0
+flat sec 0.1803 max 0.0 rel 0.0 top1 0
+numpy sec 0.0871 max 3.2782554626464844e-06 rel 3.955117904297367e-07 top1 0
+contiguous sec 0.2534 max 0.0 rel 0.0 top1 0
+shape torch.Size([4, 48, 5376]) torch.Size([1536, 5376]) stride (258048, 5376, 1)
+direct sec 0.1042 max 0.0 rel 0.0 top1 0
+flat sec 0.095 max 0.0 rel 0.0 top1 0
+numpy sec 0.0707 max 4.291534423828125e-06 rel 4.256514500866615e-07 top1 0
+contiguous sec 0.079 max 0.0 rel 0.0 top1 0

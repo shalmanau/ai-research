@@ -1,0 +1,42 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+independently recomputed 000/111 max joint normwise relative error 5.996453645117655e-07
+model 1536 000/111/full vs unmodified implementation 4.896083868800765e-07
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 1 123 seconds 428.39
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 2 123 seconds 408.83
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 3 123 seconds 152.15
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 4 123 seconds 101.74
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 5 123 seconds 153.82
+validation 93f526f625e39bb623c20d739e68206bfbd028fd13ee695663f79c6f516da081 6 123 seconds 200.16
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 1 128 seconds 592.34
+Traceback (most recent call last):
+  File "/workspace/bridge/literature/check_aq_paths.py", line 245, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/bridge/literature/check_aq_paths.py", line 243, in main
+    else:run(m,action,args.limit)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/literature/check_aq_paths.py", line 218, in run
+    pred=paired(m,x[None,:-1],at,8,False)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/literature/check_aq_paths.py", line 90, in paired
+    h=complete(m,h,j,base)
+      ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/native/localtime.py", line 20, in complete
+    return h+m.linear(u,s+'mlp.down_proj').float()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/native/stories.py", line 48, in linear
+    return F.linear(x.to(self.dtype),self.w[name+'.weight'],self.w.get(name+'.bias'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+resuming pg 1 completed
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 2 128 seconds 1237.19
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 3 128 seconds 1433.0
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 4 128 seconds 838.42
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 5 128 seconds 581.66
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 6 128 seconds 789.4
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 7 128 seconds 815.82
+pg 711e226c2629a1811574d5b1389925be6e4a26a739fbc8308d70c15c2c692b4b 8 128 seconds 730.69

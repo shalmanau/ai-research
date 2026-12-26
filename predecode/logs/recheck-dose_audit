@@ -1,0 +1,10 @@
+packet bytes 528 relative bias reproduction 1.734550229916293e-07
+book 51 aggregates (32, 123)
+book 3@8 0@8 None share [0.8398 0.8326 0.8462]
+book nearest [np.int64(12), np.int64(11), np.int64(10), np.int64(9), np.int64(9), np.int64(8)] KL improvement at 12 vs raw and same bias at 10 0.05248 0.48409
+test 51 aggregates (48, 123)
+test 3@8 0@8 None share [0.8208 0.8144 0.827 ]
+test nearest [np.int64(12), np.int64(11), np.int64(10), np.int64(9), np.int64(9), np.int64(8)] KL improvement at 12 vs raw and same bias at 10 0.05596 0.43211
+news 51 aggregates (48, 123)
+news 3@8 0@8 None share [0.8135 0.8072 0.8192]
+news nearest [np.int64(12), np.int64(11), np.int64(10), np.int64(9), np.int64(9), np.int64(8)] KL improvement at 12 vs raw and same bias at 10 0.07016 0.45149

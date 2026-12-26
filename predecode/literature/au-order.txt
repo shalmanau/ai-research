@@ -1,0 +1,13 @@
+exhaustive 19683 contradictions 3300 require long cycle 12
+book teacher wrong 1601 total 2280 primary XOR 0
+book core 3 3 9 short 2 any 2 new 2 documents 2
+book kv 5 5 17 short 4 any 4 new 2 documents 3
+book all 7 8 27 short 10 any 10 new 6 documents 8
+test teacher wrong 2965 total 4560 primary XOR 1
+test core 3 3 9 short 5 any 5 new 5 documents 5
+test kv 5 5 17 short 12 any 12 new 7 documents 11
+test all 7 8 27 short 40 any 40 new 28 documents 28
+news teacher wrong 3311 total 4560 primary XOR 0
+news core 3 3 9 short 3 any 3 new 3 documents 3
+news kv 5 5 17 short 8 any 8 new 5 documents 8
+news all 7 8 27 short 29 any 29 new 21 documents 24

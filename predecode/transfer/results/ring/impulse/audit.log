@@ -1,0 +1,7 @@
+muon noise KL ordinary/chosen/advance [1.909   0.83556 0.53788] fraction 0.5623 NLL improvement 1.66472 accuracy 0.0 gains F O I [ 0.83357  0.38246 -0.14258]
+muon wiki KL ordinary/chosen/advance [0.99565 0.37593 0.16173] fraction 0.6224 NLL improvement 0.62221 accuracy 4.457 gains F O I [ 0.60302  0.03252 -0.01582]
+lee noise KL ordinary/chosen/advance [0.20739 0.18269 0.17165] fraction 0.1191 NLL improvement 0.05203 accuracy 0.0 gains F O I [ 0.04394  0.01148 -0.03071]
+lee wiki KL ordinary/chosen/advance [0.17181 0.13475 0.15363] fraction 0.2157 NLL improvement 0.05234 accuracy 0.194 gains F O I [ 0.03641 -0.00108  0.00171]
+lee4 noise KL ordinary/chosen/advance [0.3844  0.35424 0.24278] fraction 0.0785 NLL improvement -0.02986 accuracy 0.0 gains F O I [ 0.02843  0.00329 -0.00156]
+lee4 wiki KL ordinary/chosen/advance [0.27257 0.23272 0.20977] fraction 0.1462 NLL improvement 0.04995 accuracy -0.291 gains F O I [ 4.014e-02 -1.000e-05 -2.800e-04]
+audited 9 choices for ('muon', 'lee', 'lee4')

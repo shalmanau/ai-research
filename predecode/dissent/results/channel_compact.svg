@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="927" viewBox="0 0 1280 927" role="img" aria-labelledby="title description">
+<title id="title">Компенсация в двух направлениях E5 и работа классификатора</title>
+<desc id="description">Число правильных позиций и точность определения намерения пользователя в известном и восстановленном порядке каналов. Полные 2 974 команды каждого языка.</desc>
+<rect width="1280" height="927" fill="#f8faf5"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="45" y="53" text-anchor="start" font-size="33" font-weight="700" fill="#17382e">Как сохранить ответы и потерять порядок каналов</text>
+<text x="46" y="91" text-anchor="start" font-size="18" font-weight="400" fill="#4a6358">Опорная таблица на случайных токенах  ·  местная калибровка на 1 536 английских командах</text>
+<text x="46" y="126" text-anchor="start" font-size="16" font-weight="400" fill="#4a6358">Показано 12 из 16 заранее заданных вариантов. На каждом языке 2 974 запроса и один неизменный классификатор.</text>
+<text x="46" y="196" text-anchor="start" font-size="19" font-weight="700" fill="#17382e">Последняя ветвь E5</text>
+<text x="507" y="181" text-anchor="middle" font-size="17" font-weight="700" fill="#17382e">Верные каналы</text>
+<text x="764" y="181" text-anchor="middle" font-size="17" font-weight="700" fill="#17382e">Порядок известен</text>
+<text x="1087" y="181" text-anchor="middle" font-size="17" font-weight="700" fill="#17382e">После восстановления</text>
+<text x="507" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#50675e">из 384</text>
+<text x="697" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#50675e">Английский</text>
+<text x="830" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#50675e">Корейский</text>
+<text x="1020" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#50675e">Английский</text>
+<text x="1153" y="209" text-anchor="middle" font-size="15" font-weight="600" fill="#50675e">Корейский</text>
+<line x1="46" y1="226" x2="1231" y2="226" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="36" y="233" width="372" height="38" rx="5" ry="5" fill="#e1eee4"/>
+<text x="46" y="258" text-anchor="start" font-size="17" font-weight="700" fill="#17382e">Исходная сеть</text>
+<rect x="451" y="233" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="258" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="233" width="112" height="38" rx="5" ry="5" fill="#255d96"/>
+<text x="697" y="258" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,33%</text>
+<rect x="774" y="233" width="112" height="38" rx="5" ry="5" fill="#5983ab"/>
+<text x="830" y="258" text-anchor="middle" font-size="17" font-weight="650" fill="white">59,75%</text>
+<rect x="964" y="233" width="112" height="38" rx="5" ry="5" fill="#255d96"/>
+<text x="1020" y="258" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,33%</text>
+<rect x="1097" y="233" width="112" height="38" rx="5" ry="5" fill="#5983ab"/>
+<text x="1153" y="258" text-anchor="middle" font-size="17" font-weight="650" fill="white">59,75%</text>
+<text x="46" y="304" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Без последней ветви</text>
+<rect x="451" y="279" width="112" height="38" rx="5" ry="5" fill="#eff1e9"/>
+<text x="507" y="304" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">0</text>
+<rect x="641" y="279" width="112" height="38" rx="5" ry="5" fill="#235c95"/>
+<text x="697" y="304" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,87%</text>
+<rect x="774" y="279" width="112" height="38" rx="5" ry="5" fill="#5580aa"/>
+<text x="830" y="304" text-anchor="middle" font-size="17" font-weight="650" fill="white">61,10%</text>
+<rect x="964" y="279" width="112" height="38" rx="5" ry="5" fill="#d9e1e0"/>
+<text x="1020" y="304" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">8,61%</text>
+<rect x="1097" y="279" width="112" height="38" rx="5" ry="5" fill="#dee4e2"/>
+<text x="1153" y="304" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">6,86%</text>
+<text x="46" y="350" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Убрана компенсация в плоскости</text>
+<rect x="451" y="325" width="112" height="38" rx="5" ry="5" fill="#ecefe7"/>
+<text x="507" y="350" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">5</text>
+<rect x="641" y="325" width="112" height="38" rx="5" ry="5" fill="#255d96"/>
+<text x="697" y="350" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,23%</text>
+<rect x="774" y="325" width="112" height="38" rx="5" ry="5" fill="#5d86ad"/>
+<text x="830" y="350" text-anchor="middle" font-size="17" font-weight="650" fill="white">58,04%</text>
+<rect x="964" y="325" width="112" height="38" rx="5" ry="5" fill="#e9ece6"/>
+<text x="1020" y="350" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">2,45%</text>
+<rect x="1097" y="325" width="112" height="38" rx="5" ry="5" fill="#e7ebe6"/>
+<text x="1153" y="350" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">2,99%</text>
+<text x="46" y="396" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Контроль в другой плоскости № 1</text>
+<rect x="451" y="371" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="396" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="371" width="112" height="38" rx="5" ry="5" fill="#275e97"/>
+<text x="697" y="396" text-anchor="middle" font-size="17" font-weight="650" fill="white">79,46%</text>
+<rect x="774" y="371" width="112" height="38" rx="5" ry="5" fill="#638aaf"/>
+<text x="830" y="396" text-anchor="middle" font-size="17" font-weight="650" fill="white">55,55%</text>
+<rect x="964" y="371" width="112" height="38" rx="5" ry="5" fill="#275e97"/>
+<text x="1020" y="396" text-anchor="middle" font-size="17" font-weight="650" fill="white">79,46%</text>
+<rect x="1097" y="371" width="112" height="38" rx="5" ry="5" fill="#638aaf"/>
+<text x="1153" y="396" text-anchor="middle" font-size="17" font-weight="650" fill="white">55,55%</text>
+<text x="46" y="442" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Контроль в другой плоскости № 2</text>
+<rect x="451" y="417" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="442" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="417" width="112" height="38" rx="5" ry="5" fill="#235b95"/>
+<text x="697" y="442" text-anchor="middle" font-size="17" font-weight="650" fill="white">81,14%</text>
+<rect x="774" y="417" width="112" height="38" rx="5" ry="5" fill="#5b84ac"/>
+<text x="830" y="442" text-anchor="middle" font-size="17" font-weight="650" fill="white">58,91%</text>
+<rect x="964" y="417" width="112" height="38" rx="5" ry="5" fill="#235b95"/>
+<text x="1020" y="442" text-anchor="middle" font-size="17" font-weight="650" fill="white">81,14%</text>
+<rect x="1097" y="417" width="112" height="38" rx="5" ry="5" fill="#5b84ac"/>
+<text x="1153" y="442" text-anchor="middle" font-size="17" font-weight="650" fill="white">58,91%</text>
+<text x="46" y="488" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Контроль в другой плоскости № 3</text>
+<rect x="451" y="463" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="488" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="463" width="112" height="38" rx="5" ry="5" fill="#265d96"/>
+<text x="697" y="488" text-anchor="middle" font-size="17" font-weight="650" fill="white">79,93%</text>
+<rect x="774" y="463" width="112" height="38" rx="5" ry="5" fill="#6088ae"/>
+<text x="830" y="488" text-anchor="middle" font-size="17" font-weight="650" fill="white">56,86%</text>
+<rect x="964" y="463" width="112" height="38" rx="5" ry="5" fill="#265d96"/>
+<text x="1020" y="488" text-anchor="middle" font-size="17" font-weight="650" fill="white">79,93%</text>
+<rect x="1097" y="463" width="112" height="38" rx="5" ry="5" fill="#6088ae"/>
+<text x="1153" y="488" text-anchor="middle" font-size="17" font-weight="650" fill="white">56,86%</text>
+<text x="46" y="534" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Контроль в другой плоскости № 4</text>
+<rect x="451" y="509" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="534" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="509" width="112" height="38" rx="5" ry="5" fill="#285f97"/>
+<text x="697" y="534" text-anchor="middle" font-size="17" font-weight="650" fill="white">78,95%</text>
+<rect x="774" y="509" width="112" height="38" rx="5" ry="5" fill="#638aaf"/>
+<text x="830" y="534" text-anchor="middle" font-size="17" font-weight="650" fill="white">55,75%</text>
+<rect x="964" y="509" width="112" height="38" rx="5" ry="5" fill="#285f97"/>
+<text x="1020" y="534" text-anchor="middle" font-size="17" font-weight="650" fill="white">78,95%</text>
+<rect x="1097" y="509" width="112" height="38" rx="5" ry="5" fill="#638aaf"/>
+<text x="1153" y="534" text-anchor="middle" font-size="17" font-weight="650" fill="white">55,75%</text>
+<rect x="36" y="555" width="372" height="38" rx="5" ry="5" fill="#e1eee4"/>
+<text x="46" y="580" text-anchor="start" font-size="17" font-weight="700" fill="#17382e">Проекция из весов, 768 чисел</text>
+<rect x="451" y="555" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="580" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="555" width="112" height="38" rx="5" ry="5" fill="#245c95"/>
+<text x="697" y="580" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,80%</text>
+<rect x="774" y="555" width="112" height="38" rx="5" ry="5" fill="#5580aa"/>
+<text x="830" y="580" text-anchor="middle" font-size="17" font-weight="650" fill="white">61,26%</text>
+<rect x="964" y="555" width="112" height="38" rx="5" ry="5" fill="#245c95"/>
+<text x="1020" y="580" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,80%</text>
+<rect x="1097" y="555" width="112" height="38" rx="5" ry="5" fill="#5580aa"/>
+<text x="1153" y="580" text-anchor="middle" font-size="17" font-weight="650" fill="white">61,26%</text>
+<rect x="36" y="601" width="372" height="38" rx="5" ry="5" fill="#e1eee4"/>
+<text x="46" y="626" text-anchor="start" font-size="17" font-weight="700" fill="#17382e">Регрессия ранга два по данным</text>
+<rect x="451" y="601" width="112" height="38" rx="5" ry="5" fill="#edf0e8"/>
+<text x="507" y="626" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">3</text>
+<rect x="641" y="601" width="112" height="38" rx="5" ry="5" fill="#255d96"/>
+<text x="697" y="626" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,23%</text>
+<rect x="774" y="601" width="112" height="38" rx="5" ry="5" fill="#5983ab"/>
+<text x="830" y="626" text-anchor="middle" font-size="17" font-weight="650" fill="white">59,75%</text>
+<rect x="964" y="601" width="112" height="38" rx="5" ry="5" fill="#eaeee7"/>
+<text x="1020" y="626" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">1,82%</text>
+<rect x="1097" y="601" width="112" height="38" rx="5" ry="5" fill="#ebeee7"/>
+<text x="1153" y="626" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">1,75%</text>
+<text x="46" y="672" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Разложение SVD ранга два</text>
+<rect x="451" y="647" width="112" height="38" rx="5" ry="5" fill="#e4eae2"/>
+<text x="507" y="672" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">18</text>
+<rect x="641" y="647" width="112" height="38" rx="5" ry="5" fill="#255d96"/>
+<text x="697" y="672" text-anchor="middle" font-size="17" font-weight="650" fill="white">80,13%</text>
+<rect x="774" y="647" width="112" height="38" rx="5" ry="5" fill="#5a84ac"/>
+<text x="830" y="672" text-anchor="middle" font-size="17" font-weight="650" fill="white">59,25%</text>
+<rect x="964" y="647" width="112" height="38" rx="5" ry="5" fill="#dee5e2"/>
+<text x="1020" y="672" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">6,59%</text>
+<rect x="1097" y="647" width="112" height="38" rx="5" ry="5" fill="#e1e7e3"/>
+<text x="1153" y="672" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">5,41%</text>
+<text x="46" y="718" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Проекция и константа</text>
+<rect x="451" y="693" width="112" height="38" rx="5" ry="5" fill="#005f4a"/>
+<text x="507" y="718" text-anchor="middle" font-size="17" font-weight="650" fill="white">384</text>
+<rect x="641" y="693" width="112" height="38" rx="5" ry="5" fill="#32679b"/>
+<text x="697" y="718" text-anchor="middle" font-size="17" font-weight="650" fill="white">74,92%</text>
+<rect x="774" y="693" width="112" height="38" rx="5" ry="5" fill="#809fbb"/>
+<text x="830" y="718" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">44,18%</text>
+<rect x="964" y="693" width="112" height="38" rx="5" ry="5" fill="#32679b"/>
+<text x="1020" y="718" text-anchor="middle" font-size="17" font-weight="650" fill="white">74,92%</text>
+<rect x="1097" y="693" width="112" height="38" rx="5" ry="5" fill="#809fbb"/>
+<text x="1153" y="718" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">44,18%</text>
+<text x="46" y="764" text-anchor="start" font-size="17" font-weight="450" fill="#17382e">Случайная проекция и константа</text>
+<rect x="451" y="739" width="112" height="38" rx="5" ry="5" fill="#eef0e8"/>
+<text x="507" y="764" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">2</text>
+<rect x="641" y="739" width="112" height="38" rx="5" ry="5" fill="#34689c"/>
+<text x="697" y="764" text-anchor="middle" font-size="17" font-weight="650" fill="white">74,41%</text>
+<rect x="774" y="739" width="112" height="38" rx="5" ry="5" fill="#86a4be"/>
+<text x="830" y="764" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">41,80%</text>
+<rect x="964" y="739" width="112" height="38" rx="5" ry="5" fill="#e3e8e4"/>
+<text x="1020" y="764" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">4,74%</text>
+<rect x="1097" y="739" width="112" height="38" rx="5" ry="5" fill="#e3e8e4"/>
+<text x="1153" y="764" text-anchor="middle" font-size="17" font-weight="650" fill="#11372f">4,74%</text>
+<line x1="46" y1="788" x2="1231" y2="788" stroke="#d1dcd5" stroke-width="1" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="46" y="820" text-anchor="start" font-size="16" font-weight="400" fill="#455f52">В синих столбцах показана точность выбора одного из 60 намерений. Правые два включают ошибки восстановления.</text>
+<text x="46" y="855" text-anchor="start" font-size="15" font-weight="400" fill="#455f52">Во всех четырёх контролях воздействие до LayerNorm имеет ту же норму на каждом токене, что и при удалении компенсации.</text>
+<text x="46" y="889" text-anchor="start" font-size="15" font-weight="400" fill="#455f52">Проекция использует веса последнего блока без примеров. Для регрессии использованы ответы ветви на 20 177 токенах.</text>
+</g>
+</svg>

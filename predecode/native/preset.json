@@ -1,0 +1,9 @@
+{
+  "single": {
+    "matrix": "0.mlp.up_proj",
+    "row": 3051,
+    "col": 762,
+    "before": 0.49609375,
+    "after": -24.0
+  }
+}

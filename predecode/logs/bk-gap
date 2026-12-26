@@ -1,0 +1,6 @@
+raw@8 mass=0.0231 bias=-0.2312 contrast=0.8614 positive=0.9777 positive_both=0.8482 paired=0.2768 reversed=0.0045
+raw@9 mass=0.1302 bias=0.1248 contrast=0.7689 positive=0.9643 positive_both=0.7902 paired=0.3147 reversed=0.0112
+raw@10 mass=0.1755 bias=0.3181 contrast=0.5728 positive=0.9494 positive_both=0.7307 paired=0.2574 reversed=0.0156
+early@8 mass=0.1004 bias=-0.0628 contrast=0.5390 positive=0.8676 positive_both=0.6503 paired=0.2448 reversed=0.0186
+az@8 mass=0.1627 bias=-0.5674 contrast=0.6407 positive=0.9554 positive_both=0.7485 paired=0.2857 reversed=0.0082
+feedback@8 mass=0.1399 bias=-0.4014 contrast=0.6530 positive=0.9524 positive_both=0.7530 paired=0.2984 reversed=0.0134

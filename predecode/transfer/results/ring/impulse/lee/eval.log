@@ -1,0 +1,24 @@
+lee checks {'local': [{'i': 0, 'up_rel': 3.908681173925288e-05, 'output_rel': 1.5838149636238086e-07}, {'i': 1, 'up_rel': 2.436545685213787e-07, 'output_rel': 1.4074190346491378e-07}, {'i': 2, 'up_rel': 1.8023383745457977e-05, 'output_rel': 4.0987131910696917e-07}, {'i': 3, 'up_rel': 2.740561058089952e-06, 'output_rel': 6.00174473674997e-07}, {'i': 4, 'up_rel': 1.2650046301132534e-05, 'output_rel': 5.910820277676976e-07}, {'i': 5, 'up_rel': 1.3920378023613011e-06, 'output_rel': 3.9197021806103294e-07}, {'i': 6, 'up_rel': 1.7148822735180147e-06, 'output_rel': 2.34974592672188e-07}, {'i': 7, 'up_rel': 1.0592324315439328e-06, 'output_rel': 7.858842820951395e-08}], 'single_rel': 1.801307917048689e-06, 'native_rel': 0.0, 'all_checks': True, 'one_weight': 1, 'matrix_max': 0.3417300581932068, 'matrix_norm': 48.67266845703125, 'delta_over_max': 2.83716185611372, 'delta_over_frob': 0.019919669846111095} 29.48
+lee noise 4 hidden/readout [57.8 31.4] elapsed 119 rss_MiB 807 KL [0.     0.2122 0.2    0.1519 0.1796 0.1684 0.2049 0.5889 0.2053 0.2102
+ 0.1524 0.2007]
+lee noise 8 hidden/readout [48.5 39.5] elapsed 207 rss_MiB 831 KL [0.     0.2205 0.2265 0.1718 0.1577 0.1782 0.212  0.5737 0.2176 0.2206
+ 0.166  0.2276]
+lee noise 12 hidden/readout [50.3 41.3] elapsed 298 rss_MiB 845 KL [0.     0.2009 0.1611 0.1125 0.1917 0.1576 0.188  0.4934 0.1928 0.1968
+ 0.1546 0.1614]
+lee noise 16 hidden/readout [93.1 77.9] elapsed 469 rss_MiB 850 KL [0.     0.196  0.1432 0.0729 0.1576 0.1496 0.1788 0.4453 0.1938 0.1958
+ 0.1351 0.1434]
+lee noise totals [('teacher', array([0.000000e+00, 1.258093e+01, 1.450000e-03, 1.000000e+00],
+      dtype=float32)), ('ordinary', array([ 0.20739, 12.09112,  0.     ,  0.59593], dtype=float32)), ('chosen', array([ 0.18269, 12.03908,  0.     ,  0.66134], dtype=float32)), ('deep', array([ 0.12725, 12.25968,  0.     ,  0.7311 ], dtype=float32)), ('advance', array([ 0.17165, 12.36454,  0.     ,  0.6468 ], dtype=float32)), ('first', array([ 0.16346, 12.153  ,  0.     ,  0.62645], dtype=float32)), ('other', array([ 0.19592, 12.0222 ,  0.     ,  0.61337], dtype=float32)), ('opposite', array([ 0.5253 , 11.6532 ,  0.     ,  0.48401], dtype=float32)), ('next_col', array([ 0.20239, 12.1047 ,  0.     ,  0.59884], dtype=float32)), ('next_row', array([ 0.20585, 12.09818,  0.     ,  0.59738], dtype=float32)), ('replica2', array([ 0.152 , 12.2417,  0.    ,  0.6468], dtype=float32)), ('replica3', array([ 0.18328, 12.03783,  0.     ,  0.65988], dtype=float32))]
+lee wiki 4 hidden/readout [53.6 24.3] elapsed 547 rss_MiB 855 KL [0.     0.1772 0.16   0.0391 0.1483 0.158  0.1783 0.2985 0.1758 0.1753
+ 0.133  0.1604]
+lee wiki 8 hidden/readout [29.3 48.7] elapsed 625 rss_MiB 867 KL [0.     0.1713 0.1303 0.0385 0.1503 0.1315 0.1759 0.2891 0.1701 0.169
+ 0.1297 0.1304]
+lee wiki 12 hidden/readout [45.6 26. ] elapsed 697 rss_MiB 867 KL [0.     0.174  0.143  0.0274 0.1411 0.1428 0.1755 0.2483 0.1717 0.1732
+ 0.1369 0.1431]
+lee wiki 16 hidden/readout [24.7 25.8] elapsed 747 rss_MiB 868 KL [0.     0.1526 0.1124 0.03   0.1303 0.1141 0.1524 0.2921 0.1507 0.1492
+ 0.1038 0.1124]
+lee wiki 20 hidden/readout [36.1 36.8] elapsed 820 rss_MiB 868 KL [0.     0.1716 0.1144 0.0347 0.1442 0.1169 0.1713 0.2729 0.1699 0.1712
+ 0.108  0.1146]
+lee wiki 24 hidden/readout [32.4 50.9] elapsed 904 rss_MiB 871 KL [0.     0.1841 0.1483 0.0514 0.2075 0.1491 0.184  0.285  0.1835 0.1837
+ 0.1232 0.1485]
+lee wiki totals [('teacher', array([0.     , 5.34553, 0.22384, 1.     ], dtype=float32)), ('ordinary', array([0.17181, 5.54248, 0.20252, 0.72674], dtype=float32)), ('chosen', array([0.13475, 5.49014, 0.20446, 0.77326], dtype=float32)), ('deep', array([0.03684, 5.36762, 0.21415, 0.85368], dtype=float32)), ('advance', array([0.15363, 5.54231, 0.19671, 0.73934], dtype=float32)), ('first', array([0.13539, 5.48941, 0.20543, 0.76647], dtype=float32)), ('other', array([0.17288, 5.54364, 0.20349, 0.72578], dtype=float32)), ('opposite', array([0.28097, 5.60919, 0.19671, 0.67829], dtype=float32)), ('next_col', array([0.17028, 5.54104, 0.20252, 0.72578], dtype=float32)), ('next_row', array([0.17027, 5.55117, 0.20349, 0.72868], dtype=float32)), ('replica2', array([0.12243, 5.48672, 0.20349, 0.75872], dtype=float32)), ('replica3', array([0.13492, 5.49018, 0.20446, 0.77132], dtype=float32))]

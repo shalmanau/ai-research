@@ -1,0 +1,30 @@
+auto 0 80 elapsed 21
+auto 8 80 elapsed 31
+auto 16 80 elapsed 36
+auto 24 80 elapsed 46
+auto 32 80 elapsed 59
+auto 40 80 elapsed 71
+auto 48 80 elapsed 88
+auto 56 80 elapsed 98
+auto 64 80 elapsed 119
+auto 72 80 elapsed 140
+auto analytic [0.00521 0.01855 0.02106 0.03869 0.17076]
+auto permuted [0.18543 1.12151 1.69026 1.90653 2.29238]
+auto copied [0.01386 0.47433 0.85802 1.2968  1.58666]
+auto clean [0.00359 0.01715 0.02588 0.05889 0.14704]
+auto high [0.98097 0.99468 1.00058 1.00392 1.01098]
+pilot 0 80 elapsed 21
+pilot 8 80 elapsed 46
+pilot 16 80 elapsed 61
+pilot 24 80 elapsed 76
+pilot 32 80 elapsed 89
+pilot 40 80 elapsed 96
+pilot 48 80 elapsed 111
+pilot 56 80 elapsed 128
+pilot 64 80 elapsed 147
+pilot 72 80 elapsed 172
+pilot analytic [0.03637 0.03913 0.05905 0.07359 0.13346]
+pilot permuted [0.02268 0.15574 0.54506 1.38418 1.70239]
+pilot copied [0.0817  0.4045  0.6183  1.24146 1.36971]
+pilot clean [0.02763 0.03705 0.07198 0.10112 0.15836]
+pilot high [0.98667 0.99377 1.00008 1.0038  1.01061]

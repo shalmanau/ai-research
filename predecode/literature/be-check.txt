@@ -1,0 +1,12 @@
+synthetic 300 squares and 300 arbitrary-temperature checks passed
+verified independent bindings 78efba41a22bf125e775a61b0be4a6a3755ac9202cdb56f405f51fd042b2307d
+dual groups 672 row pair checks 2688
+scores SHA 9dec57cfda2eb4eff375c2ee5e08a77c6e803f2c2b0ab98937f1a722e4f36e1e
+order raw@8 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 5.70363 0.87307 1.23866 3.5919 0.63616 0.10119 0.43043 0.04948 0.00149 0.86139 0.38444 1.23192
+order raw@9 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 3.15395 0.71784 0.5102 1.92591 0.65179 0.12798 0.62314 0.34226 0.01786 0.76892 0.42421 1.02991
+order raw@10 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 2.80419 0.73449 0.38768 1.68201 0.62091 0.08036 0.61533 0.47731 0.03571 0.57281 0.33231 0.97496
+order early@8 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 3.46234 0.7896 0.58409 2.08865 0.6131 0.05952 0.59375 0.32478 0.01339 0.53901 0.34176 1.01313
+order az@8 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 2.83675 0.73424 0.37982 1.72269 0.63876 0.08631 0.63467 0.49814 0.04018 0.64067 0.37987 1.00264
+order feedback@8 nll/choose/mention/names/pair/pair4/list/free/free4/binding/unit/ablated 2.96086 0.72719 0.43238 1.80129 0.64249 0.09226 0.63616 0.43713 0.03125 0.653 0.38696 0.99945
+primary False total/choose/mention/names/pair4/unit 2.86688419302421 0.13883056242023534 0.858843409087362 1.8692102215166126 -0.01488095238095238 -0.004568891922375958
+maximum fraction tied in listed names at full top1 0.0

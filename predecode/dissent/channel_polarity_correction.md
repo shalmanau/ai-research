@@ -1,0 +1,5 @@
+# Correlation precision on near-zero activations
+
+The initial run completed Tatoeba main F16, F32 and all density cases. The supplemental checkpoints stopped after the first ten readouts at the all-MiniLM-L12-v2 mean readout, where two final LayerNorm gains have absolute values below 4×10⁻³². The generic F32 correlation helper floors column norms at 10⁻⁶. After conversion to F16 this yields zero diagonal entries. The spherical arrangement check detected a coincident boundary and stopped. The independent count check failed on 10/14 supplemental readouts.
+
+The original code, log and prior packets are retained in archive/polarity_clipped. As in the separate channel_models_precision.md control, construct **all fourteen** supplemental correlations by F64 centering and division by the genuine positive column norm, then round the lower triangle to F16. Record the original norm, number of clipped diagonals, and number of changed F16 entries. Leave the 194 completed Tatoeba packets, method, numerical checks, every seed, and scoring unchanged. Continue to stop for exact zero variance and degenerate arrangements. No supplementary readout has been dropped.

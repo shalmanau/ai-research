@@ -78,9 +78,23 @@ def models():
   R=a.pop('residual').astype('d')
   states=read(R+branch(R,a,a),a['length'],a)
   for view,X in states.items():
-   H=corr(X[:,pos].copy())
-   buf=H[np.tril_indices(D)].astype('<f2').view('u1')
-   extra=dict(f16=buf,readout=view,gamma_sign=signs(a['gamma']).astype('int8'))
+   H0=corr(X[:,pos].copy())
+   h0=H0[np.tril_indices(D)].astype('<f2')
+   old=Path('archive/polarity_clipped')/f'encoder_{tag}_{view}.npz'
+   if old.exists():assert np.array_equal(load(old)['f16'],h0.view('u1'))
+   Z=X[:,pos].astype('d')
+   Z-=Z.mean(0)
+   lengths=np.linalg.norm(Z,axis=0)
+   assert np.all(lengths>0)
+   Z/=lengths
+   H=Z.T@Z
+   h=H[np.tril_indices(D)].astype('<f2')
+   buf=h.view('u1')
+   assert np.all(np.diag(H).astype('<f2')==1)
+   extra=dict(f16=buf,readout=view,gamma_sign=signs(a['gamma']).astype('int8'),
+              min_length=lengths.min(),clipped=int((np.diag(H0).astype('<f2')!=1).sum()),
+              changed=int((h0!=h).sum()))
+   print(tag,view,'norm',extra['min_length'],'diagonals',extra['clipped'],'changed',extra['changed'])
    solve(OUT/f'encoder_{tag}_{view}.npz',buf,pos,len(X),751144,tag,'encoder',extra=extra)
 def flores():
  files=sorted((ROOT/'channel_flores_packets').glob('*.npz'))

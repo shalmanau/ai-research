@@ -1,0 +1,8 @@
+{'split': 'six', 'trajectory': 'original', 'rho': 0.9456873701741659, 'lower': 0.027156314912917034, 'ideal_reached': 0.027156314912917257, 'best_column': 0.02798883867239565, 'n_auto': 108, 'n_pilot': 105, 'intersection': 0}
+{'split': 'six', 'trajectory': 'auto', 'rho': 0.9349317340950312, 'lower': 0.03253413295248442, 'ideal_reached': 0.03253413295248475, 'best_column': 0.03456005732838106, 'n_auto': 72, 'n_pilot': 84, 'intersection': 0}
+{'split': 'six', 'trajectory': 'pilot', 'rho': 0.9227015925814241, 'lower': 0.03864920370928793, 'ideal_reached': 0.03864920370928837, 'best_column': 0.04167179652744369, 'n_auto': 70, 'n_pilot': 78, 'intersection': 0}
+{'split': 'six', 'auto': 72, 'pilot': 78, 'same_column': 0}
+{'split': 'held', 'trajectory': 'original', 'rho': 0.9473011279597072, 'lower': 0.02634943602014639, 'ideal_reached': 0.02634943602014639, 'best_column': 0.029461014498973686, 'n_auto': 69, 'n_pilot': 86, 'intersection': 0}
+{'split': 'held', 'trajectory': 'auto', 'rho': 0.9380113342824411, 'lower': 0.03099433285877945, 'ideal_reached': 0.030994332858779283, 'best_column': 0.03382423670118623, 'n_auto': 51, 'n_pilot': 61, 'intersection': 0}
+{'split': 'held', 'trajectory': 'pilot', 'rho': 0.9260041735494966, 'lower': 0.0369979132252517, 'ideal_reached': 0.03699791322525203, 'best_column': 0.041254535182866744, 'n_auto': 45, 'n_pilot': 66, 'intersection': 0}
+{'split': 'held', 'auto': 51, 'pilot': 66, 'same_column': 0}

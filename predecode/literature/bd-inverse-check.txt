@@ -1,0 +1,34 @@
+forecast SHA aac137be5a1701e6f860729da6491b8b1a6c2c06eecee8be124bfc3d52f1940f
+depth order [(np.float64(-24.0), 7), (np.float64(-20.0), 7), (np.float64(-19.375), 7), (np.float64(-16.0), 7), (np.float64(-12.0), 8), (np.float64(-10.0), 8), (np.float64(-8.0), 8), (np.float64(-6.0), 9), (np.float64(-4.0), 9), (np.float64(-2.0), 9), (np.float64(0.0), 10), (np.float64(0.49609375), 10), (np.float64(2.0), 10), (np.float64(4.0), 11), (np.float64(6.0), 12), (np.float64(6.4375), 12), (np.float64(8.0), 13), (np.float64(10.0), 14), (np.float64(12.0), 14), (np.float64(16.0), 14), (np.float64(20.0), 14), (np.float64(24.0), 14)]
+read news.npz 82a6efd73476c379cf817636f932758610480e36600e9aab4da74e3143f97343
+read tiny.npz 48c12dc6a0dd8d62c5391605657365d35f790c150195a3c96862f7ed773acd09
+read squad.npz 477750de25e69bd949d3531be795250d6d06a8960a4e380807fc50012bc154ad
+read test.npz 714ecfef2d4542f4d7b1a4d0136ef435b8ce530a012c82d1fcdad7a393fe3fbd
+read calibration.npz de87bde13d26e404b46e59120cbe43a5f1c24e35ce39b4dc09230fb299d1db57
+common [-24.0, -19.375, -12.0, 0.49609375, 6.0, 24.0]
+news two-four mae/exact/near 2.0 0.0 0.2
+news constant mae/exact/near 0.8 0.2 1.0
+news common mae/exact/near 0.0 1.0 1.0
+news dates mae/exact/near 3.0 0.0 0.0
+news observed mae/exact/near 2.0 0.0 0.25
+tiny two-four mae/exact/near 2.2 0.0 0.0
+tiny constant mae/exact/near 0.6 0.4 1.0
+tiny common mae/exact/near 0.2 0.8 1.0
+tiny dates mae/exact/near 3.2 0.0 0.0
+tiny observed mae/exact/near 2.25 0.0 0.0
+squad two-four mae/exact/near 2.0 0.0 0.2
+squad constant mae/exact/near 0.8 0.2 1.0
+squad common mae/exact/near 0.0 1.0 1.0
+squad dates mae/exact/near 3.0 0.0 0.0
+squad observed mae/exact/near 2.0 0.0 0.25
+test two-four mae/exact/near 2.2 0.0 0.0
+test constant mae/exact/near 0.6 0.4 1.0
+test common mae/exact/near 0.2 0.8 1.0
+test dates mae/exact/near 3.2 0.0 0.0
+test observed mae/exact/near 2.25 0.0 0.0
+calibration two-four mae/exact/near 1.8947 0.1053 0.4211
+calibration constant mae/exact/near 0.4211 0.5789 1.0
+calibration common mae/exact/near 0.1053 0.8947 1.0
+calibration dates mae/exact/near 2.7368 0.0526 0.1579
+calibration observed mae/exact/near 1.8947 0.0526 0.4737
+primary 2.066666666666667 pass False

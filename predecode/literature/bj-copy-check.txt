@@ -1,0 +1,7 @@
+synthetic 9600 including independent perturbations of +/-.001 max FP64 error 1.1906031716080179e-12
+bootstrap and overlap checks passed
+lambada words 24 positions 31 clusters 24
+lambada seen mass cross-check error 1.7931830333550725e-05
+lambada seen single/multi first conditional difference 0.7071736055004453 interval 0.6942746438970598 0.720097000194328 bootstrap nan nan
+lambada whole mass cross-check error 1.5195329477468711e-05
+lambada whole single/multi first conditional difference 0.19107486297951323 interval 0.11867373692909268 0.27534925767110324 bootstrap nan nan

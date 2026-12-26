@@ -1,0 +1,7 @@
+4368 prompts (24, 4368, 34) best outputs and margin checks passed
+demo [('raw@8', np.float64(17.56)), ('az@8', np.float64(91.07)), ('feedback@8', np.float64(75.3)), ('early@8', np.float64(95.24)), ('raw@9', np.float64(54.76)), ('raw@10', np.float64(82.14))]
+single [('raw@8', np.float64(15.48)), ('az@8', np.float64(80.65)), ('feedback@8', np.float64(70.91)), ('early@8', np.float64(81.47)), ('raw@9', np.float64(63.47)), ('raw@10', np.float64(78.05))]
+dual [('raw@8', np.float64(4.95)), ('az@8', np.float64(49.81)), ('feedback@8', np.float64(43.71)), ('early@8', np.float64(32.48)), ('raw@9', np.float64(34.23)), ('raw@10', np.float64(47.73))]
+first [('raw@8', np.float64(6.4)), ('az@8', np.float64(39.14)), ('feedback@8', np.float64(38.39)), ('early@8', np.float64(34.6)), ('raw@9', np.float64(40.33)), ('raw@10', np.float64(56.4))]
+second [('raw@8', np.float64(3.5)), ('az@8', np.float64(60.49)), ('feedback@8', np.float64(49.03)), ('early@8', np.float64(30.36)), ('raw@9', np.float64(28.12)), ('raw@10', np.float64(39.06))]
+strict [(np.str_('raw@8'), 12, 1), (np.str_('az@8'), 218, 27), (np.str_('raw@10'), 188, 24)]

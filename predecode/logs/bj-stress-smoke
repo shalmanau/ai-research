@@ -1,0 +1,70 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada 5153 target ids 6494 duplicates 2 overlap 0 boundary disagreements 0
+literal 3 74.9
+finished literal 3
+disrupt 3 68.8
+finished disrupt 3
+placebo 3 64.3
+finished placebo 3
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada 5153 target ids 6494 duplicates 2 overlap 0 boundary disagreements 0
+lambada read 3 elapsed 72.245
+lambada 3 summary
+   full 33.333 5.674
+   raw9 33.333 6.3388
+   raw8 0.0 8.4264
+   extrap9 33.333 5.3877
+   extrap10 33.333 5.2783
+   logits9 0.0 5.4092
+   half 33.333 5.4744
+   earlier 33.333 5.7016
+   next 0.0 5.2918
+   step9 33.333 5.2711
+   whole 0.0 5.9202
+   whole-mass 0.0 5.9312
+   whole-inside 33.333 5.663
+   inside-copy 33.333 6.2802
+   inside-whole-plus 33.333 5.8373
+   inside-whole-plus2 33.333 6.218
+   inside-whole-plus4 33.333 7.3581
+   whole-logp 33.333 5.6841
+   whole-mid 33.333 5.7057
+   stem 33.333 5.3931
+   stem-mass 33.333 5.3931
+   stem-inside 33.333 5.3877
+   stem-logp 33.333 5.3881
+   wrong-time 33.333 5.6735
+   whole-all 33.333 5.845
+   dual 0.0 5.9276
+   whole-plus 33.333 5.7129
+   half-both 33.333 5.5534
+   copy-0 33.333 5.8872
+   copy-1 33.333 6.2912
+   copy-2 33.333 7.4481
+   complete-0 33.333 5.8484
+   complete-1 33.333 6.229
+   complete-2 33.333 7.3691
+   follow-0 33.333 5.674
+   follow-1 33.333 5.674
+   follow-2 33.333 5.674
+   copy-fast 33.333 5.8744
+   stem-copy 33.333 5.8888
+   whole-copy 0.0 5.8887
+   rms-time 33.333 5.4596
+   do-early 0.0 5.0704
+   do-late 33.333 5.4183
+   do-first 33.333 6.3383
+   pulse 33.333 5.139
+   temperature-085-fast 33.333 5.4514
+   temperature-115-fast 33.333 5.5535
+   temperature-085-full 33.333 5.4924
+   temperature-115-full 33.333 6.0437
+   pulse-minus 33.333 7.6206
+   shuffle 0.0 5.926
+   follow-split 33.333 5.674
+   delay 0.0 5.9202
+   sum 33.333 7.2365
+   earlier075 33.333 5.5106
+   earlier125 33.333 5.3188
+   earlier2 0.0 5.3266

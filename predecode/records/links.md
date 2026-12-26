@@ -96,3 +96,9 @@
 - [Модель, исходная проверка и SHA-256 для опыта с одним токеном](../data/hstart/manifest.json), [независимая проверка](../logs/aa-independent).
 
 Для проверки длинного контекста используются [PG-19 test](https://huggingface.co/datasets/emozilla/pg19-test/tree/c5e39bf32e33f9111323aa68d7d9000d22722035) и абзацы [SberQuAD](https://huggingface.co/datasets/kuznetsoffandrey/sberquad/tree/deb870ee29b280657470f2c3851e9b23899fdbc3). Сопоставления с [FTP](https://arxiv.org/abs/2412.11494), [GateSkip](https://arxiv.org/abs/2510.13876) и другими способами пропуска вычислений собраны в [AP](../literature/ap.md). Связь между операторами накопления предыдущих ветвей и [S4S](https://arxiv.org/abs/2502.17423) рассмотрена в [AO](../literature/ao.md).
+
+### Естественные задания на восстановление пропущенного слова и контроль связей
+
+* [LAMBADA, формат OpenAI](https://huggingface.co/datasets/EleutherAI/lambada_openai/tree/900124bf3b8235c6daf21033af9948b3f07346c4) и [CIMeC test и validation](https://huggingface.co/datasets/cimec/lambada/tree/5953bd97664b64b95754f299b2309ecfbfbe81b9).
+* [Название сущности и существительное в CBT](https://huggingface.co/datasets/cam-cst/cbt/tree/72b5c46b1248e3316360f0f2f0b2c39e773b68e4), [статья](https://arxiv.org/abs/1511.02301).
+* [MIB, Indirect Object Identification](https://huggingface.co/datasets/mib-bench/ioi/tree/e5f3468f3af4c0883be35cd3bced8c711c95d286). [Разбор цепи IOI в GPT-2](https://arxiv.org/abs/2211.00593).

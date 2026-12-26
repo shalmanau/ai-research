@@ -1,0 +1,3 @@
+validation 000 N 738 max NLL and KL error [4.07695770e-05 2.47478485e-04] mean [1.28975328e-05 2.30573154e-05] mismatched top1 agreement/accuracy [0 0]
+validation 111 N 738 max NLL and KL error [7.72476196e-05 7.79926777e-05] mean [1.81602495e-05 7.49175652e-06] mismatched top1 agreement/accuracy [0 0]
+validation teacher N 738 max NLL and KL error [7.2479248e-05 0.0000000e+00] mean [1.77552425e-05 0.00000000e+00] mismatched top1 agreement/accuracy [0 0]

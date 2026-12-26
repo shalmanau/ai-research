@@ -1,0 +1,15 @@
+muon columns {'qr': [187, 441, 1358, 939], 'top': [187, 1496, 546, 762]} elapsed 17.63
+qr_O Edit(j=0, row=3051, col=187, before=0.5, after=16.0) [0.80297 0.43311]
+qr_V Edit(j=0, row=3051, col=187, before=0.5, after=16.0) [0.80297 0.43311]
+top_O Edit(j=0, row=3051, col=187, before=0.5, after=16.0) [0.80297 0.43311]
+top_V Edit(j=0, row=3051, col=187, before=0.5, after=16.0) [0.80297 0.43311]
+lee columns {'qr': [176, 103, 641, 211], 'top': [176, 103, 891, 541]} elapsed 7.08
+qr_O Edit(j=0, row=772, col=176, before=0.06723780184984207, after=3.171875) [0.88508 0.28303]
+qr_V Edit(j=0, row=772, col=176, before=0.06723780184984207, after=3.171875) [0.88508 0.28303]
+top_O Edit(j=0, row=772, col=891, before=-0.14708702266216278, after=10.9375) [0.83624 1.14464]
+top_V Edit(j=0, row=772, col=176, before=0.06723780184984207, after=3.171875) [0.88508 0.28303]
+lee4 columns {'qr': [592, 689], 'top': [592, 689]} elapsed 3.86
+qr_O Edit(j=2, row=1660, col=689, before=-0.27983400225639343, after=4.8125) [0.85458 0.71081]
+qr_V Edit(j=2, row=1660, col=689, before=-0.27983400225639343, after=4.8125) [0.85458 0.71081]
+top_O Edit(j=2, row=1660, col=689, before=-0.27983400225639343, after=4.8125) [0.85458 0.71081]
+top_V Edit(j=2, row=1660, col=689, before=-0.27983400225639343, after=4.8125) [0.85458 0.71081]

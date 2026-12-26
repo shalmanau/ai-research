@@ -87,6 +87,9 @@ def run(replay):
     sign,one=count(z,true,correct)
     r.update(relative=sign,all_relative=int(sign==D),one_bit=one,all_one_bit=int(one==D))
    if kind=='encoder':
+    assert np.all(np.diag(H)==1) and a['min_length']>0
+    for key in ('min_length','clipped','changed'):
+     r[key]=float(a[key]) if key=='min_length' else int(a[key])
     gam=a['gamma_sign'][p]
     r['negative_gain']=int((gam<0).sum())
     r['gamma_relative']=count(z,true*gam,correct)[0]

@@ -1,0 +1,6 @@
+early n 32 per book count [32 32 32 32 32 32 32 32] b>log(2) [12 13 21 17 20 15 16 10] phi [0.4307 0.4777 0.4493 0.4855 0.4697 0.3965 0.4747 0.4763]
+late n 96 per book count [91 94 94 96 94 95 96 95] b>log(2) [ 1  6 15  1  1  1  3  3] phi [0.5584 0.4515 0.4579 0.4704 0.4098 0.5188 0.4066 0.4   ]
+log2 late-early bootstrap mean -0.4431 CI [-0.51318773 -0.37180398]
+phi late-early bootstrap mean 0.00083 CI [-0.04867126  0.05780206]
+interacting late-early bootstrap mean 0.29855 CI [0.26189524 0.33891525]
+gain late-early bootstrap mean -0.34976 CI [-0.40508095 -0.28833628]

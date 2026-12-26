@@ -1,0 +1,6 @@
+tested 773 squares with identical, single-component and full changes
+SHA 9dec57cfda2eb4eff375c2ee5e08a77c6e803f2c2b0ab98937f1a722e4f36e1e
+raw az@8 gain {'mode': 'raw', 'method': 'az@8', 'frame': -1, 'n': 672, 'total': np.float64(0.13883056242023534), 'floor': np.float64(-0.06408569114454062), 'jensen': np.float64(0.20291625356477597), 'offset': np.float64(0.1997562153880216), 'order': np.float64(0.014380549467679757), 'query': np.float64(0.004587055230533343), 'binding': np.float64(-0.07989325766599935)}
+strict [('source', 0.10119), ('interaction', 0.0625), ('other', 0.183036), ('target', 0.08631)]
+unit az@8 gain {'mode': 'unit', 'method': 'az@8', 'frame': -1, 'n': 672, 'total': np.float64(0.015225776786097095), 'floor': np.float64(-0.004605278761233801), 'jensen': np.float64(0.019831055547330896), 'offset': np.float64(0.033053274729428754), 'order': np.float64(-0.013216302612758175), 'query': np.float64(-0.0007153701507611599), 'binding': np.float64(-0.0038958251798123225)}
+strict [('source', 0.10119), ('interaction', 0.102679), ('other', 0.096726), ('target', 0.08631)]

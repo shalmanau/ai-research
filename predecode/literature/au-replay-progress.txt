@@ -6,3 +6,23 @@ book 3 seconds 71.588
 book 4 seconds 97.281
 book 5 seconds 96.157
 book 6 seconds 107.688
+book 7 seconds 77.237
+book 8 seconds 111.644
+book 9 seconds 81.555
+book 10 seconds 130.952
+book 11 seconds 61.759
+book 12 seconds 69.192
+book 13 seconds 141.187
+book 14 seconds 247.372
+book 15 seconds 282.018
+book 16 seconds 141.992
+book 17 seconds 111.132
+book 18 seconds 120.152
+book 19 seconds 164.608
+book 20 seconds 125.695
+book 21 seconds 121.263
+book 22 seconds 101.809
+book 23 seconds 137.023
+book 24 seconds 110.707
+books 24 top1 flips 0.0 0.0 mean nll/kl diff [2.18105658e-05 1.69583588e-05] max nll/kl diff [0.0011301  0.00095451]
+output SHA 30391c130ec801306ac8c9c435994766d624d2acfce5441f7d73878674b80678

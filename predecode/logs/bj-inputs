@@ -1,0 +1,11 @@
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada 5153 target ids 6494 duplicates 2 overlap 0 boundary disagreements 0
+lambada 1 Counter({1: 4020, 2: 954, 3: 161, 4: 11, 5: 5, 7: 2})
+lambtest 2 5153 9ec8a3b32099a8bb590515352e09a9fc790e044162c6d1af35c26efd810860e9
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambval 2 4869 dc06d2ead0fc40bd0845936d6b2375f00396d7baac92d8335707d6a68b3d25a9
+lambval 4869 target ids 7198 duplicates 2 overlap 9 boundary disagreements 0
+lambval 1 Counter({1: 2804, 2: 1816, 3: 234, 4: 15})
+lambtest 2 5153 9ec8a3b32099a8bb590515352e09a9fc790e044162c6d1af35c26efd810860e9
+lambtest 5153 target ids 7505 duplicates 2 overlap 0 boundary disagreements 0
+lambtest 1 Counter({1: 3044, 2: 1876, 3: 224, 4: 8, 5: 1})

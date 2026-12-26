@@ -1,0 +1,12 @@
+muon qr_O held [0.88807 1.08586] max discrepancy 1.9073486328125e-06
+muon qr_V held [0.88807 1.08586] max discrepancy 1.9073486328125e-06
+muon top_O held [0.88807 1.08586] max discrepancy 1.9073486328125e-06
+muon top_V held [0.88807 1.08586] max discrepancy 1.9073486328125e-06
+lee qr_O held [0.88517 0.42248] max discrepancy 1.9073486328125e-06
+lee qr_V held [0.88517 0.42248] max discrepancy 1.9073486328125e-06
+lee top_O held [1.14137 2.18899] max discrepancy 9.5367431640625e-07
+lee top_V held [0.88517 0.42248] max discrepancy 1.9073486328125e-06
+lee4 qr_O held [0.85342 0.72287] max discrepancy 4.172325134277344e-07
+lee4 qr_V held [0.85342 0.72287] max discrepancy 4.172325134277344e-07
+lee4 top_O held [0.85342 0.72287] max discrepancy 4.172325134277344e-07
+lee4 top_V held [0.85342 0.72287] max discrepancy 4.172325134277344e-07

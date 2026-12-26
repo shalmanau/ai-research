@@ -60,6 +60,8 @@ lines:
   BG: single scalar transfer on 19 looped language models
   BH: sequence overlap and measured cached inference for shortened language models
   BI: first-anchored multi-rate KV reading across independent depth budgets
+  BJ: candidate-specific readout and byte-identical changes of BPE histories
+  BK: separating output mass, order preference and query effects on names
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

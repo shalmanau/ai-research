@@ -1,0 +1,6 @@
+tree LPs 180 worst error 2.6645352591003757e-15 teacher-forced strings 2450 worst replay error 8.881784197001252e-16
+extreme cases with every prefix up to length seven verified
+original OpenAI development only 5153 active 1594 active hits 380
+full and candidate hits 1403 1555 one-bit candidate 1555
+token NLL full/candidate/one-bit 3.4386648681807723 3.6430900823625816 3.4459535272526627
+sum gains/losses nats 794.148125186917 -841.4806771997736 worst per record -0.6931471805599453

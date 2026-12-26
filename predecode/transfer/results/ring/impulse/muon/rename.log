@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/workspace/bridge/transfer/ring/impulse_eval.py", line 304, in <module>
+    for tag in (sys.argv[1:] or list(MODELS)):evaluate(tag)
+                                              ^^^^^^^^^^^^^
+  File "/home/agent/.local/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in inference_mode
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/transfer/ring/impulse_eval.py", line 264, in evaluate
+    checks=integrity(m,streams_data['noise'][:2,:16],picks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/transfer/ring/impulse_eval.py", line 183, in integrity
+    base=m.path(h,m.L,probe=check_local);first=m.path(h,m.L,e,'first')
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: 'PosixPath' object is not callable

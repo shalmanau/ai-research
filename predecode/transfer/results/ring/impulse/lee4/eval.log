@@ -1,0 +1,23 @@
+lee4 checks {'local': [{'i': 0, 'up_rel': 3.003946630997234e-06, 'output_rel': 6.851112033245954e-08}, {'i': 1, 'up_rel': 2.3249768332789245e-07, 'output_rel': 1.1755093254350868e-07}, {'i': 2, 'up_rel': 5.654104597851983e-07, 'output_rel': 5.115951466905244e-07}, {'i': 3, 'up_rel': 2.2237022676563356e-06, 'output_rel': 5.208730726735666e-07}], 'single_rel': 4.038109182147309e-06, 'native_rel': 0.0, 'all_checks': True, 'one_weight': 1, 'matrix_max': 0.2810492515563965, 'matrix_norm': 39.615631103515625, 'delta_over_max': 4.205891491051115, 'delta_over_frob': 0.029838289149013} 37.22
+lee4 noise 4 hidden/readout [51.5 25.7] elapsed 114 rss_MiB 889 KL [0.     0.4125 0.3705 0.0362 0.2668 0.3912 0.3884 0.4565 0.4047 0.4125
+ 0.3668 0.3697]
+lee4 noise 8 hidden/readout [27.9 12.1] elapsed 154 rss_MiB 909 KL [0.     0.3807 0.3402 0.0287 0.2642 0.3532 0.3672 0.4326 0.3768 0.3809
+ 0.3418 0.34  ]
+lee4 noise 12 hidden/readout [24.2 12.4] elapsed 191 rss_MiB 925 KL [0.     0.3663 0.3675 0.0426 0.2144 0.3358 0.3957 0.4092 0.3655 0.366
+ 0.3601 0.3663]
+lee4 noise 16 hidden/readout [22.  14.2] elapsed 227 rss_MiB 931 KL [0.     0.3782 0.3387 0.021  0.2257 0.3437 0.3731 0.4017 0.3711 0.3789
+ 0.338  0.3384]
+lee4 noise totals [('teacher', array([ 0.    , 12.5507,  0.    ,  1.    ], dtype=float32)), ('ordinary', array([ 0.3844 , 11.66406,  0.     ,  0.52616], dtype=float32)), ('chosen', array([ 0.35424, 11.69392,  0.     ,  0.55378], dtype=float32)), ('deep', array([ 0.03214, 12.45388,  0.     ,  0.84738], dtype=float32)), ('advance', array([ 0.24278, 12.00761,  0.     ,  0.59157], dtype=float32)), ('first', array([ 0.35597, 11.68696,  0.     ,  0.54651], dtype=float32)), ('other', array([ 0.38111, 11.66908,  0.     ,  0.52907], dtype=float32)), ('opposite', array([ 0.42502, 11.63221,  0.     ,  0.50581], dtype=float32)), ('next_col', array([ 0.3795 , 11.6675 ,  0.     ,  0.52762], dtype=float32)), ('next_row', array([ 0.38459, 11.66437,  0.     ,  0.52471], dtype=float32)), ('replica2', array([ 0.35165, 11.68743,  0.     ,  0.55087], dtype=float32)), ('replica3', array([ 0.35362, 11.69464,  0.     ,  0.55378], dtype=float32))]
+lee4 wiki 4 hidden/readout [35.3 15.9] elapsed 278 rss_MiB 934 KL [0.     0.2906 0.2507 0.0183 0.213  0.2505 0.2907 0.3017 0.2889 0.2909
+ 0.2592 0.2501]
+lee4 wiki 8 hidden/readout [37.9 23. ] elapsed 339 rss_MiB 941 KL [0.     0.2578 0.2378 0.0178 0.2005 0.2337 0.2606 0.2743 0.2538 0.258
+ 0.2392 0.2382]
+lee4 wiki 12 hidden/readout [31.  19.9] elapsed 390 rss_MiB 941 KL [0.     0.2816 0.2361 0.0106 0.183  0.2392 0.278  0.2969 0.277  0.2816
+ 0.2509 0.2369]
+lee4 wiki 16 hidden/readout [30.4 16.3] elapsed 437 rss_MiB 941 KL [0.     0.2688 0.231  0.012  0.1888 0.2309 0.2689 0.2804 0.2683 0.2688
+ 0.2355 0.2311]
+lee4 wiki 20 hidden/readout [38.8 29.5] elapsed 505 rss_MiB 941 KL [0.     0.245  0.2108 0.0116 0.1879 0.2105 0.2453 0.2534 0.2445 0.2453
+ 0.2184 0.2114]
+lee4 wiki 24 hidden/readout [34.6 18. ] elapsed 558 rss_MiB 941 KL [0.     0.2916 0.2299 0.0181 0.2855 0.2297 0.2918 0.3092 0.2906 0.2911
+ 0.2498 0.2298]
+lee4 wiki totals [('teacher', array([0.     , 5.23073, 0.21996, 1.     ], dtype=float32)), ('ordinary', array([0.27257, 5.52963, 0.21027, 0.65988], dtype=float32)), ('chosen', array([0.23272, 5.47968, 0.20736, 0.67733], dtype=float32)), ('deep', array([0.01472, 5.21453, 0.21415, 0.92054], dtype=float32)), ('advance', array([0.20977, 5.51816, 0.1938 , 0.67539], dtype=float32)), ('first', array([0.23243, 5.48047, 0.20736, 0.67539], dtype=float32)), ('other', array([0.27258, 5.5287 , 0.21027, 0.66182], dtype=float32)), ('opposite', array([0.28596, 5.53479, 0.2064 , 0.65795], dtype=float32)), ('next_col', array([0.27052, 5.5283 , 0.21027, 0.65891], dtype=float32)), ('next_row', array([0.27262, 5.53024, 0.21027, 0.66085], dtype=float32)), ('replica2', array([0.24217, 5.50168, 0.20833, 0.68023], dtype=float32)), ('replica3', array([0.23292, 5.48166, 0.20736, 0.67733], dtype=float32))]

@@ -1,0 +1,60 @@
+{
+  "literal": {
+    "count": 2335,
+    "groups": 2334,
+    "digest": "125a218dff7127e0180bfd3aa5fc82fdd2c77e93f27c80917c0aa95e1bb096ee",
+    "predictions": 4670,
+    "single": 0,
+    "seen": 0,
+    "pieces": 177213
+  },
+  "disrupt": {
+    "count": 2335,
+    "groups": 2334,
+    "digest": "cd7e9d72dfc2640cd9f7bcdef19cf0553fe095cdb881ec87ddce5a29d2a48c8d",
+    "predictions": 4670,
+    "single": 0,
+    "seen": 2335,
+    "pieces": 179548
+  },
+  "placebo": {
+    "count": 2335,
+    "groups": 2334,
+    "digest": "dd198190367afb29387135d023838624a9e563a6f3ea0fe150b17b08393f56a4",
+    "predictions": 4670,
+    "single": 0,
+    "seen": 0,
+    "pieces": 179548
+  },
+  "checks": {
+    "matched_case": 2180,
+    "matched_length": 1629
+  },
+  "books": {
+    "count": 1597,
+    "groups": 100,
+    "digest": "7d09ee18a79601139495537479fdd3ec9a692496cbe404341f2471409d0f5150",
+    "predictions": 1910,
+    "single": 1362,
+    "seen": 260,
+    "pieces": 155222
+  },
+  "lambval": {
+    "count": 4869,
+    "groups": 4867,
+    "digest": "898a50b73c60dc460302b5cc0695619c8fc482950fd8410a565562891b36b337",
+    "predictions": 7198,
+    "single": 2804,
+    "seen": 3940,
+    "pieces": 395524
+  },
+  "lambtest": {
+    "count": 5153,
+    "groups": 5151,
+    "digest": "ea76bc19c11bbc5b73af54aeb94518ae213768296ce5a377c944276f05a8269d",
+    "predictions": 7505,
+    "single": 3044,
+    "seen": 4149,
+    "pieces": 415990
+  }
+}

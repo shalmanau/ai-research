@@ -1,0 +1,43 @@
+formula 0.044856237094659315 inverse 22.293443783296354
+levels news 9 [(-64.0, 8.0), (-36.0, 8.0), (-24.0, 9.0), (-19.375, 9.0), (-12.0, 9.0), (0.49609375, 10.0), (6.0, 10.0), (24.0, 11.0), (40.0, 11.0)]
+news original common MAE 0.0 exact 5 n 5
+news outside common MAE 0.6666666666666666 exact 1 n 3
+news original width MAE 0.0 exact 5 n 5
+news outside width MAE 0.6666666666666666 exact 1 n 3
+news original zero MAE 0.8 exact 1 n 5
+news outside zero MAE 1.6666666666666667 exact 0 n 3
+direction news sign -1 A,B,C 0.8623616872663915 0.6315180866904065 0.5445970027775823 KL 0.20915228964205126 -0.18036492139134835 0.28560531391362964
+direction news sign 1 A,B,C 1.2569636805534914 0.43057207987889906 0.5412134662681528 KL 0.06311938502044923 -0.07933877450957677 0.18426363021933811
+levels tiny 9 [(-64.0, 8.0), (-36.0, 9.0), (-24.0, 9.0), (-19.375, 9.0), (-12.0, 10.0), (0.49609375, 10.0), (6.0, 10.0), (24.0, 11.0), (40.0, 11.0)]
+tiny original common MAE 0.2 exact 4 n 5
+tiny outside common MAE 1.0 exact 0 n 3
+tiny original width MAE 0.2 exact 4 n 5
+tiny outside width MAE 1.0 exact 0 n 3
+tiny original zero MAE 0.6 exact 2 n 5
+tiny outside zero MAE 1.3333333333333333 exact 0 n 3
+direction tiny sign -1 A,B,C 0.7565433892094335 0.7664503378797831 0.5798529362802866 KL 0.14074072991269873 -0.1064764688079626 0.1389215498325781
+direction tiny sign 1 A,B,C 0.8275805310243133 0.415225266900636 0.3436323468763406 KL 0.04183444301202822 -0.034621370563000686 0.08337972980648509
+levels squad 9 [(-64.0, 8.0), (-36.0, 8.0), (-24.0, 9.0), (-19.375, 9.0), (-12.0, 9.0), (0.49609375, 10.0), (6.0, 10.0), (24.0, 11.0), (40.0, 11.0)]
+squad original common MAE 0.0 exact 5 n 5
+squad outside common MAE 0.6666666666666666 exact 1 n 3
+squad original width MAE 0.0 exact 5 n 5
+squad outside width MAE 0.6666666666666666 exact 1 n 3
+squad original zero MAE 0.8 exact 1 n 5
+squad outside zero MAE 1.6666666666666667 exact 0 n 3
+direction squad sign -1 A,B,C 0.840630264541138 0.6997008154948802 0.5881896816291111 KL 0.15083063976214725 -0.12679280060416293 0.18121002262157673
+direction squad sign 1 A,B,C 1.1244695104500608 0.47544645814037967 0.5346250460303281 KL 0.04444001822439359 -0.04997144553717565 0.10510425449929663
+levels test 9 [(-64.0, 8.0), (-36.0, 8.0), (-24.0, 9.0), (-19.375, 9.0), (-12.0, 10.0), (0.49609375, 10.0), (6.0, 10.0), (24.0, 11.0), (40.0, 11.0)]
+test original common MAE 0.2 exact 4 n 5
+test outside common MAE 0.6666666666666666 exact 1 n 3
+test original width MAE 0.2 exact 4 n 5
+test outside width MAE 0.6666666666666666 exact 1 n 3
+test original zero MAE 0.6 exact 2 n 5
+test outside zero MAE 1.6666666666666667 exact 0 n 3
+levels calibration 33 [(-64.0, 8.0), (-56.0, 8.0), (-48.0, 8.0), (-40.0, 8.0), (-36.0, 8.0), (-32.0, 8.0), (-28.0, 9.0), (-24.0, 9.0), (-20.0, 9.0), (-16.0, 9.0), (-12.0, 9.0), (-10.0, 9.0), (-8.0, 10.0), (-6.0, 10.0), (-4.0, 10.0), (-2.0, 10.0), (0.0, 10.0), (0.49609375, 10.0), (2.0, 10.0), (4.0, 10.0), (6.0, 10.0), (8.0, 10.0), (10.0, 10.0), (12.0, 10.0), (16.0, 11.0), (20.0, 11.0), (24.0, 11.0), (28.0, 11.0), (32.0, 11.0), (40.0, 11.0), (48.0, 11.0), (56.0, 11.0), (64.0, 11.0)]
+calibration original common MAE 0.10526315789473684 exact 17 n 19
+calibration outside common MAE 0.6153846153846154 exact 6 n 13
+calibration original width MAE 0.05263157894736842 exact 18 n 19
+calibration outside width MAE 0.5384615384615384 exact 7 n 13
+calibration original zero MAE 0.42105263157894735 exact 11 n 19
+calibration outside zero MAE 1.4615384615384615 exact 0 n 13
+same predictions [-1.0, -1.0, -1.0, 0.0, 1.0] range 0.04001250390747108 0.06123425291022166

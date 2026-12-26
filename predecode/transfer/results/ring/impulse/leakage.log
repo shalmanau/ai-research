@@ -1,0 +1,16 @@
+muon wiki all 24 peak median 1.4844e-07 rate 0.00155 mean abs off difference 0.03261 net 0.032522
+muon wiki quiet 22 peak median 7.8601e-08 rate 0.0 mean abs off difference 5.2996e-07 net 8.9834e-09
+muon wiki loud 2 peak median 1.6426 rate 0.01862 mean abs off difference 0.39131 net 0.39026
+muon noise all 16 peak median 0.6706 rate 0.0236 mean abs off difference 0.40756 net 0.38246
+muon noise quiet 1 peak median 0.0018362 rate 0.0 mean abs off difference 9.9587e-05 net -3.6373e-05
+muon noise loud 15 peak median 0.69598 rate 0.02518 mean abs off difference 0.43472 net 0.40796
+lee wiki all 24 peak median 2.7121 rate 0.23463 mean abs off difference 0.0058516 net -0.0010754
+lee wiki loud 24 peak median 2.7121 rate 0.23463 mean abs off difference 0.0058516 net -0.0010754
+lee noise all 16 peak median 2.2408 rate 0.27903 mean abs off difference 0.040058 net 0.011477
+lee noise loud 16 peak median 2.2408 rate 0.27903 mean abs off difference 0.040058 net 0.011477
+lee4 wiki all 24 peak median 0.0070584 rate 0.00443 mean abs off difference 0.0023063 net -7.3778e-06
+lee4 wiki quiet 16 peak median 0.0060689 rate 0.0 mean abs off difference 0.00030433 net -0.00011769
+lee4 wiki loud 8 peak median 0.023063 rate 0.0133 mean abs off difference 0.0063104 net 0.00021324
+lee4 noise all 16 peak median 0.55824 rate 0.04167 mean abs off difference 0.040499 net 0.0032917
+lee4 noise quiet 1 peak median 0.009146 rate 0.0 mean abs off difference 0.00056368 net 0.00024251
+lee4 noise loud 15 peak median 0.56355 rate 0.04444 mean abs off difference 0.043161 net 0.003495

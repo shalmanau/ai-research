@@ -1,0 +1,4 @@
+/workspace/bridge/transfer/ring/impulse_equivalence.py:44: DeprecationWarning: __array_wrap__ must accept context and return_scalar arguments (positionally) in the future. (Deprecated NumPy 2.0)
+  assert np.isfinite(z)
+auto valid,passed 1531 72 rank 0.8183801495359342 other {'column': 762, 'original': 0.49609375, 'predicted_delta': -14.004048802603023, 'after': -13.5, 'ideal': 0.12590265258205813, 'actual': 0.1259029346402274, 'eligible': 0, 'clean_after': -13.9375}
+pilot valid,passed 1488 78 rank 0.8254686953977062 other {'column': 1240, 'original': -0.291015625, 'predicted_delta': -20.15590689862715, 'after': -20.5, 'ideal': 0.1486217710477036, 'actual': 0.14862767493943327, 'eligible': 0, 'clean_after': -20.375}

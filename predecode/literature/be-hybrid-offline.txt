@@ -1,0 +1,1 @@
+tested 773 squares with identical, single-component and full changes

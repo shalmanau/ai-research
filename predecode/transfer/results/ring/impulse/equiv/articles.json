@@ -1,0 +1,215 @@
+{
+  "articles": [
+    {
+      "article": 310,
+      "row": 17106,
+      "offset": 5441,
+      "tokens": 5936
+    },
+    {
+      "article": 436,
+      "row": 24533,
+      "offset": 4326,
+      "tokens": 5830
+    },
+    {
+      "article": 366,
+      "row": 20531,
+      "offset": 1164,
+      "tokens": 2478
+    },
+    {
+      "article": 302,
+      "row": 16548,
+      "offset": 4049,
+      "tokens": 6923
+    },
+    {
+      "article": 534,
+      "row": 30341,
+      "offset": 3995,
+      "tokens": 4974
+    },
+    {
+      "article": 576,
+      "row": 32975,
+      "offset": 883,
+      "tokens": 1663
+    },
+    {
+      "article": 424,
+      "row": 23892,
+      "offset": 1982,
+      "tokens": 2139
+    },
+    {
+      "article": 292,
+      "row": 15741,
+      "offset": 901,
+      "tokens": 2812
+    },
+    {
+      "article": 114,
+      "row": 6821,
+      "offset": 3949,
+      "tokens": 5453
+    },
+    {
+      "article": 353,
+      "row": 19783,
+      "offset": 5475,
+      "tokens": 5977
+    },
+    {
+      "article": 283,
+      "row": 15407,
+      "offset": 1172,
+      "tokens": 4266
+    },
+    {
+      "article": 103,
+      "row": 6104,
+      "offset": 1681,
+      "tokens": 1876
+    }
+  ],
+  "ids": "636b3271b43c44a68c6c614a8742e5fcf0b597f4d02c510b75a9647996bb5561",
+  "cases": {
+    "auto": {
+      "j": 0,
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -13.5625
+    },
+    "pilot": {
+      "j": 0,
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -24.0
+    },
+    "auto-analytic-0": {
+      "j": 0,
+      "row": 3051,
+      "col": 770,
+      "before": 0.2001953125,
+      "after": -25.125
+    },
+    "auto-permuted-0": {
+      "j": 0,
+      "row": 3051,
+      "col": 770,
+      "before": 0.2001953125,
+      "after": 46.0
+    },
+    "auto-analytic-1": {
+      "j": 0,
+      "row": 3051,
+      "col": 298,
+      "before": -0.2890625,
+      "after": -20.25
+    },
+    "auto-permuted-1": {
+      "j": 0,
+      "row": 3051,
+      "col": 298,
+      "before": -0.2890625,
+      "after": 23.25
+    },
+    "auto-analytic-2": {
+      "j": 0,
+      "row": 3051,
+      "col": 496,
+      "before": 0.1826171875,
+      "after": 23.75
+    },
+    "auto-permuted-2": {
+      "j": 0,
+      "row": 3051,
+      "col": 496,
+      "before": 0.1826171875,
+      "after": -25.125
+    },
+    "auto-analytic-3": {
+      "j": 0,
+      "row": 3051,
+      "col": 114,
+      "before": -0.1396484375,
+      "after": 52.5
+    },
+    "auto-permuted-3": {
+      "j": 0,
+      "row": 3051,
+      "col": 114,
+      "before": -0.1396484375,
+      "after": 18.75
+    },
+    "pilot-analytic-0": {
+      "j": 0,
+      "row": 3051,
+      "col": 1015,
+      "before": 0.248046875,
+      "after": -44.75
+    },
+    "pilot-permuted-0": {
+      "j": 0,
+      "row": 3051,
+      "col": 1015,
+      "before": 0.248046875,
+      "after": 50.0
+    },
+    "pilot-analytic-1": {
+      "j": 0,
+      "row": 3051,
+      "col": 373,
+      "before": 0.25,
+      "after": -42.0
+    },
+    "pilot-permuted-1": {
+      "j": 0,
+      "row": 3051,
+      "col": 373,
+      "before": 0.25,
+      "after": -43.75
+    },
+    "pilot-analytic-2": {
+      "j": 0,
+      "row": 3051,
+      "col": 802,
+      "before": 0.197265625,
+      "after": -52.75
+    },
+    "pilot-permuted-2": {
+      "j": 0,
+      "row": 3051,
+      "col": 802,
+      "before": 0.197265625,
+      "after": -42.0
+    },
+    "pilot-analytic-3": {
+      "j": 0,
+      "row": 3051,
+      "col": 382,
+      "before": 0.412109375,
+      "after": -54.25
+    },
+    "pilot-permuted-3": {
+      "j": 0,
+      "row": 3051,
+      "col": 382,
+      "before": 0.412109375,
+      "after": -86.5
+    }
+  },
+  "model": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
+  "fields": [
+    "kl_teacher",
+    "kl_auto",
+    "kl_pilot",
+    "nll",
+    "accuracy",
+    "agree"
+  ],
+  "elapsed": 1877.787606732003
+}

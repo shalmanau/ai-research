@@ -7,6 +7,12 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'logs/recheck-*','logs/bk-gap','native/preset.json','logs/nforge-grid','logs/cli-archive',
+'logs/bj-inputs','logs/bj-split-verified','logs/bj-pilot-start','logs/bj-local','logs/bj-contract','logs/bj-package','logs/bj-stress-smoke','logs/bj-pilot-final','logs/bj-features',
+'reports/native/wordpath/*.json','data/words/*.npz','data/words/*.json',
+'literature/aq-*.txt','literature/aq-*.npz','literature/bf-*.npz','literature/be-*.txt','literature/bj-*.txt',
+'transfer/results/ring/impulse/**/*.png','transfer/results/ring/impulse/**/*.log',
+'dissent/results/channel_flores_packets/*.npz','dissent/results/channel_flores_packets/*.md',
 'budget/*.md','reports/budget/elastic/*.json','reports/budget/elastic/*/*.npz','logs/bi-*','logs/cli-test','logs/cli-check',
 'logs/nforge-check','logs/nforge-unbundle','data/nforge/bundles.json','data/nforge/**/*.npz','data/nforge/**/*.csv',
 'literature/ba-transfer-inputs.json','literature/bi*.txt','literature/ba-*.txt',

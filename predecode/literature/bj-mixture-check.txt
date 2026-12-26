@@ -1,0 +1,3 @@
+synthetic paths 45300 max error 3.552713678800501e-15
+lambada-0.npz words 5153 ids 6494
+primary {'sample': 'lambada-0', 'method': 'repeat-1', 'n': 5153, 'n_ID': np.int64(6494), 'hits': 1555, 'wins': 380, 'losses': 228, 'activated': 1594, 'base': np.float64(3.4386648681807723), 'plain': np.float64(3.6430900823625816), 'anchor': np.float64(3.4459535272526627), 'soft': np.float64(3.5008370645623246), 'fixed': np.float64(3.4286096745620753), 'fixed_gain': np.float64(0.010055193618697018), 'oracle_t': 0.3478904128520727, 'oracle_nll': np.float64(3.425887754942933)}

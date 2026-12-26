@@ -1,0 +1,17 @@
+recorded choices 11 24 best grid-24.0
+AT overlap book 3@8 [0.00000000e+00 0.00000000e+00 1.73226585e-06 4.11778065e-07]
+AT overlap book advance@8 [0.00000000e+00 0.00000000e+00 2.03473361e-06 5.30021111e-07]
+AT overlap book 0@8 [0.00000000e+00 0.00000000e+00 2.07184301e-06 8.49419604e-07]
+AT overlap book 0@10 [0.00000000e+00 0.00000000e+00 1.67631858e-06 0.00000000e+00]
+book [('share_kl', np.float64(0.82778), 1), ('nll_gain', np.float64(0.87661), 1), ('acc_gain', np.float64(6.32622), 1), ('vs_head_kl', np.float64(0.0113), 1), ('sender_share', np.float64(0.97395), 1), ('other_share', np.float64(0.08883), 0)]
+AT overlap test 3@8 [0.00000000e+00 0.00000000e+00 1.66945065e-06 4.34350655e-07]
+AT overlap test advance@8 [0.00000000e+00 0.00000000e+00 1.97495561e-06 4.98440063e-07]
+AT overlap test 0@8 [0.00000000e+00 0.00000000e+00 1.91362705e-06 7.91472433e-07]
+AT overlap test 0@10 [0.00000000e+00 0.00000000e+00 1.65266864e-06 0.00000000e+00]
+test [('share_kl', np.float64(0.80682), 1), ('nll_gain', np.float64(0.7556), 1), ('acc_gain', np.float64(5.58943), 1), ('vs_head_kl', np.float64(0.03465), 1), ('sender_share', np.float64(0.99669), 1), ('other_share', np.float64(0.0246), 1)]
+AT overlap news 3@8 [0.00000000e+00 0.00000000e+00 1.84672504e-06 4.64986649e-07]
+AT overlap news advance@8 [0.0000000e+00 0.0000000e+00 2.2444961e-06 5.6789874e-07]
+AT overlap news 0@8 [0.00000000e+00 0.00000000e+00 2.04204152e-06 8.33920705e-07]
+AT overlap news 0@10 [0.00000000e+00 0.00000000e+00 1.78897129e-06 0.00000000e+00]
+news [('share_kl', np.float64(0.80057), 1), ('nll_gain', np.float64(0.74352), 1), ('acc_gain', np.float64(4.64092), 1), ('vs_head_kl', np.float64(0.02966), 1), ('sender_share', np.float64(0.9808), 1), ('other_share', np.float64(0.07336), 1)]
+simultaneous 17 of 18

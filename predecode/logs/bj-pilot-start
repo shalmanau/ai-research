@@ -1,0 +1,54 @@
+lambada 1 5153 99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7
+lambada 256 target ids 330 duplicates 0 overlap 0 boundary disagreements 0
+lambada read 8 elapsed 25.526
+nforge full 24 5.7578086853027344e-05 0
+nforge raw9 24 6.151199340820312e-05 0
+nforge extrap9 24 4.1961669921875e-05 0
+nforge raw8 24 7.928907871246338e-05 0
+nforge sum 24 5.1975250244140625e-05 0
+lambada 24 summary
+   full 33.333 3.2659
+   raw9 29.167 3.929
+   raw8 12.5 5.9814
+   extrap9 29.167 3.3851
+   extrap10 37.5 3.0876
+   logits9 33.333 3.1999
+   half 29.167 3.2726
+   earlier 29.167 3.5114
+   next 33.333 3.4191
+   step9 33.333 3.1359
+   whole 20.833 3.8543
+   whole-logp 33.333 3.1879
+   whole-mid 25.0 3.5242
+   stem 29.167 3.0959
+   stem-logp 33.333 3.2331
+   wrong-time 33.333 3.6594
+   whole-all 12.5 4.1896
+   dual 16.667 3.7394
+   whole-plus 25.0 3.3998
+   half-both 25.0 3.4146
+   copy-0 37.5 2.9445
+   copy-1 37.5 2.7807
+   copy-2 37.5 2.8474
+   complete-0 41.667 2.9699
+   complete-1 45.833 2.8144
+   complete-2 45.833 2.9151
+   follow-0 33.333 3.1073
+   follow-1 33.333 3.008
+   follow-2 33.333 2.9866
+   copy-fast 41.667 2.7913
+   stem-copy 41.667 2.5878
+   whole-copy 33.333 3.0702
+   rms-time 29.167 3.2753
+   do-early 33.333 2.8644
+   do-late 37.5 3.066
+   do-first 33.333 3.763
+   pulse 37.5 3.1971
+   pulse-minus 20.833 4.7661
+   shuffle 12.5 4.2363
+   follow-split 33.333 3.2615
+   delay 20.833 3.8579
+   sum 16.667 5.4055
+   earlier075 29.167 3.4211
+   earlier125 33.333 3.3883
+   earlier2 33.333 3.5313

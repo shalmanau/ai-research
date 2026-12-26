@@ -1,0 +1,14 @@
+verified 180 timings 1 distinct traces per setting
+lead end-to-end factors [1.1914, 1.2063, 1.2033, 1.2311]
+circuit 476 351288 measured positions (incl. repeats)
+dilate 86 63468 measured positions (incl. repeats)
+distill-0_1x19_1 93 91512 measured positions (incl. repeats)
+distill-1_1x19_0 93 91512 measured positions (incl. repeats)
+distill-1_2x9_1 87 85608 measured positions (incl. repeats)
+distill-2_2x9_0 130 127920 measured positions (incl. repeats)
+distill-4x5 84 82656 measured positions (incl. repeats)
+distill-lee 168 165312 measured positions (incl. repeats)
+distill-llama 269 264696 measured positions (incl. repeats)
+jump 769 567522 measured positions (incl. repeats)
+phase 1901 1402938 measured positions (incl. repeats)
+policies 316 233208 measured positions (incl. repeats)

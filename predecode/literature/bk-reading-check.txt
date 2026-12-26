@@ -1,0 +1,19 @@
+synthetic 150 perfect, additive, reversed and ties passed
+raw raw@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.129464 0.177083 0.09747 0.873512 0.955357 0.977679 0.157738 0.0
+raw raw@9 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.295387 0.751488 0.09003 0.779762 0.925595 0.964286 0.215774 0.002976
+raw raw@10 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.254464 0.883929 0.05506 0.681548 0.875 0.949405 0.261905 0.001488
+raw early@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.227679 0.754464 0.059524 0.599702 0.799107 0.86756 0.247024 0.004464
+raw az@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.282738 0.918155 0.087054 0.729167 0.915179 0.955357 0.056548 0.002976
+raw feedback@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.292411 0.854167 0.095238 0.74256 0.925595 0.952381 0.09375 0.001488
+unit raw@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.129464 0.177083 0.112351 0.866071 0.956845 0.973214 0.14881 0.001488
+unit raw@9 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.295387 0.75744 0.118304 0.809524 0.925595 0.96131 0.248512 0.005952
+unit raw@10 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.254464 0.885417 0.084077 0.748512 0.876488 0.946429 0.293155 0.005952
+unit early@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.227679 0.755952 0.095982 0.665179 0.808036 0.888393 0.278274 0.002976
+unit az@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.282738 0.925595 0.133185 0.766369 0.912202 0.956845 0.06994 0.002976
+unit feedback@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.292411 0.858631 0.127976 0.791667 0.918155 0.958333 0.123512 0.008929
+softmax raw@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.129464 0.254464 0.294643 0.55506 0.928571 0.96131 0.153274 0.077381
+softmax raw@9 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.295387 0.815476 0.610119 0.849702 0.931548 0.950893 0.376488 0.21131
+softmax raw@10 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.254464 0.916667 0.651786 0.861607 0.915179 0.921131 0.510417 0.270833
+softmax early@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.227679 0.81994 0.525298 0.770833 0.866071 0.88244 0.366071 0.208333
+softmax az@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.282738 0.952381 0.680804 0.866071 0.925595 0.936012 0.193452 0.279762
+softmax feedback@8 ordinary | presence | query rank28 | double rank28 | rank14 | pair sign | pos | role 0.292411 0.909226 0.65625 0.857143 0.924107 0.928571 0.244048 0.233631
