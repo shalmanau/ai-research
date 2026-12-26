@@ -1,0 +1,12 @@
+{
+  "test_extra": {
+    "ids_sha": "61ab5da48503529a7b35407d6c1681a973759547fcd7dc7cd8a9d47209f5ebc3",
+    "rows_sha": "cfbe36fb87234a5640c5812a4f1f40b5f28b5ef28feea358bfad2e3cb6b1e364",
+    "groups_sha": "4c7018934883b09ecf7567c004f974b2485c1e045b23c3fcf64b026d7cea697b"
+  },
+  "news_extra": {
+    "ids_sha": "3299c20d8be7cd18952af97a03698ddd47559aa6cb49559143559ed41abd6223",
+    "rows_sha": "655b92935fc7790f60a35dfa0ec98341e2ca8e196d82f4f93a55dc7490466308",
+    "groups_sha": "655b92935fc7790f60a35dfa0ec98341e2ca8e196d82f4f93a55dc7490466308"
+  }
+}

@@ -36,15 +36,16 @@ def pairs(x):
         if depth=='8' and arm not in ('head','pulse') and '-' not in arm:
             yield k,'head@8'
             yield k,'pulse@8'
-    for k in ('solo','dial8','noise','dial12'):
+    for k in ('solo','dial8','noise','dial12','az'):
         yield k+'@8',k+'@10'
         yield k+'@12',k+'@10'
+    yield 'az@8','az-mirror@8'
     for z in [8,12]:
         yield f'dial{z}@{z}',f'dial{20-z}@{z}'
-    for a in ('solo','dial8'):
+    for a in ('solo','dial8','az'):
         for name in ('first','other','left','right','previous','following',*(f'random{i}' for i in range(5))):
             yield a+'@8',a+'-'+name+'@8'
-def run(base='data/knobone',quick=False,B=100000):
+def run(base='data/knobtwo',quick=False,B=100000):
     folder=Path(base)
     rules=json.load((folder/'plan.json').open())
     choices=json.load(open('reports/native/knob/choice.json'))
@@ -80,7 +81,7 @@ def run(base='data/knobone',quick=False,B=100000):
                     high_sim=ci[3],gain_nll=m[2],gain_acc=m[1],pass_target=int(share>=.5 and m[2]>0),
                     pass_adjusted=int(share>=.5 and min(q[0,2:])>0)))
                 print(tag,treatment,np.round([share,m[2],m[1],ci[0]],5))
-        for arm in ('solo','dial8'):
+        for arm in ('solo','dial8','az'):
             j,k,a,b=[x[p+'@8'] for p in ['raw',arm,arm+'-first',arm+'-other']]
             raw=(k-j)*factors;first=(a-j)*factors;other=(b-j)*factors
             diff=raw-first-other
@@ -88,7 +89,7 @@ def run(base='data/knobone',quick=False,B=100000):
                 l,h=np.quantile(weights@diff[:,i],[.025,.975])
                 display.append(dict(domain=tag,method=arm,metric=measure,total=raw[:,i].mean(),first=first[:,i].mean(),
                                 other=other[:,i].mean(),interaction=diff[:,i].mean(),low=l,high=h))
-        for name in ('raw','solo','dial8','dial12','noise'):
+        for name in ('raw','solo','dial8','dial12','noise','az'):
             v=np.stack([x[name+'@'+str(k)] for k in range(7,13)],1)
             meanv=v.mean(0)
             where=np.argmin(meanv,axis=0)

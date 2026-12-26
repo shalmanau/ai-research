@@ -25,8 +25,10 @@ def readout_plan(m):
     if other.exists():
         for key,a in json.load(open(other)).items():plan['ax-'+key]=as_edit(a)
     # The unmodified model defines same-amplitude control assignments for both major dials.
-    aux={}
-    for key in ('solo','dial8'):
+    a=plan['dial8']
+    plan['az']=Edit(*a.address,a.before,-24.)
+    aux={'az-mirror':Edit(*a.address,a.before,bf(a.before-plan['az'].delta))}
+    for key in ('solo','dial8','az'):
         for name,op in controls(m,plan[key]):aux[key+'-'+name]=op
     return plan,aux
 def blocks(m,u,plan,aux,q,chunk=2):
@@ -41,7 +43,7 @@ def blocks(m,u,plan,aux,q,chunk=2):
     _,_,pulse=next(sweep(m,z,[('pulse','standard',3*expand(m,q))],[8],cap=len(u)))
     add('pulse@8',m.exit(pulse))
     for label,op in plan.items():
-        when=list(range(7,13)) if label in ['dial8','dial12','solo','noise'] else [int(label[4:])] if label.startswith('dial') else [8]
+        when=list(range(7,13)) if label in ['dial8','dial12','solo','noise','az'] else [int(label[4:])] if label.startswith('dial') else [8]
         if any((op,k) not in memo for k in when):
             set_value(m,op)
             try:
@@ -50,7 +52,7 @@ def blocks(m,u,plan,aux,q,chunk=2):
             finally:set_value(m,op,True)
         for k in when:add(label+'@'+str(k),memo[op,k])
     test=[]
-    for label in ('solo','dial8'):
+    for label in ('solo','dial8','az'):
         for mode in ('first','other'):
             test.append((label+'-'+mode,plan[label],mode))
     test.extend((k,v,'both') for k,v in aux.items())

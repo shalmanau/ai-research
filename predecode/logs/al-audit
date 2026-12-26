@@ -1,0 +1,20 @@
+2x10 S,F,KL raw,KL pre,ΔNLL,Δacc 64.5127 0.74338 0.18094 0.04643 0.14758 1.35501
+0_1x19_1 S,F,KL raw,KL pre,ΔNLL,Δacc 8.65396 -1.06225 0.01425 0.02938 -0.03124 -0.0
+1_1x19_0 S,F,KL raw,KL pre,ΔNLL,Δacc 42.903 0.3656 0.01306 0.00829 0.03467 0.54201
+0_2x9_2 S,F,KL raw,KL pre,ΔNLL,Δacc 5.72898 0.04485 0.04698 0.04487 -0.01827 -0.81301
+1_2x9_1 S,F,KL raw,KL pre,ΔNLL,Δacc 6.77717 0.19551 0.05587 0.04495 -0.0023 -0.94851
+2_2x9_0 S,F,KL raw,KL pre,ΔNLL,Δacc 62.85619 0.55285 0.09383 0.04196 0.06896 -0.271
+4x5 S,F,KL raw,KL pre,ΔNLL,Δacc 65.49503 0.49834 0.55644 0.27915 0.26564 3.38753
+0_3x6_2 S,F,KL raw,KL pre,ΔNLL,Δacc 3.86743 -0.02545 0.09608 0.09853 -0.01391 -0.1355
+0_5x3_5 S,F,KL raw,KL pre,ΔNLL,Δacc 6.56689 -0.19075 0.21709 0.25849 -0.06915 -0.94851
+1_3x6_1 S,F,KL raw,KL pre,ΔNLL,Δacc 44.22301 0.44422 0.14653 0.08144 0.07511 0.4065
+1_5x3_4 S,F,KL raw,KL pre,ΔNLL,Δacc 3.12077 0.15632 0.22162 0.18698 0.04283 0.94851
+2_3x6_0 S,F,KL raw,KL pre,ΔNLL,Δacc 58.24108 0.76859 0.21476 0.0497 0.18001 2.43902
+2_5x3_3 S,F,KL raw,KL pre,ΔNLL,Δacc 7.72715 0.28112 0.2572 0.18489 0.07477 0.1355
+3_5x3_2 S,F,KL raw,KL pre,ΔNLL,Δacc 26.35774 0.35621 0.31125 0.20038 0.10247 1.76152
+4_5x3_1 S,F,KL raw,KL pre,ΔNLL,Δacc 39.40792 0.37585 0.5234 0.32668 0.20458 0.271
+5_5x3_0 S,F,KL raw,KL pre,ΔNLL,Δacc 67.31594 0.56425 0.52665 0.22949 0.34334 4.06504
+5x4 S,F,KL raw,KL pre,ΔNLL,Δacc 66.6042 0.79118 0.98146 0.20495 0.82563 9.21409
+lee S,F,KL raw,KL pre,ΔNLL,Δacc 40.58227 -1.26741 0.03305 0.07495 -0.05851 -0.81301
+{'delta': 1, 'n': 10, 'spearman': np.float64(0.8787878787878788), 'same_blocks_lo': np.float64(0.7696969696969697), 'same_blocks_hi': np.float64(0.8787878787878788), 'exchangeable_p': 0.0015999779541446208, 'top5_positive': 5, 'primary_pass': 1, 'loo_min': np.float64(0.8333333333333334), 'loo_max': np.float64(0.9333333333333333), 'median_coda': np.float64(0.04484809985490623), 'median_without': np.float64(0.5528465745890341), 'rho_neg_coda': np.float64(0.8027010678509181), 'rho_loops': np.float64(-0.6045990535388024), 'large_positive': np.int64(6), 'large_count': np.int64(6), 'other_positive': np.int64(2), 'other_count': np.int64(4)}
+{'delta': 2, 'n': 9, 'spearman': np.float64(0.45), 'same_blocks_lo': np.float64(0.45), 'same_blocks_hi': np.float64(0.6), 'exchangeable_p': 0.22981701940035273, 'top5_positive': 5, 'primary_pass': '', 'loo_min': np.float64(0.2857142857142857), 'loo_max': np.float64(0.7619047619047619), 'median_coda': np.float64(0.33221169255254923), 'median_without': np.float64(0.7063988426285022), 'rho_neg_coda': np.float64(0.6147008563985761), 'rho_loops': np.float64(0.08664587415167273), 'large_positive': np.int64(5), 'large_count': np.int64(5), 'other_positive': np.int64(4), 'other_count': np.int64(4)}

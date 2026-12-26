@@ -1,0 +1,24 @@
+{
+  "nll": 2.638044317061097,
+  "shuffled31_nll": 12.333834660792254,
+  "current_token_nll": 10.94056572464262,
+  "uniform_nll": 12.431709087010073,
+  "true_better_than_both": true,
+  "max_ce_error": 0.0,
+  "accuracy": 51.355013550135496,
+  "self_kl": 0.0,
+  "self_agree": 100.0,
+  "pos0_trace_error": [
+    0.0,
+    1.0524936300271293e-07,
+    7.253989764421931e-08,
+    8.000347406778019e-08,
+    1.2679839755946887e-07,
+    1.158990627914136e-07,
+    1.594312237784834e-07
+  ],
+  "unfused_error": 1.2778035625160555e-06,
+  "trajectory_ok": true,
+  "outgoing_KV_relative_error": 7.117882887541782e-07,
+  "outgoing_native_relative_error": 6.349957857310073e-07
+}

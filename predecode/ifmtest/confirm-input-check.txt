@@ -1,0 +1,13 @@
+[     7.8s] GET tokenizer.json 0/20636512 attempt 1
+[    39.1s] GET validation.parquet 0/657209 attempt 1
+[    46.5s] GET test.parquet 0/732610 attempt 1
+[    54.1s] GET news.parquet 0/1234829 attempt 1
+[    57.7s] GET books.parquet 0/24874679 attempt 1
+[    69.8s] input calibration [1, 128] f588d64c84c24e79e092da36389487e03645c7b673552ef8e0591aad544bce39
+[    69.8s] input wiki [24, 128] c3e91dcd60603a642c9bd7e7558d4a247e73a8c44a4625fe5ed7da4ba16beedd
+[    69.8s] input wiki_bos [12, 129] b2726d32d4daabd2e9c078a285ef120009edcff6a651dafec63cc7a0fede16de
+[    69.8s] input news [36, 64] 57c4cdab1277d02df97010ab14296ab639d34b15f9fdae783601032b71b660c0
+[    69.8s] input books [24, 512] c8c0b9468684389afa37b9b7c9a2cbe20227f80008906bba7cf5585a0cdb6c46
+[    72.1s] GET manifest.json 0/2037 attempt 1
+[    74.0s] GET config.json 0/2037 attempt 1
+[    74.7s] input and metadata checks passed with no weights

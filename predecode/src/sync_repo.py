@@ -7,8 +7,10 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'reports/native/marker/*.json','logs/marker','logs/al-control','ifmtest/confirm-input-check.txt','data/ifmthree/ifm3_results/*.json','data/ifmthree/ifm3_results/*.npz','data/ifmthree/ifm3_results/*.csv',
 'data/ifmtwo/ifm_results/**/*.csv','data/ifmtwo/ifm_results/**/*.json','data/ifmtwo/ifm_results/**/*.npz',
 'transfer/results/ring/swifold/*.csv','transfer/results/ring/swifold/swifold.png','transfer/results/ring/swifold/swifold.pdf','transfer/results/ring/swifold/*.log',
+'data/knobtwo/*.npz','data/knobtwo/*.json','logs/knobtwo-assembly','logs/knob-extra','logs/al-audit','logs/slots-audit','reports/native/knob-extra/plan.json',
 'data/knobone/*.npz','data/knobone/*.json','logs/knob-choice','logs/knob-disk','logs/knob-distill','logs/knob-msg','logs/knob-noise-grad',
 'logs/knob-pilot','logs/knob-real','logs/knob-unit','logs/knob-assembly','logs/knob-screen','logs/knob-pack',
 'transfer/results/ring/prefix/*.csv','transfer/results/ring/prefix/*.png','transfer/results/ring/prefix/*.pdf','transfer/results/ring/prefix/*.log',

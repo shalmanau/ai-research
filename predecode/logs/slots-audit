@@ -1,0 +1,29 @@
+cross_run test_extra ref-full max KL/NLL delta 0.0
+cross_run test_extra ref-early max KL/NLL delta 0.0
+cross_run test_extra ref-leading max KL/NLL delta 0.0
+test actual-early4 ref-early switch-all share [0.5014 0.4912 0.5115]
+test fixed-noise ref-early actual-value share [1.1985 1.1791 1.2223]
+test switch-all ref-early None share [0.6659 0.6493 0.68  ]
+test switch-k ref-early None share [0.0353 0.0297 0.0409]
+test actual-value ref-early None share [0.7163 0.7017 0.7289]
+test actual-early4 ref-early None share [0.3339 0.3226 0.3446]
+test random4-mean ref-early None share [0.1259 0.1214 0.1302]
+test ref-leading ref-early None share [0.8436 0.8355 0.851 ]
+test fixed-noise ref-early None share [0.8585 0.8528 0.8636]
+test length-average ref-early None share [0.5957 0.5848 0.6063]
+test length-per-position ref-early None share [0.6321 0.6222 0.642 ]
+cross_run news_extra ref-full max KL/NLL delta 0.0
+cross_run news_extra ref-early max KL/NLL delta 0.0
+cross_run news_extra ref-leading max KL/NLL delta 0.0
+news actual-early4 ref-early switch-all share [0.4862 0.4789 0.4937]
+news fixed-noise ref-early actual-value share [1.2158 1.1782 1.2654]
+news switch-all ref-early None share [0.6436 0.6142 0.6678]
+news switch-k ref-early None share [0.0337 0.0296 0.0378]
+news actual-value ref-early None share [0.696  0.6687 0.7183]
+news actual-early4 ref-early None share [0.3129 0.2976 0.3264]
+news random4-mean ref-early None share [0.1197 0.114  0.1249]
+news ref-leading ref-early None share [0.8299 0.8191 0.8395]
+news fixed-noise ref-early None share [0.8462 0.8421 0.8502]
+news length-average ref-early None share [0.56   0.5528 0.5673]
+news length-per-position ref-early None share [0.5792 0.5718 0.5863]
+panel am rows 94 paired 712

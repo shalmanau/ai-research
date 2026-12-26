@@ -1,0 +1,180 @@
+{
+  "script_sha": "53680c76d7aa084d955dc0b00f5366e5957ac04cfe78f6efee87547465a6f526",
+  "python": "3.13.18",
+  "versions": {
+    "torch": "2.11.0+cpu",
+    "numpy": "2.1.3",
+    "pyarrow": "23.0.1",
+    "tokenizers": "0.23.3",
+    "requests": "2.34.2",
+    "safetensors": "0.8.0"
+  },
+  "torch_threads": 3,
+  "torch_interop": 1,
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "seed": 896211,
+  "channels": [
+    "agree_full",
+    "next_correct",
+    "next_nll_nats",
+    "kl_full_to_candidate"
+  ],
+  "tokenizer_sha": "e0046eb3a1adc60249aa5310d1adfdb7ae5159f4a22126ac44b260fb424ac944",
+  "data": {
+    "validation": {
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet",
+      "parquet_sha": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+      "token_sha": "8f4c51521faa5f21c7e3ff0045a3b63dbace98b89da0aaad7a30c8369a3ce429",
+      "rows_and_ends": [
+        [
+          1,
+          7
+        ],
+        [
+          3,
+          166
+        ],
+        [
+          5,
+          171
+        ],
+        [
+          7,
+          338
+        ],
+        [
+          8,
+          414
+        ],
+        [
+          9,
+          481
+        ],
+        [
+          10,
+          541
+        ],
+        [
+          11,
+          569
+        ],
+        [
+          12,
+          605
+        ],
+        [
+          13,
+          636
+        ],
+        [
+          15,
+          642
+        ],
+        [
+          17,
+          769
+        ]
+      ]
+    },
+    "test": {
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "parquet_sha": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "token_sha": "c9556401171d81f6041005c20fb9742e4d077bbb36f60723c3ac312a24b9c556",
+      "rows_and_ends": [
+        [
+          1,
+          5
+        ],
+        [
+          3,
+          193
+        ],
+        [
+          4,
+          387
+        ],
+        [
+          6,
+          392
+        ],
+        [
+          9,
+          405
+        ],
+        [
+          11,
+          556
+        ],
+        [
+          12,
+          772
+        ]
+      ]
+    },
+    "news": {
+      "url": "https://huggingface.co/datasets/fancyzhx/ag_news/resolve/eb185aade064a813bc0b7f42de02595523103ca4/data/test-00000-of-00001.parquet",
+      "parquet_sha": "71de87ec66bc5737752a2502204dfa6d7fe9856ade3ea444dc6317789a4f13fb",
+      "token_sha": "7473b814b121ea045e7d491892d8f38349d99c12d7f2a076b24f1910157a6ef3",
+      "rows_and_ends": [
+        [
+          0,
+          34
+        ],
+        [
+          1,
+          108
+        ],
+        [
+          2,
+          160
+        ],
+        [
+          3,
+          225
+        ],
+        [
+          4,
+          270
+        ],
+        [
+          5,
+          440
+        ],
+        [
+          6,
+          608
+        ],
+        [
+          7,
+          774
+        ]
+      ]
+    }
+  },
+  "model_sources": {
+    "middle": "https://huggingface.co/IFM/LoopedLM-P1-dense-middle-336b/resolve/38a1464ce82cbb68e3d088fc2b87e5b2c5427482/",
+    "ouro": "https://huggingface.co/IFM/LoopedLM-P1-dense-ouro-336b/resolve/e87db19b5e9d5bc188ca2230e0299f260ba579ee/"
+  },
+  "schedule": {
+    "middle": [
+      "38a1464ce82cbb68e3d088fc2b87e5b2c5427482",
+      "5ddec89553a69d883ff305e1af1cbe90caf1fd6c5bc4bd78383fabd1e4a20b49",
+      "c4ce5956fd0941a0cc6574e3ccb39ee220b4acd0936f418e82ce4c3978eb2bcd",
+      "c0ff44a391e5c50304850f8f1c4696facb1eb10ef1e1e0130bdd080b9270df3b",
+      8,
+      12,
+      8,
+      8
+    ],
+    "ouro": [
+      "e87db19b5e9d5bc188ca2230e0299f260ba579ee",
+      "8a91a2536b42f09d369cb087971d7ab141339b1739e6691845adeaa1d99711ab",
+      "2bf3b8411ce42c5005f55080579673319ae72423712418f0883da680302df9d2",
+      "77c9bc823f89a086e711d96c64d92cfdc4d10cf8c2bc411d3bebc763c7e222c9",
+      0,
+      28,
+      4,
+      0
+    ]
+  }
+}

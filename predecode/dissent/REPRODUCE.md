@@ -193,6 +193,13 @@ python verify_compress_moment.py --samples
 
 Две последние команды сверяют [дополнительную проверку по нецентрированным вторым моментам](compress_moment.md) при тех же локально выбранных каналах. Для обычного пересчёта по сохранённым предсказаниям достаточно команды `python verify_compress_moment.py`. Параметр `--samples` также повторяет поиск соответствий на русском и корейском для всех трёх размеров.
 
+[Дополнительное сравнение рангов и правил отбора](compress_rank.md) использует предыдущие результаты при k от 192 до 320. В первом контроле явно переданы средние и ранги. Во втором убрана информация о порядке даже после отбора. Пересчёт по сохранённым решениям доступен командой `python verify_compress_rank.py` с NumPy. Ключ `--samples` добавляет пересчёт карт для русского и корейского.
+
+```bash
+python compress_rank.py
+python verify_compress_rank.py --samples
+```
+
 ## Численные методы сравнения
 
 ```bash
@@ -318,4 +325,13 @@ python channel_acceptance.py
 python channel_pooled.py
 python channel_service.py
 python verify_service.py --replay
+```
+
+### Повторная проверка с разным числом предложений
+
+[План сравнения точности передачи](channel_density.md) использует индексы и перестановки из `channel_service.py`. Первая команда требует полного архива E5. Для проверки только сохранённых решений достаточно `python verify_density.py` с NumPy. Параметр `--replay` добавляет повторный расчёт ориентированных карт непосредственно по F16.
+
+```bash
+python channel_density.py
+python verify_density.py --replay
 ```

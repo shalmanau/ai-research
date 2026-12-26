@@ -1,0 +1,10 @@
+{
+  "tier": 2,
+  "n": 6,
+  "expected": 3243.153589748181,
+  "remaining": 6609.714099266001,
+  "seconds_first": 53.373477635999734,
+  "holdout_n": 6,
+  "seconds_validation": 1546.7290299409997,
+  "remaining_after_validation": 5062.880335220001
+}

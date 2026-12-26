@@ -1,0 +1,18 @@
+{'group': 'main', 'outcome': 'F', 'blocks': 'coda', 'partial_rank_corr': np.float64(0.6615740336540792), 'permutations': 1440, 'p_two_sided': 0.09583333333333334}
+{'group': 'main', 'outcome': 'F', 'blocks': 'depth', 'partial_rank_corr': np.float64(0.9203943625337728), 'permutations': 72, 'p_two_sided': 0.013888888888888888}
+{'group': 'main', 'outcome': 'nll_drop', 'blocks': 'coda', 'partial_rank_corr': np.float64(0.7153959469774245), 'permutations': 1440, 'p_two_sided': 0.06041666666666667}
+{'group': 'main', 'outcome': 'nll_drop', 'blocks': 'depth', 'partial_rank_corr': np.float64(0.8750640272533368), 'permutations': 72, 'p_two_sided': 0.013888888888888888}
+{'group': 'main', 'outcome': 'gain', 'blocks': 'coda', 'partial_rank_corr': np.float64(0.44604923321103357), 'permutations': 1440, 'p_two_sided': 0.30486111111111114}
+{'group': 'main', 'outcome': 'gain', 'blocks': 'depth', 'partial_rank_corr': np.float64(0.8033793168194132), 'permutations': 72, 'p_two_sided': 0.05555555555555555}
+main F 0.879 8 / 10
+main nll_drop 0.879 10 / 10
+main gain 0.733 9 / 10
+other F 0.943 3 / 6
+other nll_drop 0.943 3 / 6
+other gain 0.543 3 / 6
+all_muon F 0.88 12 / 17
+all_muon nll_drop 0.797 14 / 17
+all_muon gain 0.693 13 / 17
+all_with_lee F 0.804 12 / 18
+all_with_lee nll_drop 0.725 14 / 18
+all_with_lee gain 0.656 13 / 18

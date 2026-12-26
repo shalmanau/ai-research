@@ -1,0 +1,18 @@
+{
+  "middle": {
+    "ok": true,
+    "model": "ifm-middle",
+    "validation_tier": 2,
+    "validation_rows": 124,
+    "holdout_n": 6,
+    "elapsed_since_start": 3591.72962012
+  },
+  "ouro": {
+    "ok": true,
+    "model": "ifm-ouro",
+    "validation_tier": 2,
+    "validation_rows": 94,
+    "holdout_n": 6,
+    "elapsed_since_start": 6718.318679379
+  }
+}

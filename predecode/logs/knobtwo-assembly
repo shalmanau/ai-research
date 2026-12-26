@@ -1,0 +1,16 @@
+imports and frozen bytes OK
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+begin test a8aa21b50a3d0a143cc3c757f63166da599f52cef48a0812e5d20bc55056e986
+test 1 79 237.37
+test head@8 [  0.73648   0.13874 -20.        0.73648]
+test pulse@8 [  0.87887   0.5438  -20.        0.87887]
+test solo@8 [ 0.30038 -0.03545  0.       0.30038]
+test dial8@8 [0.35691 0.08992 0.      0.35691]
+test dial12@8 [-0.24586 -0.11557  0.      -0.24586]
+test noise@8 [0.5397  0.15334 0.      0.5397 ]
+test ax-balanced@8 [0.89394 0.45683 0.      0.89394]
+test ax-plain@8 [ 0.18972 -0.02243 20.       0.18972]
+test ax-group@8 [-0.54482 -1.71086  0.      -0.54482]
+test ax-feedback@8 [  0.88484   0.33834 -20.        0.88484]
+test az@8 [  0.87242   0.22046 -20.        0.87242]
+audited 79 516 6
