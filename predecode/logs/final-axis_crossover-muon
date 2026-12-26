@@ -1,0 +1,8 @@
+muon imdb nll original, edited, interaction [0.8284  0.12987 0.69853] sign change 20 0 / 48
+muon imdb accuracy original, edited, interaction [9.15751 0.68681 8.4707 ] sign change 18 0 / 48
+muon bills nll original, edited, interaction [1.52245 1.07693 0.44552] sign change 0 0 / 48
+muon bills accuracy original, edited, interaction [9.36355 4.57875 4.7848 ] sign change 3 0 / 48
+muon xsum nll original, edited, interaction [0.9559 0.1557 0.8002] sign change 14 0 / 48
+muon xsum accuracy original, edited, interaction [8.35623 2.35806 5.99817] sign change 15 0 / 48
+results/bp-muon-sign.csv 30
+results/bp-muon-sign-rows.csv 288

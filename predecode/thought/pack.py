@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 SPECS={
+    'btcurve':('14',[('arc','train',64,32),('gsm','train',0,32)],dict(max_batch=16,caps=tuple(range(0,193,24)))),
     'btpilot':('14',[('arc','train',0,128),('gsm','train',0,128)],dict(max_batch=16)),
     'btreplay':('14',[('arc','train',512,16),('gsm','train',512,16)],dict(max_batch=8)),
     'btfit':('14',[('arc','train',128,384),('gsm','train',128,384)],dict(max_batch=16)),
@@ -12,6 +13,9 @@ def pack(job,spec):
     tag,groups,settings=spec
     source={f'thought/{name}.py':Path(f'thought/{name}.py').read_text() for name in ['assets','questions','ouro','trial','runner']}
     source['thought/__init__.py']=''
+    if job=='btcurve':
+        from thought.curve import precise_grid
+        source['thought/trial.py']=precise_grid(source['thought/trial.py'])
     pre="""import os,sys,tempfile
 from pathlib import Path
 for k in ('OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS','OMP_NUM_THREADS'):

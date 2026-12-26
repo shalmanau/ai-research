@@ -1,0 +1,8 @@
+16 4 9 5 [1, 4, 8, 12, 16]
+32 8 17 9 [1, 4, 8, 12, 16]
+128 32 65 33 [1, 4, 8, 12, 16]
+512 128 257 129 [1, 4, 8, 12, 16]
+invalid proposal, ordering and non-maximal accepted prefix rejected
+exhaustive fixed trees 16128 cases
+necessary coverage 24576 cases; 16159 explicit adverse continuations
+causal changing trees, length limits, EOS, early stop 1500 streams 31853 calls

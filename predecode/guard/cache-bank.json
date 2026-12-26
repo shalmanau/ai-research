@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "chat": 1999,
+    "chat-tokens": 1566118,
+    "code": 2000,
+    "code-tokens": 2280317,
+    "math": 2000,
+    "math-tokens": 3409697,
+    "stem": 2000,
+    "stem-tokens": 1366015
+  },
+  "file": "bank.bin",
+  "rejected": {
+    "chat": 1
+  },
+  "sha256": "dcf98904f73491babce99a32e5678251c106bb685ee4a1d4c7197ac703d61762"
+}

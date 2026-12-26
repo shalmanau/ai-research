@@ -1,0 +1,10 @@
+{
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00000/train.parquet": "bfecd56655e3523c0d4a6fb5813db8cbbe65dc95a4d99bd1348e0ed785da3f20",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00001/train.parquet": "1c8cb12db394b0fa9bfb0a46fccefde0820e12055a53d7d594afc3427c8e6427",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00000/train.parquet": "742dca0fbdd4d229f21491b5acdf3772284a9a3ba79d69ab6b5b2a0c89b2613e",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00001/train.parquet": "10aa1b50b89b0063ff9103a9cd5ffde0773dc9a3c32d4486f41392500d4dc270",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00000/train.parquet": "f090755ddbfc2a38d1be76411c6ca74b80f6d994104c18929238e5bab9204497",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00001/train.parquet": "41ae45634827db8d74f7057f75f0dda61462a8c0b7548c66ee19e5af69c3ab2b",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00000/train.parquet": "03c7394806f775a63ba192a60d735f86dc9af09bee59ea42d6808931979fe4c1",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00001/train.parquet": "974fdf20e034ec356bb965e39a1f663b6f48b52dda1ca63e95ec0a293e372f7d"
+}

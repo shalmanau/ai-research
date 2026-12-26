@@ -18,6 +18,10 @@ class Rule:
     power:int=1
     cap:float=1.
     share:float=1.
+    finder:str=''
+    earn:bool=True
+    portion:float=.25
+    trigger:float=.01
     @property
     def hard(self):return self.kind in ('point','lean','rich','full','exact','maxpoint','uncapped')
     @property
@@ -71,16 +75,31 @@ def play(data,rule,request=None,trace=False):
     S=np.zeros(n)
     alpha=np.zeros_like(req)
     balance=np.zeros_like(req)
+    discovery=np.zeros_like(req,dtype=bool)
+    gains=np.zeros_like(req)
+    key=rule.finder
+    if key:
+        assert rule.hard
+        if key=='all':qn=np.full_like(req,1./V)
+        elif key=='root':qn=np.sqrt(y['p_true'])/o['rootnorm']
+        else:qn=y[key+'_true']
     for i in range(w):
         p=S+rule.delta
         value=decide(p,req[:,i],allowed[:,i],required[:,i],rule.kind,rule.delta,rule.share)
+        if key:
+            use=(value==0)&(o['mass'][:,i]>=rule.trigger)&valid[:,i]
+            value=np.where(use,np.minimum(-np.expm1(-p*rule.portion),o['mass'][:,i]),value)
+            discovery[:,i]=use
         a=np.where(valid[:,i],value,0.).clip(0,1-1.e-13)
         if rule.safe:
             assert np.all(a<=-np.expm1(-p)+1.e-12)
         # Reveal the next token only now. Its label cannot influence the current amount.
         if rule.hard:q=(y['true'][:,i]==o['cand'][:,i]).astype(float)
         else:q=y['q_true'][:,i]
+        if key:q=np.where(use,qn[:,i],q)
         gain=np.log1p(a*(q/y['p_true'][:,i]-1.))
+        gains[:,i]=gain
+        if key and not rule.earn:gain=np.where(use,np.minimum(gain,0.),gain)
         S=np.where(valid[:,i],p+gain,S)
         if rule.safe:assert S.min()>-1.e-9,(rule.kind,rule.arm,i,S.min())
         balance[:,i]=S
@@ -92,14 +111,24 @@ def play(data,rule,request=None,trace=False):
         top=np.where(replace,o['cand'],o['win'])
         hits=top==y['true']
         q=y['true']==o['cand']
+        if key:
+            q=np.where(discovery,qn,q)
+            if key in ('all','root'):discovery_hits=correct
+            else:
+                # The strongest word of the uniform subset is the only new challenger.
+                new=alpha>(1-alpha)*o[key+'_delta']
+                discovery_hits=np.where(new,o[key+'_pick'],o['win'])==y['true']
+            hits=np.where(discovery,discovery_hits,hits)
     else:
         hits=(alpha>=y['lo_true'])&(alpha<=y['hi_true'])
         hits=np.where(alpha==0,correct,hits)
         q=y['q_true']
     losses=-np.log1p(alpha*(q/y['p_true']-1.))
+    assert np.max(np.abs(gains+losses))<1.e-10
     prefix=np.cumsum(losses,1)
     elapsed=np.cumsum(valid,1)
-    err=np.max(np.abs(prefix+balance-rule.delta*elapsed))
+    ignored=np.cumsum(np.maximum(0.,gains)*discovery,1) if not rule.earn else 0.
+    err=np.max(np.abs(prefix+balance+ignored-rule.delta*elapsed))
     assert err<1.e-7,err
     if rule.safe:assert ((prefix-elapsed*rule.delta)<1.e-8).all()
     rows=np.arange(n)
@@ -109,6 +138,10 @@ def play(data,rule,request=None,trace=False):
         max_cost=(prefix/elapsed).max(1),worst=losses.max(1),final_alpha=alpha[idx],
         paid=alpha.sum(1)/data['length'],candidate=(y['true']==o['cand'])[idx],
         final_price=required[idx],left=balance[idx],max_error=np.full(n,err))
+    if key:
+        result['discovery_gain']=(gains*discovery).sum(1)
+        result['discovery_actions']=discovery.sum(1)
+        result['discovery_wins']=((gains>0)&discovery).sum(1)
     if trace:
         result.update(prefix=prefix,alpha=alpha,correct=hits&valid,base_correct=correct&valid)
     return result
@@ -180,4 +213,16 @@ def analytic_pilot(arms=ALL_ARMS+('short-direct',),delta=.003):
             print(kind,high['bias'],high['threshold'],high['variable'],high['cut'],
                   *[round(high[k],5) for k in ('final','path_cost','final_cost')],flush=True)
         write_csv(REPLAY/'pilot-candidates.csv',records)
+    discovery=[]
+    for key in ('direct','largeDirect','short-direct'):
+        for finder in ('','all','root','title','other','near','random'):
+            for variable,cut in [('name',.01),('name',.08),('signal',.02)]:
+                for portion in ((.05,.25,.75) if finder else (.25,)):
+                    rule=Rule('exact',key,delta,cut,variable,finder=finder,portion=portion)
+                    rec=short_stats(play(dev,rule),rule)
+                    discovery.append(rec)
+            winner=max([r for r in discovery if r['arm']==key and r['finder']==finder],key=lambda r:(r['final'],-r['path_cost']))
+            print('discovery',key,finder,winner['variable'],winner['cut'],winner['portion'],
+                  round(winner['final'],5),round(winner['path_cost'],5),round(winner.get('discovery_gain',0),4),flush=True)
+    write_csv(REPLAY/'pilot-discovery.csv',discovery)
 if __name__=='__main__':analytic_pilot()

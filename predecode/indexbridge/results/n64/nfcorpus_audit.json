@@ -1,0 +1,23 @@
+{
+  "task": "nfcorpus",
+  "limit": 64,
+  "score_rows": 138890,
+  "fp64_rank_replays": 378,
+  "max_rank_gap": 0.0,
+  "hashes": {
+    "nfcorpus_mini_all.npz": "5748597fbce407a4b4a211afd480d00b8899566ed6ba235948bb931e291187d2",
+    "nfcorpus_mini_fps10.npz": "100c244ee8dc92287f25553dbb8263d2441197a5be2316035b2b7a4677389bc3",
+    "nfcorpus_mini_u02.npz": "132e16fe152f81f4a4a4e57fccee453135da8036c46966bc11f41709a74332eb",
+    "nfcorpus_mini_u10a.npz": "1dbe92cab25eaa1b8fa416d8ccbf94c31f50946ff285c6ffb7a4da2818a9bc39",
+    "nfcorpus_mini_u10b.npz": "7dd48701a3d49a970766c1c030a691531ede614b393f96f3be528ed4dfe2de28",
+    "nfcorpus_mini_u10c.npz": "b1dd43af995f8a17470172dc52a00d7f3e6a9c669b43e802a57911dce132a58b",
+    "nfcorpus_mini_u20.npz": "43335ee9764e901173149c52a82321a62e06387bd5ba42134e02bce2c888b139",
+    "nfcorpus_e5_all.npz": "77782a336a211362e36ffbab1ab62ec6c9b3cecec1a0c41f59d5897f21ba0fd5",
+    "nfcorpus_e5_fps10.npz": "5e4f66ca01f1bdc49dd9d47a7d0e300f4a725912fface9a803710c908d16e832",
+    "nfcorpus_e5_u02.npz": "ceda33c841b11281e81e91c9f68775aac74eeec4573403d5bb3e954a6cf05be1",
+    "nfcorpus_e5_u10a.npz": "8b1d8b6e1052e7230b6545d6bdabbd2e5129564f6052912b538c983c36f94bf7",
+    "nfcorpus_e5_u10b.npz": "090f9390db5e3632353e75281433caf30f3f6aa83016ed9ca48d95abf5261a77",
+    "nfcorpus_e5_u10c.npz": "3df2543490abfaca7b694909b9d87621589dbf383b0c959f4a6f3e6da3b8c9ce",
+    "nfcorpus_e5_u20.npz": "486ea296590282834484770433cdf572f072728ed38473cfeecc609cfbfb6d50"
+  }
+}

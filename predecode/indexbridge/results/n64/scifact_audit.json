@@ -1,0 +1,23 @@
+{
+  "task": "scifact",
+  "limit": 64,
+  "score_rows": 129000,
+  "fp64_rank_replays": 378,
+  "max_rank_gap": 2.9515958988035607e-06,
+  "hashes": {
+    "scifact_mini_all.npz": "7d3b6d5af79e789fedab3c9a0697d26197ae7505e4dea0f350053f5bde988d06",
+    "scifact_mini_fps10.npz": "6aaaa28233808661d1e8a4ab84471e1099edf5d5f325ba19690b6c4cf8882035",
+    "scifact_mini_u02.npz": "dcd740924f51a3eade4c596e78e353c8661eb4a0196bcce8cc3960ac595be315",
+    "scifact_mini_u10a.npz": "2b5b363d0b848cb4f8e7813ee35c47e9b71e522ec4144e79ad013194d7a7c041",
+    "scifact_mini_u10b.npz": "f9b50d437d9663fec4c642f1061287b0ae3b8300e6e95330ed38f5ae66ae9d91",
+    "scifact_mini_u10c.npz": "70a39cd861ca56819839ee3d5cdcf546c1ea1dec50a48d6f41dec7e7f8f4c046",
+    "scifact_mini_u20.npz": "028efe6dddebc122ad5d55ea22762ea0e45713aff83b5521ad57d4fd40c19597",
+    "scifact_e5_all.npz": "d14f1e7198a08850521a086ab41704b5e1494ffa81bc63b84f3b0e4ee7ac7396",
+    "scifact_e5_fps10.npz": "e18ad9b75d1396bfad90902e982c09fcf00d462f83de958e90bafe166e25ce99",
+    "scifact_e5_u02.npz": "e6da9edbaf23c8c72f0a61c6be30faa67f3898ba9f48729f1395b43c6f569572",
+    "scifact_e5_u10a.npz": "862958781735a519129efd6ee85f76f7b8501d9f519fd6e1ce03203463cfa9bf",
+    "scifact_e5_u10b.npz": "b5d1c3ece538766b28bc073e717575505655af72e0d8f68692f83c6a458a9078",
+    "scifact_e5_u10c.npz": "d280d6ab01f56043c77d47703383cc7dba059fdfa631e81fe3787e816848882b",
+    "scifact_e5_u20.npz": "ff22233fb1a2900c3d932012299a090a7cacd458c25cef612b19dd9922264621"
+  }
+}

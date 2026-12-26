@@ -1,0 +1,12 @@
+muon imdb one raw 0.5 48 [0.06089 0.00303 0.11579]
+muon imdb one axis4 0.0 47 [0.46115 0.3784  0.54192]
+muon imdb one axis16 0.0 48 [0.53404 0.43279 0.63567]
+muon xsum one raw 0.5 48 [0.07647 0.01572 0.13078]
+muon xsum one axis4 0.0 48 [0.47149 0.38841 0.55528]
+muon xsum one axis16 0.0 47 [0.47115 0.374   0.56647]
+muon bills one raw 0.5 48 [-0.25438 -0.27493 -0.23203]
+muon bills one axis4 0.0 48 [0.26593 0.24596 0.28728]
+muon bills one axis16 0.0 48 [0.10255 0.08324 0.12743]
+results/bq-muon-tests.csv 18
+results/bq-muon-compression.csv 36
+results/bq-muon-sensitivity.csv 48

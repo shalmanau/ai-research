@@ -140,3 +140,11 @@
 - [ParaTempo](https://arxiv.org/abs/2608.16425). Уверенность в ответе в разные моменты и перераспределение работы.
 - [Аудит ранней остановки](https://arxiv.org/abs/2611.00166).
 - [StreamStop](https://arxiv.org/abs/2610.27981), [открытые последовательности действий](https://huggingface.co/datasets/jh2525/StreamStop).
+
+### Бюджет проверок при спекулятивном декодировании
+
+- Токены [Qwen3‑8B](https://huggingface.co/datasets/azeeer/eagle3-qwen3-8b-trajectories-v1/tree/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6). Источник [Nemotron](https://huggingface.co/datasets/openeurollm/Nemotron-Post-Training-Dataset-v2-decontaminated). Авторские ссылки и лицензии отдельных записей в source_aliases оригинала. Публикуем только численные итоги.
+- [SuffixDecoding](https://arxiv.org/abs/2411.04975), [SAM Decoding](https://arxiv.org/abs/2411.10666), [свежее и раннее совпадения](https://arxiv.org/abs/2611.19455).
+- [Not-a-Bandit](https://arxiv.org/abs/2510.20064), [BanditSpec](https://arxiv.org/abs/2505.15141), [OnlineSPEC](https://arxiv.org/abs/2603.12617), [MetaSD](https://arxiv.org/abs/2604.05417).
+- [Zero Entropy](https://arxiv.org/abs/2612.25280), [изменения жадной генерации при округлении](https://arxiv.org/abs/2611.27554).
+- [Общая память блоков](https://arxiv.org/abs/2612.41143), [SinkLoop](https://arxiv.org/abs/2612.26528), [LoopDelta](https://arxiv.org/abs/2612.21564), [Marlin](https://arxiv.org/abs/2612.39723), [FREE](https://arxiv.org/abs/2310.05424).

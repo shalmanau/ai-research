@@ -10,12 +10,43 @@ REPLAY=HERE/'reserve'
 REPLAY.mkdir(exist_ok=True)
 MARK=t.tensor([bool(re.fullmatch('Ġ[A-Z][a-z]+',TOK.id_to_token(i))) for i in range(V)])
 
+@t.no_grad()
+def invent(c,d):
+    """Build ordinary word sets from training only. An uppercase initial is not an entity label."""
+    data=load('train',128)
+    count=t.tensor(np.bincount(data['x'][data['mask']],minlength=V))
+    top=t.argsort(count,descending=True,stable=True)[:8]
+    assert (count[top]>0).all()
+    emb=F.normalize(c.m.embedding.weight,dim=-1)
+    near=emb@F.normalize(emb[top].mean(0),dim=-1)
+    strict=MARK.clone()
+    strict[top]=False
+    widths=min(64,int(strict.sum()))
+    similar=t.argsort(near.masked_fill(~strict,-t.inf),descending=True,stable=True)[:widths]
+    normal=np.flatnonzero([bool(re.fullmatch('Ġ[a-z]{2,}',TOK.id_to_token(i))) for i in range(V)])
+    placebo=t.tensor(np.random.default_rng(c.seed+4099).permutation(normal)[:widths])
+    groups=dict(title=t.where(MARK)[0],other=t.where(MARK&~d)[0],
+                near=similar,random=placebo)
+    tr=training(128,c.seed)
+    used=t.zeros(V,dtype=t.bool)
+    used[t.cat([tr['x'].flatten(),tr['alias'].flatten()])]=True
+    unknown=MARK&~used
+    groups['unread']=t.where(unknown)[0]
+    groups['reserved']=t.where(unknown|(d&strict))[0]
+    for k in ('title','other','unread','reserved'):
+        groups['placebo'+k]=t.tensor(np.random.default_rng(c.seed+4099).permutation(normal)[:len(groups[k])])
+    assert all(len(v)>0 for v in groups.values())
+    write_json(REPLAY/f'smoothing-{c.seed}.json',dict(frequent=top.tolist(),sizes={k:len(v) for k,v in groups.items()},
+                     groups={k:v.tolist() for k,v in groups.items()}))
+    return groups
+
 def restored(seed,arms):
     heads,terms,_=final_arms()
     loc=Path('confirmation')/f'source-{seed}'
     c=Core(seed)
     pp,tm,d=restore_models(c,heads,terms,loc)
     if set(arms)&set(SHORT):additional(c,pp,d,loc)
+    c.groups=invent(c,d)
     return c,{k:pp[k] for k in arms},d
 
 def cases(part,seed):
@@ -38,7 +69,7 @@ def cases(part,seed):
         if part=='dev-alias':d.update(x=d['alias'],label=d['alt'])
         else:assert part=='dev-clean'
         return d
-    if part in ('guard_dev','freshguard'):return load(part)
+    if part in ('guard_dev','freshguard','wikipedia'):return load(part)
     if part.startswith('books-'):return book_windows(part[6:])
     raise ValueError(part)
 
@@ -73,7 +104,16 @@ def extract_batch(c,pp,d,x,y,verify=False):
     p_sup=p.gather(2,support)
     seen=support==y[:,:,None]
     common=dict(pmax=top,win=win,mass=mass,p_true=py,true=y,
-        entropy=-(p*p.clamp_min(1.e-40).log()).sum(2))
+        entropy=-(p*p.clamp_min(1.e-40).log()).sum(2),
+        rootnorm=p.sqrt().sum(2),repeat_true=(seen&(pos<=idx[:,:,None])).any(2)&MARK[y])
+    for key,ids in c.groups.items():
+        subset=p[:,:,ids]
+        best,imax=subset.max(2)
+        membership=t.zeros(V,dtype=t.bool);membership[ids]=True
+        common[key+'_pick']=ids[imax]
+        common[key+'_delta']=len(ids)*(top-best)
+        common[key+'_mass']=subset.sum(2)
+        common[key+'_true']=membership[y].double()/len(ids)
     ans={}
     for key,head in pp.items():
         dist,gate,_=head(k,h,z,idx)
@@ -163,9 +203,8 @@ def preflight(net):
     print('prefix invariance and dense check passed',largest,flush=True)
 
 def split_replay(d,k):
-    private={'true','p_true','q_true','lo_true','hi_true'}
     all_fields={**d['shared'],**d['arms'][k]}
-    observations={x:v for x,v in all_fields.items() if x not in private}
-    labels={x:v for x,v in all_fields.items() if x in private}
-    assert set(labels)==private
+    observations={x:v for x,v in all_fields.items() if not x.endswith('true')}
+    labels={x:v for x,v in all_fields.items() if x.endswith('true')}
+    assert {'true','p_true','q_true','lo_true','hi_true'}<=set(labels)
     return observations,labels

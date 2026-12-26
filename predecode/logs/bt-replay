@@ -1,0 +1,6 @@
+arc 48 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 0, 'format_diff': 0, 'hit_diff': 0, 'new_format': 16}
+arc 120 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 0, 'format_diff': 0, 'hit_diff': 0, 'new_format': 16}
+arc 192 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 0, 'format_diff': 0, 'hit_diff': 0, 'new_format': 16}
+gsm 48 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 16, 'format_diff': 16, 'hit_diff': 2, 'new_format': 16}
+gsm 120 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 0, 'format_diff': 0, 'hit_diff': 0, 'new_format': 16}
+gsm 192 16 maxlog 0.0 {'path_diff': 0, 'first_diff': 0, 'full_diff': 0, 'format_diff': 0, 'hit_diff': 0, 'new_format': 16}

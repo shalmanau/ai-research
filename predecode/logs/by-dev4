@@ -1,0 +1,12 @@
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 tokens 300225 cpu 15.4058
+progress 500 tokens 505910 cpu 18.0481
+progress 750 tokens 819729 cpu 21.2342
+progress 1000 tokens 1116639 cpu 22.9994
+progress 1250 tokens 1350352 cpu 24.4122
+progress 1500 tokens 1670046 cpu 25.6289
+progress 1750 tokens 1903252 cpu 28.2589
+progress 2000 tokens 2166589 cpu 32.9529
+complete 2000 tokens 2166589 cpu 32.9529

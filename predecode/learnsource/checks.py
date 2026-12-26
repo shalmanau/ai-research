@@ -35,7 +35,11 @@ def run():
             for b in (0.,.1,.5,.85,1.):
                 pred,_,share,_,_=choose(h2,dist,b,False,True)
                 floor=q*(1-d2.double()*b)
-                attainable=(1.-floor.sum(2))>floor.max(2).values
+                # When there is one donor and b=.5 the released and retained halves
+                # are exactly tied. Subtracting a rounded sum from one can flip this tie.
+                released=(q-floor).sum(2)
+                assert (released-(1.-floor.sum(2))).abs().max()<1.e-12
+                attainable=released>floor.max(2).values
                 assert t.equal(pred==n,attainable)
                 tests+=20
     # A fully symmetric case where equality does not give a new symbol strict priority.

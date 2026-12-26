@@ -1,0 +1,18 @@
+{
+  "check": {
+    "patch": 0.0,
+    "isolated": 1.9347665158875316e-07,
+    "future": 0.0
+  },
+  "imdb": true,
+  "bills": true,
+  "xsum": true,
+  "names": true,
+  "elapsed": 6795.769664839,
+  "spec": [
+    128000,
+    101,
+    0.052490234375,
+    5024.0
+  ]
+}
