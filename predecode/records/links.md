@@ -9,3 +9,16 @@
 - https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct
 
 Ревизии в коде. Статьи и их описания отдельно в literature.
+- https://huggingface.co/datasets/pminervini/NQ-Swap
+- https://huggingface.co/datasets/kuznetsoffandrey/sberquad
+- https://huggingface.co/distilbert/distilbert-base-uncased-distilled-squad
+- https://huggingface.co/HuggingFaceTB/SmolLM2-135M
+- https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+- https://huggingface.co/datasets/Salesforce/wikitext
+- https://huggingface.co/datasets/fancyzhx/ag_news
+- https://huggingface.co/datasets/mteb/amazon_massive_scenario
+- https://huggingface.co/datasets/mteb/amazon_massive_intent
+- https://huggingface.co/datasets/mteb/tatoeba-bitext-mining
+- https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+- https://huggingface.co/BAAI/bge-small-zh-v1.5
+- https://huggingface.co/cointegrated/rubert-tiny2

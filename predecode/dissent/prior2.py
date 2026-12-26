@@ -1,0 +1,3 @@
+f=open('extra.py').read()
+terms=['all:"unsupervised" AND all:"bitext mining"', 'all:"sentence alignment" AND all:"unsupervised" AND all:"parallel"', 'all:"unsupervised" AND all:"sentence alignment" AND all:"graph"', 'all:"alignment" AND all:"latent spaces" AND all:"unpaired"', 'all:"alignment" AND all:"representational similarity" AND all:"unsupervised"', 'all:"alignment" AND all:"Gromov-Wasserstein" AND all:"modality"','all:"permutation" AND all:"representation alignment" AND all:"language"']
+exec(f[:f.index('queries=')]+'queries='+repr(terms)+'\n'+f[f.index('for j,q'):].replace("lit/more","lit/survey"))

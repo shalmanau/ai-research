@@ -17,9 +17,10 @@ def main():
         print(job,stamp,flush=True)
         with tempfile.TemporaryDirectory(dir='cache') as td:
             shutil.copyfile(code,Path(td)/'run.py')
-            meta=dict(id=slug,title=title,code_file='run.py',language='python',kernel_type='script',is_private=True,enable_gpu=True,enable_internet=True,dataset_sources=[],competition_sources=[],kernel_sources=[])
+            acc=os.getenv('ACCELERATOR','NvidiaTeslaT4')
+            meta=dict(id=slug,title=title,code_file='run.py',language='python',kernel_type='script',is_private=True,enable_gpu=(acc!='cpu'),enable_internet=True,dataset_sources=[],competition_sources=[],kernel_sources=[])
             (Path(td)/'kernel-metadata.json').write_text(json.dumps(meta))
-            subprocess.run(['kaggle','kernels','push','-p',td,'--accelerator','NvidiaTeslaT4'],check=True)
+            subprocess.run(['kaggle','kernels','push','-p',td]+([] if acc=='cpu' else ['--accelerator',acc]),check=True)
             with open('logs/kaggle.txt','a') as f:print(time.strftime('%F %T'),job,slug,stamp,file=f)
     if action=='status':
         subprocess.run(['kaggle','kernels','status',slug]);return

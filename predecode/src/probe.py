@@ -2,7 +2,7 @@ import os,sys,random,numpy as np,torch as t,torch.nn as nn,torch.nn.functional a
 from pathlib import Path
 from score import *
 from functools import lru_cache
-from runs.pilot import sample
+from runs.corpus import sample
 t.set_num_threads(int(os.environ.get('THREADS',2)))
 @lru_cache(maxsize=12)
 def examples(split,n):
@@ -21,13 +21,29 @@ def rows_from(root,model,split):
         ptr+=len(of)
         yield raw,of,item,ids,pred
 def gold_boundary(item,of):
-    a=item['answers']['answer_start'][0]
-    b=a+len(item['answers']['text'][0])
+    ctx=item['context']
+    selected=None
+    for a,v in zip(item['answers']['answer_start'],item['answers']['text']):
+        if a>=0 and ctx[a:a+len(v)]==v:
+            selected=(a,v);break
+    if selected is None:
+        for a,v in zip(item['answers']['answer_start'],item['answers']['text']):
+            indices=[m.start() for m in re.finditer(re.escape(v),ctx)]
+            if indices:
+                selected=(min(indices,key=lambda i:abs(i-a)),v);break
+    if selected is None:return (-1,-1)
+    a,v=selected
+    b=a+len(v)
     left=next((i for i,(l,r) in enumerate(of) if r>a),len(of)-1)
     right=next((len(of)-1-i for i,(l,r) in enumerate(reversed(of)) if l<b),left)
     return left,max(left,right)
 def choose(raw,mode):
-    if mode=='all':return raw
+    if mode in ('lmplus','attplus') and raw.shape[1]<74:raise ValueError('Requires measure() with token spelling correction.')
+    if mode=="all":return raw[:,:73]
+    if mode=="lmplus":return raw[:,73:74]
+    if mode=="attplus":return np.concatenate([raw[:,:72],raw[:,73:74]],axis=1)
+    if mode=="mid":return raw[:,18:54]
+    if mode=="exit":return raw[:,:54]
     if mode=='att':return raw[:,:72]
     if mode=='last':return raw[:,0:72:3]
     if mode=='query':return raw[:,1:72:3]
@@ -41,7 +57,7 @@ def prepare(root,model,split,mode):
     items=[]
     for raw,of,item,ids,pred in rows_from(root,model,split):
         x=choose(raw,mode).astype('f')
-        if mode in ('all','lm'):x[:,-1]=np.maximum(x[:,-1],-30)
+        if mode in ("all","lm","lmplus","attplus"):x[:,-1]=np.maximum(x[:,-1],-30)
         items.append((t.from_numpy(x),gold_boundary(item,of),item,of,ids,pred))
     return items
 def batch(items):
@@ -65,6 +81,7 @@ class Net(nn.Module):
             h=h+self.drop(F.gelu(layer(h.transpose(1,2)).transpose(1,2)))
         return self.final(h).masked_fill(mask.unsqueeze(-1),-1e4)
 def fit(rows,seed=3,epochs=10,arch='conv',width=48,verbose=1):
+    assert all(0<=row[1][0]<=row[1][1]<len(row[0]) for row in rows)
     t.manual_seed(seed)
     g=random.Random(seed)
     net=Net(rows[0][0].shape[1],width,arch)
@@ -93,7 +110,7 @@ def fit(rows,seed=3,epochs=10,arch='conv',width=48,verbose=1):
             opt.step();losses.append(loss.item())
         if verbose:print('epoch',ep,round(np.mean(losses),3),round(time.monotonic()-start,1),flush=True)
     return net.eval()
-def decode(s,limit=48):
+def decode(s,limit=32):
     # Maximize start+end score among contiguous spans of <=limit tokens.
     n=len(s)
     vals=np.lib.stride_tricks.sliding_window_view(np.pad(s[:,1],(0,limit-1),constant_values=-1e4),limit)
@@ -117,8 +134,8 @@ def evaluate(scores,rows,lang='en',label=''):
         pred=render(row,a,b)
         em,f=score_prediction(pred,row[2],lang)
         l,r=row[1]
-        measures.append([em,f,a==l,b==r,s[:,2].argmax() in range(l,r+1)])
-    out=np.mean(measures,0)
+        measures.append([em,f]+([a==l,b==r,s[:,2].argmax() in range(l,r+1)] if l>=0 else [np.nan]*3))
+    out=np.nanmean(measures,0)
     print(label,len(rows),'EM F1 start end hit',np.round(100*out,2),flush=True)
     return out
 def store_net(name,net,mode,arch='conv'):
