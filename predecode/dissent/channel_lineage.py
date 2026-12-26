@@ -47,7 +47,9 @@ def load(tag):
   data=get(tag,'config.json').read()
   f='pytorch_model.bin' if tag=='base' else 'model.safetensors'
   with get(tag,f,SOURCE[tag][2]) as buf:
-   if tag=='base':w=t.load(buf,map_location='cpu',weights_only=True)
+   if tag=='base':
+    from legacy_base import load_pinned
+    w=load_pinned(buf)
    else:w=load_bytes(buf.getvalue())
  c=json.loads(data)
  assert (c['hidden_size'],c['hidden_act'],c['layer_norm_eps'],c['num_hidden_layers'],c['num_attention_heads'],c['intermediate_size'])==(384,'gelu',1.e-12,12,12,1536)

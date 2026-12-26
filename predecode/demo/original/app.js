@@ -15,7 +15,7 @@ const cfg=()=>({k:Number(by('count').value),mode:by('method').value});
 const txt=(id,text)=>{by(id).textContent=text;};
 function modes(){
   const {mode}=cfg(),slider=by('count');
-  const range=({faster:[6,12,8],slower:[6,12,12],lead:[7,9,8],wait:[11,12,12]})[mode];
+  const range=({weight:[6,12,8],feedback:[6,12,8],delay:[6,12,12],faster:[6,12,8],slower:[6,12,12],lead:[7,9,8],wait:[11,12,12]})[mode];
   slider.min=range[0];slider.max=range[1];slider.value=range[2];
 }
 function controls(){
@@ -25,15 +25,16 @@ function controls(){
   if(k>10)txt('budget','Слоёв — '+k*2+' вместо 20');
   const trace=by('beats');trace.replaceChildren();
   const advance=isLead?10-k:0;
+  const physical=({weight:'−24',feedback:'−19,375',delay:'+12'})[mode];
   
   for(let i=1;i<=12;++i){
     const pre=i<=advance,off=i>k+advance,pause=isWait&&(i===2||i===3);
-    const pulse=!isLead&&!isWait&&i>=4&&i<=6;
+    const pulse=physical?i<=k:!isLead&&!isWait&&i>=4&&i<=6;
     const label=pre?'+'+i:String(i-advance);
     const c=off?'off':pause?'rest':pre||pulse?'hit':'';
     trace.append(el('span','beat '+c,label));
   }
-  const msg=isLead?'Первый токен проходит пару слоёв отдельно. Фора в проходах — '+advance+'. Затем все токены проходят через сеть вместе.':
+  const msg=physical?'В памяти меняем ровно один вес BF16 с 0,49609375 на '+physical+'. Элемент [3051, 762] первой матрицы up_proj применяется во всех позициях на каждом проходе. Файл на диске остаётся исходным.':isLead?'Первый токен проходит пару слоёв отдельно. Фора в проходах — '+advance+'. Затем все токены проходят через сеть вместе.':
     isWait?'После первого прохода на два шага замораживаем состояние первого токена. Остальные продолжают вычисление без пауз.':
     (isAdd?'Прибавляем':'Вычитаем')+' один и тот же вектор на проходах 4, 5 и 6. Меняются состояния всех токенов, кроме первого. Множитель '+(isAdd?'+3.':'−3.');
   txt('mechanism',msg);
@@ -86,7 +87,7 @@ function draw(data,ms){
   if(prompt.startsWith(first))quote.append(el('mark','',first),prompt.slice(first.length));
   else quote.append(prompt);
   quote.append(el('span','next',' ▍'));
-  const naming={lead:'Фора',wait:'Пауза',faster:'С прибавкой',slower:'С вычитанием'};
+  const naming={weight:'Вес −24',feedback:'Вес −19,375',delay:'Вес +12',lead:'Фора',wait:'Пауза',faster:'С прибавкой',slower:'С вычитанием'};
   by('grid').replaceChildren(
     card('Обычная · '+k,'raw',raw,gloss,scale),
     card(naming[mode]+' · '+k,'middle',tweaked,gloss,scale),
@@ -113,7 +114,7 @@ function update(){
     return;
   }
   const a=presets[selected()];
-  const changed=({lead:'lead@'+k,wait:'wait1',faster:'beta3@'+k,slower:'beta-3@'+k})[mode];
+  const changed=({weight:'weight@'+k,feedback:'feedback@'+k,delay:'delay@'+k,lead:'lead@'+k,wait:'wait1',faster:'beta3@'+k,slower:'beta-3@'+k})[mode];
   draw({...a,gloss:measured.gloss,scores:['10',String(k),changed].map(x=>a.scores[x])});
 }
 function showState(n){

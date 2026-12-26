@@ -29,7 +29,7 @@
 <div id="personal" hidden><label class="caps" for="phrase">Фраза от 2 до 48 токенов</label>
 <textarea id="phrase" rows="2" spellcheck="false" maxlength="500"></textarea><p class="note">Модель обучалась преимущественно на английском.</p></div>
 <div class="param"><div><label class="caps" for="method">Вмешательство</label>
-<select id="method"><option value="faster">Прибавить вектор</option><option value="slower">Вычесть вектор</option><option value="lead">Опережение</option><option value="wait">Пауза</option></select></div>
+<select id="method"><option value="faster">Прибавить вектор</option><option value="slower">Вычесть вектор</option><option value="lead">Опережение</option><option value="wait">Пауза</option><option value="weight">Один вес · −24</option><option value="feedback">Один вес · −19,375</option><option value="delay">Один вес · +12</option></select></div>
 <div class="knob"><div class="bar"><label class="caps" for="count">Проходы</label><output class="num" for="count" id="current">8</output></div><input id="count" type="range" min="6" max="12" value="8" step="1"></div></div></div>
 <div class="track" id="beats" aria-hidden="true"></div>
 <div class="desc"><p class="note" id="mechanism"></p><span id="budget" class="num"></span></div>

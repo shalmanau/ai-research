@@ -7,6 +7,11 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'logs/lab-new','logs/bf-input','logs/bf-audit-smoke','logs/bf-pack','logs/bf-smoke','logs/at-dev-check',
+'logs/bg-pack','logs/multidial-pilot','data/border/*.json','data/border/*.npz',
+'data/multia/*/*.csv','data/multia/*/*.json','data/multia/*/*.npz','data/multib/*/*.csv','data/multib/*/*.json','data/multib/*/*.npz',
+'data/multic/*/*.csv','data/multic/*/*.json','data/multic/*/*.npz','reports/native/group-*/*.json',
+
 'logs/browser-light','logs/browser-packed','logs/weight-zip','dissent/results/channel*.svg','dissent/data/flores_kaggle.py',
 'logs/an-audit','logs/au-audit','logs/trace-audit','logs/weight-numeric','logs/weight-record','logs/weight-pack','logs/be-check','data/binding/*.json','data/binding/*.npz','logs/knob-curve','literature/bd-*.txt','literature/ba-*.txt','literature/au-*.txt',
 'data/onecurve/*.json','data/onecurve/*.csv','data/onecurve/*.npz','data/fired/*.npz','data/fired/*.csv','data/fired/*.json','data/fired/*/*.npz',

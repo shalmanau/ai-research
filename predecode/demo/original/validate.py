@@ -1,5 +1,6 @@
 """Exercise the actual stand-alone laboratory. No server, browsing or model downloads."""
 import os,sys,json
+from build import reference
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 def validate(real=False):
@@ -7,7 +8,7 @@ def validate(real=False):
     dest=Path('cache/lab-views');dest.mkdir(parents=True,exist_ok=True)
     file=base.parent/'lab.html'
     weights=Path('cache/native/LoopLM-Llama3Arch-2x10-Muon').resolve()
-    data=json.loads((base/'observations.json').read_text())
+    data=reference()
     with sync_playwright() as driver:
         browser=driver.chromium.launch(headless=True,executable_path='/usr/bin/chromium',
            args=['--no-sandbox','--disable-dev-shm-usage','--disable-extensions'])
@@ -43,18 +44,18 @@ def validate(real=False):
         check(True)
         a.locator('[data-prompt="4"]').click();assert winners()==['cold','the','cold']
         a.locator('#next').click();a.locator('#prev').click();assert winners()==['cold','the','cold']
-        count=a.evaluate("""()=>{let n=0;for(let i=0;i<24;i++){showState(i);for(let mode of ['faster','slower','lead','wait']){
+        count=a.evaluate("""()=>{let n=0;for(let i=0;i<24;i++){showState(i);for(let mode of ['faster','slower','lead','wait','weight','feedback','delay']){
              by('method').value=mode;modes();let low=+by('count').min,high=+by('count').max;
              for(let k=low;k<=high;k++){
                 if(mode==='wait'&&k!==12)continue;
                 by('count').value=k;update();
-                let a=presets[i];let key=({lead:'lead@'+k,wait:'wait1',faster:'beta3@'+k,slower:'beta-3@'+k})[mode];
+                let a=presets[i];let key=({weight:'weight@'+k,feedback:'feedback@'+k,delay:'delay@'+k,lead:'lead@'+k,wait:'wait1',faster:'beta3@'+k,slower:'beta-3@'+k})[mode];
                 let keys=[String(k),key,'10'];let rows=[...document.querySelectorAll('.winner')];
                 if(rows.length!==3||!rows.every((r,j)=>r.textContent===short(measured.gloss[a.scores[keys[j]].tops[0][0]])))throw Error('wrong row');
                 n+=1;
               }}}return n;}""")
         print('seen all configurations',count,flush=True)
-        assert count==432
+        assert count==936
         a.locator('#method').select_option('faster');a.locator('[data-prompt="3"]').click()
         a.locator('#own').click();check(False)
         a.locator('#pair').set_input_files([str(weights/'tokenizer.json')])
@@ -68,7 +69,7 @@ def validate(real=False):
             wait();assert a.locator('#loaded').is_visible()
             print('verified weights',flush=True)
             outputs=[]
-            for i,mode,key in [(3,'faster','beta3@8'),(12,'lead','lead@8'),(22,'wait','wait1')]:
+            for i,mode,key in [(3,'faster','beta3@8'),(12,'lead','lead@8'),(22,'wait','wait1'),(12,'weight','weight@8'),(12,'feedback','feedback@8'),(12,'delay','delay@12'),(3,'faster','beta3@8')]:
                 a.locator('#phrase').fill(data['sentences'][i]['prompt'])
                 a.locator('#method').select_option(mode)
                 a.locator('#calculate').click();wait()

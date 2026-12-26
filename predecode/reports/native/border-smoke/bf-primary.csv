@@ -1,0 +1,3 @@
+domain,condition,weight,step,num,prefix_count,outside_count,all_interior_count,invisible,recall,specificity,positive_first,positive_after_run,mark12,positive_copy,wrong_first,wrong_run,wrong_id,whole_correct,factor_1k,positive_min,negative_max,n_both,left_p50,right_p50,left_min,right_max,fp,fn,dev_g,dev_r,pass_joint
+train,all,0.49609375,3,4,4,124,0,0,100.0,100.0,100.0,0.0,0.0,,0,0,0,100.0,100.0,196.7021942138672,-18.982406616210938,0,0.24564550817012787,7.150334213612553e-10,0.24410033226013184,1.0947752038248382e-08,0,0,0.0,0.0,1
+train,all,-24.0,3,4,4,124,0,0,100.0,100.0,100.0,0.0,0.0,,0,0,0,100.0,100.0,196.87704467773438,-18.93030548095703,0,0.24891313910484314,7.17583908960151e-10,0.24244427680969238,1.1536229749253835e-08,0,0,0.0,0.0,1

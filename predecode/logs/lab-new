@@ -1,0 +1,29 @@
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/bridge/demo/lab.html
+Call log:
+  - navigating to "file:///workspace/bridge/demo/lab.html", waiting until "load"
+
+origin ['https:', '', 'localhost'] True []
+layout 1340 [0, []]
+layout 1024 [0, []]
+layout 870 [0, []]
+layout 760 [0, []]
+layout 731 [0, []]
+layout 590 [0, []]
+layout 480 [0, []]
+layout 412 [0, []]
+layout 375 [0, []]
+layout 350 [0, []]
+layout 320 [0, []]
+seen all configurations 936
+layout 1340 [0, []]
+layout 375 [0, []]
+layout 320 [0, []]
+verified weights
+full browser 3 beta3@8 ['Saturn', 'Jupiter', 'Jupiter'] max top prob diff 2.9130050159809073e-06 ms 17830.800000000745
+full browser 12 lead@8 ['Jack', 'Max', 'Max'] max top prob diff 9.408680807038161e-06 ms 25441.39999999851
+full browser 22 wait1 ['␣', '␣', '␣'] max top prob diff 2.567248705315217e-06 ms 16031.60000000149
+full browser 12 weight@8 ['Jack', 'Max', 'Max'] max top prob diff 9.408680807038161e-06 ms 23502.800000000745
+full browser 12 feedback@8 ['Jack', 'Max', 'Max'] max top prob diff 1.3178492286769483e-05 ms 22801.199999999255
+full browser 12 delay@12 ['Max', 'Max', 'Max'] max top prob diff 1.0154621779556727e-05 ms 20182.39999999851
+full browser 3 beta3@8 ['Saturn', 'Jupiter', 'Jupiter'] max top prob diff 2.9130050159809073e-06 ms 18108.099999997765
+network [] errors []

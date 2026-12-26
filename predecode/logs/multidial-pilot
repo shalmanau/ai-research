@@ -1,0 +1,2 @@
+2x10 first grad 0.33228 leaders [('model.layers.layers.0.mlp.up_proj', 3051, 187), ('model.layers.layers.0.mlp.up_proj', 3051, 1240), ('model.layers.layers.0.mlp.gate_proj', 3377, 453), ('model.layers.layers.0.mlp.gate_proj', 3377, 983)] 23.6
+2x10 noise grad 1.55978 leaders [('model.layers.layers.0.mlp.up_proj', 3382, 110), ('model.layers.layers.0.mlp.up_proj', 3382, 602), ('model.layers.layers.1.mlp.gate_proj', 319, 1276), ('model.layers.layers.0.mlp.gate_proj', 2640, 602)] 98.4

@@ -12,7 +12,7 @@ onmessage=async({data})=>{
   try{
     if(data.kind==='load'){
       if(!self.crypto||!crypto.subtle)throw Error('Для проверки файлов откройте эту страницу с диска в свежем Chrome, Edge или Firefox.');
-      const e=new Decoder455(data.meta,note);
+      const e=new Adjustable455(data.meta,note);
       await e.load(asView(data.model),asView(data.tokenizer));
       engine=e;path=null;postMessage({kind:'ready'});return;
     }

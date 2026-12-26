@@ -1,0 +1,20 @@
+rational finite-difference identities 108
+weighted harmonic inequalities 39715 largest ratio 1.0000000000000002
+q2 L3 64 early value/scale 2.33357298
+q2 L3 64 late value/scale 19.46529306
+q2 L3 64 separated value/scale 6.81491013
+q2 L3 256 early value/scale 2.32225522
+q2 L3 256 late value/scale 18.35516225
+q2 L3 256 separated value/scale 5.77999121
+q2 L3 1024 early value/scale 2.316171
+q2 L3 1024 late value/scale 18.08811424
+q2 L3 1024 separated value/scale 5.2123533
+q2 L3 4096 early value/scale 2.31216764
+q2 L3 4096 late value/scale 18.02198661
+q2 L3 4096 separated value/scale 4.84469221
+q2 L3 16384 early value/scale 2.30926002
+q2 L3 16384 late value/scale 18.00549404
+q2 L3 16384 separated value/scale 4.58362893
+q2 L3 65536 early value/scale 2.30703219
+q2 L3 65536 late value/scale 18.00137335
+q2 L3 65536 separated value/scale 4.38762101

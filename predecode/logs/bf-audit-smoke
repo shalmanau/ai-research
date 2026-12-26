@@ -1,0 +1,5 @@
+check train
+position train 100.0 100.0 100.0 100.0 100.0
+causal four [('train', np.float64(0.5526), np.float64(1.0))]
+causal eight [('train', np.float64(0.3152), np.float64(1.0))]
+outside copies at position 12 0.0
