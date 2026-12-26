@@ -24,6 +24,7 @@ LOCK_FILES = [
     "controls.md",
     "diagnostics.md",
     "transfer.md",
+    "correction.md",
     "value_plan.md",
     "value.py",
     "blind_worker.py",

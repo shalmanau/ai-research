@@ -7,7 +7,7 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
-'logs/bz-envelope','logs/bz-examples','logs/bz-ledger4','logs/bz-reset4','logs/by-dev8','guard/*.py','guard/*.hpp','guard/*.cpp','guard/*.md','guard/*.json','logs/by-test','logs/by-engine','logs/by-cross','logs/by-bundle','logs/by-pack','logs/by-dev4','logs/bw-grid','logs/bt-replay','pageread/*.py','logs/bx-input','logs/page-meta','logs/final-axis*','learnsource/confirmation/*.csv','learnsource/reserve/*.csv','indexbridge/results/n64/*.csv','indexbridge/results/n64/*_audit.json','indexbridge/results/n64/overview.svg',
+'logs/cb-first','logs/cb-counter','logs/ca-expansion','logs/ca-growth-dev','logs/bz-envelope','logs/bz-examples','logs/bz-ledger4','logs/bz-reset4','logs/by-dev8','guard/*.py','guard/*.hpp','guard/*.cpp','guard/*.md','guard/*.json','logs/by-test','logs/by-engine','logs/by-cross','logs/by-bundle','logs/by-pack','logs/by-dev4','logs/bw-grid','logs/bt-replay','pageread/*.py','logs/bx-input','logs/page-meta','logs/final-axis*','learnsource/confirmation/*.csv','learnsource/reserve/*.csv','indexbridge/results/n64/*.csv','indexbridge/results/n64/*_audit.json','indexbridge/results/n64/overview.svg',
 'logs/bu-input','logs/bu-tests','logs/bu-dev','logs/bv-quart','logs/bv-dev','caucus/*.md',
 'logs/bt-smoke-arc.json','logs/cx-factor','logs/cx-structure','logs/dual-groups','logs/fold-resume','indexbridge/*.py','indexbridge/*.md','indexbridge/*.sha256','caucus/*.py','caucus/receipts.json',
 'thought_review/*.log','thought_review/source.sha256','logs/bt-diag','logs/cx-report','logs/messages-audit',

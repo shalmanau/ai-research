@@ -72,7 +72,10 @@ def example(row):
         selected=[]
         k=0
         a=np.zeros(1);b=-np.ones((1,1))
-    u,v,prob,event=inequalities(row['gold'],row['reference'],words)
+    # Use the actual proposal's own native pass for an identical reference path;
+    # batched FP32 kernels can differ by more than a strict winner's tiny margin.
+    ref=row['paths'][i] if present and selected==row['gold'] else row['reference']
+    u,v,prob,event=inequalities(row['gold'],ref,words)
     if not present:
         v=np.zeros((len(u),1));event=np.zeros(1)
     avail=row['ledger']['0.003'][0][LEDGERS.index('temper')]+.003
@@ -151,16 +154,20 @@ def arm_value(b,q,w,mode='forced',counter=False):
     query_max=((1.-alpha[:,None])*b['m_ref']+(b['d_ref']@branch.unsqueeze(2)).squeeze(2)).amax(1)
     candidate_max=((1.-alpha[:,None])*b['m']+(b['d']@branch.unsqueeze(2)).squeeze(2)).amax(1)
     chosen=(candidate_max<0)&b['exists']
+    hit=query_max<0
     if mode not in ('free','unforced'):
         assert chosen[eligible].all()
         assert (alpha<=vmax+1.e-10).all()
         assert (prob<=1.+1.e-10).all() and (prob>0.).all()
-        assert ((query_max<0)[eligible&b['same']]).all()
+        assert hit[eligible&b['same']].all()
+        # At a selected word's first boundary, stop there. A longer spelling
+        # that incidentally shares a punctuation token is a different offer.
+        hit=t.where(eligible,b['same'],hit)
     assert t.allclose(branch.sum(1),alpha,rtol=0.,atol=1.e-10)
     bound=-t.log1p(-alpha)
     excess=loss+b['orig'].log()
     assert (excess<=bound+1.e-10).all() and (bound<=b['credit']+1.e-10).all()
-    return dict(nll=loss,delta=excess,hit=query_max<0,origin=b['m_ref'].amax(1)<0,chosen=chosen,
+    return dict(nll=loss,delta=excess,hit=hit,origin=b['m_ref'].amax(1)<0,chosen=chosen,
         covered=eligible,exists=b['exists'],proposal=b['same'],visible=b['answer'].amax(1)>0,
         alpha=alpha,soft=u,anchor=alpha-u,bound=bound,peak_gap=D)
 

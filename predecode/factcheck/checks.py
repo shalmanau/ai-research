@@ -10,6 +10,20 @@ from budget import measures, replicate_metrics, LABELS
 
 
 class Checks(unittest.TestCase):
+    def test_padding_mask(self):
+        from nli import configured_tokenizer, batch_arrays
+
+        tok = configured_tokenizer()
+        pairs = [("A.", "B."), ("Lena visited Oxford many times.", "Lena went to Oxford.")]
+        enc = tok.encode_batch(pairs)
+        self.assertLess(len(enc[0].ids), len(enc[1].ids))
+        ids, mask = batch_arrays(enc, [0, 1])
+        for i, pair in enumerate(pairs):
+            exact = tok.encode(*pair)
+            self.assertListEqual(ids[i][mask[i] == 1].tolist(), exact.ids)
+            self.assertTrue(np.all(ids[i][mask[i] == 0] == 1))
+        self.assertGreater((mask[0] == 0).sum(), 0)
+
     def test_offsets(self):
         row = {"response": "  A flight costs £30.\nThe other ticket costs £3.  ", "labels": []}
         for amount, implicit in [("£30", False), ("£3.", True)]:

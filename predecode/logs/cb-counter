@@ -1,0 +1,11 @@
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'shift', 'ngram': 2, 'first': 1, 'tokens': 132, 'base': 12, 'wide': 111, 'safe': 12, 'repaired': 6}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'shift', 'ngram': 2, 'first': 0, 'tokens': 132, 'base': 12, 'wide': 24, 'safe': 12, 'repaired': 4}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'clean', 'ngram': 2, 'first': 1, 'tokens': 132, 'base': 12, 'wide': 12, 'safe': 12, 'repaired': 3}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'clean', 'ngram': 2, 'first': 0, 'tokens': 132, 'base': 12, 'wide': 24, 'safe': 12, 'repaired': 4}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'shuffle', 'ngram': 2, 'first': 1, 'tokens': 132, 'base': 12, 'wide': 12, 'safe': 12, 'repaired': 3}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'shuffle', 'ngram': 2, 'first': 0, 'tokens': 132, 'base': 12, 'wide': 24, 'safe': 12, 'repaired': 4}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'replace', 'ngram': 2, 'first': 1, 'tokens': 132, 'base': 12, 'wide': 44, 'safe': 12, 'repaired': 6}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'replace', 'ngram': 2, 'first': 0, 'tokens': 132, 'base': 12, 'wide': 24, 'safe': 12, 'repaired': 4}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'move', 'ngram': 2, 'first': 1, 'tokens': 132, 'base': 12, 'wide': 12, 'safe': 12, 'repaired': 3}
+{'width': 10, 'rows': 12, 'anchors': 6, 'digits': '012', 'condition': 'move', 'ngram': 2, 'first': 0, 'tokens': 132, 'base': 12, 'wide': 24, 'safe': 12, 'repaired': 4}
+passed 2700
