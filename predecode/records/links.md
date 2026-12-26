@@ -39,3 +39,18 @@
 - https://arxiv.org/abs/2004.08097
 - https://arxiv.org/abs/2505.17741
 - Более подробные аннотации в literature/
+
+## Движение и почерк
+- https://archive.ics.uci.edu/dataset/240/human+activity+recognition+using+smartphones
+- https://archive.ics.uci.edu/dataset/305/realdisp+activity+recognition+dataset
+- https://www.csie.ntu.edu.tw/~cjlin/libsvmtools/datasets/multiclass.html#usps
+- https://huggingface.co/datasets/ylecun/mnist
+- https://huggingface.co/datasets/zalando-datasets/fashion_mnist
+- https://huggingface.co/datasets/uoft-cs/cifar10
+- https://huggingface.co/datasets/ufldl-stanford/svhn
+- https://arxiv.org/abs/2311.13595
+- https://arxiv.org/abs/2610.08991
+- https://arxiv.org/abs/1102.0075
+- https://arxiv.org/abs/1701.08826
+- https://arxiv.org/abs/2612.10330
+- https://arxiv.org/abs/2612.09098

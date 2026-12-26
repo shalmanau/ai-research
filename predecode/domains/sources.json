@@ -1,0 +1,47 @@
+{
+  "first": {
+    "url": "https://openpsychometrics.org/_rawdata/BIG5.zip",
+    "sha256": "67953298d75d3279d0486e7f4ec0195efc26a9e790b15e511cbcf4551751ba53",
+    "bytes": 523351,
+    "rows": 19719,
+    "complete": {
+      "all": 19718,
+      "US": 8753,
+      "GB": 1531,
+      "IN": 1463,
+      "AU": 974,
+      "CA": 924,
+      "PH": 649
+    }
+  },
+  "second": {
+    "url": "https://openpsychometrics.org/_rawdata/IPIP-FFM-data-8Nov2018.zip",
+    "sha256": "d19ca933d974c371a48896c7dce61c005780953c21fe88bb9a95382d8ef22904",
+    "bytes": 150967824,
+    "rows": 1015341,
+    "complete": {
+      "all": 874434,
+      "US": 472320,
+      "GB": 57820,
+      "IN": 13899,
+      "AU": 43344,
+      "CA": 53663,
+      "PH": 16680
+    }
+  },
+  "matched_questions": 50,
+  "movie": {
+    "url": "https://files.grouplens.org/datasets/movielens/ml-1m.zip",
+    "sha256": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
+    "bytes": 5917549,
+    "rows": 1000209,
+    "users": 6040,
+    "movies": 3706,
+    "discovery": 512,
+    "min_discovery_count": {
+      "128": 108,
+      "256": 82,
+      "512": 51
+    }
+  }
+}

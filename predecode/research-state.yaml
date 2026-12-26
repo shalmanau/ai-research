@@ -7,6 +7,11 @@ lines:
   E-F: simultaneous leave-one-out with channel shifts
   G: local text edit likelihood ratios
   H: recurrent alignment trained on artificial matrices
+  I: exact continuous widths on shared sliding trees
+  J: unpaired feature recovery in real sensor classifiers
+  K: cross-domain identification of hidden channels
+  L: unknown orthogonal frames and one remaining global sign
+  M: end-to-end restoration in pretrained decoders
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

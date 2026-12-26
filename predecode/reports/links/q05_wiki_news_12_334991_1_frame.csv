@@ -1,0 +1,10 @@
+method,correct,n,wiring,frame_error,full_error
+orientation_ignored,893,896,99.6652,1.42447,1.424436
+marginal_frames,893,896,99.6652,1.133823,1.134877
+pca_signs,893,896,99.6652,0.0,0.081832
+pca_graph_signs,893,896,99.6652,0.0,0.081832
+intertwiner,893,896,99.6652,0.0,0.081832
+polar,893,896,99.6652,0.0,0.081832
+skew,893,896,99.6652,0.0,0.081832
+oracle_pca,896,896,100.0,0.0,0.0
+oracle_polar,896,896,100.0,0.0,0.0

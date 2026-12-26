@@ -24,9 +24,18 @@ with sync_playwright() as s:
      score=page.locator('#code').inner_text(); assert score
      assert page.locator('#results .rline').count()==3
      log.append((w,lang,mode,j,score))
+    assert page.locator('#sample .profile i').count()==24
+    assert page.locator('#bars .brow').count()==page.evaluate("()=>NEURAL[state.languages]?5:3")
+    page.locator('#next').click()
+    assert page.locator('#outcome').is_hidden()
+    page.locator('#reveal').click()
+    assert page.locator('#outcome').is_visible()
+    assert page.locator('#textX').text_content()
+    assert page.locator('#trueExample').text_content()
     if w<500:
      page.screenshot(path='data/demo_'+lang+'.png',full_page=True)
      assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth'),lang
+    page.locator('#previous').click()
     if lang in ('ru','ar'):
      page.locator('#methods [data-v=propagate]').click()
      assert page.locator('#results .rline').count()==3

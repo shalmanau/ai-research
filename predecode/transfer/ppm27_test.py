@@ -23,3 +23,32 @@ for back,pad in [(False,False),(True,True)]:
  err=np.max(abs(ref-np.array(pred)))
  print('back',back,'pad',pad,'edits',len(pred),'max_abs_error',err,flush=True)
  assert err<1e-5
+
+# Independent conditional estimates by literal counting all substrings in a tiny corpus.
+from collections import Counter
+import tempfile,math
+tiny='a small sentence with a small letter and letter a a b  aa aba aaaa small sentence xyz'
+with tempfile.TemporaryDirectory(dir='cache') as root:
+ path=Path(root)/'tiny.bin'
+ path.write_bytes(bytes((ascii_lowercase+' ').index(c)+1 for c in tiny))
+ for back in (False,True):
+  tr=tiny[::-1] if back else tiny
+  for order in (0,1,3,7):
+   def direct_score(text):
+    s=text[::-1] if back else text
+    ans=0.
+    for i,c in enumerate(s):
+     p=(tr.count(c)+.1)/(len(tr)+2.7)
+     for d in range(1,min(i,order)+1):
+      context=s[i-d:i]
+      cnt=Counter(tr[k] for k in range(d,len(tr)) if tr[k-d:k]==context)
+      weight=len(cnt)+.5
+      p=(cnt[c]+weight*p)/(sum(cnt.values())+weight)
+     ans+=math.log(p)
+    return ans
+   ref=np.array([direct_score(s) for s in forms])
+   args=['cache/ppm27','--order',str(order)]+(['--reverse'] if back else [])+['--score-only',str(path)]
+   full=np.array([float(v) for v in subprocess.check_output(args,input=''.join(u+'\n' for u in forms).encode()).splitlines()])
+   err=np.max(abs(ref-full))
+   print('independent_counts',back,order,'max_abs_error',err,flush=True)
+   assert err<1e-5

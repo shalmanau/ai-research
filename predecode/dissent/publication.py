@@ -13,6 +13,11 @@ def controls():
  rows=[x for x in records('blind') if x['overlap']==1 and x['cohort']==0]
  for name in ('gw','stable','cks','convex','argo','tuned','goat','ablate'):
   rows.extend(records(name))
+ direct=[x for x in records('closed_e5') if x['overlap']==1 and x['cohort']==0]
+ if len(direct)==48:rows.extend(direct)
+ available={(x['method'],x['language']) for x in rows}
+ for x in records('extra512_0'):
+  if (x['method'],x['language']) not in available:rows.append(x)
  assert len(set((x['method'],x['language']) for x in rows))==len(rows)
  summary=[];table=[]
  for m in sorted(set(x['method'] for x in rows)):
@@ -48,7 +53,10 @@ def domain():
 def splitdata():
  data=[];scores={};baseIDs=None
  have_e5=all((ROOT/'e5'/(l+'.npz')).exists() for l in LANGS)
- print('E5', 'included' if have_e5 else 'excluded',flush=True)
+ have_match=all((ROOT/'e5matched'/(l+'_'+str(r)+'.json')).exists() for r in (1.,.8) for l in LANGS)
+ have_head=all((ROOT/'e5head'/(l+'_'+str(r)+'.json')).exists() for r in (1.,.8) for l in LANGS)
+ have_latent=all((ROOT/'latent_head'/(l+'_'+str(r)+'.json')).exists() for r in (1.,.8) for l in LANGS)
+ print('Local E5', 'included' if have_e5 else 'excluded','standalone E5', 'included' if have_match else 'excluded','E5 readouts', 'included' if have_head else 'excluded',flush=True)
  for r in (1.,.8):
   for l in LANGS:
    key=l+'_'+str(r);p=ROOT/'official'/key
@@ -59,6 +67,30 @@ def splitdata():
     p5=ROOT/'e5'/l
     with np.load(str(p5)+'.npz') as raw:
      assert np.array_equal(raw['test'],z['test'])
+     z.update(dict(raw))
+    J+=json.loads(Path(str(p5)+'.json').read_text())
+   if have_match:
+    p5=ROOT/'e5matched'/key
+    with np.load(str(p5)+'.npz') as raw:
+     for field in ('training','english','test','massive_truth','intents_truth'):assert np.array_equal(raw[field],z[field])
+     assert np.array_equal(raw['fresh'],~(z['dupe_en']|z['dupe_native']))
+     z.update(dict(raw))
+    J+=json.loads(Path(str(p5)+'.json').read_text())
+   if have_head:
+    p5=ROOT/'e5head'/key
+    with np.load(str(p5)+'.npz') as raw:
+     for field in ('training','english','test','massive_truth','intents_truth'):assert np.array_equal(raw[field],z[field])
+     assert np.array_equal(raw['fresh'],~(z['dupe_en']|z['dupe_native']))
+     for orig,m in [('propagate','head_graph'),('consensus','head_consensus'),('e5_assign','head_assign'),('e5_csls','head_csls'),('oracle','head_oracle')]:
+      if orig+'_ids' in z:assert np.array_equal(z[orig+'_ids'],raw[m+'_ids'])
+     z.update(dict(raw))
+    J+=json.loads(Path(str(p5)+'.json').read_text())
+   if have_latent:
+    p5=ROOT/'latent_head'/key
+    with np.load(str(p5)+'.npz') as raw:
+     for field in ('training','english','test','massive_truth','intents_truth'):assert np.array_equal(raw[field],z[field])
+     assert np.array_equal(raw['fresh'],~(z['dupe_en']|z['dupe_native']))
+     assert np.array_equal(raw['latent_char_ids'],raw['latent_head_ids'])
      z.update(dict(raw))
     J+=json.loads(Path(str(p5)+'.json').read_text())
    if baseIDs is None:baseIDs=z['test']
@@ -73,7 +105,7 @@ def splitdata():
     assert float(ok.mean())==rec['score'] and rec['fresh_n']==fresh.sum() and float(ok[fresh].mean())==rec['fresh_score']
     b=float(np.mean([ok[y==c].mean() for c in np.unique(y)]))
     fields=dict(overlap=r,task=task,language=l,method=name,classes=len(z[task+'_classes']),observed=int(len(np.unique(y))),n=len(y),count=int(ok.sum()),score=float(ok.mean()),balanced=b,dupe_native=int(z['dupe_native'].sum()),dupe_en=int(z['dupe_en'].sum()),fresh_n=int(fresh.sum()),fresh_count=int(ok[fresh].sum()),fresh_score=float(ok[fresh].mean()),seen_n=int(seen.sum()),seen_count=int(ok[seen].sum()),seen_score=float(ok[seen].mean()) if seen.any() else None)
-    if name in ('propagate','consensus','seed_opt','shuffled'):
+    if name in ('propagate','consensus','seed_opt','shuffled','e5_nn','e5_assign','e5_csls','latent_char','latent_head'):
      v=z[name+'_ids'];assert len(v)==len(X)
      fields.update(match_correct=int((v==X).sum()),match_shared=int(shared.sum()),match_score=float((v==X).sum()/shared.sum()),distinct_pred_ids=len(np.unique(v)))
     data.append(fields);scores[(r,task,name,l)]=ok
@@ -109,7 +141,7 @@ def official():
      tables.append(fields);means[name]=round(fields['score']*100,2)
      xmat[name]=np.stack([scores[(r,task,name,l)] for l in group]).astype('float32')
     print(tag,r,task,means,flush=True)
-    for base in ('propagate','consensus'):
+    for base in ('propagate','consensus','e5_assign','head_assign','head_graph','head_consensus','latent_char','latent_head'):
      if base not in names:continue
      comp=[m for m in names if m!=base]
      d=np.stack([xmat[base]-xmat[m] for m in comp])
