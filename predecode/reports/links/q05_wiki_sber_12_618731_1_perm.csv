@@ -1,0 +1,5 @@
+method,correct,n,wiring,frame_error,full_error
+coarse,896,896,100.0,0.0,0.0
+raw,4,896,0.4464,0.0,1.411053
+mid,896,896,100.0,0.0,0.0
+fine,896,896,100.0,0.0,0.0

@@ -1,0 +1,13 @@
+# Cross-domain calibration and a direct paired reference
+
+This extension is fixed after seeing full-language J runs for German, Spanish, Russian, French and Italian. It keeps all frozen correspondence settings. The command classifier, test IDs, artificial target channel permutation, source English text selection and MTEB MASSIVE tasks remain unchanged from channels.md.
+
+## Within and between corpora
+
+Use the 14 target languages common to the 20-language Tatoeba selection and the 16-language MASSIVE study. English source X is 1536 embeddings from MASSIVE training. Target calibration is either another set of MASSIVE commands or the target-language side of a Tatoeba sentence collection. For both, remove any calibration phrase whose lowercase, punctuation-normalized target-language string matches the hidden target version of any English calibration phrase or whose hidden English sentence matches any English calibration string. The hidden versions are only used by this data-overlap audit. Keep the same number of target rows for both corpora per language, taking the first retained rows in the existing order, capped by the smaller of the two available counts. No test strings influence the selection. Report separate counts of new queries with exact normalized repeats from training and either calibration. Evaluate all 2974 test queries per language as well as a shared subset excluding such repeats. The matched-size condition controls sample count, not latent command distributions, subject, localization, duplication within each collection or diversity.
+
+Matching inputs remain two separate 384×384 correlation matrices. Compare coarse, raw, mid, fine, initializer, scrambled source, sorted correlation, scaled transport and both marginal controls from channels.py. Report the exact number of channels recovered and, for every method, task and language, all decisions and fraction agreeing with the clean classifier. Test resampling uses paired queries across languages, fixed trained classifiers.
+
+## Positive reference with extra data access
+
+Retain original J train and test splits. In this alternative only, supply the English translation of the first m target MASSIVE calibration rows (m = 4, 8, 16, 32, 64, 128). Match axes using linear assignment on the paired cross-product or centered Pearson correlation. The solver receives these extra bilingual pairs and raw aligned activations, making it a different task. No new class labels enter the classifier. Measure channels and held-out predictions exactly as above in all 16 languages. This indicates when a small amount of data sharing would make an unpaired solver unnecessary.

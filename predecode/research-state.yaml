@@ -12,6 +12,9 @@ lines:
   K: cross-domain identification of hidden channels
   L: unknown orthogonal frames and one remaining global sign
   M: end-to-end restoration in pretrained decoders
+  N: joint ordering and frame refinement with per-row Procrustes scores
+  O: actual sensor placement changes with disjoint people
+  P: signed simultaneous correspondence via soft interactions
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

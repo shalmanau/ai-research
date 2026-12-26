@@ -6,6 +6,8 @@ export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_TH
 mkdir -p results/ring cache/ring
 python ring/separation_check.py
 python ring/adjacent_check.py
+python ring/attention_check.py
+python ring/shared_attention_check.py
 case "${1:-primary}" in
   primary)
     python ring/data.py 64

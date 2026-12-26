@@ -1,6 +1,7 @@
 """Estimate a numerical interface from two unpaired calibration matrices. No test tokens."""
 from match import *
 from frames import *
+from readjust import refine
 import json,hashlib
 def build(x,y,d,seed,name='coarse',kind='frame',steps=12,full=False):
     a=preproc(x);b=preproc(y)
@@ -17,6 +18,8 @@ def build(x,y,d,seed,name='coarse',kind='frame',steps=12,full=False):
     sols={}
     for method,pi,U in hidden_frames(A,B,source,target,steps=steps,controls=full,mode=name):
         sols[method]=(pi,U)
+    if d>1:
+        sols['refine']=refine(A,B,source,target,*sols['polar'],steps=steps)
     if full:
         pi=np.argsort(p);tb=(None,)+tuple(z[pi] for z in target[1:])
         sols['oracle_pca']=(pi,pcsync(A,permute(B,pi),source,tb))

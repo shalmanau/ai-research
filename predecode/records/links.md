@@ -54,3 +54,19 @@
 - https://arxiv.org/abs/1701.08826
 - https://arxiv.org/abs/2612.10330
 - https://arxiv.org/abs/2612.09098
+
+## Движение и оптимизация преобразований
+
+- https://archive.ics.uci.edu/dataset/305/realdisp+activity+recognition+dataset
+- https://doi.org/10.24432/C5GP6D
+- https://doi.org/10.3390/s140609995
+- https://doi.org/10.3390/s18010302
+- https://doi.org/10.1109/ACCESS.2021.3105801
+- https://doi.org/10.1109/JIOT.2020.3044754
+- https://arxiv.org/abs/2608.15621
+- https://github.com/mbaek01/TRI-HAR
+- https://arxiv.org/abs/2112.14204
+- https://arxiv.org/abs/2204.04099
+- https://doi.org/10.1137/S0895479898340299
+- https://doi.org/10.1137/20M1363388
+- https://arxiv.org/abs/1809.03554

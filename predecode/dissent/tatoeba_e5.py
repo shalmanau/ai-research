@@ -100,6 +100,7 @@ def run():
   tic=time.perf_counter();z,n=model.encode(txt);sec=time.perf_counter()-tic
   x,y=np.split(z,2)
   store[l]=stats(x@y.T)
+  store[l+'_x']=x;store[l+'_y']=y
   store[l+'_left']=(x@x.T).astype('float16'); store[l+'_right']=(y@y.T).astype('float16')
   score=(store[l]==np.arange(len(data))).mean(1).round(5).tolist()
   meta['langs'][l]=dict(sha=digest(path),n=len(data),tok=n,enc=sec,score=score,first=model.tok.encode('query: '+txt[0]).ids)
