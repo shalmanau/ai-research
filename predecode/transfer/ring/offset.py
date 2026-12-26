@@ -4,7 +4,7 @@ for v in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','PHASE_THRE
     os.environ[v]='1'
 from pathlib import Path
 import math,json,csv,collections,argparse,time
-import phase
+import phase,fp_check
 import torch as t
 from torch.nn import functional as F
 import numpy as np
@@ -177,7 +177,7 @@ def run(mode,seed,dev,tests):
     depths=(4,8,6,3,5,7) if mode=='tied' else (4,8,6)
     net=load_net(mode,seed)
     summary=dict(mode=mode,seed=seed,depths=depths,dev_sha=phase.arrayhash(dev),evalsha={},fields=FIELDS,
-                 dev_n=256*len(dev),worst=0.,reference_error=0.,smoke=args.smoke,relations={})
+                 dev_n=256*len(dev),worst=0.,reference_error=0.,smoke=args.smoke,relations={},numerical={})
     settings=estimate(net,dev,depths,mode)
     for d,methods in settings.items():
         b=methods['mean']
@@ -204,8 +204,10 @@ def run(mode,seed,dev,tests):
             align={'teacher':'r32',**{f'd{d}_raw':f'r{1<<(d-1)}' for d in settings}}
             if label in align and align[label] in prev['heads']:
                 prior=base[split][:len(y),prev['heads'].index(align[label]),:2]
-                error=np.max(np.abs(prior-y))
-                summary['reference_error']=max(summary['reference_error'],float(error))
+                depth=6 if label=='teacher' else int(label.split('_')[0][1:])
+                check=fp_check.compare(prior,y,x[:len(y)],net.state_dict(),depth)
+                summary['numerical'][split+'_'+label]=check
+                summary['reference_error']=max(summary['reference_error'],check['bpb_error'])
         for d in (4,8):
             pairs={k:v for k,v in per.items() if k.startswith(f'd{d}_') and not k.endswith('_err')}
             print(key,split,'elapsed',round(time.monotonic()-start,1),'D',d,

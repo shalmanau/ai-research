@@ -1,0 +1,18 @@
+# Versions of the local CPU run under CPython 3.12. Kaggle supplies its own torch and accelerator runtime.
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+pyarrow==27.0.0
+requests==2.34.2
+tokenizers==0.22.2
+torch==2.16.0  # 2.16.0+cpu locally
+transformers==4.57.6
+safetensors==0.8.0
+threadpoolctl==3.6.0
+kaggle==2.2.6
+pandas==2.2.3
+huggingface_hub==0.36.2
+matplotlib==3.10.8
+jax==0.6.2
+jaxlib==0.6.2
+ml-dtypes==0.7.0

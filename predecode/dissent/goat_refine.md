@@ -1,0 +1,5 @@
+# Numerical sensitivity of the strongest GOAT control
+
+On the original 512-command diagnostic cohort, the best of the six GOAT implementations in our additional table was the zero-diagonal adjacency graph with the warmed structural initialization. It had a maximum final column mass error of about 0.143 after the published implementation's 500 scaling step limit. Keep the same data, all 16 languages, same gradient scaling, outer updates, line search, stopping criterion and Hungarian projection. Tighten *only* optimization of the entropy-regularized linear assignment. Use the same semi-dual L-BFGS used in the GW numerical control and, if needed, damped Newton refinement. Log every maximum marginal error and changed decision. This is a retrospective numerical convergence check of one control, not a separately tuned alternative selected on validation.
+
+Rerun the capped implementation on the same local matrices as the refined calculation. Report a separate statistic for differences between this baseline and the archived Kaggle run to avoid confounding changes in the solver with the BLAS environment.

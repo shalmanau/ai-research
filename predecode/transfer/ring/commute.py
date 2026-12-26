@@ -4,7 +4,7 @@ for v in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','PHASE_THRE
     os.environ[v]='1'
 from pathlib import Path
 import math,json,csv,collections,argparse,time,hashlib
-import phase
+import phase,fp_check
 import torch as t
 from torch.nn import functional as F
 import numpy as np
@@ -142,9 +142,8 @@ def run(seed,dev,tests):
         arrays[split+'_docs']=g
         ref={}
         for k,name in (('pre','r8_d6'),('raw','r8')):
-            diff=y[k][:,:2]-previous[split][:,old['heads'].index(name),:2]
-            ref[k]=dict(hit_difference=int(np.abs(diff[:,0]).sum()*256),max_bpb=float(np.max(np.abs(diff[:,1]))))
-            assert ref[k]['max_bpb']<1e-4 and ref[k]['hit_difference']<=1,ref
+            old_values=previous[split][:,old['heads'].index(name),:2]
+            ref[k]=fp_check.compare(old_values,y[k][:,:2],x,net.state_dict(),4,k=='pre')
         for k,v in y.items():
             assert v.shape==(320,4) and np.isfinite(v).all()
             arrays[f'{split}_{k}']=v

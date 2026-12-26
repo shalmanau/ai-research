@@ -4,7 +4,7 @@ for v in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','PHASE_THRE
     os.environ[v]='1'
 from pathlib import Path
 import math,json,csv,collections,argparse,time
-import phase
+import phase,fp_check
 import torch as t
 from torch.nn import functional as F
 import numpy as np
@@ -218,7 +218,7 @@ def run(mode,seed,depth,dev,tests):
     start=time.monotonic()
     net=load_net(mode,seed)
     summary=dict(mode=mode,seed=seed,depth=depth+1,dev_sha=phase.arrayhash(dev),evalsha={},fields=FIELDS,
-                 dev_n=256*len(dev),worst=0.,reference_error=0.,smoke=args.smoke,argmax='logits',rounding={})
+                 dev_n=256*len(dev),worst=0.,reference_error=0.,smoke=args.smoke,argmax='logits',rounding={},numerical={})
     path=report.with_suffix('.pt')
     if args.rescore and path.exists():
         settings=t.load(path,map_location='cpu',weights_only=True)
@@ -247,12 +247,9 @@ def run(mode,seed,depth,dev,tests):
             align={'teacher':'r32','raw':f'r{1<<depth}','local':f'r{1<<depth}_d6'}
             if label in align and align[label] in prev['heads']:
                 prior=base[split][:len(x),prev['heads'].index(align[label]),:2]
-                error=np.max(np.abs(prior-y[:,:2]))
-                if error>=1e-4:
-                    mismatch=np.flatnonzero(prior[:,0]!=y[:,0])
-                    print('mismatch',key,split,label,'windows',mismatch[:20].tolist(),
-                          'absolute loss difference',float(np.max(np.abs(prior[:,1]-y[:,1]))),flush=True)
-                summary['reference_error']=max(summary['reference_error'],float(error))
+                check=fp_check.compare(prior,y[:,:2],x,net[-1],6 if label=='teacher' else depth+1,label=='local')
+                summary['numerical'][split+'_'+label]=check
+                summary['reference_error']=max(summary['reference_error'],check['bpb_error'])
         print(key,split,'elapsed',round(time.monotonic()-start,1),
               ' '.join(f'{name}={100*y[:,0].mean():.3f}' for name,y in per.items()),flush=True)
     assert summary['reference_error']<1e-4,summary

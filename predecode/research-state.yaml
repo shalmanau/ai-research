@@ -19,6 +19,10 @@ lines:
   R: refitting transformer output projections of surviving blocks after deleting depth
   S: unpaired alignment through independent vocabulary noise
   T: data-free and calibrated depth reduction in pretrained looped decoders
+  U: delayed interpolation across residual branches under a refresh budget
+  V: activation offsets and translation across implicit steps of recurrent LMs
+  W: rotational graph invariants under large language shift
+  X: causal role of the first token in recurrent depth
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]
