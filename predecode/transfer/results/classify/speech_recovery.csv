@@ -1,0 +1,6 @@
+task,examples,draws,exact_mean,exact_profile,ties
+speech,1,1024,81.54296875,79.58984375,0
+speech,4,1024,96.875,96.77734375,0
+speech,16,1024,99.609375,99.70703125,0
+speech,64,1024,100.0,100.0,0
+speech,128,1024,100.0,100.0,0

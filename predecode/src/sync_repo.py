@@ -6,7 +6,11 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['budget/*.py','budget/*.json','demo/*.src','reports/budget/smoke/*.csv','reports/budget/smoke/*.npz',
+for pat in ['ifmtest/*.py','ifmtest/*.md','ifmtest/*.csv','ifmtest/*.json',
+'logs/bends','logs/compare-test','logs/field-invariant-check','logs/budget-check-amp','logs/budget-eval',
+'data/swifold/*.csv','data/swifold/*.npz','data/swifold/*.json','data/classify/*.csv','data/classify/*.npz',
+'transfer/results/classify/*.csv','transfer/results/classify/*.svg','transfer/results/classify/*.json',
+'dissent/results/*.json','dissent/results/*.sha256','budget/*.py','budget/*.json','demo/*.src','reports/budget/smoke/*.csv','reports/budget/smoke/*.npz',
 'logs/abcpu','logs/blind','logs/leegrid','logs/zcpu','logs/assess-smoke','logs/clock-ui','logs/driver-smoke','logs/budget-check',
 'logs/items','logs/topcells','logs/test-grid','logs/budget-lex','logs/budget-data',
 'data/prefix/*.csv','data/prefix/*.npz','data/prefix/*.json','transfer/results/ring/*.sha256',
@@ -28,6 +32,10 @@ for pat in ['budget/*.py','budget/*.json','demo/*.src','reports/budget/smoke/*.c
 'logs/quadratic.txt','logs/ucheck','reports/har/*.npz','reports/links/*.csv','reports/links/*.npz','reports/cortex/*.npz',
 'transfer/ring/*.py','transfer/ring/*.md','transfer/ring/*.cpp','transfer/ring/*.sh','transfer/results/ring/*.csv','transfer/results/ring/*.svg','transfer/results/ring/cross/*.csv','transfer/results/ring/matched/*.csv','data/random/317/1800.npz','data/random/317/1800.pt','domains/*.py','domains/*.md','domains/*.sha256','domains/*.csv','domains/sources.json','dissent/*.md','universal/*.py','spell/*.py','spell/*.md','transfer/ppm27*.py','transfer/ppm27.cpp','logs/spell-theory.txt','ring/*.md','anchors/*.py','ring/*.py','logs/ringcheck','dissent/*.py','dissent/frozen.md','dissent/locked.sha256','dissent/results/*.csv','README.md','research-log.md','research-state.yaml','requirements.txt','records/links.md','records/results.md','experiments/*.md','src/*.py','literature/*.md','runs/*.py','results/*.csv','results/*.json','results/*.pt','report/*.md','report/*.html','report/*.pdf','report/*.svg','tests/*.py','demo/*.py','demo/*.html','reports/*.gz','LICENSE*','logs/runs.csv','logs/validate.txt','data/manifest.json']:
     for f in src.glob(pat):
+        if f.parent==src/'data/lms' and f.name.startswith('measured-sm-x-ru'):
+            if ',5904,' not in f.with_suffix('.csv').read_text():continue
+        if f.name=='native-ae-sm-test.csv' or f.name=='native-ae-sm-test.npz' or f.name.startswith('native-ae-sm-x-ru'):
+            if ',5904,' not in f.with_suffix('.csv').read_text():continue
         assert not f.is_symlink() and f.stat().st_size<20e6
         if re.search(rb'KGAT_[a-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{12,}|hf_[A-Za-z0-9]{16,}',f.read_bytes()):
             raise ValueError(f)

@@ -1,0 +1,52 @@
+4 open 9
+4 hidden 13
+4 random 13
+5 open 9
+5 hidden 14
+5 random 14
+8 open 9
+8 hidden 14
+8 random 14
+9 open 9
+9 hidden 14
+9 random 14
+11 open 9
+11 hidden 15
+11 random 15
+12 open 9
+12 hidden 16
+12 random 16
+14 open 9
+14 hidden 14
+14 random 14
+15 open 9
+15 hidden 13
+15 random 13
+16 open 9
+16 hidden 16
+16 random 16
+17 open 9
+17 hidden 17
+17 random 17
+hidden joint1 97.09 84 7 2728
+hidden joint2 97.09 84 7 2728
+hidden local 94.96 81 6 2728
+hidden q24 90.09 66 2 2728
+hidden qcont 96.42 82 6 2728
+hidden raw 20.08 9 0 2728
+hidden svc 94.27 65 1 2728
+hidden trees 94.0 60 0 2728
+open joint1 97.13 90 10 2728
+open joint2 97.13 90 10 2728
+open local 97.13 90 10 2728
+open q24 97.13 90 10 2728
+open qcont 97.13 90 10 2728
+open raw 97.13 90 10 2728
+random joint1 97.09 84 7 2728
+random joint2 97.09 84 7 2728
+random local 94.96 81 6 2728
+random q24 85.34 48 0 2728
+random qcont 96.42 82 6 2728
+random raw 20.08 9 0 2728
+random svc 94.27 65 1 2728
+random trees 94.0 60 0 2728

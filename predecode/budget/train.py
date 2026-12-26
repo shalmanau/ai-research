@@ -51,7 +51,8 @@ def train(train_data,val,dest,mode,seed=21713,device='cpu',steps=2048,batch=64,c
     idx=np.random.default_rng(seed+11).permutation(steps*batch).astype('int64')
     train_x=train_x[t.as_tensor(idx)].to(device=device,dtype=t.long).view(steps,batch,cfg.T+1)
     gpu='cuda' in device
-    use_bf=gpu and t.cuda.is_bf16_supported()
+    # Backend emulation on T4 should not be mistaken for native BF16 tensor cores.
+    use_bf=gpu and t.cuda.get_device_capability(device)[0]>=8 and t.cuda.is_bf16_supported()
     use_amp=gpu
     m=cpu.to(device)
     active=trainable(m,mode)
@@ -66,7 +67,7 @@ def train(train_data,val,dest,mode,seed=21713,device='cpu',steps=2048,batch=64,c
              schedule=hashlib.sha256(np.array(ks,dtype='<u2').tobytes()).hexdigest(),
              order=hashlib.sha256(idx.tobytes()).hexdigest())
     print('train',device,params,flush=True)
-    rows=[];tic=time.perf_counter();records=[]
+    rows=[];tic=time.perf_counter();records=[];redos=[]
     warm=max(4,steps//20)
     for it,k in enumerate(ks,1):
         frac=(it-warm)/(steps-warm)
@@ -86,6 +87,7 @@ def train(train_data,val,dest,mode,seed=21713,device='cpu',steps=2048,batch=64,c
             scaler.step(opt);scaler.update()
             if old<=scaler.get_scale():break
         else:raise ArithmeticError('Unstable gradients')
+        if retry:redos.append([it,int(k),retry])
         records.append(t.stack([loss.detach(),norm.detach()]))
         if it==1 or it%watch==0 or it==steps:
             tr=t.stack(records).mean(0).cpu().tolist();records=[]
@@ -97,6 +99,8 @@ def train(train_data,val,dest,mode,seed=21713,device='cpu',steps=2048,batch=64,c
             rows.append(row);dump(dest/(name+'.csv'),rows)
             print('progress',name,it,*[round(x,4) for x in (tr[0],ce,acc,row['seconds'])],flush=True)
     params['seconds']=rows[-1]['seconds']
+    params['replays']=redos
+    params['extra_passes']=sum(k*r for i,k,r in redos)
     params['result']=digest(m)
     (dest/(name+'.json')).write_text(json.dumps(params,indent=2))
     t.save({k:v.detach().cpu() for k,v in m.state_dict().items()},dest/(name+'.pt'))

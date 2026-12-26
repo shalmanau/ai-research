@@ -1,0 +1,25 @@
+{
+  "trial": 1,
+  "method": [
+    "abs_ratio",
+    8
+  ],
+  "dev": [
+    "ru",
+    "ko"
+  ],
+  "held": [
+    "de",
+    "es",
+    "fr",
+    "it",
+    "pt",
+    "tr",
+    "ar",
+    "ja",
+    "zh-CN",
+    "hi",
+    "he",
+    "id"
+  ]
+}

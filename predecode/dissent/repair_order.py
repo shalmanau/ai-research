@@ -10,7 +10,7 @@ import argparse,json
 import numpy as np
 import covariance as c
 BASIC=('coarse','raw','mid','fine')
-OPTIONS=BASIC+('joint','selector','weak2')
+OPTIONS=BASIC+('joint','selector','weak2','ratios')
 def correlations(X):
  """Run on a single side. Rows are observations, columns are channels."""
  X=np.asarray(X,dtype=np.float32)
@@ -50,10 +50,23 @@ def weak_prior(K):
  x=np.linalg.norm(U[:,:2],axis=1)
  z=((x-x.mean())/x.std().clip(min=1e-8)).clip(-4,4).astype('f')
  return z,float(e[2]-e[1])
-def weak_order(K,H,A,B):
- x,left=weak_prior(K)
- y,right=weak_prior(H)
- penalty=-2*(x[:,None]-y[None,:])**2
+def ratio_prior(K):
+ """Two weak directions scaled by the magnitude of the weakest direction."""
+ e,U=np.linalg.eigh(K.astype('d'))
+ features=[]
+ for i in [1,2]:
+  x=abs(U[:,i]/abs(U[:,0]).clip(min=1.e-6))
+  features.append(((x-x.mean())/x.std().clip(min=1e-8)).clip(-4,4).astype('f'))
+ return np.stack(features),float(min(np.diff(e[:4])))
+def weak_order(K,H,A,B,mode):
+ if mode=='ratios':
+  x,left=ratio_prior(K)
+  y,right=ratio_prior(H)
+  penalty=-8*np.sum((x[:,:,None]-y[:,None,:])**2,axis=0)
+ else:
+  x,left=weak_prior(K)
+  y,right=weak_prior(H)
+  penalty=-2*(x[:,None]-y[None,:])**2
  a=list(c.channels(K,(2.,)))[1]
  b=list(c.channels(H,(2.,)))[1]
  v=c.seeds([a],[b])[0]
@@ -69,8 +82,8 @@ def align(source,target,mode='fine'):
  if mode not in OPTIONS:raise ValueError('Unknown solver')
  A=[c.standardize(x) for x in c.channels(K)]
  B=[c.standardize(x) for x in c.channels(H)]
- if mode=='weak2':
-  order,gaps=weak_order(K,H,A,B)
+ if mode in ('weak2','ratios'):
+  order,gaps=weak_order(K,H,A,B,mode)
   return dict(order=order,mode=mode,**gaps,**inspect(A,B,order))
  proposals={}
  for method in BASIC if mode=='selector' else (mode,):

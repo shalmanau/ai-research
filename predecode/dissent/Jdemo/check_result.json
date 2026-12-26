@@ -1,5 +1,518 @@
 [
   {
+    "arg": "ru.small.second",
+    "trace": [
+      [
+        0,
+        24
+      ],
+      [
+        1,
+        77
+      ],
+      [
+        2,
+        245
+      ],
+      [
+        4,
+        384
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0,
+    "residual": 1.1453406028097728e-12,
+    "solve_ms": 6114,
+    "elapsed": 13516,
+    "original": [
+      2351,
+      2029
+    ],
+    "broken": [
+      325,
+      156
+    ],
+    "restored": [
+      2351,
+      2029
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ru.small.exchange",
+    "trace": [
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        20,
+        11
+      ]
+    ],
+    "channels": 11,
+    "hit": 380,
+    "relative": 0.000009611318488959476,
+    "residual": 1.1453406028097728e-12,
+    "solve_ms": 3479,
+    "elapsed": 8481,
+    "original": [
+      2351,
+      2029
+    ],
+    "broken": [
+      325,
+      156
+    ],
+    "restored": [
+      293,
+      144
+    ],
+    "matches": 5948,
+    "agreement": 476
+  },
+  {
+    "arg": "ru.small.recover",
+    "trace": [
+      [
+        0,
+        18
+      ],
+      [
+        1,
+        80
+      ],
+      [
+        2,
+        262
+      ],
+      [
+        4,
+        384
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0.000009611318488959476,
+    "residual": 1.1453406028097728e-12,
+    "solve_ms": 4821,
+    "elapsed": 16456,
+    "original": [
+      2351,
+      2029
+    ],
+    "broken": [
+      325,
+      156
+    ],
+    "restored": [
+      2351,
+      2029
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ru.small.weak2",
+    "trace": [
+      [
+        0,
+        18
+      ],
+      [
+        1,
+        51
+      ],
+      [
+        2,
+        153
+      ],
+      [
+        4,
+        384
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0,
+    "residual": 1.1453406028097728e-12,
+    "solve_ms": 6605,
+    "elapsed": 18507,
+    "original": [
+      2351,
+      2029
+    ],
+    "broken": [
+      325,
+      156
+    ],
+    "restored": [
+      2351,
+      2029
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ko.small.second",
+    "trace": [
+      [
+        0,
+        18
+      ],
+      [
+        1,
+        49
+      ],
+      [
+        2,
+        113
+      ],
+      [
+        4,
+        377
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0,
+    "residual": 2.972430513057808e-13,
+    "solve_ms": 3141,
+    "elapsed": 5834,
+    "original": [
+      2223,
+      1777
+    ],
+    "broken": [
+      188,
+      171
+    ],
+    "restored": [
+      2223,
+      1777
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ko.small.exchange",
+    "trace": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        9
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        10,
+        6
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        20,
+        5
+      ]
+    ],
+    "channels": 5,
+    "hit": 384,
+    "relative": 0.00001204200208725821,
+    "residual": 1.352019731663307e-11,
+    "solve_ms": 2132,
+    "elapsed": 4634,
+    "original": [
+      2223,
+      1777
+    ],
+    "broken": [
+      188,
+      171
+    ],
+    "restored": [
+      292,
+      145
+    ],
+    "matches": 5948,
+    "agreement": 651
+  },
+  {
+    "arg": "ko.small.recover",
+    "trace": [
+      [
+        0,
+        21
+      ],
+      [
+        1,
+        42
+      ],
+      [
+        2,
+        102
+      ],
+      [
+        4,
+        358
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0.00001204200208725821,
+    "residual": 1.352019731663307e-11,
+    "solve_ms": 1724,
+    "elapsed": 4564,
+    "original": [
+      2223,
+      1777
+    ],
+    "broken": [
+      188,
+      171
+    ],
+    "restored": [
+      2223,
+      1777
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ko.small.weak2",
+    "trace": [
+      [
+        0,
+        17
+      ],
+      [
+        1,
+        44
+      ],
+      [
+        2,
+        75
+      ],
+      [
+        4,
+        239
+      ],
+      [
+        8,
+        384
+      ],
+      [
+        10,
+        384
+      ],
+      [
+        14,
+        384
+      ],
+      [
+        20,
+        384
+      ]
+    ],
+    "channels": 384,
+    "hit": 384,
+    "relative": 0,
+    "residual": 2.972430513057808e-13,
+    "solve_ms": 3260,
+    "elapsed": 6029,
+    "original": [
+      2223,
+      1777
+    ],
+    "broken": [
+      188,
+      171
+    ],
+    "restored": [
+      2223,
+      1777
+    ],
+    "matches": 5948,
+    "agreement": 5948
+  },
+  {
+    "arg": "ru.small.exchange.25",
+    "trace": [
+      [
+        0,
+        7
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        10,
+        9
+      ],
+      [
+        14,
+        10
+      ],
+      [
+        20,
+        11
+      ]
+    ],
+    "channels": 11,
+    "hit": null,
+    "relative": 0.000009611318488959542,
+    "residual": 8.753476999111486e-13,
+    "solve_ms": 1737,
+    "elapsed": 5879,
+    "original": [
+      2351,
+      2029
+    ],
+    "broken": [
+      282,
+      132
+    ],
+    "restored": [
+      293,
+      144
+    ],
+    "matches": 5948,
+    "agreement": 476
+  },
+  {
     "arg": "ru.full.fine",
     "trace": [
       [
@@ -37,8 +550,10 @@
     ],
     "channels": 384,
     "hit": 384,
-    "solve_ms": 13473,
-    "elapsed": 25392,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 729,
+    "elapsed": 2196,
     "original": [
       2351,
       2029
@@ -92,8 +607,10 @@
     ],
     "channels": 384,
     "hit": 384,
-    "solve_ms": 5968,
-    "elapsed": 16988,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 2776,
+    "elapsed": 7900,
     "original": [
       2223,
       1777
@@ -147,8 +664,10 @@
     ],
     "channels": 36,
     "hit": 384,
-    "solve_ms": 9768,
-    "elapsed": 18633,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 4609,
+    "elapsed": 9072,
     "original": [
       2223,
       1777
@@ -202,8 +721,10 @@
     ],
     "channels": 134,
     "hit": 384,
-    "solve_ms": 2565,
-    "elapsed": 11133,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 1156,
+    "elapsed": 5351,
     "original": [
       2351,
       2029
@@ -257,8 +778,10 @@
     ],
     "channels": 6,
     "hit": null,
-    "solve_ms": 8598,
-    "elapsed": 15702,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 2599,
+    "elapsed": 6000,
     "original": [
       2351,
       2029
@@ -312,8 +835,10 @@
     ],
     "channels": 2,
     "hit": null,
-    "solve_ms": 9505,
-    "elapsed": 16705,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 3209,
+    "elapsed": 7841,
     "original": [
       2223,
       1777
@@ -367,8 +892,10 @@
     ],
     "channels": 384,
     "hit": null,
-    "solve_ms": 4506,
-    "elapsed": 6764,
+    "relative": 0,
+    "residual": 0,
+    "solve_ms": 2110,
+    "elapsed": 5308,
     "original": [
       2351,
       2029
