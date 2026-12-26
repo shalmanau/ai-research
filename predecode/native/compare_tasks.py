@@ -82,7 +82,7 @@ def contrasts(names):
         kind,r=h.rsplit('-',1)
         if 'raw-'+r in names and kind!='raw':yield i,names.index('raw-'+r)
         if kind!='raw':
-            for key in ['pre','hcd','zcd','repeat','analytical','shared','separate','train','noise']:
+            for key in ['pre','hcd','zcd','repeat','analytical','shared','separate','train','noise','tempraw','tempradius','taps','noise24','train24','shared24','repeated24','same24']:
                 q=key+'-'+r
                 if q in names and i>names.index(q):yield i,names.index(q)
 def measure(key,a,B=10000,seed=81773):

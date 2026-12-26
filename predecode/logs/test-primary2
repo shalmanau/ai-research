@@ -1,0 +1,16 @@
+summary separate 8 64 4 1 3 0.0001470817078370601 0.56
+summary second 8 64 4 1 3 0.00012751542089972645 0.72
+summary shared 8 32 4 1 3 0.00018887226178776473 1.25
+summary turn 8 8 4 1 3 0.0001762782922014594 0.64
+summary separate 8 64 3 1 2 0.0002307146496605128 0.59
+summary shared 8 32 3 1 2 0.00024230286362580955 0.49
+summary first 8 32 3 1 2 0.00028099180781282485 1.18
+summary rest 8 32 3 1 2 0.0002140103024430573 0.9
+summary second 8 64 3 1 2 0.00023474211047869176 1.29
+summary token 8 16 3 1 2 0.00024172304256353527 1.63
+summary turn 8 8 3 1 2 0.00020284982747398317 1.63
+summary layer 8 16 3 1 2 0.0002690598776098341 1.07
+summary att-mlp 8 16 3 1 2 0.00024398653476964682 0.96
+summary global 8 8 3 1 2 0.00025457239826209843 1.97
+methods ['full', 'raw-2', 'hcd-2', 'zcd-2', 'repeat-2', 'pre-2', 'analytical-2', 'tempraw-2', 'tempradius-2', 'taps-2', 'noise24-2', 'tempnoise-2', 'train24-2', 'shared24-2', 'repeated24-2', 'raw-1', 'hcd-1', 'zcd-1', 'repeat-1', 'pre-1'] (20, 24, 4)
+all independent and batched readings agree

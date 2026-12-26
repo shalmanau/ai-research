@@ -149,6 +149,10 @@ python channel_shift.py
 python channel_external.py
 python channel_parts.py
 python transfer_examples.py --build
+python verify_transfer.py
+python channel_codec.py
+python verify_codec.py --examples
+python codec_plot.py
 ```
 
 Скрипт `sphere_audit.py` проверяет [связь со сферической нормировкой](sphere_audit.md). В `channel_swap.py` реализованы [перестановка собственных значений и контрольные воздействия](channel_swap.md). Скрипт `spectral_verify.py` независимо пересчитывает точность на всех трёх группах и контролирует повторяющиеся написания. В `channel_classic.py` собраны [спектральные способы сравнения](channel_classic.md). Скрипт `channel_replicate.py` проверяет [отсев совпадений, округление корреляций, малые выборки и Tatoeba](channel_replicate.md). Объём и состав английской калибровки всюду остаются прежними. [Нецентрированные вторые моменты](channel_moment.md) и [перебор регуляризации](channel_grid.md) проверяются отдельно. Команда `python repair_examples.py` сверяет готовые матрицы с массивами исходных решений.
@@ -226,3 +230,7 @@ python browser_test.py
 ```
 
 Проверки `demo/python_verification.json` и `demo/js_verification.json` охватывают 35 688 решений. `browser_test.py` передаёт браузеру содержимое итогового HTML без сети и проверяет кнопки, ввод текста, раскрытие пар, мобильный и настольный режимы. Требуется Chromium по пути /usr/bin/chromium и Node.js с глобальным atob. После сборки открывается только `demo/commands.html`, отдельная установка для работы демонстрации не нужна.
+
+## Передача матриц каналов E5
+
+[Измерения форматов](E5_CODEC.md) выполняются после `channel_shift.py` и `channel_external.py`. Для проверки отчёта достаточно NumPy и хранимых решений. Скрипт `python verify_codec.py` заново определяет все 432 перестановки как правильные или ошибочные по скрытым индексам и сверяет доли ошибок среди принятых карт. Для сверки с алгоритмом по трем готовым примерам предусмотрен режим `python verify_codec.py --examples`. Он требует дополнительно SciPy. Все 14 форматов проходят проверку длины, кодирования и декодирования. На 12 из них повторяется само сопоставление через `repair_order.py`. Оставшиеся два варианта с прямым округлением матриц до восьми бит служат контролем сильного нарушения положительной полуопределённости. Для получения новых первичных результатов необходимы исходные англоязычные эмбеддинги MASSIVE и Tatoeba на 20 других языках. Отдельный автономный [пример обмена](examples/README.md) использует только файлы `examples` и четыре модуля `wire_order.py`, `channel_wire.py`, `repair_order.py`, `covariance.py`.

@@ -25,7 +25,7 @@ def stage(out,name,dev,callback):
     if 'cuda' in dev:t.cuda.empty_cache()
     return sync_ok
 
-def study(out):
+def study(out,extra_builder=None):
     t.backends.cuda.matmul.allow_tf32=False
     for f in ['config.json','model.safetensors','tokenizer.json']:get('llama',f)
     for key in ['train','validation']:data(key)
@@ -35,13 +35,15 @@ def study(out):
         from timegrid import dev as dev_phase
         for nm,fn in [('phase',dev_phase),('circuit',dev_circuit),('policies',dev_policies)]:
             if not stage(out,nm,dev,lambda path,d:fn(path,dev=d)):mark[0].append(nm)
-        if not stage(out,'testwords',dev,lambda path,d:run_tasks(path,'llama',[('lambada',None),('human',None),('mbpp',None)],d,1536)):
+        extra=extra_builder(dev) if extra_builder else None
+        if not stage(out,'testwords',dev,lambda path,d:run_tasks(path,'llama',[('lambada',None),('human',None),('mbpp',None)],d,1536,extra=extra)):
             mark[0].append('testwords')
     def second(dev):
         if 'cuda' in dev:t.cuda.set_device(dev)
         for nm,fn in [('jump',dev_v),('dilate',dev_dilate)]:
             if not stage(out,nm,dev,lambda path,d:fn(path,dev=d)):mark[1].append(nm)
-        if not stage(out,'testoptions',dev,lambda path,d:run_tasks(path,'llama',[('easy',None),('arc',None),('hella',1024)],d,1536)):
+        extra=extra_builder(dev) if extra_builder else None
+        if not stage(out,'testoptions',dev,lambda path,d:run_tasks(path,'llama',[('easy',None),('arc',None),('hella',1024)],d,1536,extra=extra)):
             mark[1].append('testoptions')
     if t.cuda.device_count()>=2:
         with cf.ThreadPoolExecutor(2) as pool:

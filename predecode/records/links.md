@@ -88,3 +88,5 @@
 - [Прямые сравнения с Late Entry и SinkLoop](../literature/headstart.md) и [масштабирование по позициям](../literature/dilation.md).
 - [Программа отбора 63 файлов с ревизиями и описанием весов](../literature/checkpoints.md).
 - [Точные источники и ревизии испытаний на продолжение](../native/external.py) и [TinyStories для обучения](../budget/corpora.py).
+- [Формула TAPS и настройка на задачах языка](https://arxiv.org/pdf/2609.36653#page=5), [настройка шага при обучении](https://arxiv.org/abs/2606.18524), [схемы с динамической глубиной](https://arxiv.org/abs/2610.12582).
+- [Матричная задача с независимыми системами координат](../literature/ae.md), [порог для одной итерации опорного метода в гауссовой модели](../literature/ae_bound.md).

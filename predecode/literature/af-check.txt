@@ -1,0 +1,16 @@
+temperature scale=-0.5 beta=0.0100000 independent_beta=0.0100000 objective_gap=4.71e-10 identity_error=5.55e-17
+temperature scale=0.4 beta=0.3950424 independent_beta=0.3950424 objective_gap=-2.78e-17 identity_error=4.55e-17
+temperature scale=1.3 beta=1.3052969 independent_beta=1.3052969 objective_gap=4.51e-17 identity_error=4.89e-18
+temperature scale=25.0 beta=10.0000000 independent_beta=9.9999998 objective_gap=-4.02e-09 identity_error=1.03e-15
+TAPS max_state_error=1.7881e-07 max_eta_error=1.1921e-07 suffix_effect=0
+mode=separate  scalars=64 KL=0.000119 derivative_abs_error=4.471e-06
+mode=shared    scalars=32 KL=0.000131 derivative_abs_error=3.263e-06
+mode=first     scalars=32 KL=0.000126 derivative_abs_error=1.215e-05
+mode=rest      scalars=32 KL=0.000117 derivative_abs_error=1.341e-06
+mode=second    scalars=64 KL=0.000191 derivative_abs_error=2.697e-06
+mode=token     scalars=16 KL=0.000130 derivative_abs_error=7.284e-07
+mode=turn      scalars= 8 KL=0.000099 derivative_abs_error=6.125e-06
+mode=layer     scalars=16 KL=0.000159 derivative_abs_error=5.272e-06
+mode=att-mlp   scalars=16 KL=0.000140 derivative_abs_error=1.919e-06
+mode=global    scalars= 8 KL=0.000140 derivative_abs_error=2.247e-06
+ok

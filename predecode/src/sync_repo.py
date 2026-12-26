@@ -6,7 +6,9 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['ifmtest/*.py','ifmtest/*.md','ifmtest/*.csv','ifmtest/*.json',
+for pat in ['literature/ae-check.txt','literature/af-check.txt','reports/native/distill-smoke/*/*.csv','reports/native/distill-smoke/*/*.npz',
+'logs/test-cache','logs/test-primary2','logs/forge-smoke-final','logs/distill-smoke','logs/schedulepilot','logs/recover-sm-final',
+'ifmtest/*.py','ifmtest/*.md','ifmtest/*.csv','ifmtest/*.json',
 'logs/bends','logs/compare-test','logs/field-invariant-check','logs/budget-check-amp','logs/budget-eval',
 'data/swifold/*.csv','data/swifold/*.npz','data/swifold/*.json','data/classify/*.csv','data/classify/*.npz',
 'transfer/results/classify/*.csv','transfer/results/classify/*.svg','transfer/results/classify/*.json',

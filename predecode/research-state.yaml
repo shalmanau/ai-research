@@ -31,6 +31,8 @@ lines:
   AD: controlled language model pretraining across variable computational budgets
   AE: registration seeded by a partially erroneous set of oriented group matches
   AF: fitting compressed depth schedules on a single uniform random sequence
+  AG: causal test of synchronization with erroneous partial assignments
+  AH: external assessment of fixed 24-token calibration and incremental decoding
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

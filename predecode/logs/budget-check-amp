@@ -1,0 +1,13 @@
+clock 0.01943 234048
+scale 0.080927 234048
+rest 0.071755 234048
+step 0.231588 234240
+vector 0.148451 234144
+prefix 0.029588 234144
+free 0.0 234048
+fixed 0.0 234048
+train cpu {'run': 'clock-mix-21713', 'initial': '910b74e777df5a493002e4f2b4acff294b5db077c19084df5220e5caf598fe8c', 'config': {'vocab': 128, 'width': 96, 'heads': 3, 'ff': 256, 'depth': 2, 'T': 32, 'eps': 1e-05}, 'parameters': 234048, 'mode': 'clock', 'seed': 21713, 'steps': 8, 'batch': 4, 'tokens': 1024, 'total_calls': 48, 'fixed': None, 'lr': 0.0025, 'torch': '2.16.0+cpu', 'mixed': False, 'bfloat16': False, 'schedule': '8e074881f0534b4c32ef2671cd34970ec22e13d52b88fd78bb573ce43fcc16e5', 'order': 'a6f53275c4a346e8ba7c0c2708d0a136d894f7b5ed962bac5d9744a3f8311fad'}
+progress clock-mix-21713 1 4.8808 4.8735 0.0117 1.7684
+progress clock-mix-21713 4 4.8648 4.8252 0.0156 5.122
+progress clock-mix-21713 8 4.8861 4.8038 0.0078 7.9731
+all checks passed

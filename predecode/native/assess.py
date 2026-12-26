@@ -46,6 +46,7 @@ def read_positions(m,y,pool,block=128):
     return t.cat(estimate,dim=1).cpu().numpy()
 def measure_batch(m,batch,**kw):
     u,take,lab=padded(batch,m.dev)
+    if hasattr(kw.get('extra'),'set_batch'):kw['extra'].set_batch(batch,m.dev)
     pool={name:x.flatten(0,1).index_select(0,take) for name,x in scenarios(m,u,**kw)}
     stats=read_positions(m,lab,pool)
     assert np.isfinite(stats).all()

@@ -1,40 +1,34 @@
 """Fit an input-independent causal schedule from one synthetic example, preserving all weights."""
 from traverse import *
+from rates import propagate
 from scipy.optimize import minimize
 import json
-SCENES=('separate','shared','first','rest','second','token','turn','att-mlp','global')
+SCENES=('separate','shared','first','rest','second','token','turn','layer','att-mlp','global')
 def base_log(m,k,cut=3):
     assert 0<=cut<k and k<=m.L
-    f=t.zeros((k,4,2),device=m.dev)
+    f=t.zeros((k,2*m.core,2),device=m.dev)
     f[cut:]=math.log((m.L-cut)/(k-cut))
     return f
 def initial(m,k,cut,mode):
     f=base_log(m,k,cut)
-    if mode in ('shared','first','rest','turn'):return f[:,:,:1].clone()
-    if mode=='global':return f[:,0,0].clone().reshape(k,1,1)
+    if mode in ('shared','first','rest'):return f[:,:,:1].clone()
+    if mode=='layer':return f[:,::2,:1].clone()
+    if mode in ('global','turn'):return f[:,0,0].clone().reshape(k,1,1)
     if mode=='att-mlp':return f[:,:2,:1].clone()
     if mode=='token':return f[:,:1].clone()
     if mode in ('separate','second'):return f
     raise KeyError(mode)
 def log_table(m,value,cut,mode):
     k=len(value)
-    if mode in ('shared','turn','global','token'):return value.expand(k,4,2)
-    if mode=='att-mlp':return value.repeat(1,2,2)
+    if mode in ('shared','turn','global','token'):return value.expand(k,2*m.core,2)
+    if mode=='layer':return value.repeat_interleave(2,dim=1).expand(k,2*m.core,2)
+    if mode=='att-mlp':return value.repeat(1,m.core,2)
     if mode=='first':return t.cat([value,base_log(m,k,cut)[:,:,1:]],2)
     if mode=='rest':return t.cat([base_log(m,k,cut)[:,:,:1],value],2)
     if mode in ('separate','second'):return value
     raise KeyError(mode)
-def execute(m,inp,table,role=0):
-    """input [batch,time,width], table [steps,2*layers,2], dim 2 selects singleton and other positions."""
-    x=inp
-    if role is None:role=0
-    assert 0<=role<x.shape[1]
-    sel=(t.arange(x.shape[1],device=x.device)!=role).long()
-    factors=table[:,:,sel][...,None]
-    for i in range(len(table)):
-        for b in range(table.shape[1]):
-            x=x+factors[i,b]*branch(m,x,b)
-    return x
+def execute(m,inp,table,role=0,mode='separate'):
+    return propagate(m,inp,table,role,mode if mode in ('layer','turn') else 'branch')
 def synth(m,kind,T,seed=421,n=1):
     if kind=='one':return t.zeros((n,T),device=m.dev,dtype=t.long)
     if kind=='repeated':return ids(m,'noise',n,1,seed=seed).expand(n,T)
@@ -44,8 +38,8 @@ def get_teacher(m,u):
         z,_=m.trajectory(u);x=z[0];gold=m.exit(z[-1])
         logits=m.unembed(gold).log_softmax(-1)
         return x,logits,logits.exp()
-def objective(m,x,teacher,prob,table,role=0):
-    out=m.exit(execute(m,x,table,role))
+def objective(m,x,teacher,prob,table,role=0,mode='separate'):
+    out=m.exit(execute(m,x,table,role,mode))
     logp=m.unembed(out).log_softmax(-1)
     loss=(prob*(teacher-logp)).sum(-1)
     return loss.mean()
@@ -58,7 +52,7 @@ def fit_case(m,k,u,mode='separate',cut=3,maxiter=32,penalty=.001,show=True,outpu
         a=t.tensor(w.copy(),dtype=t.float32,device=m.dev,requires_grad=True)
         param=a.view_as(val)
         tab=log_table(m,param,cut,mode).exp()
-        kl=objective(m,x,lp,prob,tab,role)
+        kl=objective(m,x,lp,prob,tab,role,mode)
         loss=kl+penalty*(param-val).square().mean()
         grad=t.autograd.grad(loss,a)[0]
         num=float(loss.detach());g=grad.detach().cpu().double().numpy()
@@ -81,7 +75,7 @@ def score(m,k,u,methods,cut=3):
     z,_=m.trajectory(u);gold=m.exit(z[-1])
     out={'full':gold,'raw':m.exit(z[k]),'analytical':m.exit(execute(m,z[0],base_log(m,k,cut).exp()))}
     for key,table in methods.items():
-        out[key]=m.exit(execute(m,z[0],table,1 if key.endswith('second') else 0))
+        out[key]=m.exit(execute(m,z[0],table,1 if key.endswith('second') else 0,key.split('-')[-1]))
     return matrix(m,gold,out,u)
 def pilot(base='reports/native/schedule',tcal=24,teval=48,k=8,maxiter=32,mode='separate',kind='noise',dev='cpu'):
     base=Path(base);base.mkdir(exist_ok=True,parents=True)
