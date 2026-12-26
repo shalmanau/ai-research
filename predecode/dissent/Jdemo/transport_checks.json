@@ -1,0 +1,202 @@
+[
+  {
+    "seed": "experiment",
+    "option": "f32",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": 384,
+    "bytes": 295680,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0,
+    "cosines": [
+      0.9999999999999991,
+      0.9999999999999988,
+      0.9999999999999989
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.452824496548964e-11
+  },
+  {
+    "seed": "experiment",
+    "option": "f16",
+    "hits": 1,
+    "accepted": false,
+    "agreementWithPythonMap": 365,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0.00018959015174168248,
+    "cosines": [
+      0.7890347012673079,
+      0.7896773665823563,
+      0.9972935914714619
+    ],
+    "originalDecisionsMatched": 3,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.2063552825263934e-12
+  },
+  {
+    "seed": "experiment",
+    "option": "chol16",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": 384,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0.00017217028649326677,
+    "cosines": [
+      0.9999997417636862,
+      0.9999997682444137,
+      0.999999886954649
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.455930090052859e-11
+  },
+  {
+    "seed": "experiment",
+    "option": "chol_mu8",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": 384,
+    "bytes": 74306,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0.006827084260489682,
+    "cosines": [
+      0.9998241474946842,
+      0.9998572380221179,
+      0.9998240511234118
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.815270436307003e-11
+  },
+  {
+    "seed": "experiment",
+    "option": "joint_shuffle",
+    "hits": 1,
+    "accepted": false,
+    "agreementWithPythonMap": null,
+    "bytes": 295680,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0,
+    "cosines": [
+      0.9999999999999991,
+      0.008178407791720006,
+      0.06182994939572772
+    ],
+    "originalDecisionsMatched": 2,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.452824496548964e-11
+  },
+  {
+    "seed": 192837465,
+    "option": "f32",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": null,
+    "bytes": 295680,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0,
+    "cosines": [
+      0.9999999999999997,
+      0.9999999999999996,
+      0.9999999999999989
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 2.2397750364173708e-11
+  },
+  {
+    "seed": 192837465,
+    "option": "f16",
+    "hits": 0,
+    "accepted": false,
+    "agreementWithPythonMap": null,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0.00018959015174168254,
+    "cosines": [
+      0.7890342890988487,
+      0.7896769562730904,
+      0.9972935914832165
+    ],
+    "originalDecisionsMatched": 3,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 6.13919688580161e-12
+  },
+  {
+    "seed": 192837465,
+    "option": "chol16",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": null,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0.00016911594058227164,
+    "cosines": [
+      0.9999998943898872,
+      0.9999998957227746,
+      0.9999998833911175
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 2.2255231900484508e-11
+  },
+  {
+    "seed": 192837465,
+    "option": "chol_mu8",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": null,
+    "bytes": 74306,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0.006750354579050495,
+    "cosines": [
+      0.9998566134953695,
+      0.999858179859503,
+      0.9998332407384745
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 2.2104222236389673e-11
+  },
+  {
+    "seed": 192837465,
+    "option": "joint_shuffle",
+    "hits": 3,
+    "accepted": false,
+    "agreementWithPythonMap": null,
+    "bytes": 295680,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0,
+    "cosines": [
+      0.9999999999999997,
+      0.07913361819103784,
+      0.09692252008680932
+    ],
+    "originalDecisionsMatched": 2,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 2.2397750364173708e-11
+  }
+]

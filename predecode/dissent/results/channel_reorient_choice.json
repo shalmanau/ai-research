@@ -1,0 +1,38 @@
+{
+  "dev": [
+    "ru",
+    "ko"
+  ],
+  "scores": {
+    "ritz3": [
+      384,
+      384
+    ],
+    "moment3": [
+      384,
+      384
+    ],
+    "project2": [
+      381,
+      384
+    ],
+    "ritz3_raw": [
+      384,
+      384
+    ],
+    "old_ratios": [
+      0,
+      384
+    ],
+    "old_pair": [
+      11,
+      384
+    ],
+    "uniform_only": [
+      7,
+      11
+    ]
+  },
+  "winner": "ritz3",
+  "viable": true
+}

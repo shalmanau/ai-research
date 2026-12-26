@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1470" height="1000" viewBox="0 0 1470 1000">
+<title>Точность передачи корреляций E5</title>
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="56" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#17273e" font-weight="700">Как сохранить слабые направления E5 при передаче матрицы</text>
+<text x="40" y="95" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#45596e" font-weight="400">20 карт по 384 канала. На одной стороне 1 536 английских команд, на другой 512 предложений Tatoeba.</text>
+<text x="40" y="125" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#45596e" font-weight="400">В обоих направлениях передаётся по одной матрице в одинаковом формате. Метод восстановления везде один и тот же.</text>
+<rect x="40" y="147" width="1390" height="62" rx="6" fill="#eef4fc"/>
+<text x="55" y="185" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#17273e" font-weight="700">Способ записи</text>
+<text x="499" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Байт</text>
+<text x="499" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">за матрицу</text>
+<text x="665" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Ошибка</text>
+<text x="665" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">матрицы, %</text>
+<text x="799" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Сходство</text>
+<text x="799" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">для q₂</text>
+<text x="913" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Сходство</text>
+<text x="913" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">для q₃</text>
+<text x="1204" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Позиции</text>
+<text x="1204" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">из 7 680</text>
+<text x="1303" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Точно</text>
+<text x="1303" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">из 20</text>
+<text x="1413" y="172" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#17273e" font-weight="700">Принято</text>
+<text x="1413" y="193" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">ошибок</text>
+<rect x="40" y="213" width="1390" height="35" rx="4" fill="#f1f8f6"/>
+<text x="55" y="237" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Прямая запись F32</text>
+<text x="499" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">295 680</text>
+<text x="665" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,000</text>
+<text x="799" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<text x="913" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<rect x="945" y="224" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="224" width="175.79375" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 671</text>
+<text x="1303" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">17</text>
+<text x="1413" y="237" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="278" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Прямая запись F16</text>
+<text x="499" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">147 840</text>
+<text x="665" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,019</text>
+<text x="799" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9359</text>
+<text x="913" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9857</text>
+<rect x="945" y="265" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="265" width="49.5" height="12" rx="5" fill="#b14236"/>
+<text x="1204" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b14236" font-weight="700">2 160</text>
+<text x="1303" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">4</text>
+<text x="1413" y="278" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="319" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">F16 с проекцией на PSD</text>
+<text x="499" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">147 840</text>
+<text x="665" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,019</text>
+<text x="799" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9002</text>
+<text x="913" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9857</text>
+<rect x="945" y="306" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="306" width="49.47708333333333" height="12" rx="5" fill="#b14236"/>
+<text x="1204" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b14236" font-weight="700">2 159</text>
+<text x="1303" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">4</text>
+<text x="1413" y="319" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="360" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Холецкий F16</text>
+<text x="499" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">147 840</text>
+<text x="665" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,017</text>
+<text x="799" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<text x="913" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<rect x="945" y="347" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="347" width="175.79375" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 671</text>
+<text x="1303" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">17</text>
+<text x="1413" y="360" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="401" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Симметричный корень F16</text>
+<text x="499" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">147 840</text>
+<text x="665" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,013</text>
+<text x="799" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<text x="913" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<rect x="945" y="388" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="388" width="175.79375" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 671</text>
+<text x="1303" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">17</text>
+<text x="1413" y="401" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="414" width="1390" height="1" rx="0" fill="#d6e0e9"/>
+<text x="55" y="442" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Прямая запись 8 бит</text>
+<text x="499" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">73 538</text>
+<text x="665" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,929</text>
+<text x="799" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,3189</text>
+<text x="913" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,2614</text>
+<rect x="945" y="429" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="429" width="1.5" height="12" rx="5" fill="#b14236"/>
+<text x="1204" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b14236" font-weight="700">35</text>
+<text x="1303" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">0</text>
+<text x="1413" y="442" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="483" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Прямая запись μ8</text>
+<text x="499" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">73 538</text>
+<text x="665" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,798</text>
+<text x="799" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,3801</text>
+<text x="913" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,3282</text>
+<rect x="945" y="470" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="470" width="1.5" height="12" rx="5" fill="#b14236"/>
+<text x="1204" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b14236" font-weight="700">36</text>
+<text x="1303" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">0</text>
+<text x="1413" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="496" width="1390" height="1" rx="0" fill="#d6e0e9"/>
+<text x="55" y="524" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Холецкий 8 бит</text>
+<text x="499" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 306</text>
+<text x="665" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,896</text>
+<text x="799" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9993</text>
+<text x="913" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9993</text>
+<rect x="945" y="511" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="511" width="175.74791666666667" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 669</text>
+<text x="1303" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">17</text>
+<text x="1413" y="524" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="541" width="1390" height="35" rx="4" fill="#f1f8f6"/>
+<text x="55" y="565" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Холецкий μ8</text>
+<text x="499" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 306</text>
+<text x="665" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,660</text>
+<text x="799" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9999</text>
+<text x="913" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9998</text>
+<rect x="945" y="552" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="552" width="175.81666666666666" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 672</text>
+<text x="1303" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">17</text>
+<text x="1413" y="565" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="606" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Симметричный корень 8 бит</text>
+<text x="499" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 306</text>
+<text x="665" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,485</text>
+<text x="799" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9976</text>
+<text x="913" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9978</text>
+<rect x="945" y="593" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="593" width="160.62291666666667" height="12" rx="5" fill="#194998"/>
+<text x="1204" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#194998" font-weight="700">7 009</text>
+<text x="1303" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">14</text>
+<text x="1413" y="606" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">1</text>
+<rect x="40" y="623" width="1390" height="35" rx="4" fill="#f1f8f6"/>
+<text x="55" y="647" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">Симметричный корень μ8</text>
+<text x="499" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 306</text>
+<text x="665" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,428</text>
+<text x="799" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9979</text>
+<text x="913" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9980</text>
+<rect x="945" y="634" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="634" width="160.66875" height="12" rx="5" fill="#194998"/>
+<text x="1204" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#194998" font-weight="700">7 011</text>
+<text x="1303" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">14</text>
+<text x="1413" y="647" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="660" width="1390" height="1" rx="0" fill="#d6e0e9"/>
+<text x="55" y="688" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">μ8 и два направления int8</text>
+<text x="499" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 314</text>
+<text x="665" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,796</text>
+<text x="799" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9999</text>
+<text x="913" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,5828</text>
+<rect x="945" y="675" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="675" width="26.079166666666666" height="12" rx="5" fill="#b14236"/>
+<text x="1204" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b14236" font-weight="700">1 138</text>
+<text x="1303" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">0</text>
+<text x="1413" y="688" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="705" width="1390" height="35" rx="4" fill="#f1f8f6"/>
+<text x="55" y="729" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">μ8 и три направления int8</text>
+<text x="499" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">74 702</text>
+<text x="665" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,802</text>
+<text x="799" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9999</text>
+<text x="913" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">0,9999</text>
+<rect x="945" y="716" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="716" width="175.725" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 668</text>
+<text x="1303" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">16</text>
+<text x="1413" y="729" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<text x="55" y="770" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">μ8 и три направления F16</text>
+<text x="499" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">75 848</text>
+<text x="665" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0,789</text>
+<text x="799" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<text x="913" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="400">1,0000</text>
+<rect x="945" y="757" width="176" height="12" rx="5" fill="#e1e9ed"/>
+<rect x="945" y="757" width="175.90833333333333" height="12" rx="5" fill="#047b6d"/>
+<text x="1204" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#047b6d" font-weight="700">7 676</text>
+<text x="1303" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#17273e" font-weight="700">18</text>
+<text x="1413" y="770" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#45596e" font-weight="400">0</text>
+<rect x="40" y="797" width="1390" height="1" rx="0" fill="#d6e0e9"/>
+<text x="40" y="833" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#194998" font-weight="700">Почему важны именно эти направления</text>
+<text x="40" y="866" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#17273e" font-weight="400">Обмен q₂ и q₃ с одной стороны оставляет 170 верных позиций. При обмене с обеих сторон остаётся 7 671.</text>
+<text x="40" y="896" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#17273e" font-weight="400">При перемешивании компонент q₂ и q₃ вместе верных позиций 38, при независимом перемешивании 29.</text>
+<text x="40" y="937" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">μ8 означает логарифмическое преобразование с μ = 31 перед округлением. У факторов диагональ записана в F16.</text>
+<text x="40" y="963" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">Ошибка и сходство усреднены по целевым матрицам. Показаны относительная норма Фробениуса и модули косинусов.</text>
+<text x="40" y="989" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#45596e" font-weight="400">В последнем столбце указано число ошибочных карт, прошедших повторное назначение строк при λ = 2.</text>
+</svg>

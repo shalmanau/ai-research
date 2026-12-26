@@ -89,7 +89,7 @@ def measure(task,mode,seed,kind,test,labels):
         times[key]=times.get(key,0.)+(time.process_time_ns()-start)/1.e6
     # Hold the last sample out from alignment. Labels are not read until all predictions are saved.
     for i in range(0,len(items),64):
-        sl=slice(i,i+64)
+        sl=slice(i,min(i+64,len(items)))
         raw=original[items[sl]]
         perturbed=align(raw,incoming_index[sl])
         start=time.process_time_ns()

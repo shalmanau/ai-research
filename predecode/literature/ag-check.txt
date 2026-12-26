@@ -1,0 +1,9 @@
+verified exact moments by exhaustive enumeration
+anchors sm 16 16 outside 208
+moments sm 16 coherent 0.022409 0.00886 2.529
+moments sm 16 independent 0.010794 0.008778 1.23
+moments sm 16 balanced 0.00996 0.008777 1.135
+sm 16 coherent n/min/median/mean/max 1 153 153.0 153.0 153
+sm 16 independent n/min/median/mean/max 32 3 8.5 9.844 29
+sm 16 balanced n/min/median/mean/max 32 1 6.0 6.688 11
+anchors q05 12 32 outside 192

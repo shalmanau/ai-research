@@ -23,7 +23,7 @@ def input_manifest(m,cal,testing,n,nq,dest):
         w=csv.DictWriter(f,fieldnames=stats[0]);w.writeheader();w.writerows(stats)
     return stats
 @t.inference_mode()
-def one(tag,dest,n=48,nq=48,langs=('news','sber'),test=('test','x-ru'),bs=6,teacher=None,smoke=False,device='cpu'):
+def one(tag,dest,n=48,nq=48,langs=('news','sber'),test=('test','x-ru'),bs=6,teacher=None,smoke=False,device='cpu',extra=False):
     import gc
     dest=Path(dest).absolute()
     dest.mkdir(exist_ok=True,parents=True)
@@ -39,12 +39,20 @@ def one(tag,dest,n=48,nq=48,langs=('news','sber'),test=('test','x-ru'),bs=6,teac
     if not smoke:input_manifest(m,['wiki',*langs],list(test),n,nq,dest)
     if teacher is None:scan(m,'wiki',[k],n,bs=bs)
     for lang in langs:scan(m,lang,[k],n,bs=bs)
-    signatures={}
+    signatures={};p0=None
     for lang in langs:
         with threadpool_limits(limits=1,user_api='blas'):
             label=ad.run(tag,lang,k,n,713424,4,'frame',other=teacher,dest=dest)
         p,q,sols=ad.loadmap(label)
-        if not signatures:
+        if extra:
+            import recover
+            with threadpool_limits(limits=1,user_api='blas'):
+                stem,row=recover.fit(tag,k,lang,n,teacher=teacher,dest=dest)
+            pp,qq,solutions=ad.loadmap(stem)
+            assert np.array_equal(p,pp) and np.array_equal(q,qq)
+            recover.write([row],stem+'.csv')
+            signatures[lang+'-cascade']=solutions['cascade']
+        if p0 is None:
             p0=p;q0=q
         else:assert np.array_equal(p0,p) and np.array_equal(q0,q)
         for method in ('pca_signs','oracle_pca','polar','refine','oracle_polar'):

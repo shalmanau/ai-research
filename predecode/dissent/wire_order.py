@@ -31,6 +31,7 @@ def main():
  align.add_argument('source',type=Path)
  align.add_argument('target',type=Path)
  align.add_argument('--channels',type=int,default=384)
+ align.add_argument('--method',choices=['ratios','moment3'],default='ratios')
  for cmd in [pack,align]:
   cmd.add_argument('output',type=Path,help='New file, existing output will not be overwritten')
   cmd.add_argument('--codec',choices=OPTIONS,default='eig3_i8')
@@ -42,8 +43,11 @@ def main():
   print(json.dumps(dict(bytes=len(payload),channels=len(K),codec=args.codec)))
  else:
   if args.channels<32:parser.error('At least 32 channels required')
-  result=repair_order.align(read_wire(args.source,args.codec,args.channels),
-                            read_wire(args.target,args.codec,args.channels),mode='ratios')
+  K,H=[read_wire(path,args.codec,args.channels) for path in (args.source,args.target)]
+  if args.method=="moment3":
+   import moment_order
+   result=moment_order.align(K,H)
+  else:result=repair_order.align(K,H,mode="ratios")
   with args.output.open('xb') as f:np.savez(f,**result)
   print(json.dumps({k:v for k,v in result.items() if k!='order'},indent=2))
   if not result['passes_assignment']:print('WARNING. Candidate failed the consistency check.')

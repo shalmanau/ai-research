@@ -33,6 +33,10 @@ lines:
   AF: fitting compressed depth schedules on a single uniform random sequence
   AG: causal test of synchronization with erroneous partial assignments
   AH: external assessment of fixed 24-token calibration and incremental decoding
+  AI: finite temporal codes and per-group interventions on the first token
+  AJ: first passage times under radial scaling of autonomous recurrences
+  AK: localizing causal message changes on a fixed random input
+  AL: forecasting first-token speedup from one-position trajectories
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

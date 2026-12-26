@@ -1,0 +1,4 @@
+1 [('angle45', 3.205634), ('quarter', 2.930273), ('min_rel', 0.023173), ('min_time', 4.0), ('largest_turn', 4.0), ('turn_deg', 66.399126)] 15.7
+2 [('angle45', 3.656455), ('quarter', 2.932754), ('min_rel', 0.028746), ('min_time', 4.5), ('largest_turn', 4.5), ('turn_deg', 31.11915)] 33.0
+4 [('angle45', 3.76961), ('quarter', 2.94277), ('min_rel', 0.03068), ('min_time', 5.0), ('largest_turn', 4.5), ('turn_deg', 13.598243)] 79.8
+8 [('angle45', 3.822662), ('quarter', 2.949903), ('min_rel', 0.03154), ('min_time', 5.0), ('largest_turn', 4.625), ('turn_deg', 6.187591)] 161.2

@@ -1,0 +1,10 @@
+general nullity 1 gap=0.0812177
+scalar nullity 9 gap=-0.0000000
+vertex-gauge nullity 9 gap=-0.0000000
+independent-edge-rotations nullity 1 gap=0.0299041
+noise=0.000 gap=0.0812177 Etruth=1.2462434e-30 minimum_overlap_if_as_good=1.0000000
+noise=0.001 gap=0.0812777 Etruth=2.9973636e-06 minimum_overlap_if_as_good=0.9999959
+noise=0.010 gap=0.0812177 Etruth=0.00029398169 minimum_overlap_if_as_good=0.9995977
+noise=0.100 gap=0.0812177 Etruth=0.029101232 minimum_overlap_if_as_good=0.9593619
+noise=0.500 gap=0.0812177 Etruth=0.59413676 minimum_overlap_if_as_good=0.0000000
+verified 250 pairs, maximum lhs/rhs=0.3402842

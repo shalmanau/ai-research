@@ -20,11 +20,12 @@ def blind(A,B,d=4,trace=None):
     p,R=expand(X,Y,pi,conf,32,observer=trace)
     # Choose the sign of the recovered frame field using the mean vectors.
     return p,project(R,(None,u),(None,v[p]))
-def fit(tag,k,lang,size,d=4,seed=713424,dest='reports/links',save=True):
+def fit(tag,k,lang,size,d=4,seed=713424,dest='reports/links',save=True,teacher=None):
     path=Path(dest);path.mkdir(exist_ok=True,parents=True)
     tagcode=f'{tag}-cascade-{lang}-{size}-{k}-{d}-{seed}'
     rng=np.random.default_rng(seed)
-    x=get(tag,'wiki',k,size);y=get(tag,lang,k,size)
+    x=get(teacher or tag,'wiki',k,size);y=get(tag,lang,k,size)
+    if teacher:tagcode+='-via-'+teacher
     assert len(x)==len(y)==size
     n=x.shape[-1]//d;perm=rng.permutation(n);q=rot(n,d,rng)
     y=hidden_transform(y,perm,q)
@@ -34,7 +35,7 @@ def fit(tag,k,lang,size,d=4,seed=713424,dest='reports/links',save=True):
     def record(*args):steps.append([np.copy(k) for k in args[:4]])
     start=time.monotonic()
     p,R=blind(a,b,d,record)
-    out=dict(tag=tag,k=k,lang=lang,blocks=size,d=d,seed=seed,**metrics(p,R,perm,q))
+    out=dict(tag=tag,source=teacher or tag,k=k,lang=lang,blocks=size,d=d,seed=seed,**metrics(p,R,perm,q))
     for j,I,z,u in steps:
         out['selected'+str(j)]=len(I)
         out['ok'+str(j)]=int((perm[z[I]]==I).sum())

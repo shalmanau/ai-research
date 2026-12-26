@@ -1,0 +1,4 @@
+exact max_abs_incidence_error=5.52e-08 normalized_min=8.8817842e-16 nullity=1 normalized_extremum_error=5.96e-08
+relative_rotation_error_up_to_global_sign=1.44e-07
+wrong-permutation max_abs_incidence_error=5.72e-08 normalized_min=0.308258702 nullity=0 normalized_extremum_error=1.3e-07
+isotropic max_abs_incidence_error=2.05e-08 normalized_min=-1.11221191e-15 nullity=9 normalized_extremum_error=5.96e-07
