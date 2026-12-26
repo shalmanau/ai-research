@@ -1,0 +1,11 @@
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 cpu 23.7477
+progress 500 cpu 26.4518
+progress 750 cpu 30.343
+progress 1000 cpu 35.8098
+progress 1250 cpu 41.0316
+progress 1500 cpu 44.5093
+progress 1750 cpu 56.1055
+progress 2000 cpu 61.1632

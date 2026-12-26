@@ -1,0 +1,4 @@
+deep 1 {'original': 300, 'restart': 301, 'residual': 301}
+fused 4 {'original': 848, 'restart': 852, 'residual': 849}
+always 5 {'original': 613, 'restart': 618, 'residual': 614}
+bank 1 {'original': 209, 'restart': 210, 'residual': 210}

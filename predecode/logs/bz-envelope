@@ -1,0 +1,24 @@
+small_games 5000 quotes 24344
+chain_decisions 16352
+sharp_union 15
+portfolios 3200 individual_prefixes 190809 tariff_prefixes 63603
+binary 3 nodes 14 units 0 1 full 15 minimax 4 begin 0
+binary 3 nodes 14 units 4 1 full 19 minimax 14 begin 2
+binary 3 nodes 14 units 16 1 full 31 minimax 31 begin 14
+binary 3 nodes 14 units 48 1 full 63 minimax 63 begin 14
+binary 3 nodes 14 units 1 0 full 1 minimax 1 begin 14
+binary 4 nodes 30 units 0 1 full 31 minimax 5 begin 0
+binary 4 nodes 30 units 4 1 full 35 minimax 18 begin 6
+binary 4 nodes 30 units 16 1 full 47 minimax 42 begin 6
+binary 4 nodes 30 units 48 1 full 79 minimax 79 begin 30
+binary 4 nodes 30 units 1 0 full 1 minimax 1 begin 30
+binary 5 nodes 62 units 0 1 full 63 minimax 6 begin 0
+binary 5 nodes 62 units 4 1 full 67 minimax 21 begin 2
+binary 5 nodes 62 units 16 1 full 79 minimax 46 begin 6
+binary 5 nodes 62 units 48 1 full 111 minimax 110 begin 6
+binary 5 nodes 62 units 1 0 full 1 minimax 1 begin 62
+binary 6 nodes 126 units 0 1 full 127 minimax 7 begin 0
+binary 6 nodes 126 units 4 1 full 131 minimax 25 begin 6
+binary 6 nodes 126 units 16 1 full 143 minimax 54 begin 14
+binary 6 nodes 126 units 48 1 full 175 minimax 118 begin 14
+binary 6 nodes 126 units 1 0 full 1 minimax 1 begin 126

@@ -148,3 +148,11 @@
 - [Not-a-Bandit](https://arxiv.org/abs/2510.20064), [BanditSpec](https://arxiv.org/abs/2505.15141), [OnlineSPEC](https://arxiv.org/abs/2603.12617), [MetaSD](https://arxiv.org/abs/2604.05417).
 - [Zero Entropy](https://arxiv.org/abs/2612.25280), [изменения жадной генерации при округлении](https://arxiv.org/abs/2611.27554).
 - [Общая память блоков](https://arxiv.org/abs/2612.41143), [SinkLoop](https://arxiv.org/abs/2612.26528), [LoopDelta](https://arxiv.org/abs/2612.21564), [Marlin](https://arxiv.org/abs/2612.39723), [FREE](https://arxiv.org/abs/2310.05424).
+
+
+### Сопоставление гарантий при спекулятивном декодировании
+
+- [GOOSE, §4, Proposition 4](https://arxiv.org/html/2604.02047v1). Сохранение пути на общей стартовой позиции и гарантия ожидаемой длины шага. Прямой предшественник идеи добавить узлы к старому черновику. Для счёта на каждом префиксе при разных начальных позициях нужен дополнительный аргумент.
+- [Sequoia](https://arxiv.org/abs/2402.12374) и [OPT-Tree](https://arxiv.org/abs/2406.17276). Оптимизация ожидаемой длины принятия и затрат на устройство. Здесь отдельно решается задача о наихудшей цене закрытия уже выбранного дерева.
+- [Coupling without Communication and Drafter-Invariant Speculative Decoding](https://arxiv.org/abs/2408.07978). Способы получить одну ленту токенов при разных черновиках для стохастической выдачи. Зафиксированная реализация BY использует жадный поиск.
+- [Speculative Ensemble](https://arxiv.org/abs/2502.01662), чередование двух моделей. [TableTune](https://arxiv.org/abs/2610.38968), настройка длины по измерениям. [SpecSched](https://arxiv.org/abs/2612.19820), распределение бюджета между узлами рабочего процесса. [READER](https://arxiv.org/abs/2508.09072), соединение поиска и модели черновика.

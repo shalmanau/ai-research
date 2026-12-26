@@ -15,6 +15,7 @@ class Event:
     action:str='exact'
     earn:bool=True
     fair_route:bool=True
+    requested_share:float=0.
 
 def event_cost(A,e,target):
     """Smallest proportion mixing P(.|E) needed for S_next >= target on E."""
@@ -56,6 +57,10 @@ def run_event(data,groups,p,trace=False):
     assert (subset>=-1.e-12).all() and (e>0.).all() and (e<1.).all()
     subset=subset.clip(0.)
     req,price,allowed=fields(o,Rule('exact',p.arm,p.delta,p.cut,p.signal))
+    if p.requested_share<0:
+        req=np.full_like(req,-p.requested_share)
+    if p.requested_share>0:
+        req=np.where(np.isfinite(price),np.minimum(1.,p.requested_share*(-np.expm1(-price))),0.)
     n,w=price.shape
     valid=np.arange(w)[None,:]<data['length'][:,None]
     copy=np.zeros_like(e);event=np.zeros_like(e)

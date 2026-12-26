@@ -21,7 +21,7 @@ def declared():
            'oracle-wait':Offer('oracle','wait'),'static':Offer(star.source,'wait','static')}
     for k in ('half','full','guarantee','greedy'):plans['policy-'+k]=replace(star,policy=k)
     for k in LEDGERS:plans['ledger-'+k]=replace(star,ledger=k)
-    for k in MODES:plans['source-'+k]=replace(star,source=k)
+    for k in MODES+SUPPLEMENT:plans['source-'+k]=replace(star,source=k)
     for d in (.005,.01):
         for k in ('main','simple','learned','short','large','ledger-wait','policy-half'):
             plans[k+'-'+('%03d'%int(round(1000*d)))]=replace(plans[k],delta=d)

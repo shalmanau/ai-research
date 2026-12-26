@@ -1,17 +1,19 @@
 """Score proposed word branches, plus independent reference data for scoring only."""
 from phrase_data import *
 from event import *
+from trie_store import option_list,branches_on_path
 import gzip
 
 DELTA=(.003,.005,.010)
 ADDRESSES=('short-direct','direct','largeDirect')
 MODES=('recent','mode','first','cache')+tuple(a+'-'+s for a in ADDRESSES for s in ('start','mean'))
+SUPPLEMENT=('suffix','suffix-count')
 LEDGERS=('wait','half','temper','uniform','event','other','placebo')
 
 def propose(prefix,visible_q,sims):
     """No answer or right-hand text is admitted to this function."""
     pieces=spans(prefix)
-    if not pieces:return [],{k:-1 for k in MODES}
+    if not pieces:return [],{k:-1 for k in MODES+SUPPLEMENT}
     words=list(dict.fromkeys(w for i,j,w in pieces))
     nums=[words.index(w) for i,j,w in pieces]
     last=np.array([max(i for i,v in enumerate(nums) if v==k) for k in range(len(words))])
@@ -19,13 +21,21 @@ def propose(prefix,visible_q,sims):
         cum=np.bincount(nums,weights=np.asarray(values,dtype=float),minlength=len(words))
         return int(max(range(len(words)),key=lambda i:(cum[i],last[i])))
     out=dict(recent=nums[-1],first=nums[0],mode=pick(np.ones(len(nums))))
+    # Historical text frequently has an identical multiword title or collocation.
+    overlap=[]
+    for i,j,w in pieces:
+        width=0
+        while width<min(16,i) and prefix[i-1-width]==prefix[-1-width]:width+=1
+        overlap.append(width)
+    out['suffix']=nums[max(range(len(nums)),key=lambda j:(overlap[j],j))]
+    out['suffix-count']=pick([2.**k for k in overlap])
     # Missing predecessor at position zero gets the uninformative cosine zero.
     out['cache']=pick([np.exp(20.*(sims[i-1] if i>0 else 0.)) for i,j,w in pieces])
     for key in ADDRESSES:
         masses=visible_q[key]
         out[key+'-start']=pick([masses[i] for i,j,w in pieces])
         out[key+'-mean']=pick([np.mean(masses[i:j]) for i,j,w in pieces])
-    assert set(out)==set(MODES)
+    assert set(out)==set(MODES+SUPPLEMENT)
     chosen=sorted(set(out.values()))
     return [words[i] for i in chosen],{k:chosen.index(v) for k,v in out.items()}
 
@@ -66,7 +76,7 @@ def evidence(groups,d,raw,next_token,valid):
         out[str(delta)]=(S,peak)
     return z,out
 
-def path_row(p,seq):
+def path_row(p,seq,lex=None):
     """Treat the best boundary token as the last member of the requested continuation."""
     n=len(seq)
     assert p.shape[0]>=n+1
@@ -78,7 +88,9 @@ def path_row(p,seq):
     exact=(top.indices[:,0]==t.tensor(tokens))&(top.values[:,0]>top.values[:,1])
     path=list(zip(chosen.tolist(),top.values[:,0].tolist(),exact.tolist()))
     forecast=frame.argmax(-1).tolist()
-    return dict(path=path,boundary=boundary,origin=forecast)
+    stats=dict(path=path,boundary=boundary,origin=forecast)
+    if lex is not None:stats.update(branches_on_path(frame,seq,lex))
+    return stats
 
 @t.inference_mode()
 def prompts(net,records,flip=False):
@@ -106,25 +118,26 @@ def prompts(net,records,flip=False):
     for i,r in enumerate(records):
         variants,rules=propose(r['x'],{a:v[i,:len(r['x'])] for a,v in weights.items()},sims[i,:len(r['x'])])
         balance={k:[a[i].tolist(),b[i].tolist()] for k,(a,b) in accounts.items()}
-        reference=path_row(p[i,q[i]:],r['y']) if not flip else None
+        lex=option_list(r['x'],sims[i,:len(r['x'])],p[i,q[i]].numpy())
+        reference=path_row(p[i,q[i]:],r['y'],lex) if not flip else None
         result.append(dict(doc=r['doc'],group=r['book'],length=len(r['x']),gold=r['y'],
-              logp=float(base[i]),ledger=balance,proposals=variants,rules=rules,reference=reference))
+              logp=float(base[i]),ledger=balance,proposals=variants,rules=rules,reference=reference,lex=lex))
     return result
 
 @t.inference_mode()
 def branches(c,items):
     """Each candidate is run separately along its own path, with no reference text appended."""
     n=len(items)
-    L=max(len(x)+len(a) for x,a in items)
-    count=max(len(a)+1 for x,a in items)
+    L=max(len(x)+len(a) for x,a,_ in items)
+    count=max(len(a)+1 for x,a,_ in items)
     X=t.zeros((n,L),dtype=t.long)
     idx=t.zeros((n,count),dtype=t.long)
-    for i,(x,a) in enumerate(items):
+    for i,(x,a,_) in enumerate(items):
         joint=x+list(a)
         X[i,:len(joint)]=t.tensor(joint)
         idx[i]=t.arange(len(x)-1,len(x)-1+count).clamp_max(len(joint)-1)
     p=frozen(c,X,idx,precise=True)[3]
-    return [path_row(p[i],a) for i,(x,a) in enumerate(items)]
+    return [path_row(p[i],a,lex) for i,(x,a,lex) in enumerate(items)]
 
 def file_at(part,seed):
     return PHRASE/f'{part}-{seed}.json.gz'
@@ -141,6 +154,8 @@ def material(net,part):
             alt=prompts(net,group,True)
             for x,y in zip(batch,alt):
                 assert x['rules']==y['rules'] and x['proposals']==y['proposals']
+                assert x['lex']['words']==y['lex']['words']
+                np.testing.assert_allclose(x['lex']['stats'],y['lex']['stats'],rtol=0.,atol=1.e-8)
                 for k,v in x['ledger'].items():np.testing.assert_allclose(v,y['ledger'][k],rtol=0.,atol=1.e-8)
             print('causality check passed',seed,part,flush=True)
         out.extend(batch)
@@ -155,7 +170,8 @@ def material(net,part):
     max_error=0.
     for start in range(0,len(pending),12):
         batch=pending[start:start+12]
-        paths=branches(net[0],[(x,w) for _,_,x,w in batch])
+        paths=branches(net[0],[(x,w,out[i]['lex'] if j==out[i]['rules']['cache'] else None)
+                               for i,j,x,w in batch])
         for (i,j,x,word),u in zip(batch,paths):
             row=out[i]
             row['paths'][j]=u

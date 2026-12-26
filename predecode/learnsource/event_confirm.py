@@ -7,7 +7,8 @@ PRICES=(.003,.005,.010)
 STUDIES=('fresh-alias','fresh-clean','freshguard','wikipedia')
 
 def from_row(r):
-    return Event(**{k.name:(r[k.name]=='True' if k.type==bool else k.type(r[k.name])) for k in attributes(Event)})
+    return Event(**{k.name:(r[k.name]=='True' if k.type==bool else k.type(r[k.name]))
+                    for k in attributes(Event) if k.name in r})
 
 def choose_arms():
     with open(REPLAY/'event-grid.csv') as f:raw=list(csv.DictReader(f))
@@ -41,6 +42,16 @@ def recipe(net):
         # The same discovery gate and signal as main for all these controls.
         if d==.003:
             options.update({'uniform-identical':replace(main,law='uniform'),
+                'uniform-short':replace(rival,arm='short-direct'),
+                'uniform-large':replace(rival,arm='largeDirect'),
+                'uniform-no-gain':replace(rival,earn=False),
+                'uniform-plain':replace(rival,budget='none'),
+                'uniform-random':replace(rival,cohort='placebo'+rival.cohort),
+                'uniform-law':replace(rival,law='conditional'),
+                'uniform-bayes':replace(rival,action='bayes'),
+                'uniform-hardbayes':replace(rival,action='hardbayes'),
+                'uniform-full':replace(rival,action='hard'),
+                'uniform-tuned-short':replace(hard,arm='short-direct'),
                 'random':replace(main,cohort='placebo'+main.cohort),
                 'root-all':Rule('exact','direct',d,.08,'name',finder='root',portion=.75),
                 'uniform-all':Rule('exact','direct',d,.02,'signal',finder='all',portion=.25),
@@ -49,6 +60,8 @@ def recipe(net):
             for action in ('soft','hard','bayes','hardbayes','clip','hardclip'):
                 options['shared-'+action]=replace(main,action=action)
                 options['shared-open-'+action]=replace(main,action=action,fair_route=False)
+            for label,share in [('25',-.25),('50',-.50),('75',-.75),('150gap',1.5),('300gap',3.)]:
+                options['hard-fixed-'+label]=replace(hard,action='hardbayes',requested_share=share)
             for law in ('uniform','conditional'):
                 for k,cut in [('bayes',.20),('hardbayes',.20)]:
                     # An ordinary one-way Bayesian switch to a specialist which receives

@@ -1,0 +1,154 @@
+[
+  {
+    "uid": "4fe6c777c1eee297",
+    "policy": "deep",
+    "width": 4,
+    "cut_at": 2,
+    "issue": 1,
+    "first_worst_prefix": 4,
+    "max_excess": 1,
+    "length": 435,
+    "passes": {
+      "original": 300,
+      "restart": 301,
+      "residual": 301
+    },
+    "ends": {
+      "original": [
+        5
+      ],
+      "restart": [
+        3,
+        5
+      ],
+      "residual": [
+        3,
+        5
+      ]
+    }
+  },
+  {
+    "uid": "4c1b24aa9099c8f6",
+    "policy": "fused",
+    "width": 4,
+    "cut_at": 1443,
+    "issue": 1,
+    "first_worst_prefix": 1448,
+    "max_excess": 4,
+    "length": 1986,
+    "passes": {
+      "original": 848,
+      "restart": 852,
+      "residual": 849
+    },
+    "ends": {
+      "original": [
+        1448,
+        1449,
+        1450,
+        1451,
+        1452
+      ],
+      "restart": [
+        1444,
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1451,
+        1452
+      ],
+      "residual": [
+        1444,
+        1448,
+        1449,
+        1450,
+        1451,
+        1452
+      ]
+    }
+  },
+  {
+    "uid": "56ae2293c97aa853",
+    "policy": "always",
+    "width": 4,
+    "cut_at": 473,
+    "issue": 1,
+    "first_worst_prefix": 490,
+    "max_excess": 5,
+    "length": 966,
+    "passes": {
+      "original": 613,
+      "restart": 618,
+      "residual": 614
+    },
+    "ends": {
+      "original": [
+        478,
+        480,
+        485,
+        490,
+        492
+      ],
+      "restart": [
+        474,
+        475,
+        476,
+        481,
+        482,
+        483,
+        488,
+        489,
+        490,
+        492
+      ],
+      "residual": [
+        474,
+        478,
+        480,
+        485,
+        490,
+        492
+      ]
+    }
+  },
+  {
+    "uid": "4fe6c777c1eee297",
+    "policy": "bank",
+    "width": 4,
+    "cut_at": 1,
+    "issue": 1,
+    "first_worst_prefix": 3,
+    "max_excess": 1,
+    "length": 435,
+    "passes": {
+      "original": 209,
+      "restart": 210,
+      "residual": 210
+    },
+    "ends": {
+      "original": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "restart": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "residual": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  }
+]
