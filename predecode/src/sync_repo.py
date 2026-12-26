@@ -7,6 +7,9 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'budget/*.md','reports/budget/elastic/*.json','reports/budget/elastic/*/*.npz','logs/bi-*','logs/cli-test','logs/cli-check',
+'logs/nforge-check','logs/nforge-unbundle','data/nforge/bundles.json','data/nforge/**/*.npz','data/nforge/**/*.csv',
+'literature/ba-transfer-inputs.json','literature/bi*.txt','literature/ba-*.txt',
 'logs/ad-*','data/learnloop/*.json','data/learnloop/*.npz','data/learnloop/*.csv','logs/bh-*','logs/bg-test','logs/bg-lee','logs/bg-repack',
 'data/telling/*.npz','data/telling/*.json','data/telling/*.csv','reports/native/generate/*.json','reports/native/bg-quick/lee/*.*',
 'literature/bh-opt.txt','literature/bh-random-offline.txt','logs/bg-audit*','data/multi?/*unfinished.json',
@@ -84,7 +87,7 @@ for pat in [
             if ',5904,' not in f.with_suffix('.csv').read_text():continue
         if f.name=='native-ae-sm-test.csv' or f.name=='native-ae-sm-test.npz' or f.name.startswith('native-ae-sm-x-ru'):
             if ',5904,' not in f.with_suffix('.csv').read_text():continue
-        assert not f.is_symlink() and f.stat().st_size<20e6
+        assert not f.is_symlink() and f.stat().st_size<(25e6 if f.name=='hella-0.npz' else 20e6)
         if re.search(rb'KGAT_[a-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{12,}|hf_[A-Za-z0-9]{16,}',f.read_bytes()):
             raise ValueError(f)
         target=dst/f.relative_to(src)

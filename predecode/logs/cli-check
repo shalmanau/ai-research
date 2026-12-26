@@ -1,0 +1,8 @@
+matches 0 3.539222745985171e-07
+matches 3 3.539222745985171e-07
+matches 12 3.912784052317875e-07
+matches 22 1.5940835282890475e-06
+disk equals RAM 0 [279, 6864, 315, 9822]
+disk equals RAM 3 [279, 8219, 13, 578]
+disk equals RAM 12 [7639, 13, 3092, 5679]
+disk equals RAM 22 [220, 679, 17, 198]

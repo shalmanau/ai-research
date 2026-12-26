@@ -1,0 +1,15 @@
+rational phase tests 16896
+all schedules through length 4, every interpolation subset, two evaluators 4760
+alternating heterogeneous budgets with nonzero late-layer weights 105
+budgets 4 3 layers 1 n 129 phase cap 5 floor/first/last/all 4 4 4 4
+budgets 4 3 layers 2 n 129 phase cap 10 floor/first/last/all 8 8 8 136
+budgets 4 3 layers 4 n 129 phase cap 20 floor/first/last/all 16 16 16 272
+budgets 9 3 layers 1 n 129 phase cap 9 floor/first/last/all 9 9 9 9
+budgets 9 3 layers 2 n 129 phase cap 18 floor/first/last/all 18 18 402 402
+budgets 9 3 layers 4 n 129 phase cap 36 floor/first/last/all 36 36 804 804
+budgets 6 4 layers 1 n 129 phase cap 8 floor/first/last/all 6 7 7 7
+budgets 6 4 layers 2 n 129 phase cap 16 floor/first/last/all 12 14 140 268
+budgets 6 4 layers 4 n 129 phase cap 32 floor/first/last/all 24 28 280 536
+budgets 9 5 layers 1 n 129 phase cap 9 floor/first/last/all 9 9 9 9
+budgets 9 5 layers 2 n 129 phase cap 18 floor/first/last/all 18 18 146 146
+budgets 9 5 layers 4 n 129 phase cap 36 floor/first/last/all 36 36 292 292

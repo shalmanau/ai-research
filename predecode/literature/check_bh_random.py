@@ -138,7 +138,10 @@ def fit(root):
             pooled=x.mean()
             q=.025/(16 if name in ("joint","delta") else 1)
             lo,hi=np.quantile(draw@x.reshape(-1),[q,1-q])
-            results.append(dict(method=key,c=c,policy=name,test=pooled,lo=lo,hi=hi,tail=q))
+            qa=.025/(32 if name in ("joint","delta") else 1)
+            lo_joint,hi_joint=np.quantile(draw@x.reshape(-1),[qa,1.-qa])
+            results.append(dict(method=key,c=c,policy=name,test=pooled,lo=lo,hi=hi,tail=q,
+                                lo_joint=lo_joint,hi_joint=hi_joint))
             for i,tag in enumerate(TAGS):
                 by_tag.append(dict(method=key,c=c,policy=name,tag=tag,test=x[i].mean()))
         success=all(v["lo"]>float(v["policy"]=="joint") for v in results

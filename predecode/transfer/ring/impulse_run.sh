@@ -15,4 +15,5 @@ python -u ring/impulse_cli.py ../cache/native/LoopLM-Llama3Arch-2x10-Muon/model.
 python -u ring/impulse_weighted.py > "$d/weighted.log" 2>&1
 python -u ring/impulse_delay.py --freeze > "$d/delay.log" 2>&1
 bash ring/impulse_resume.sh
+python -u ring/impulse_leak.py > "$d/leakage.log" 2>&1
 bash ring/impulse_post.sh

@@ -1,0 +1,8 @@
+tiny full and ordinary eight passes, 26 target rows OK
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+book 1 seconds 62.698
+book 2 seconds 226.482
+book 3 seconds 71.588
+book 4 seconds 97.281
+book 5 seconds 96.157
+book 6 seconds 107.688

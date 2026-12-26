@@ -43,7 +43,7 @@ def main():
             with np.load(ROOT/tag/f'{split}.npz') as raw:
                 means={label:y[:,:,0].mean(-1,dtype=float) for label,y in zip(raw['methods'].tolist(),raw['scores'])}
             w=np.random.default_rng(86455+n).multinomial(n,np.full(n,1/n),size=20000)/n
-            den=means['ordinary']
+            den=means['ordinary'];ymax=0.
             for i,(name,_,color,mark) in enumerate(specs):
                 g=den-means[name];v=100*g.mean()/den.mean()
                 lo,hi=np.percentile(100*(w@g)/(w@den),[2.5,97.5])
@@ -51,14 +51,15 @@ def main():
                 pos=a+(i-1.5)*.177
                 ax.plot([pos,pos],[0,v],color=color,alpha=.3,lw=2)
                 ax.errorbar(pos,v,yerr=[[v-lo],[hi-v]],fmt=mark,color=color,markersize=7,capsize=3,lw=1.4)
-                if name=='chosen':
-                    ax.annotate(decimal(v)+'%',xy=(pos,v),xytext=(0,(13 if v>=0 else -18)),textcoords='offset points',
-                                color=color,weight='bold',ha='center',fontsize=10)
+                ymax=max(ymax,hi)
+                if name=='chosen':value=v
+            ax.annotate(decimal(value)+'%',xy=(a,ymax),xytext=(0,12),textcoords='offset points',
+                        color=orange,weight='bold',ha='center',fontsize=10)
         ax.margins(y=.25)
     handles=[Line2D([],[],color=c,marker=m,linestyle='',label=s,markersize=8) for _,s,c,m in specs]
     fig.legend(handles=handles,ncol=4,frameon=False,bbox_to_anchor=(.5,.165),loc='lower center',
                columnspacing=1.3,handletextpad=.4,fontsize=10)
-    fig.text(.055,.112,'Каждая модель выбрала один адрес по шести отдельным ID. Её языковая голова при выборе не использовалась.',size=10,color=muted)
+    fig.text(.055,.112,'Для каждой сети один адрес выбран по шести отдельным ID без чтения выходного словаря.',size=10,color=muted)
     fig.text(.055,.064,'Интервалы 95% по 24 статьям или 16 случайным строкам. На каждую строку приходится 43 прогноза по полному словарю.',size=10,color=muted)
     render(fig,'impulse')
 def aliases():

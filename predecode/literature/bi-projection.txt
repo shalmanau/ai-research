@@ -1,0 +1,2 @@
+phase compared with serial 36 worst error on KV and states 0.0
+equal uniform budgets and changed future controls passed
