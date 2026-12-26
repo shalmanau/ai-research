@@ -1,0 +1,19 @@
+groups=1 projected_rank=4 local_change_error=1.11e-15 constant_mse_identity_error=0
+groups=3 projected_rank=12 local_change_error=8.882e-16 constant_mse_identity_error=7.105e-15
+KL identity error=1.221e-15, largest KL/bound=0.1677
+reports/native/transmit/effects.csv ac4e00924829ffe088425ce8860a95cce69aa0fdeee826a894cc60f6df0942ef
+validation stacked variance, shift, recovered, rescaled*, oracle* 0.28900 0.16889 0.54211 0.59900 0.71100
+noise stacked variance, shift, recovered, rescaled*, oracle* 0.25028 0.27512 0.47460 0.70343 0.74972
+train stacked variance, shift, recovered, rescaled*, oracle* 0.33940 0.20950 0.45110 0.57151 0.66060
+blank stacked variance, shift, recovered, rescaled*, oracle* 0.59472 124.82339 -124.41811 0.32168 0.40528
+reports/native/switch/noise-8.npz e21dbf1c516a28ca6c0da39f8ac9f507851af3902a174495af1561770094bdf6
+AK quadrature nodes=12 abs_frac_error=3.076445e-06 noise_top4_share=0.5145045
+reports/native/switch/pilot-8/summary.csv d06ff6ee1fc2a55d7acd32ee1bb16c5620d11e173240c4e1507af11dc28dd07c
+AK all: gain=0.6728549 fraction_of_all=1.0000000
+AK first-4: gain=0.3524686 fraction_of_all=0.5238404
+AK skip-4: gain=0.3614317 fraction_of_all=0.5371614
+AK v: gain=0.6815410 fraction_of_all=1.0129093
+AK k: gain=0.0478220 fraction_of_all=0.0710732
+AK invert-4: gain=-0.4227704 fraction_of_all=-0.6283233
+AK first-4+skip-4 nonadditivity=-0.0410454
+AK k+v nonadditivity=-0.0565081

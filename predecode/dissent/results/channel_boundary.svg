@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="765" viewBox="0 0 1260 765" role="img" aria-labelledby="tit desc">
+<title id="tit">Восстановление порядка каналов E5 после прямого округления в F16</title>
+<desc id="desc">Граница после третьего собственного направления. При поворотах внутри тройки координаты восстанавливаются одинаково. Смешивание третьего направления с четвёртым разрушает результат.</desc>
+<rect x="0" y="0" width="1260" height="765" rx="0" fill="#f4f7fa"/>
+<text x="35" y="47" font-family="DejaVu Sans,sans-serif" font-size="32" fill="#182938" text-anchor="start" font-weight="bold">Какая информация вернула порядок каналов E5</text>
+<text x="36" y="86" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#425369" text-anchor="start" font-weight="normal">Один и тот же протокол на 19 языках. Считаем верные позиции из 7 296. Каждая сторона передаёт 147 840 байт.</text>
+<rect x="30" y="114" width="570" height="365" rx="14" fill="white"/>
+<rect x="624" y="114" width="606" height="365" rx="14" fill="white"/>
+<rect x="30" y="501" width="1200" height="201" rx="14" fill="white"/>
+<text x="53" y="155" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#182938" text-anchor="start" font-weight="bold">Способ чтения одной таблицы F16</text>
+<text x="53" y="205" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Отдельные оси¹</text>
+<rect x="275" y="190" width="210" height="16" rx="4" fill="#e3eaf1"/>
+<rect x="275" y="190" width="6.907894736842105" height="16" rx="3" fill="#b44934"/>
+<text x="574" y="205" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#b44934" text-anchor="end" font-weight="bold">240</text>
+<text x="53" y="250" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Длина в тройке</text>
+<rect x="275" y="235" width="210" height="16" rx="4" fill="#e3eaf1"/>
+<rect x="275" y="235" width="12.376644736842104" height="16" rx="3" fill="#285a88"/>
+<text x="574" y="250" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#285a88" text-anchor="end" font-weight="bold">430</text>
+<text x="53" y="295" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Две оси</text>
+<rect x="275" y="280" width="210" height="16" rx="4" fill="#e3eaf1"/>
+<rect x="275" y="280" width="11.426809210526315" height="16" rx="3" fill="#285a88"/>
+<text x="574" y="295" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#285a88" text-anchor="end" font-weight="bold">397</text>
+<text x="53" y="340" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Три оси</text>
+<rect x="275" y="325" width="210" height="16" rx="4" fill="#e3eaf1"/>
+<rect x="275" y="325" width="209.30921052631578" height="16" rx="3" fill="#076c59"/>
+<text x="574" y="340" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#076c59" text-anchor="end" font-weight="bold">7 272</text>
+<text x="53" y="385" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Четыре оси</text>
+<rect x="275" y="370" width="210" height="16" rx="4" fill="#e3eaf1"/>
+<rect x="275" y="370" width="14.90953947368421" height="16" rx="3" fill="#285a88"/>
+<text x="574" y="385" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#285a88" text-anchor="end" font-weight="bold">518</text>
+<text x="53" y="428" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#425369" text-anchor="start" font-weight="normal">¹ Отношения компонент до повторного выбора осей.</text>
+<text x="53" y="454" font-family="DejaVu Sans,sans-serif" font-size="15" fill="#425369" text-anchor="start" font-weight="normal">В трёх последних строках оси выбраны по моментам.</text>
+<text x="649" y="155" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#182938" text-anchor="start" font-weight="bold">Поворот внутри тройки и за её пределы</text>
+<text x="649" y="194" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#425369" text-anchor="start" font-weight="normal">Внутри тройки все 5 способов поворота сохранили</text>
+<text x="649" y="219" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#076c59" text-anchor="start" font-weight="bold">одинаковый ответ на каждом языке.</text>
+<text x="649" y="257" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#182938" text-anchor="start" font-weight="bold">При смешивании третьей и четвёртой осей</text>
+<rect x="685" y="312.32894736842104" width="40" height="99.67105263157896" rx="0" fill="#076c59"/>
+<text x="705" y="303.32894736842104" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">7 272</text>
+<text x="705" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">0°</text>
+<rect x="772" y="312.28782894736844" width="40" height="99.71217105263156" rx="0" fill="#b44934"/>
+<text x="792" y="303.28782894736844" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">7 275</text>
+<text x="792" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">5°</text>
+<rect x="859" y="317.359100877193" width="40" height="94.64089912280701" rx="0" fill="#b44934"/>
+<text x="879" y="308.359100877193" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">6 905</text>
+<text x="879" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">15°</text>
+<rect x="946" y="400.0893640350877" width="40" height="11.910635964912274" rx="0" fill="#b44934"/>
+<text x="966" y="391.0893640350877" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">869</text>
+<text x="966" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">30°</text>
+<rect x="1033" y="409.0668859649123" width="40" height="2.9331140350877263" rx="0" fill="#b44934"/>
+<text x="1053" y="400.0668859649123" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">214</text>
+<text x="1053" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">45°</text>
+<rect x="1120" y="411.24616228070175" width="40" height="0.7538377192982466" rx="0" fill="#b44934"/>
+<text x="1140" y="402.24616228070175" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#182938" text-anchor="middle" font-weight="bold">55</text>
+<text x="1140" y="444" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="middle" font-weight="normal">90°</text>
+<rect x="649" y="412" width="554" height="1" rx="0" fill="#425369"/>
+<text x="53" y="540" font-family="DejaVu Sans,sans-serif" font-size="22" fill="#182938" text-anchor="start" font-weight="bold">Изменение самой матрицы при одинаковой величине возмущения²</text>
+<text x="53" y="585" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Поменяли третью и четвёртую оси</text>
+<rect x="560" y="569" width="520" height="17" rx="4" fill="#e3eaf1"/>
+<rect x="560" y="569" width="4.0625" height="17" rx="2.03125" fill="#b44934"/>
+<text x="1175" y="585" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#b44934" text-anchor="end" font-weight="bold">57</text>
+<text x="53" y="628" font-family="DejaVu Sans,sans-serif" font-size="18" fill="#182938" text-anchor="start" font-weight="normal">Повернули четвёртую и самую сильную оси</text>
+<rect x="560" y="612" width="520" height="17" rx="4" fill="#e3eaf1"/>
+<rect x="560" y="612" width="518.2894736842105" height="17" rx="3" fill="#076c59"/>
+<text x="1175" y="628" font-family="DejaVu Sans,sans-serif" font-size="19" fill="#076c59" text-anchor="end" font-weight="bold">7 272</text>
+<text x="53" y="672" font-family="DejaVu Sans,sans-serif" font-size="16" fill="#425369" text-anchor="start" font-weight="normal">² Одинаковая норма Фробениуса до восстановления единиц на диагонали. В обеих строках признаки вычислены заново.</text>
+<text x="36" y="737" font-family="DejaVu Sans,sans-serif" font-size="17" fill="#425369" text-anchor="start" font-weight="normal">MASSIVE → Tatoeba   /   multilingual-e5-small   /   1 536 фраз слева и 483–488 справа   /   384 канала на язык</text>
+</svg>

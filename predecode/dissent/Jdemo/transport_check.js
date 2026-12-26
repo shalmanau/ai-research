@@ -14,21 +14,21 @@ for(const seed of [0,192837465]){
  const Y=O.permuteCorrelation(H,p),Q=O.reorderedQueries(T,p);
  const damaged=O.predictTiny(Q,X,weights);
  let ref;
- for(const option of ['f32','f16','chol16','chol_mu8','joint_shuffle']){
-  const mix=option==='joint_shuffle',codec=mix?'f32':option;
+ for(const option of ['f32','f16','receiver','chol16','chol_mu8','joint_shuffle']){
+  const mix=option==='joint_shuffle',receiver=option==='receiver',codec=mix?'f32':receiver?'f16':option;
   const {left,right,relative}=W.encodePair({K,H:Y,codec});
   const byteMatches=[left,right].map((x,i)=>sha(x)===a.hashes[codec][i]);
   assert.strictEqual(left.length,obj.pool[codec].bytes_per_matrix);
   assert.strictEqual(right.length,left.length);
   assert(byteMatches[0]);
   if(!seed)assert(byteMatches[1]);
-  const ans=W.solveWire({left,right,codec,mix,normal:obj.normal,wasm:obj.wasm});
+  const ans=W.solveWire({left,right,codec,mix,receiver,normal:obj.normal,wasm:obj.wasm});
   assert(ans.residual<1e-8);
   const hits=ans.pi.reduce((n,k,i)=>n+(p[k]===i),0);
-  const equal=!seed&&!mix?ans.pi.reduce((n,k,i)=>n+(a.maps[codec][i]===k),0):null;
-  if(!seed&&!mix)assert.strictEqual(ans.accepted,a.accepted[codec]);
-  if(!mix&&codec!=='f16')assert.strictEqual(hits,384);
-  if(codec==='f16'||mix)assert(hits<25);
+  const equal=!seed&&!mix?ans.pi.reduce((n,k,i)=>n+(a.maps[option][i]===k),0):null;
+  if(!seed&&!mix)assert.strictEqual(ans.accepted,a.accepted[option]);
+  if(!mix&&option!=='f16')assert.strictEqual(hits,384);
+  if(option==='f16'||mix)assert(hits<25);
   if(codec==='f32'&&!mix)ref=ans.vectors;
   const restored=O.predictTiny(O.reorderedQueries(Q,ans.pi),X,weights);
   if(hits===384)assert.deepStrictEqual(restored,base);

@@ -37,6 +37,9 @@ lines:
   AJ: first passage times under radial scaling of autonomous recurrences
   AK: localizing causal message changes on a fixed random input
   AL: forecasting first-token speedup from one-position trajectories
+  AM: content dependence of value corrections and replacing gates by constants
+  AN: virtual clock for mixed depth under immutable real context
+  AO: learning linear multistep schedules under synchronized first-token advance
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

@@ -1,0 +1,7 @@
+test_extra 7 KL reduction 78.719 accuracy 29.0312 NLL decrease 1.64907 wins 48
+test_extra 8 KL reduction 84.361 accuracy 31.5549 NLL decrease 0.76032 wins 48
+test_extra 9 KL reduction 70.26 accuracy 32.3679 NLL decrease 0.14841 wins 45
+news_extra 7 KL reduction 77.751 accuracy 23.8821 NLL decrease 1.53555 wins 48
+news_extra 8 KL reduction 82.989 accuracy 25.7961 NLL decrease 0.78358 wins 48
+news_extra 9 KL reduction 64.95 accuracy 26.6768 NLL decrease 0.19563 wins 45
+checks 104 80

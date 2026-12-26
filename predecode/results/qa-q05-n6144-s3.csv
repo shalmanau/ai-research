@@ -1,0 +1,8 @@
+model,split,method,n,EM,F1
+q05-n6144-fulllearn-s3,dev,greedy,600,50.16667,64.28496
+q05-n6144-fulllearn-s3,dev,clean,600,50.16667,64.28496
+q05-n6144-fulllearn-s3,dev,constrained,600,44.83333,57.91505
+q05-n6144-fulllearn-s3,dev,att,600,42.16667,61.0635
+q05-n6144-fulllearn-s3,dev,attplus,600,46.33333,63.2026
+q05-n6144-fulllearn-s3,dev,lmplus,600,18.5,41.41182
+q05-n6144-fulllearn-s3,dev,contains,600,63.33333,

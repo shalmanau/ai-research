@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob:; img-src data:">
+<title>Ускорить первое слово · Лаборатория циклических моделей</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f7f3;--ink:#172a2b;--faint:#526863;--border:#cbd4cd;--lite:#e7ece5;--card:#fcfdfb;--a:#087160;--b:#76429b;--muted:#7c8984;--alert:#a03820;--button:#173c35;--btntext:white;--serif:'Iowan Old Style',Georgia,'Times New Roman',serif;--mono:'SFMono-Regular','Consolas','Liberation Mono',monospace}
+@media(prefers-color-scheme:dark){:root{--paper:#101b1b;--ink:#f2f4ee;--faint:#a6bab2;--border:#39504c;--lite:#233532;--card:#142321;--a:#70dcb6;--b:#d7adf7;--muted:#8a9e97;--alert:#faad96;--button:#a9ebd0;--btntext:#102c23}}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+article{max-width:1130px;margin:auto;padding:17px 36px 40px}
+h1,h2,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;line-height:1.21;min-height:40px;border-radius:7px;border:1px solid var(--border);background:var(--card);padding:9px 14px;font-weight:550;transition:background .12s}
+button:hover:enabled{background:var(--lite)}button:active:enabled{transform:translateY(1px)}button:disabled{opacity:.57;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+#go{background:var(--button);color:var(--btntext);border-color:transparent}#go:hover:enabled{filter:brightness(1.15)}
+.mono,.sup,#hintValue,#loopValue,.metric,.rate,.which,.chip,#readStep,.pvalue{font:500 13px/1.4 var(--mono);font-variant-numeric:tabular-nums}
+.sup{letter-spacing:.065em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.brand{font-size:11.5px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:13px;font-weight:bold}
+.brand svg{height:25px;width:42px;vertical-align:middle;margin-right:10px;color:var(--a)}
+.pill{display:inline-flex;align-items:center;gap:9px;color:var(--a)}.pill:before{content:'';height:7px;width:7px;background:currentColor;border-radius:50%}
+h1{font:400 clamp(36px,4.35vw,64px)/1.07 var(--serif);letter-spacing:-.04em;margin:28px 0 11px}
+.lead{max-width:835px;color:var(--faint);font-size:17px;text-wrap:pretty}
+.panel{display:grid;grid-template-columns:1.07fr 1fr;gap:30px;margin:28px 0 10px;padding:24px 0 22px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.panel>*{min-width:0}
+label{font-weight:550;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+textarea{background:var(--card);width:100%;margin:12px 0 6px;display:block;padding:13px 15px;resize:vertical;min-height:90px;font:400 22px/1.3 var(--serif);border:1px solid var(--border);border-radius:8px}
+.small,.label,#feed{font-size:14px;color:var(--faint)}
+.choices,.line,.sample,header,.fine,.tracklabel,.outcome{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.choices{justify-content:flex-start;gap:5px}.choices button{min-height:33px;padding:5px 10px;font-size:13px;background:transparent;border-color:transparent;text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:4px}
+.rulers{display:grid;align-content:space-between;gap:16px}
+.rulers label{gap:4px}
+.rulers output{color:var(--a);font-size:18px!important;font-weight:700!important}
+#hintValue{color:var(--b)}input[type=range]{margin:7px 0 0;width:100%;height:21px;accent-color:var(--a);cursor:pointer}#hint{accent-color:var(--b)}
+.steps{display:flex;justify-content:space-between;gap:2px;color:var(--faint);font:12px/1 var(--mono);padding:0 4px}.steps span{width:2ch;text-align:center}
+.line{min-height:50px;margin:0 0 16px}.line .action{display:flex;flex-wrap:wrap;gap:9px}.line #feed{max-width:600px}
+#alert{color:var(--alert);font-size:15px;margin-bottom:8px}#alert:empty{display:none}
+.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.run{--series:var(--a);background:var(--card);padding:23px;border:1px solid var(--border);border-radius:13px;overflow-wrap:anywhere;min-width:0}
+.run.alt{--series:var(--b)}.run h2,.which,.rate{color:var(--series)}
+.run h2{font-size:16px;display:flex;align-items:center;gap:8px}
+.run h2:before{content:'';background:currentColor;width:10px;height:10px;border-radius:50%;flex:none}
+.run.alt h2:before{border-radius:1px;transform:rotate(45deg);width:9px;height:9px}
+.which{font-size:14px}
+.sample{min-height:78px;border-bottom:1px solid var(--border);margin-bottom:13px;gap:10px}
+.word{font:400 clamp(30px,3.8vw,48px)/1.18 var(--serif);letter-spacing:-.03em}.rate{font-size:20px;align-self:center}
+.chance{margin:10px 0;display:grid;align-items:center;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 65px;min-height:24px}
+.chance .name{font:15px/1.45 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.pvalue{text-align:right;font-size:14px}
+.bar{height:8px;border-radius:10px;background:var(--lite);overflow:hidden}.bar i{display:block;background:var(--series);height:100%;border-radius:10px}
+.fine{margin-top:19px;border-top:1px solid var(--border);padding-top:12px;color:var(--faint);gap:7px;font-size:14px}
+.continue{background:var(--paper);margin:16px -6px -4px;padding:14px;min-height:87px;border-radius:7px;font:21px/1.42 var(--serif);white-space:pre-wrap}
+.continue .source{color:var(--faint)}.continue em{color:var(--series);font-style:normal;font-weight:600}
+.outcome{margin:18px 0 22px;gap:15px;padding:0 3px}.outcome div{max-width:650px;font-size:15px;color:var(--faint)}
+#comparison{font:400 22px/1.26 var(--serif);letter-spacing:-.02em}
+#fig{padding:21px 0;border-top:1px solid var(--border)}#fig h2{font:400 27px/1.22 var(--serif);letter-spacing:-.025em}
+#chart{display:block;width:100%;height:214px}.tracklabel{padding:0 3px;gap:6px;flex-wrap:wrap}
+#selectStep{min-width:140px;max-width:300px;width:32%}.legend{display:flex;align-items:center;gap:15px;font-size:14px;flex-wrap:wrap}
+.a{color:var(--a)}.b{color:var(--b)}
+.inspection{display:grid;grid-template-columns:.75fr 1fr 1fr;align-items:center;gap:15px;background:var(--lite);border-radius:9px;padding:16px 18px;font-size:14px}
+.inspection b{display:block;font:500 17px/1.3 var(--mono);margin:3px 0 0}.inspection span{overflow-wrap:anywhere}
+details{border-top:1px solid var(--border);padding:16px 0}summary{cursor:pointer;font-weight:550}details p{max-width:88ch;color:var(--faint);margin:12px 0;text-wrap:pretty}code{font:13px var(--mono);overflow-wrap:anywhere}
+#stamp{font-size:12px;overflow-wrap:anywhere;padding-top:20px;border-top:1px solid var(--border);color:var(--faint)}
+#output[aria-busy=true]{opacity:.66}
+@media(max-width:740px){article{padding:14px 18px 24px}.panel{grid-template-columns:1fr;gap:14px;margin-top:22px;padding-top:18px}
+h1{font-size:40px;margin-top:22px}.lead{font-size:16px}.brand{gap:9px;font-size:10px}.results{gap:10px}.run{padding:15px}.chance{grid-template-columns:1fr 60px;gap:4px}.chance .bar{grid-column:1/3;grid-row:2;height:5px}.inspection{grid-template-columns:1fr 1fr;gap:9px}.inspection>:first-child{grid-column:span 2}.line{gap:12px;margin:14px 0 18px}.choices button{min-height:36px}button{min-height:44px}.run header{gap:5px}.sample{min-height:93px;align-content:center;gap:4px}.sample>*{width:100%}.word{font-size:32px}.rate{font-size:17px}.outcome{align-items:flex-start}}
+@media(max-width:470px){article{padding:12px 13px 24px}.brand span:first-child{width:100%}.panel{margin-top:16px}.brand svg{margin-right:4px;width:32px}.line .action{flex-grow:1}.line button{flex-grow:1;font-size:14px;padding:9px}.run{padding:14px 10px}.run header{display:block;min-height:65px}.which{display:block;padding-top:5px;font-size:13px}.run h2{font-size:14px;line-height:1.25;align-items:flex-start}.run h2:before{margin-top:4px;width:8px;height:8px}.chance .name,.pvalue,.fine{font-size:12px}.chance{grid-template-columns:1fr 49px}.word{font-size:29px}.continue{font-size:18px}.run .label{font-size:13px}.legend{font-size:13px;margin-top:8px}.inspection{padding:14px;gap:13px}.inspection b{font-size:14px}.choices{gap:0}.choices button{padding-left:6px;padding-right:6px}.small{font-size:13px}.tracklabel{align-items:flex-start}#selectStep{width:100%;max-width:none}}
+@media(max-width:359px){.results{grid-template-columns:1fr}.run header{min-height:0}.sample{min-height:78px}.run{padding:16px}.inspection{grid-template-columns:1fr}.inspection>:first-child{grid-column:auto}.choice{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<article>
+<div class="brand sup"><span><svg viewBox="0 0 50 30" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.7"><circle cx="15" cy="15" r="11"/><circle cx="25" cy="15" r="11"/><circle cx="35" cy="15" r="11"/></g></svg>Лаборатория циклических моделей</span><span class="pill" id="local">Локальный расчёт</span></div>
+<h1>Часы внутри трансформера</h1>
+<p class="lead">Один текст, одни веса, одинаковое число проходов. Измените длину вектора в служебной позиции и проверьте, как сеть продолжит фразу.</p>
+<section class="panel" aria-label="Условия опыта">
+<div><label for="text">Начало истории <span class="small" id="count">На английском языке</span></label>
+<textarea spellcheck="false" id="text" lang="en" rows="2" maxlength="1600">__START__</textarea>
+<div class="choices"><span class="small">Примеры</span><button data-sample="0">Игрушка</button><button data-sample="1">Дождь</button><button data-sample="2">Котёнок</button></div></div>
+<div class="rulers">
+<div><label for="passes">Проходы в обоих запусках <output id="loopValue">3</output></label><input id="passes" type="range" min="3" max="12" value="3"><div class="steps" aria-hidden="true"></div></div>
+<div><label for="hint">Сигнал во втором запуске <output id="hintValue">9</output></label><input id="hint" type="range" min="3" max="12" value="9"><div class="steps" aria-hidden="true"></div></div>
+</div></section>
+<div class="line"><div class="action"><button id="go" disabled>Сравнить</button><button id="story" disabled>Продолжить на 12 токенов</button></div><p role="status" id="feed">Загрузка модели…</p></div>
+<p role="alert" id="alert"></p>
+<noscript>Для расчёта требуется включить JavaScript.</noscript>
+<section id="output" aria-live="polite" aria-busy="true">
+<div class="results" id="two"></div>
+<div class="outcome"><strong id="comparison">Вычисление прогнозов…</strong><div id="distance"></div></div>
+</section>
+<section id="fig" hidden><div class="line"><h2>Длина вектора в первой позиции</h2><div class="legend"><span class="a">● Свой сигнал</span><span class="b">◆ Второй запуск</span></div></div>
+<p class="small">Точки показывают состояние после каждого прохода. При увеличении сигнала вектор удлиняется один раз, перед вторым проходом.</p>
+<svg id="chart" role="img" aria-label="Длина служебного вектора по проходам"></svg>
+<div class="tracklabel"><label for="selectStep">Выбрать проход <output id="readStep"></output></label><input type="range" min="1" value="1" id="selectStep" aria-label="Номер прохода для просмотра"></div>
+<div class="inspection"><span>Внимание к первой позиции и наиболее вероятный следующий токен</span><span id="inspectA" class="a"></span><span id="inspectB" class="b"></span></div>
+</section>
+<details><summary>Что можно проверить в этом опыте</summary>
+<p>Введите фразу на английском. Сравните запуски с одинаковым сигналом, затем поменяйте только второй ползунок. При совпадении сигналов обе ветви дадут одинаковый прогноз. При разном времени наиболее вероятное продолжение иногда сохраняется, хотя остальные вероятности меняются.</p>
+<p>Один проход означает два последовательных блока трансформера. Их веса одинаковы во всех проходах. Перед вторым проходом модель умножает вектор первой позиции на (сигнал − 1) / 5. В этой позиции стоит обучаемый служебный вектор. Все введённые слова остаются на месте. В остальных позициях изменение распространяется только через механизм внимания.</p>
+<p>Сеть обучалась на английских историях TinyStories с бюджетами 3, 5, 7 и 9. Остальные значения проверяют перенос. Число проходов и подсказка о нём здесь независимы. Текст продолжает маленькая экспериментальная сеть. Она может ошибаться, повторяться и предлагать бессмысленные варианты.</p>
+<p>Вероятности вычисляются для всех 4096 токенов. Длина полос нормирована по максимальной вероятности среди обоих запусков. В режиме продолжения обе ветви выбирают самый вероятный токен до конца истории или до ограничения длины. Расстояние между распределениями равно половине суммы модулей разностей вероятностей по всему словарю.</p>
+<p>Нажав на нужный проход, можно посмотреть среднее внимание всех несервисных позиций ко входному вектору в двух блоках и трёх головах. Показания на промежуточных проходах получены общей выходной проекцией. На ранних шагах сеть могла ещё не подготовить ответ.</p>
+</details>
+<div id="stamp"></div>
+</article>
+<script type="text/plain" id="weights">__WEIGHTS__</script>
+<script type="text/plain" id="wasm">__WASM__</script>
+<script type="application/json" id="data">__META__</script>
+<script type="text/plain" id="work">__WORKER__</script>
+<script>__APP__</script>
+</body></html>

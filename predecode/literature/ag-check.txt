@@ -7,3 +7,16 @@ sm 16 coherent n/min/median/mean/max 1 153 153.0 153.0 153
 sm 16 independent n/min/median/mean/max 32 3 8.5 9.844 29
 sm 16 balanced n/min/median/mean/max 32 1 6.0 6.688 11
 anchors q05 12 32 outside 192
+moments q05 12 coherent 0.128713 0.007841 16.415
+moments q05 12 independent 0.014591 0.007615 1.916
+moments q05 12 balanced 0.01091 0.007608 1.434
+q05 12 coherent n/min/median/mean/max 1 224 224.0 224.0 224
+q05 12 independent n/min/median/mean/max 32 5 19.5 35.844 201
+q05 12 balanced n/min/median/mean/max 32 3 11.0 11.75 27
+anchors q05 20 29 outside 192
+moments q05 20 coherent 0.04776 0.007961 5.999
+moments q05 20 independent 0.010155 0.007787 1.304
+moments q05 20 balanced 0.008886 0.00778 1.142
+q05 20 coherent n/min/median/mean/max 1 224 224.0 224.0 224
+q05 20 independent n/min/median/mean/max 32 5 12.0 14.625 56
+q05 20 balanced n/min/median/mean/max 32 6 10.0 10.125 15

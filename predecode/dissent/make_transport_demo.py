@@ -34,9 +34,18 @@ def prepare():
    test['maps'][m]=ref['map_'+m].tolist()
    test['hashes'][m]=[rawmap[m][s]['sha'] for s in ['source','target']]
    test['accepted'][m]=json.loads(str(ref['metrics']))[m][0]
+  with np.load('results/channel_reorient/ru.npz') as recv:
+   assert np.array_equal(recv['permutation'],p)
+   test['maps']['receiver']=recv['map_moment3'].tolist()
+   test['accepted']['receiver']=json.loads(str(recv['metrics']))['moment3'][0]
   obj['audit']=test
  with Path('results/channel_codec_summary.csv').open() as f:
   obj['pool']={r['method']:{k:int(r[k]) for k in ['maps','bytes_per_matrix','hits','exact','accepted','accepted_wrong']} for r in csv.DictReader(f) if r['group']=='all20'}
+ with Path('results/channel_reorient_summary.csv').open() as f:
+  sets=[r for r in csv.DictReader(f) if r['group'] in ('dev2','other18') and r['method']=='moment3']
+  assert len(sets)==2
+  obj['pool']['receiver']={k:sum(int(r[k]) for r in sets) for k in ['maps','hits','exact','accepted','accepted_wrong']}
+  obj['pool']['receiver']['bytes_per_matrix']=obj['pool']['f16']['bytes_per_matrix']
  data=json.dumps(obj,ensure_ascii=False,separators=(',',':'))
  DATA.write_text(data)
  print('Temporary fixture',DATA.stat().st_size,hashlib.sha256(DATA.read_bytes()).hexdigest(),flush=True)

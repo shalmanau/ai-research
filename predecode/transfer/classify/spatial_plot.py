@@ -62,7 +62,7 @@ def render():
             s=str(int(c)) if c in (0.,100.) else f'{c:.2f}'.replace('.',',')
             ax.text(j,i,s,ha='center',va='center',fontsize=12,weight='bold',color='white' if c>=84 else ink)
     fig.text(.055,.074,'Успех означает ровно восемь решений, связанных отражениями и поворотами правильной сетки.',fontsize=10,color=ghost)
-    fig.text(.055,.049,'В SVHN 1 531 непересекающаяся группа, в остальных наборах по 588. Метрическая шкала относится к геометрии сетки.',fontsize=10,color=ghost)
+    fig.text(.055,.049,'В SVHN 1 531 непересекающаяся группа, в остальных наборах по 588. Измерена геометрия до выбора ориентации.',fontsize=10,color=ghost)
     fig.savefig(OUT/'spatial.png',dpi=180,facecolor=paper)
     fig.savefig(OUT/'spatial.pdf',facecolor=paper)
     fig.savefig(OUT/'spatial-preview.png',dpi=90,facecolor=paper)

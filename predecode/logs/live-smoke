@@ -1,0 +1,31 @@
+reports/budget/smoke/clock-mix-21713.pt c9cdb8d69babca2867bd27e31b0abb1bdb6a0581db73e53da8e3608e4e8e78cb to e23b808777700513bdc4cd14ab29af87dae1f194678199369ae64f2029b0cd68 2468992 813
+{
+  simd: true,
+  tokenization: 15,
+  kinds: 10,
+  n: 40960,
+  all: 75,
+  errs: 0,
+  worst: 0.00000476837158203125,
+  cached: 0,
+  radius: 2.2400747690388136e-7,
+  loss: 0.0000017136588894572924,
+  elapsed: 3037.261199000001,
+  used: 243,
+  maxAt: 1264.156716
+}
+{
+  simd: false,
+  tokenization: 15,
+  kinds: 2,
+  n: 8192,
+  all: 8,
+  errs: 0,
+  worst: 0.000003337860107421875,
+  cached: 0,
+  radius: 2.1293061390030784e-7,
+  loss: 4.794217263182077e-7,
+  elapsed: 594.9873800000005,
+  used: 33,
+  maxAt: 348.4174640000001
+}

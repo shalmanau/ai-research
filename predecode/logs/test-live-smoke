@@ -1,0 +1,32 @@
+initial [3, 0.00043676362965974113, 200, 200, True, 111.5]
+size 1340 [0, []]
+size 1024 [0, []]
+size 760 [0, []]
+size 590 [0, []]
+size 412 [0, []]
+size 375 [0, []]
+size 350 [0, []]
+size 320 [0, []]
+story It was raining, so Lena opened her the€
+
+
+
+
+
+
+
+
+
+ It was raining, so Lena opened her the€
+
+
+
+
+
+
+
+
+
+
+equality [3, 0, 200, 200, True, 45.600000001490116] asymmetric [7, 0.002805609716813634, 314, 314, True, 810.3000000007451] preset [7, 0.0013135738718961791, 264, 264, True, 95.80000000074506] untrusted [7, 0.00042254789405700443, 200, 200, True, 366.20000000298023] new [7, 0.00612085306593164, 15, 15, True, 220.80000000074506]
+connections [] errors []

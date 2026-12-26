@@ -1,6 +1,6 @@
 # Как передать матрицу корреляций, сохранив слабые направления модели
 
-[Пересчитать в браузере](Jdemo/transport.html) · [Как проверить расчёт](Jdemo/TRANSPORT.md) · [Цель опыта](E5_TRANSFER.md) · [Роль слабых направлений](E5_SPECTRUM.md) · [Три автономных примера](examples/README.md) · [Протокол](channel_codec.md)
+[Пересчитать в браузере](Jdemo/transport.html) · [Как проверить расчёт](Jdemo/TRANSPORT.md) · [Цель опыта](E5_TRANSFER.md) · [Роль слабых направлений](E5_SPECTRUM.md) · [Три автономных примера](examples/README.md) · [Протокол](channel_codec.md) · [Восстановление по уже полученным F16](E5_RECEIVER.md)
 
 ## Данные и сравнение
 

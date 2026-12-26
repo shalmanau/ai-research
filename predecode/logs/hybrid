@@ -1,0 +1,25 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama validation 1 12 44d8e36a6a876b2362e443998c1d59f1c3772ede7f612e6801161113e333e5ed
+equivalences 8 worst ('first-lead', 5.494812285178341e-06)
+llama validation 1 64 2eaef98738784c7d2e4d4887ef8c798d50a337ad89a38a67569905722e6f7bd4
+none 6 6 uniform ref 3.5343 6.3581 13.333
+none 8 8 uniform ref 0.8727 3.1961 46.667
+none 10 10 uniform ref 0.0 2.1568 100.0
+foreign 8 8 uniform natural 0.8727 3.1961 46.667
+foreign 8 8 uniform fixed10 0.8873 3.2654 46.667
+foreign 8 8 uniform active 0.1193 2.3048 80.0
+foreign 8 10 repeat variable 0.0629 2.3614 86.667
+foreign 8 10 repeat as-prefix 0.1536 2.5246 80.0
+stage 1 elapsed 74.2
+foreign 8 10 end variable 0.3093 2.5069 73.333
+foreign 8 10 end as-prefix 0.1407 2.3387 66.667
+foreign 8 6 repeat variable 1.2677 3.5471 40.0
+foreign 8 6 repeat as-prefix 2.0425 4.8178 20.0
+foreign 8 6 end variable 0.5275 2.8887 66.667
+foreign 8 6 end as-prefix 0.6526 2.9476 46.667
+stage 2 elapsed 115.3
+foreign 10 8 repeat variable 0.3023 2.2841 66.667
+foreign 10 8 repeat as-prefix 0.8873 3.2654 46.667
+foreign 10 8 end variable 0.1216 2.403 86.667
+foreign 10 8 end as-prefix 0.1388 2.2854 80.0
+stage 3 elapsed 149.9

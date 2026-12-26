@@ -41,6 +41,26 @@
   },
   {
     "seed": "experiment",
+    "option": "receiver",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": 384,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": true,
+    "targetError": 0.00018959015174168248,
+    "cosines": [
+      0.7890347012673079,
+      0.7896773665823563,
+      0.9972935914714619
+    ],
+    "originalDecisionsMatched": 24,
+    "brokenDecisionsMatched": 1,
+    "decisions": 24,
+    "residual": 3.2063552825263934e-12
+  },
+  {
+    "seed": "experiment",
     "option": "chol16",
     "hits": 384,
     "accepted": true,
@@ -135,6 +155,26 @@
       0.9972935914832165
     ],
     "originalDecisionsMatched": 3,
+    "brokenDecisionsMatched": 2,
+    "decisions": 24,
+    "residual": 6.13919688580161e-12
+  },
+  {
+    "seed": 192837465,
+    "option": "receiver",
+    "hits": 384,
+    "accepted": true,
+    "agreementWithPythonMap": null,
+    "bytes": 147840,
+    "sourceBytesMatch": true,
+    "targetBytesMatch": null,
+    "targetError": 0.00018959015174168254,
+    "cosines": [
+      0.7890342890988487,
+      0.7896769562730904,
+      0.9972935914832165
+    ],
+    "originalDecisionsMatched": 24,
     "brokenDecisionsMatched": 2,
     "decisions": 24,
     "residual": 6.13919688580161e-12

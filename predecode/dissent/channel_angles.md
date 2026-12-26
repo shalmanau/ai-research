@@ -1,0 +1,9 @@
+# Quantization geometry on new-split packets
+
+This is a post hoc geometric diagnostic. The maps of channel_boundary and channel_rotation have been seen. The earlier reading study reported similarity of the raw F32 eigenvectors to the received and reoriented F16 ones. Here measure actual subspace perturbation by direct rounding on the *new* packets and the stability of descriptors defined identically before and after rounding.
+
+Use only results/channel_packets/{en_train,*_main}.npz. No calibration embeddings, pair correspondence, orders or task predictions. Record the English source separately. Keep Thai with 36 calibration sentences separate from the primary 19 targets with at least 400. Do not select any estimator, rank or threshold. For every matrix, compare the same matrix transmitted as F32 and F16. Report the full table and the median, minimum and maximum across the 19 adequately sampled targets.
+
+For each k=1 through 6 use the bottom-k eigenspaces U,V in ascending order. Compute the largest principal angle from the smallest singular value of UᵀV, the Frobenius distance between the projectors, and the absolute inner product of the kth individual eigenvectors. Also record the F32 gap after k. The angles refer to a single calibration table and to the transmission protocol, not the angles across languages.
+
+For the same matrices measure the RMS change per coordinate of the standardized two-dimensional old-ratio and moment3 features. Use exactly the stored clipped definition in moment_order.relative_features, and the moments in moment_order.orient for the latter. Inspect the alignment of the two reoriented axes before and after transmission. No intervention on the graph or scoring labels enters this diagnostic. This concerns degradation of the wire format only, distinct from sentences available, corpus mismatch and uncertainty over languages.

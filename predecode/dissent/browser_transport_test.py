@@ -14,8 +14,8 @@ with sync_playwright() as s:
  # a blank offline document, with no network origin or file permissions.
  page.set_content(file.read_text(),wait_until='load',timeout=200000)
  if errs:raise RuntimeError(errs)
- assert page.locator('#live tr').count()==5
- assert page.locator('#pool tr').count()==18
+ assert page.locator('#live tr').count()==6
+ assert page.locator('#pool tr').count()==19
  for width in (1270,385):
   page.set_viewport_size(dict(width=width,height=1000))
   assert page.evaluate('()=>document.documentElement.scrollWidth<=innerWidth'),width
@@ -41,8 +41,9 @@ with sync_playwright() as s:
   if trial:assert d['seed']!=log[-1]['seed']
   for row in d['rows']:
    assert row['residual']<1.e-8 and row['bytes']>0
-   if row['method'] in ('f32','chol16','chol_mu8'):assert row['hits']==384 and row['same']==24 and row['accepted']
+   if row['method'] in ('f32','receiver','chol16','chol_mu8'):assert row['hits']==384 and row['same']==24 and row['accepted']
    else:assert row['hits']<30 and row['same']<12 and not row['accepted']
+  assert all(d['rows'][1][k]==d['rows'][2][k] for k in ['bytes','error','cos'])
   for i,row in enumerate(d['rows']):
    page.locator('#live button').nth(i).click()
    assert page.locator('#view').input_value()==row['method']
@@ -57,7 +58,7 @@ with sync_playwright() as s:
   assert page.locator('#channel').input_value()=='2'
   page.locator('#grid .cell').nth(152).click()
   assert page.locator('#channel').input_value()=='153'
-  for mode in ('f16','chol_mu8'):
+  for mode in ('f16','receiver','chol_mu8'):
    page.locator('#view').select_option(mode)
    page.screenshot(path=f'data/transport_{width}_{mode}.png',full_page=True)
   page.locator('summary').first.click()

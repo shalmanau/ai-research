@@ -6,7 +6,15 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['literature/*-check.txt','data/classify/tree-*.pt','data/classify/tree-*.json',
+for pat in [
+'logs/aa-independent','logs/variable-test','logs/hybrid','logs/common','logs/switch','logs/transmit',
+'logs/slot-assembly','logs/contract-assembly','logs/recover-assembly','logs/live-smoke','logs/test-live-smoke',
+'demo/live/*.py','demo/live/*.md','demo/live/*.src','demo/live/*.js',
+'literature/aj-interval.txt','literature/am-length.txt','literature/an-rank.txt',
+'transfer/results/ring/hstart/*.csv','transfer/results/ring/hstart/hstart.png','transfer/results/ring/hstart/hstart.pdf',
+'data/slots/*.csv','data/slots/*.json','data/slots/*.npz','data/shifted/*.csv','data/shifted/*.npz','data/shifted/*.json',
+'transfer/results/classify/noise_blind_summary.log','dissent/results/channel_packets/*.npz',
+'literature/*-check.txt','data/classify/tree-*.pt','data/classify/tree-*.json',
 'logs/lmscheck','logs/anchor-report','logs/flow-full','logs/codebook','logs/qamulti',
 'data/nforge/fixed/*.npz','data/nforge/fixed/*.json','data/nforge/fixed/*.csv',
 'reports/native/switch/*/*.csv','reports/native/switch/*/*.npz','literature/ae-check.txt','literature/af-check.txt','reports/native/distill-smoke/*/*.csv','reports/native/distill-smoke/*/*.npz',

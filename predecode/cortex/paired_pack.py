@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0,str(Path(__file__).absolute().parents[1]))
 from cortex.pack import files,package
 from native.jobs import CORE
-def pack(dest):
+def pack(dest,recover=False):
     names=files+['cortex/'+k+'.py' for k in ('paired_gpu','invariants','stabilize','propagate','recover')]
     names+=['folding/'+k+'.py' for k in ('calibration_trace','regress','methods','dual','fuse','dev')]
     names+=['native/'+k+'.py' for k in (CORE+' single sparse counter codebook messages').split()]
@@ -57,5 +57,19 @@ except Exception as e:
     (OUT/'codebook-error.txt').write_text(repr(e))
 stage('folded',dev.main)
 """
+    if recover:
+        names=names+['runs/expand.py']
+        code=code.replace("if os.getenv('CHECK_ASSEMBLY'):", """from runs import expand as extra
+def q15qa(dest):
+    d='cuda:0' if t.cuda.is_available() else 'cpu'
+    extra.out=dest
+    extra.dtype=t.float32
+    if d!='cpu':t.cuda.set_device(d)
+    m=extra.Decoder('q15',d)
+    assert m.E.dtype==t.float32
+    print('recovery',m.tag,m.E.dtype,m.sha,flush=True)
+    extra.measure(m,'dev',600,budget=1800)
+    extra.measure(m,'learn',3072,budget=1800,modes=())
+if os.getenv('CHECK_ASSEMBLY'):""").replace("stage('paired',paired_gpu.run)","stage('paired',paired_gpu.run)\nstage('q15qa',q15qa)")
     package(names,code,'runs/'+dest+'.py')
-if __name__=='__main__':pack(sys.argv[1])
+if __name__=='__main__':pack(sys.argv[1],'recover' in sys.argv)

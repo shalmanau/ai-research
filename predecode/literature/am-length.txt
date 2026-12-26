@@ -1,0 +1,17 @@
+model.layers.layers.0.self_attn.o_proj.weight BF16 sha256 cd4439253a1b1d6ef40f08b672a8ed973d6766851ab5c57cc4b52906ced46d7d
+model.layers.layers.1.self_attn.o_proj.weight BF16 sha256 6bade4ec46748b2d40a578419ff542445db5c09ac3d9e9215e6465f891b37257
+noise24_rel_diff=3.211e-07
+mass.csv sha256 0558974b0b771727866328afd7eb209eac664d08c177852ad7aef5eb38313ac3
+effects.csv sha256 ac4e00924829ffe088425ce8860a95cce69aa0fdeee826a894cc60f6df0942ef
+validation noise24   relative_SSE=0.4578865 mass_rmse=0.2202309
+validation length128 relative_SSE=0.4897035 mass_rmse=0.2402641
+validation matched   relative_SSE=0.2890000 mass_rmse=0.0000000
+train      noise24   relative_SSE=0.5489034 mass_rmse=0.2125381
+train      length128 relative_SSE=0.4884503 mass_rmse=0.2116293
+train      matched   relative_SSE=0.3393997 mass_rmse=0.0000000
+noise      noise24   relative_SSE=0.5254036 mass_rmse=0.2141771
+noise      length128 relative_SSE=0.3252891 mass_rmse=0.1066782
+noise      matched   relative_SSE=0.2502808 mass_rmse=0.0000000
+blank      noise24   relative_SSE=125.4181099 mass_rmse=0.5159658
+blank      length128 relative_SSE=37.0407499 mass_rmse=0.3060528
+blank      matched   relative_SSE=0.5947178 mass_rmse=0.0000000

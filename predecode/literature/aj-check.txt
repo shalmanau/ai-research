@@ -1,0 +1,19 @@
+input 8fdededdc9c919f2965072c22ef7471db21faa64b574bd3da9c8b496166a8d61
+schur_radius=7540.040954 rms_min=192.3880518 norm_factor_error_bound=1.350871e-10
+fifth_radius=259585.39732 minimum_relative_radius=0.02904647577
+eps=0 t45=3.587460626013 t25=2.785078570535 slope45=-0.37804350 slope25=-0.29019096 stepsize_spread=5.995e-14
+max_lipschitz_sampled=15.97441 integrated_inf=12.90074
+intrinsic_vs_direct_difference=5.5511e-14
+eps=1e-05 t45=3.587460626026 t25=2.785078570537 slope45=-0.37804350 slope25=-0.29019096 stepsize_spread=5.773e-14
+max_lipschitz_sampled=15.97441 integrated_inf=12.90074
+alpha=0.125 t45_normalized=3.587460626874 t25_normalized=2.785078570687 deviation_from_unit=8.475e-10 identity_error=5.151e-14
+alpha=0.25 t45_normalized=3.587460626228 t25_normalized=2.785078570573 deviation_from_unit=2.018e-10 identity_error=5.24e-14
+alpha=0.5 t45_normalized=3.587460626067 t25_normalized=2.785078570544 deviation_from_unit=4.036e-11 identity_error=4.441e-15
+alpha=1 t45_normalized=3.587460626026 t25_normalized=2.785078570537 deviation_from_unit=0 identity_error=0
+alpha=2 t45_normalized=3.587460626016 t25_normalized=2.785078570535 deviation_from_unit=1.01e-11 identity_error=3.331e-14
+alpha=4 t45_normalized=3.587460626014 t25_normalized=2.785078570535 deviation_from_unit=1.264e-11 identity_error=5.329e-14
+alpha=8 t45_normalized=3.587460626013 t25_normalized=2.785078570535 deviation_from_unit=1.325e-11 identity_error=3.997e-15
+alpha=16 t45_normalized=3.587460626013 t25_normalized=2.785078570535 deviation_from_unit=1.34e-11 identity_error=2.22e-15
+ordered errors h=1 [-0.48110285  0.03469679] h=1/256 [-2.32612991e-03 -8.58989280e-05]
+euler errors h=1 [-0.49502428  0.1533227 ] h=1/256 [-0.00231407  0.00035657]
+rk4 errors h=1 [-0.25272853  0.01649517] h=1/256 [2.57757091e-06 3.90123192e-08]

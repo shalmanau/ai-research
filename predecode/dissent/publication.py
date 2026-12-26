@@ -34,7 +34,7 @@ def controls():
  dump('controls_all',rows);dump('controls_by_language',table);dump('controls_summary',summary)
  print('Matching controls (cohort 0 shared)',[(x['method'],round(100*x['score'],2)) for x in summary],flush=True)
 def domain():
- rows=records('tat')+records('tat_hidden')+records('tat_hidden_e5')
+ rows=records('tat')+records('tat_hidden')+records('tat_hidden_e5')+records('tat_hidden_cross')
  methods=sorted(set(x['method'] for x in rows));ls=sorted(set(x['language'] for x in rows));summ=[];tab=[]
  assert len(ls)==20
  for m in methods:

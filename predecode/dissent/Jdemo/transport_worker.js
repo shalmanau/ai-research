@@ -103,7 +103,30 @@ function descriptors(U){
   return Float32Array.from(r,x=>Math.min(4,Math.max(-4,(x-a)/v)));
  });
 }
-function solveWire({left,right,codec,mix,normal,wasm},notify){
+// Equivalent to moment_order.orient for a three-dimensional subspace.
+// First determine the most uniform axis. Then align the remaining 2D
+// plane using the fourth moments, solved analytically for a symmetric 2x2.
+function orientedBasis(U){
+ const a=U.map(v=>v.reduce((s,x)=>s+x,0)),n=Math.hypot(...a);
+ if(n<1e-10)throw Error('Не определяется первое направление');
+ for(let i=0;i<3;i++)a[i]/=n;
+ let k=0;
+ for(let i=1;i<3;i++)if(Math.abs(a[i])<Math.abs(a[k]))k=i;
+ const b=a.map((x,i)=>((i===k?1:0)-x*a[k])/Math.sqrt(1-a[k]**2));
+ const c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ const axis=v=>Float64Array.from(U[0],(w,j)=>v[0]*w+v[1]*U[1][j]+v[2]*U[2][j]);
+ const first=axis(a),x=axis(b),y=axis(c);
+ let xx=0,yy=0,xy=0;
+ for(let i=0;i<N;i++){
+  const r=x[i]**2+y[i]**2;
+  xx+=r*x[i]**2;yy+=r*y[i]**2;xy+=r*x[i]*y[i];
+ }
+ const phi=.5*Math.atan2(2*xy,xx-yy);
+ const lo=Float64Array.from(x,(u,i)=>-Math.sin(phi)*u+Math.cos(phi)*y[i]);
+ const hi=Float64Array.from(x,(u,i)=> Math.cos(phi)*u+Math.sin(phi)*y[i]);
+ return [first,lo,hi];
+}
+function solveWire({left,right,codec,mix,receiver,normal,wasm},notify){
  init(wasm);
  const K=alloc(NN),H=alloc(NN);
  K.set(unpack(left,codec));H.set(unpack(right,codec));
@@ -121,7 +144,7 @@ function solveWire({left,right,codec,mix,normal,wasm},notify){
   }
   for(const t of [1,2])b.U[t]=Float64Array.from(idx,i=>b.U[t][i]);
  }
- const x=descriptors(a.U),y=descriptors(b.U);
+ const x=descriptors(receiver?orientedBasis(a.U):a.U),y=descriptors(receiver?orientedBasis(b.U):b.U);
  const {u,v,s}=one(K,H,2,normal);
  const P=alloc(NN),m=alloc(N),h=alloc(NN),L=new Float32Array(NN);
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
@@ -148,7 +171,7 @@ function solveWire({left,right,codec,mix,normal,wasm},notify){
  P.set(product(u,aligned,N));
  ef.assign(size(P),size(m));
  const accepted=m.every((k,i)=>i===k);
- return {pi,accepted,residual,x,y,vectors:b.U};
+ return {pi,accepted,residual,x,y,vectors:b.U,referenceY:codec==="f32"&&!mix?descriptors(orientedBasis(b.U)):null};
 }
 if(typeof self!=='undefined'){
  self.onmessage=({data})=>{

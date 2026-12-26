@@ -55,11 +55,12 @@ def run(hidden=False):
    if dst.exists():
     with np.load(dst) as old:
      for k,x in data.items():assert np.array_equal(x,old[k])
-     if 'e5_latent_left' in old:continue
+     if 'e5_latent_bijection_left' in old:continue
    if hidden:
     G=z[l+'_left'][np.ix_(u,u)].astype('float32');H=z[l+'_right'][np.ix_(v,v)].astype('float32')
     W=latent(G,H,mode='squared')
     rows.append(dict(language=l,sha=sha,**evaluate('e5_latent',W,u,v,data)))
+    rows.append(dict(language=l,sha=sha,**evaluate('e5_latent_bijection',assignment(W),u,v,data)))
    np.savez_compressed(dst,**data)
    dst.with_suffix('.json').write_text(json.dumps(rows,indent=2))
    print(l,[(r['method'],round(r['score'],4)) for r in rows],flush=True)
