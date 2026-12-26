@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Часы первого токена · Лаборатория LoopLM</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<noscript><div>Откройте скачанный файл в браузере с включённым JavaScript.</div></noscript>
+<main class="wrap">
+<header class="mast"><div class="mark brand"><svg width="35" height="27" viewBox="0 0 35 27" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M25 21a11 11 0 1 1 2-13M27 3v6h-6M17 7v7l5 2"/></svg>Лаборатория LoopLM</div><div class="tiny">455 млн параметров · 2 × 10</div></header>
+<section class="intro"><div><h1>Часы первого токена</h1>
+<p>Модель десять раз повторяет одну пару слоёв. Можно ли закончить раньше, если передать остальным словам сигнал от самого первого?</p></div>
+<nav class="tabs" aria-label="Источник прогноза"><button id="samples" aria-pressed="true">24 примера</button><button id="own" aria-pressed="false">Своя фраза</button></nav>
+</section>
+<section class="box" aria-label="Параметры опыта">
+<div id="loader" hidden><h2>Запустить настоящую модель на этом устройстве</h2>
+<p class="note">Скачайте оба файла исходной модели и выберите их вместе. Проверка и расчёт идут в браузере. Введённый текст и файлы остаются на устройстве. После скачивания можно отключить интернет.</p>
+<div class="files"><a href="__CHECKPOINT__/model.safetensors?download=true" rel="noopener noreferrer" target="_blank">Веса · 911 МБ ↗</a><a href="__CHECKPOINT__/tokenizer.json?download=true" rel="noopener noreferrer" target="_blank">Токенизатор · 17,2 МБ ↗</a></div>
+<input class="pick" id="pair" type="file" multiple accept=".json,.safetensors" aria-label="Выбрать оба файла модели">
+<p class="note" style="margin-top:10px">Подойдёт современный браузер с WebAssembly SIMD на компьютере. Модели требуется несколько сотен мегабайт свободной памяти. Для новых данных браузер заново читает часть весов с диска.</p></div>
+<div class="bar" id="loaded" hidden><span class="tag">Оба файла проверены</span><button id="release">Выгрузить модель</button></div>
+<div class="lab"><div id="library">
+<label class="caps" for="select">Начало фразы</label><div class="choices"><button id="prev" aria-label="Предыдущий пример">‹</button><select id="select"></select><button id="next" aria-label="Следующий пример">›</button></div>
+<div class="examples"><button data-prompt="3">Юпитер</button><button data-prompt="12">Имя собаки</button><button data-prompt="4">Противоположность</button><button data-prompt="16">Код</button><button data-prompt="22">По-русски</button></div></div>
+<div id="personal" hidden><label class="caps" for="phrase">Фраза от 2 до 48 токенов</label>
+<textarea id="phrase" rows="2" spellcheck="false" maxlength="500"></textarea><p class="note">Модель обучалась преимущественно на английском.</p></div>
+<div class="param"><div><label class="caps" for="method">Вмешательство</label>
+<select id="method"><option value="faster">Прибавить вектор</option><option value="slower">Вычесть вектор</option><option value="lead">Опережение</option><option value="wait">Пауза</option></select></div>
+<div class="knob"><div class="bar"><label class="caps" for="count">Проходы</label><output class="num" for="count" id="current">8</output></div><input id="count" type="range" min="6" max="12" value="8" step="1"></div></div></div>
+<div class="track" id="beats" aria-hidden="true"></div>
+<div class="desc"><p class="note" id="mechanism"></p><span id="budget" class="num"></span></div>
+<div id="runset" class="bar" hidden><button class="primary" id="calculate">Рассчитать прогноз</button><p class="note" id="stale"></p></div>
+<div id="pending" hidden role="status"><div class="bar"><p id="phase" class="note"></p><button id="cancel">Прервать</button></div><progress id="ratio" max="1"></progress></div><div id="problem" role="alert"></div>
+</section>
+<section class="output" id="view" aria-live="polite">
+<div class="bar callout"><h2 id="story"></h2><span class="tag" id="origin"></span></div>
+<p class="quote" id="quote" dir="auto"></p>
+<div class="grid" id="grid"></div>
+<p class="why" id="why"></p>
+</section>
+<section class="box lower" id="lower">
+<div><h2>Что видит первый токен</h2><p class="note" id="sender"></p><p class="note" id="turn" style="margin-top:9px"></p></div>
+<figure><div class="plot" id="curve" role="img"></div><figcaption class="tiny legend">Поворот состояния после каждого обычного прохода, в градусах. Масштаб одинаков для всех фраз.</figcaption></figure>
+</section>
+<section class="details">
+<details><summary>Как читать этот опыт</summary><div class="body">
+<p>Каждый столбец показывает пять самых вероятных следующих токенов из 128 256. Токен может быть словом, фрагментом слова, пробелом или частью символа. Знак ␣ отмечает обычный пробел, ↵ означает перенос строки, � указывает на неполную последовательность байтов. Наведите курсор на строку, чтобы увидеть номер токена. Длины полос пропорциональны вероятностям. У всех трёх столбцов общая шкала.</p>
+<p>Примеры выбраны вручную для иллюстрации и включают неудачи. Для каждого заранее рассчитаны прогнозы на исходной модели в PyTorch. В режиме «Своя фраза» встроенная программа выполняет все вычисления на выбранных вами исходных весах. Из-за порядка сложения значения могут немного отличаться.</p>
+<p>Совпадение с десятой итерацией показывает воспроизведение поведения модели. Она сама может ошибаться. Здесь исследуется предсказание одного следующего токена. Время на экране включает расчёт нескольких траекторий и чтение файла.</p>
+</div></details>
+<details><summary>Откуда взялись 528 байт</summary><div class="body">
+<p>Внимание первого токена направлено только на него самого. Его траекторию можно вычислить отдельно. Для группы голов с общим вектором значения взяли разность между сообщениями с опережением на два прохода и обычными сообщениями. Разность усреднили по 64 случайным начальным токенам и по проходам 4, 5 и 6. Получили 128 чисел.</p>
+<p>Четыре коэффициента приближают долю внимания к первой позиции у четырёх голов. Для их оценки использовали отдельный шумовой пример. Умножив 128 чисел на эти коэффициенты и применив штатную матрицу выхода внимания, получаем вектор из 1536 чисел. В режиме прибавления или вычитания три раза используем его с множителем +3 или −3. Веса сети остаются неизменными. На хранение 132 исходных чисел в формате FP32 уходит 528 байт. Модель и программа занимают место отдельно.</p>
+<p>Группу выбирали по чувствительности на случайных токенах. Коэффициент +3 подобран по 43 прогнозам на английском тексте. Коэффициент −3 служит проверкой обратного эффекта. Улучшение на каждом отдельном предложении не гарантировано.</p>
+</div></details>
+<details><summary>О модели и воспроизводимости</summary><div class="body">
+<p>Открытая авторегрессионная модель <a href="__MODEL__" target="_blank" rel="noopener noreferrer">Mihara-bot/LoopLM-Llama3Arch-2x10-Muon</a> содержит 455 351 808 параметров. Два общих блока с причинным вниманием применяются десять раз. Модель не получает явного номера прохода. В эксперименте нет добавочного начального токена.</p>
+<p>Ревизия <span class="mono">__REV__</span>. Проверяется каждый из 55 участков файла весов и весь токенизатор. Значения BF16 читаются без дополнительного квантования. Состояния хранятся в FP32. Файл модели должен иметь контрольную сумму SHA-256 <span class="mono">__SHA__</span>.</p>
+<p><a href="https://github.com/shalmanau/ai-research/tree/research/predecode-reading/predecode/demo/original" rel="noopener noreferrer" target="_blank">Исходный код и тесты ↗</a></p>
+</div></details>
+</section>
+<footer class="foot tiny"><span>LoopLM · 2 общих блока · 12 голов внимания</span><span id="footer">Локальный эксперимент</span></footer>
+</main>
+<script>const measured=__DATA__,spec=__META__,workerSource=__SOURCE__;</script>
+<script>__APP__</script>
+</body></html>

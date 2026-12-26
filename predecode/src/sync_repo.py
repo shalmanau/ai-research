@@ -7,6 +7,8 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'demo/original/*.css','dissent/sentence_demo/*.md','dissent/sentence_demo/*.npz','dissent/sentence_demo/*.json','dissent/sentence_demo/*.py',
+'logs/browser-model-node','logs/browser-model-check','logs/lab-browser','logs/lab-ui','transfer/results/classify/*.png',
 'logs/packet-check','logs/long-audit-smoke','logs/noise24-check','logs/distant-assembly','logs/single-delta','logs/freeze','logs/pulse-pack','logs/pulse-smoke',
 'logs/compare-budget-smoke2','logs/codec-verify','logs/original-spec','logs/qa-smol','reports/native/dose/*.f32','reports/native/dose/*.json',
 'data/pulse/*.npz','data/pulse/*.csv','data/pulse/*.json','transfer/results/classify/axis_demo.zip','transfer/results/classify/axis_demo*.log',

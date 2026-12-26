@@ -1,0 +1,21 @@
+Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at file:///workspace/bridge/demo/lab.html
+Call log:
+  - navigating to "file:///workspace/bridge/demo/lab.html", waiting until "load"
+
+origin ['https:', '', 'localhost'] True []
+layout 1340 [0, []]
+layout 1024 [0, []]
+layout 870 [0, []]
+layout 760 [0, []]
+layout 731 [0, []]
+layout 590 [0, []]
+layout 480 [0, []]
+layout 412 [0, []]
+layout 375 [0, []]
+layout 350 [0, []]
+layout 320 [0, []]
+seen all configurations 432
+layout 1340 [0, []]
+layout 375 [0, []]
+layout 320 [0, []]
+network [] errors []

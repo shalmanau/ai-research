@@ -286,6 +286,18 @@ python channel_receiver_tasks.py
 python verify_receiver_tasks.py
 ```
 
+## Минимальный повтор графового сопоставления предложений
+
+В каталоге [sentence_demo](sentence_demo/README.md) достаточно Python с NumPy и SciPy. Для воспроизведения одного случая не нужны веса, доступ в сеть или численные данные от других опытов.
+
+```bash
+python sentence_demo/align.py sentence_demo/rus.npz ru_sentences.npz
+python sentence_demo/score.py rus ru_sentences.npz
+python sentence_demo/build.py
+```
+
+Первая команда читает только две анонимные таблицы и сохраняет предлагаемые пары. Вторая использует ключ для оценки. Третья команда сверяет все четыре входа с ранее сохранёнными предсказаниями основного эксперимента. Для её выполнения нужен `results/tat_hidden_cross`.
+
 ## Контроль версий при генерации Tatoeba
 
 В `results/tatoeba_receipts.json` записаны хеши всех шести исходных файлов. При повторном использовании тех же данных `tat_transfer.py` сравнивает их с текущими. Метаинформация JSON содержит в том числе время обработки и модель устройства. При полной новой генерации этих файлов используйте чистую копию рабочего каталога с отдельным каталогом результатов. В ней перед запуском `tat_transfer.py` не должно быть старого `results/tatoeba_receipts.json` и прежних расчётов в `results/tat_hidden*`. Результаты для исходных данных можно проверить в отдельной копии со всеми сохранёнными предсказаниями, выполнив `python verify_tatoeba.py` и `python verify_tatoeba_static.py`.

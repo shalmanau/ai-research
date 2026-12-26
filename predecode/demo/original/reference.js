@@ -20,7 +20,7 @@ function view(name){
   const net=new runtime.Decoder455(spec);
   console.time('verified all chunks');await net.load(view('model.safetensors'),view('tokenizer.json'));console.timeEnd('verified all chunks');
   const pulses=['10','8','12','beta3@8','beta-3@12','lead@8','wait1'];
-  const texts=['The capital of France is','The city of Berlin is the capital of','Столица Франции —'];
+  const data=JSON.parse(fs.readFileSync(local('observations.json'))); const texts=[0,12,22].map(i=>data.sentences[i].prompt);
   for(let i=0;i<texts.length;i++){
     console.time('prompt '+i);
     const p=await net.trace(texts[i]);
