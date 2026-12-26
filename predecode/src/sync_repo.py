@@ -7,6 +7,10 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'thought_review/*.py','thought_review/*.md','logs/bt-test-score','logs/bt-branch','logs/bt-numbers','logs/bt-smoke-v2',
+'visiongrid/*.py','visiongrid/*.csv','visiongrid/*_result.json','visiongrid/summary.md','data/visiongrid/grid_result.json','data/visiongrid/grid_audit.csv',
+'learnsource/*.py','learnsource/*.md','learnsource/pilot/*.json','learnsource/pilot/*.npz','learnsource/pilot/decision.md',
+'factcheck/*.md','factcheck/*.py','factcheck/requirements.txt','factcheck/NOTICE.txt',
 'thought/*.py','thought/*.md','logs/bt-test','logs/bt-test-real','logs/bt-assembly','logs/bg-full',
 'visiongrid/visiongrid.py','visiongrid/preregistration.md','visiongrid/sources.md',
 'learnsource/prereg.md','factcheck/preregistration.md','factcheck/fixtures.json','factcheck/pilot.md',

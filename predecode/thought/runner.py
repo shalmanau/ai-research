@@ -10,7 +10,7 @@ from thought.trial import tic,runpack,matched,ARMS
 
 def prepare(root,sets,tag):
     folder=getmodel(root,tag)
-    info={'model':MODELS[tag],'torch':str(t.__version__),'cuda':str(t.version.cuda),'data':{}}
+    info={'suffix_cache_version':3,'model':MODELS[tag],'torch':str(t.__version__),'cuda':str(t.version.cuda),'data':{}}
     for task,split,start,n in sets:
         info['data'][task+'-'+split]={'revision':DS[task][1],'sha256':file_sha(dataset_file(root,task,split))}
     return folder,info

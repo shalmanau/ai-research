@@ -1,0 +1,182 @@
+{
+  "audit": {
+    "train_0": {
+      "available_docs": 626,
+      "crop_manifest": "a5c6376c6bd3bd5c41d965dc47802815cba51c6aee7a71c235c39a2b11b28b9a",
+      "eligible_selected_docs": 64,
+      "examples": 128
+    }
+  },
+  "checks": {
+    "hook_calls": 72,
+    "lossless_crop_roundtrips": 2048,
+    "q25": {
+      "input_ids_sha256": "b6faa7a499f9fa552bb43cef4804fb90c6cf6ff27bbe94a9d3e355b91616c139",
+      "model_params": 19678016,
+      "processor_max_abs_diff": 0.0,
+      "prompt_tokens": 169,
+      "visual_tokens": 128
+    },
+    "q3": {
+      "input_ids_sha256": "e40397df555ef925d2595633bef1131c9e424f6084e66a8dc4358d02e583ea0d",
+      "model_params": 19856896,
+      "processor_max_abs_diff": 0.0,
+      "prompt_tokens": 128,
+      "visual_tokens": 98
+    },
+    "random_network_results_not_evidence": true,
+    "shift_roundtrip": true,
+    "smoke_only": true
+  },
+  "deps": {
+    "device": "CPU smoke, tiny random models",
+    "numpy": "2.3.5",
+    "pyarrow": "27.0.0",
+    "torch": "2.16.0+cpu",
+    "transformers": "4.57.6"
+  },
+  "plan": {
+    "amounts_per_doc": 2,
+    "budget": "pilot after first load 2700s, job incl downloads 21000s",
+    "canvas": [
+      448,
+      224
+    ],
+    "fixed": "best of pilot y=0,+/-p,+/-2p and two x probes on pilot winner",
+    "go": "Qwen3 inside minus split >= .05 AND Qwen2.5 inside minus split > 0",
+    "h": 17,
+    "heldout": "SROIE official test; Japanese tax, subtotal, total, payment, change",
+    "models": {
+      "q25": [
+        "Qwen/Qwen2.5-VL-3B-Instruct",
+        "66285546d2b821cf421d4f5eb2576359d3770cd3",
+        14,
+        [
+          [
+            "model-00001-of-00002.safetensors",
+            3982649232,
+            "41a8895c164b4d32bae6b302f4603fcbc1797f32dafa45c7e9bcda23c6755df8"
+          ],
+          [
+            "model-00002-of-00002.safetensors",
+            3526688744,
+            "365531ff8752420e89dee707b79d021fb2d6e25abafe486f080555a4fe6972e4"
+          ]
+        ]
+      ],
+      "q3": [
+        "Qwen/Qwen3-VL-2B-Instruct",
+        "89644892e4d85e24eaac8bacfd4f463576704203",
+        16,
+        [
+          [
+            "model.safetensors",
+            4255140312,
+            "7de1838c87a5349b016c26a1c3f7d2bc400a3d485f95ef39a7059ffd734977a0"
+          ]
+        ]
+      ]
+    },
+    "pilot_docs": 64,
+    "practical": "edge rule minus pilot-best fixed >=.03 and paired lower CI > 0, same sign in Japan",
+    "primary": "NFKC digits exact, no edit tolerance, punctuation secondary",
+    "prompt": "Read the rightmost printed number. Reply with that number only, preserving all digits and decimal separators.",
+    "retest": "one unused cohort if Qwen3 centered accuracy <.20 or >.95",
+    "scale_high": 11,
+    "scale_low": 25,
+    "version": "grid-v1"
+  },
+  "plan_sha256": "79bbdff024ef1ba01b3d410c5103a92743ecc3ae513cd89d678f801eb43c606c",
+  "runtime_s": 91.11,
+  "script_sha256": "dcb6612092242f0648661c12df6464e717fae6836a2e30ce2e67331a66ddf999",
+  "status": "smoke_passed",
+  "summaries": {
+    "train_ocr/ocr": {
+      "accuracy": {
+        "tesseract": 0.7734375
+      }
+    }
+  },
+  "timing": {
+    "q25": {
+      "runs": [
+        {
+          "elapsed": 0.418,
+          "n": 10,
+          "set": "toy",
+          "throughput": 23.91
+        },
+        {
+          "elapsed": 0.182,
+          "n": 4,
+          "set": "toy",
+          "throughput": 22.03
+        },
+        {
+          "elapsed": 0.398,
+          "n": 10,
+          "set": "toy",
+          "throughput": 25.12
+        }
+      ]
+    },
+    "q3": {
+      "runs": [
+        {
+          "elapsed": 0.344,
+          "n": 10,
+          "set": "toy",
+          "throughput": 29.08
+        },
+        {
+          "elapsed": 0.137,
+          "n": 4,
+          "set": "toy",
+          "throughput": 29.12
+        },
+        {
+          "elapsed": 0.357,
+          "n": 10,
+          "set": "toy",
+          "throughput": 28.02
+        },
+        {
+          "elapsed": 0.244,
+          "n": 6,
+          "set": "hook_up1",
+          "throughput": 24.61
+        },
+        {
+          "elapsed": 0.205,
+          "n": 6,
+          "set": "hook_down1",
+          "throughput": 29.21
+        },
+        {
+          "elapsed": 0.499,
+          "n": 6,
+          "set": "hook_up2",
+          "throughput": 12.03
+        },
+        {
+          "elapsed": 0.16,
+          "n": 6,
+          "set": "hook_down2",
+          "throughput": 37.58
+        },
+        {
+          "elapsed": 0.163,
+          "n": 6,
+          "set": "hook_left",
+          "throughput": 36.71
+        },
+        {
+          "elapsed": 0.161,
+          "n": 6,
+          "set": "hook_right",
+          "throughput": 37.33
+        }
+      ]
+    }
+  }
+}

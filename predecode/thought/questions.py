@@ -52,14 +52,11 @@ class QCodec:
     def encode(self,q):return self.tk.encode(q,add_special_tokens=False).ids
     def number(self,ids):
         text=self.tk.decode(ids,skip_special_tokens=False)
-        m=re.match(r'^\s*([-+]?[0-9][0-9,]*(?:\.\d+)?)\s*(?=[}\\$<> \n])',text)
+        # All twelve greedy tokens are computed. Reject a unit or fraction inside
+        # the box rather than accidentally taking its leading integer.
+        m=re.match(r'^\s*([-+]?(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\.[0-9]+)?)\s*}',text)
         if m is None:return '',len(ids),0
-        value=m.group(1).replace(',','')
-        cost=len(ids)
-        for k in range(1,len(ids)+1):
-            if len(self.tk.decode(ids[:k],skip_special_tokens=False))>m.end(1):
-                cost=k;break
-        return value,cost,int('}' in text[:m.end(1)+2])
+        return m.group(1).replace(',',''),len(ids),1
 def report_assets(folder,mf):
     tk=QCodec(Tokenizer.from_file(str(mf/'tokenizer.json')))
     for d in ['gsm','arc']:

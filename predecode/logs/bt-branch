@@ -1,0 +1,10 @@
+fused=False v1 parsed answers plain=['', '6', ''], all probes=['', '', ''], with identity=['', '6', '']
+v1 first logit tensor identical=True, divergent suffix cache elements=16128, divergent answer tokens=31
+btpilot all four probe orders/verification cases preserve native cache and answer
+current all four probe orders/verification cases preserve native cache and answer
+current full runpack: all plain predictions and continuations identical across interventions
+fused=True v1 parsed answers plain=['', '6', ''], all probes=['', '', ''], with identity=['', '6', '']
+v1 first logit tensor identical=True, divergent suffix cache elements=16128, divergent answer tokens=31
+btpilot all four probe orders/verification cases preserve native cache and answer
+current all four probe orders/verification cases preserve native cache and answer
+current full runpack: all plain predictions and continuations identical across interventions

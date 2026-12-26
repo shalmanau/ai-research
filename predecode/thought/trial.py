@@ -28,7 +28,10 @@ def readout(s,z,position,arm,*,record=False):
 def diagnosis(s,tk,pos,arms,verify,record):
     m=s.m
     logged={};meters={};gates=None;exits=None
-    for name in ['plain']+list(arms)+(['identity'] if verify else []):
+    # The last read also supplies the KV of the short suffix for every
+    # subsequent digit in observe(). Always materialise the native suffix last.
+    ident=None
+    for name in list(arms)+(['identity'] if verify else [])+['plain']:
         tokens=getattr(tk,name) if name in ('neutral','challenge') else tk.suffix
         z=t.tensor([tokens]*s.B,device=m.dev)
         t0=tic(m)
@@ -38,10 +41,10 @@ def diagnosis(s,tk,pos,arms,verify,record):
             gates=t.sigmoid(h.float()@m.gw.T+m.gb).squeeze(-1).T
             exits=out
         meters[name]=tic(m)-t0
-        if name=='identity':
-            assert t.equal(out,exits),'identity probe discrepancy'
+        if name=='identity':ident=out
         logged[name]=(out[-1],mass)
-    assert t.isfinite(exits).all()
+    if verify:assert t.equal(ident,exits),'identity probe discrepancy'
+    assert all(t.isfinite(a).all() for a,_ in logged.values()) and t.isfinite(exits).all()
     return first,gates,exits,logged,meters
 
 def observe(dec,tk,first,pos,task):

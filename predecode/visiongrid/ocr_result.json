@@ -1,0 +1,28 @@
+{
+  "n": 128,
+  "versions": {
+    "onnxruntime": "1.24.4"
+  },
+  "source": {
+    "train_0": {
+      "available_docs": 626,
+      "eligible_selected_docs": 64,
+      "examples": 128,
+      "crop_manifest": "a5c6376c6bd3bd5c41d965dc47802815cba51c6aee7a71c235c39a2b11b28b9a"
+    }
+  },
+  "accuracy": {
+    "height17": 0.96875,
+    "native": 0.9609375,
+    "height11": 0.96875,
+    "height25": 0.9765625
+  },
+  "paired_h17_minus_native": {
+    "diff": 0.0078125,
+    "lo": 0.0,
+    "hi": 0.0234375,
+    "n_clusters": 64,
+    "n_docs": 64,
+    "n_crops": 128
+  }
+}

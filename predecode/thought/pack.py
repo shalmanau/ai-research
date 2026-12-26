@@ -3,7 +3,7 @@ from pathlib import Path
 import sys
 SPECS={
     'btpilot':('14',[('arc','train',0,128),('gsm','train',0,128)],dict(max_batch=16)),
-    'btdirect':('14',[('arc','train',512,16),('gsm','train',512,16)],dict(max_batch=8)),
+    'btreplay':('14',[('arc','train',512,16),('gsm','train',512,16)],dict(max_batch=8)),
     'btfit':('14',[('arc','train',128,384),('gsm','train',128,384)],dict(max_batch=16)),
     'bttest':('14',[('arc','test',0,1172),('gsm','test',0,1319)],dict(max_batch=16)),
     'btlarge':('26',[('arc','train',0,128),('gsm','train',0,128)],dict(max_batch=8)),

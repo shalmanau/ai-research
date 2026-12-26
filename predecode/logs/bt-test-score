@@ -1,0 +1,24 @@
+arc n 64 active 64 repairs 32 loss 32
+limit 48 hits 32 format 64 of 64 average length 48.0
+limit 120 hits 36 format 64 of 64 average length 120.0
+limit 192 hits 32 format 64 of 64 average length 192.0
+gsm n 64 active 64 repairs 32 loss 32
+limit 48 hits 32 format 64 of 64 average length 48.0
+limit 120 hits 32 format 64 of 64 average length 120.0
+limit 192 hits 32 format 64 of 64 average length 192.0
+all n 128 active 128 repairs 64 loss 64
+48 50.0 % 0.6604 cost 
+120 53.12 % 1.0 cost 
+192 50.0 % 1.3414 cost 
+oracle 100.0 % 1.0009 cost 
+uncertain 42.97 % 0.8667 cost 0.3310
+native 41.41 % 0.889 cost 0.3317
+shift 93.75 % 1.0053 cost 1.0
+unsigned 92.97 % 0.9997 cost 1.0
+mirror 39.06 % 0.8938 cost 0.3325
+other 39.06 % 0.8938 cost 0.3325
+key 39.06 % 0.8938 cost 0.3325
+value 39.06 % 0.8938 cost 0.3325
+challenge 40.62 % 0.9388 cost 0.3325
+pair 42.19 % 0.9356 cost 0.3325
+synthetic expected directional uplift recovered, costs and no-lookahead verified
