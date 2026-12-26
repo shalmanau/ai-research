@@ -1,0 +1,16 @@
+"""Copy only explicit research artifacts into the existing separate repository branch."""
+import subprocess,shutil,re
+from pathlib import Path
+src=Path(__file__).resolve().parents[1]
+repo=src.parent/'research-repo'
+branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
+assert branch=='research/predecode-reading'
+dst=repo/'predecode'
+for pat in ['README.md','research-log.md','research-state.yaml','requirements.txt','records/links.md','records/results.md','experiments/*.md','src/*.py','literature/*.md','runs/*.py','results/*.csv','results/*.json','results/*.pt','report/*.md','report/*.html','report/*.pdf','report/*.svg','tests/*.py','demo/*.py','demo/*.html','reports/*.gz','LICENSE*','logs/runs.csv','logs/validate.txt','data/manifest.json']:
+    for f in src.glob(pat):
+        assert not f.is_symlink() and f.stat().st_size<20e6
+        if re.search(rb'KGAT_[a-z0-9]{10,}|gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{12,}|hf_[A-Za-z0-9]{16,}',f.read_bytes()):
+            raise ValueError(f)
+        target=dst/f.relative_to(src)
+        target.parent.mkdir(exist_ok=True,parents=True)
+        shutil.copyfile(f,target)

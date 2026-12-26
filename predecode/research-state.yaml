@@ -1,0 +1,5 @@
+objective: cross-model, single-pass reader of real documents using decoder-only LMs
+controller: Codex goal, local journals and private Kaggle API
+phase: pilot
+previous_project: /workspace/frontier
+records: [records/instructions.md, records/access.md, records/links.md, records/results.md]
