@@ -1,0 +1,10 @@
+count 96 501 elapsed 42.9 Edit(matrix='0.mlp.gate_proj', row=3377, col=453, before=0.5, after=28.5) 0.289932 progress 0.6245 first 0.1546
+count 192 501 elapsed 68.3 Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-15.375) 0.234107 progress 0.7797 first 0.1519
+count 288 501 elapsed 100.6 Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-15.375) 0.234107 progress 0.7797 first 0.1519
+count 384 501 elapsed 132.4 Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-15.375) 0.234107 progress 0.7797 first 0.1519
+count 480 501 elapsed 164.1 Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-15.375) 0.234107 progress 0.7797 first 0.1519
+count 501 501 elapsed 182.1 Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-15.375) 0.234107 progress 0.7797 first 0.1519
+balanced {'matrix': '0.mlp.up_proj', 'row': 3051, 'col': 762, 'before': 0.49609375, 'after': -15.375} 0.23410727083683014
+plain {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 559, 'before': 0.20703125, 'after': 20.125} 0.28053146600723267
+group {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 559, 'before': 0.20703125, 'after': 26.75} 0.07932557910680771
+feedback {'matrix': '0.mlp.up_proj', 'row': 3051, 'col': 762, 'before': 0.49609375, 'after': -19.375} 0.025278767570853233

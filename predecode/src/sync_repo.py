@@ -7,6 +7,13 @@ branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=T
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
 for pat in [
+'data/ifmtwo/ifm_results/**/*.csv','data/ifmtwo/ifm_results/**/*.json','data/ifmtwo/ifm_results/**/*.npz',
+'transfer/results/ring/swifold/*.csv','transfer/results/ring/swifold/swifold.png','transfer/results/ring/swifold/swifold.pdf','transfer/results/ring/swifold/*.log',
+'data/knobone/*.npz','data/knobone/*.json','logs/knob-choice','logs/knob-disk','logs/knob-distill','logs/knob-msg','logs/knob-noise-grad',
+'logs/knob-pilot','logs/knob-real','logs/knob-unit','logs/knob-assembly','logs/knob-screen','logs/knob-pack',
+'transfer/results/ring/prefix/*.csv','transfer/results/ring/prefix/*.png','transfer/results/ring/prefix/*.pdf','transfer/results/ring/prefix/*.log',
+'data/lockone/*.npz','data/lockone/*.json','reports/native/lock/*.json','logs/lockstep-unit','logs/lockstep-real','logs/lock-pack','logs/lock-smoke',
+'logs/knob-rank','reports/native/knob/*.json',
 'demo/original/*.css','dissent/sentence_demo/*.md','dissent/sentence_demo/*.npz','dissent/sentence_demo/*.json','dissent/sentence_demo/*.py',
 'logs/browser-model-node','logs/browser-model-check','logs/lab-browser','logs/lab-ui','transfer/results/classify/*.png',
 'logs/packet-check','logs/long-audit-smoke','logs/noise24-check','logs/distant-assembly','logs/single-delta','logs/freeze','logs/pulse-pack','logs/pulse-smoke',

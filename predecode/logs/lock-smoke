@@ -1,0 +1,5 @@
+imports and frozen bytes OK
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+begin test 112defb9fc75a6599077fb205ec9c054aa58f31580c40cf3c604cef62d926a55
+raw 8 relative 5.145226396052749e-07
+scored test 29 1 89.5

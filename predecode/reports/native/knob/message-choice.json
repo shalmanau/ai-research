@@ -1,0 +1,30 @@
+{
+  "balanced": {
+    "matrix": "0.mlp.up_proj",
+    "row": 3051,
+    "col": 762,
+    "before": 0.49609375,
+    "after": -15.375
+  },
+  "plain": {
+    "matrix": "0.mlp.gate_proj",
+    "row": 3377,
+    "col": 559,
+    "before": 0.20703125,
+    "after": 20.125
+  },
+  "group": {
+    "matrix": "0.mlp.gate_proj",
+    "row": 3377,
+    "col": 559,
+    "before": 0.20703125,
+    "after": 26.75
+  },
+  "feedback": {
+    "matrix": "0.mlp.up_proj",
+    "row": 3051,
+    "col": 762,
+    "before": 0.49609375,
+    "after": -19.375
+  }
+}

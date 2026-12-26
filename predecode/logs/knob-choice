@@ -1,0 +1,153 @@
+{
+  "training_ids": [
+    72726,
+    120268,
+    20905,
+    101953
+  ],
+  "loss": "0.1604367047548294",
+  "single": {
+    "matrix": "0.mlp.gate_proj",
+    "row": 3377,
+    "col": 453,
+    "before": 0.5,
+    "after": 16.5
+  },
+  "dual": {
+    "7": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -11.4375
+    },
+    "8": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -5.46875
+    },
+    "9": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -1.484375
+    },
+    "11": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": 2.484375
+    },
+    "12": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": 6.4375
+    },
+    "10": {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": 0.49609375
+    }
+  },
+  "candidates": [
+    {
+      "matrix": "0.mlp.gate_proj",
+      "row": 3377,
+      "col": 453,
+      "before": 0.5,
+      "after": 16.5
+    },
+    {
+      "matrix": "0.mlp.gate_proj",
+      "row": 3377,
+      "col": 559,
+      "before": 0.20703125,
+      "after": 10.125
+    },
+    {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 762,
+      "before": 0.49609375,
+      "after": -5.46875
+    },
+    {
+      "matrix": "0.mlp.gate_proj",
+      "row": 3377,
+      "col": 1173,
+      "before": -0.13671875,
+      "after": -8.875
+    },
+    {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 1382,
+      "before": -0.2197265625,
+      "after": -5.5
+    },
+    {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 187,
+      "before": 0.5,
+      "after": 6.5
+    },
+    {
+      "matrix": "0.post_attention_layernorm",
+      "row": 101,
+      "col": -1,
+      "before": 1.0,
+      "after": -7.0
+    },
+    {
+      "matrix": "0.mlp.up_proj",
+      "row": 3051,
+      "col": 1240,
+      "before": -0.291015625,
+      "after": -4.9375
+    },
+    {
+      "matrix": "1.mlp.gate_proj",
+      "row": 4459,
+      "col": 925,
+      "before": -0.359375,
+      "after": 22.625
+    },
+    {
+      "matrix": "1.mlp.gate_proj",
+      "row": 4459,
+      "col": 277,
+      "before": 0.263671875,
+      "after": -16.625
+    },
+    {
+      "matrix": "1.mlp.gate_proj",
+      "row": 4459,
+      "col": 211,
+      "before": 0.2197265625,
+      "after": -13.8125
+    },
+    {
+      "matrix": "1.mlp.up_proj",
+      "row": 4459,
+      "col": 453,
+      "before": 0.5,
+      "after": 12.5
+    }
+  ],
+  "dual_scores": [
+    0.5613699627678213,
+    0.5275015215692264,
+    0.7984845185212922,
+    0.25219296577265526,
+    0.10646277216271252
+  ]
+}

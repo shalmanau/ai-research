@@ -1,0 +1,12 @@
+# Same-size corpus switch and one shared service under the improved receiver
+
+This is a fixed supplementary check on already-used data. The F32 graph-only results of the two per-language cases with 998–1000 targets are known, as are the ordinary F16 and reoriented F16 receiver results for previous per-language subsets. The pooled study from channel_pooled is still waiting in the compute queue. No map of this extension has been computed. The aim is comparison at strictly identical sample sizes for all receivers, including ordinary mainline controls, and a shared order for pooled unrelated calibration corpora.
+
+Keep exactly the existing orders, sentences and masks from channel_domains (all 14 languages in matched and tat, using identical 998–1000 examples per language across conditions) and channel_pooled (all available sizes, combinations and two modes). For each run retain the original English en_dose calibration and its original frozen MASSIVE readout. Do not select any parameter or winning method. Compute four orders using only the two lower-triangular packets in the designated format, with the original 20 graph updates and regularization 2:
+
+1. Direct F32 packets, the prior absolute ratios from channel_shift.
+2. Direct F16 packets, those same ratios.
+3. The same F16 packets, the fixed principal receiver moment3.
+4. The same F16 packets, the prior adaptation MAP in the residual plane after projecting the all-ones vector (c=0).
+
+Record hits, exact orders, and assignment acceptance. Score all four orders on all 2974 queries for each corresponding language in channel_domains (one language per map), and on all 16 × 2974 queries on each of the five headline cohorts of channel_pooled, once for each pooling method (one map per complete multilingual service). Reuse original predictions only for exactly restored inputs and cached prediction arrays whenever the effective order is identical. Preserve the fresh masks, IDs, orders and decisions. Compare against the source reference and existing weaker methods on exactly the same examples. Confirm strict6 has no overlap with the original English source in text or with any evaluation language in its language IDs. These data have been seen in several related analyses and constitute no new external holdout. Cohort sizes overlap and the test inventory is shared. The two pooling methods on a given cohort use identical sentences and channel permutations.

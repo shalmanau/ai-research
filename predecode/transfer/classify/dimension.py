@@ -88,9 +88,11 @@ def run():
                 scores.append(x);ranks.append(r)
             if draw==74028:
                 with np.load(OUT/f'density-{seed}-{draw}.npz') as prev:
-                    positions=[list(prev['counts']).index(int(24*r)) for r in RATIOS]
+                    common=[i for i,r in enumerate(RATIOS) if int(24*r) in prev['counts']]
+                    assert common==[0,2,5,6]
+                    positions=[list(prev['counts']).index(int(24*RATIOS[i])) for i in common]
                     target=prev['summary'][1,positions][:,[0,2],:,:3]
-                    assert np.array_equal(target,scores[-1])
+                    assert np.array_equal(target,scores[-1][common])
             np.savez_compressed(out,draw=draw,seed=seed,channels=C,permutation=permutation,ratio=RATIOS,
                                 ridge=RIDGE,scores=np.stack(scores),effective_rank=np.stack(ranks))
             print('saved',seed,draw,flush=True)

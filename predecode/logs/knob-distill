@@ -1,0 +1,11 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+llama noise 1 24 873f47c994bace203a39feab04d609bd77de8be888023e2f2da655d50df3961a
+autonomous [Edit(matrix='0.mlp.gate_proj', row=3377, col=453, before=0.5, after=16.5), Edit(matrix='0.mlp.gate_proj', row=3377, col=559, before=0.20703125, after=10.125), Edit(matrix='0.mlp.up_proj', row=3051, col=762, before=0.49609375, after=-5.46875), Edit(matrix='0.mlp.gate_proj', row=3377, col=1173, before=-0.13671875, after=-8.875), Edit(matrix='0.mlp.up_proj', row=3051, col=1382, before=-0.2197265625, after=-5.5), Edit(matrix='0.mlp.up_proj', row=3051, col=187, before=0.5, after=6.5)]
+alternatives 78
+evaluated 12 53.43 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 16.5, 'k': 8, 'kl': 1.7134405374526978, 'agree': 0.3684210479259491, 'dist': 0.34097516536712646}
+evaluated 24 101.44 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 16.5, 'k': 8, 'kl': 1.7134405374526978, 'agree': 0.3684210479259491, 'dist': 0.34097516536712646}
+evaluated 36 156.67 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 16.5, 'k': 8, 'kl': 1.7134405374526978, 'agree': 0.3684210479259491, 'dist': 0.34097516536712646}
+evaluated 48 200.15 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 16.5, 'k': 8, 'kl': 1.7134405374526978, 'agree': 0.3684210479259491, 'dist': 0.34097516536712646}
+evaluated 60 243.43 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 24.5, 'k': 8, 'kl': 1.326657772064209, 'agree': 0.4736842215061188, 'dist': 0.25375795364379883}
+evaluated 72 290.78 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 24.5, 'k': 8, 'kl': 1.326657772064209, 'agree': 0.4736842215061188, 'dist': 0.25375795364379883}
+evaluated 78 309.79 best {'matrix': '0.mlp.gate_proj', 'row': 3377, 'col': 453, 'before': 0.5, 'after': 24.5, 'k': 8, 'kl': 1.326657772064209, 'agree': 0.4736842215061188, 'dist': 0.25375795364379883}

@@ -1,0 +1,4 @@
+model,lead,core,tail,L,alpha,start,end,n,median_bend,median_min,median_event,median_cos,length_start,length_end,length_min,event_fraction,later,earlier,agreement,bos_bend,bos_min,bos_event
+ifm-middle,8,12,8,8,0.5,4,16,256,5.0,4.0,17.0,0.99996346,15978.574,17313.646,15978.574,0.0,0.0,0.2890625,0.99609375,5,4,17
+ifm-middle,8,12,8,8,1.0,4,16,256,5.0,4.0,17.0,0.99999094,31957.148,33229.133,31957.148,0.0,0.0,0.0,0.7109375,5,4,17
+ifm-middle,8,12,8,8,2.0,4,16,256,8.0,4.0,17.0,0.9999977,63914.297,65151.38,63914.297,0.0,0.69140625,0.02734375,0.0859375,8,4,17

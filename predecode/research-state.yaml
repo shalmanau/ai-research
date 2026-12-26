@@ -45,6 +45,10 @@ lines:
   AR: a single bias repeated identically in the first sublayer
   AS: delaying the first position without pausing any receiver
   AT: signed control of receiving positions via a 132-float packet
+  AU: direct effect of the first slot at fixed early and late histories
+  AV: retime a frozen recurrent model by editing one existing scalar parameter
+  AW: single BF16 intervention under multiple clock settings and causal controls
+  AX: parameter selection by matching the value signals that reach receivers
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

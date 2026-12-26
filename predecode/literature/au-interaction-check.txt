@@ -1,0 +1,7 @@
+additive, sign reversal, KL [1.47736 0.43304 0.43304 1.47736] NLL [2.14293 1.09861 1.09861 2.14293]
+synthetic 576 max absolute deviation 3.090860900556436e-13
+aq-validation-4 F,R 701 mean eta -0.0444, median 0.5931, mean 0.8194, >log2 0.4351, conservative 0.4208
+aq-validation-4 K,R|V0 701 mean eta -0.0509, median 0.1717, mean 0.2978, >log2 0.0956, conservative 0.0899
+aq-validation-4 V,R|K0 701 mean eta 0.0119, median 0.5884, mean 0.8169, >log2 0.4351, conservative 0.4223
+aq-validation-4 K,V|R0 701 mean eta -0.0275, median 0.2605, mean 0.4046, >log2 0.1512, conservative 0.1455
+aq-validation-4 K,V|R1 701 mean eta -0.0328, median 0.2134, mean 0.3469, >log2 0.1141, conservative 0.1070

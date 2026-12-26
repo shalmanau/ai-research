@@ -55,3 +55,5 @@ fig.legend(handles=handles,ncol=3,loc='center',bbox_to_anchor=(.5,.137),frameon=
 fig.text(.041,.082,'«Все» использует полные ключи и значения каждого предшествующего токена. «Без 0» возвращает первому токену раннюю версию.',color=muted,fontsize=11.3)
 fig.text(.041,.047,'455 млн параметров. В каждом корпусе 48 раздельных групп документов, по 95 прогнозов. Показаны парные 95%-е интервалы.',color=muted,fontsize=11.3)
 for ext in ('svg','png'):fig.savefig(root/('prefix.'+ext),metadata={'Date':None} if ext=='svg' else {})
+fig.savefig(root/'prefix.pdf')
+fig.savefig(root/'preview.png',dpi=80)
