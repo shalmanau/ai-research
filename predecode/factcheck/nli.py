@@ -1,6 +1,5 @@
 """One-thread local NLI. Pinned quantized model, no repository code."""
 
-import os
 import numpy as np
 from tokenizers import Tokenizer
 import onnxruntime as ort
@@ -26,6 +25,8 @@ class NLI:
 
     def __call__(self, pairs, batch=6):
         enc = self.t.encode_batch(pairs)
+        self.last_pairs = len(enc)
+        self.last_truncated = sum(bool(t.overflowing) for t in enc)
         rank = sorted(range(len(enc)), key=lambda i: len(enc[i].ids))
         out = np.zeros((len(enc), 3), dtype=np.float32)
         for k in range(0, len(enc), batch):

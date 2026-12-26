@@ -1,0 +1,14 @@
+pg 32 verified 156 aggregate rows
+{'src': 'pg', 'method': 'raw-10', 'positions': 65376, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+{'src': 'pg', 'method': 'raw-9', 'positions': 65376, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+{'src': 'pg', 'method': 'raw-8', 'positions': 65376, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+pg/4-127 KL drop AZ [0.82162 0.80937 0.83338]
+pg/4-2047 KL drop AZ [0.44032 0.42586 0.45649]
+pg/1024-2047 KL drop AZ [0.34896 0.33403 0.36594]
+ru 16 verified 156 aggregate rows
+{'src': 'ru', 'method': 'raw-10', 'positions': 32688, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+{'src': 'ru', 'method': 'raw-9', 'positions': 32688, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+{'src': 'ru', 'method': 'raw-8', 'positions': 32688, 'max_nll': np.float32(0.0), 'mean_nll': np.float32(0.0), 'max_kl': np.float32(0.0), 'mean_kl': np.float32(0.0), 'different_agree': 0, 'different_acc': 0}
+ru/4-127 KL drop AZ [0.83489 0.82017 0.84705]
+ru/4-2047 KL drop AZ [0.65189 0.62897 0.68013]
+ru/1024-2047 KL drop AZ [0.59701 0.56469 0.63775]

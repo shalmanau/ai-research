@@ -1,0 +1,1 @@
+{"gpu": "Tesla T4", "weights": ["dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"], "rows": 3072, "cost": {"prefill_with_features": 562.5564288820028}}

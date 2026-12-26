@@ -33,7 +33,7 @@ def read(folders):
     return sorted(rows,key=lambda x:(x['domain'],x['split'],x['rank']))
 
 def vector(p):
-    z=np.asarray(p['log'],float)
+    z=np.array(p['log'],dtype=float,copy=True)
     z-=logsumexp(z)
     return z
 def entropy(z):return float(-z@np.exp(z))
@@ -53,7 +53,10 @@ def features(r):
           p['summary'][6],float(item['format']),item['cost']]
     exitf=base+item['gate']
     for k in ('r2','r3'):exitf+=contrast(z,vector(h[k]))
-    v={'uncertain':base,'native':exitf}
+    imag=vector({'log':2*z-vector(h['r3'])})
+    v={'uncertain':base,'native':exitf,'project':exitf+contrast(z,imag),
+       'entropy':[entropy(z)],'margin':[float(1./(1+b-a))],
+       'drift':[contrast(z,vector(h['r3']))[5]]}
     for k in ('shift','mirror','other','key','value','challenge','steer'):
         if k not in h:continue
         d=contrast(z,vector(h[k]))
@@ -81,7 +84,7 @@ def bill(r,cap,method=None):
         if cap>48:
             h=r['trace']['48']
             c+=flop(r,length+48,7+h['cost']-1,4+h['cost']-1)
-        if method not in ('native','uncertain'):
+        if method not in ('native','uncertain','project','entropy','margin','drift'):
             for z in {'challenge':[24],'pair':[21,24]}.get(method,[7]):
                 c+=flop(r,length+48,z,4)
     return c
@@ -134,7 +137,7 @@ def report(rows,dest):
             train=(folds!=j)&active;valid=(folds==j)&active
             assert np.sum(train)>4
             if not np.any(valid):continue
-            s=reg(x[train],delta[train],x)
+            s=x[:,0] if k in ("entropy","margin","drift") else reg(x[train],delta[train],x)
             score[valid]=s[valid]
             for domain in np.unique(d):
                 fit=train&(d==domain)
@@ -155,6 +158,8 @@ def report(rows,dest):
                 records=[z['trace'][str(cap)] for z in r if z['domain']==group]
                 hit=sum(z['hit'] for z in records)
                 valid=sum(z['format'] for z in records)
+                if group=='arc':
+                    print('raw argmax',cap,sum(z['tokenhit'] for z in records),'of',len(records))
                 print('limit',cap,'hits',hit,'format',valid,'of',len(records),'average length',round(np.mean([z['used'] for z in records]),2))
         for k in klist:
             p=choices[k];h=p['hit'];sc=p['score']
@@ -169,12 +174,19 @@ def report(rows,dest):
                 for i,q in enumerate(r):
                     individ.append(dict(sha=q['sha'],domain=q['domain'],id=q['id'],fold=folds[i],method=k,
                                         hit=h[i],cost=p['price'][i],go=int(p['go'][i]),score='' if sc is None else sc[i]))
-        for variant in ['shift','other','key','value','mirror','challenge','r3']:
-            if variant not in r[0]['trace']['48']['branches']:continue
+        for variant in ['shift','other','key','value','mirror','challenge','r3','project','runnerup']:
+            if variant not in ('project','runnerup') and variant not in r[0]['trace']['48']['branches']:continue
             zlist=[]
             for ix in np.flatnonzero(use):
                 tr=r[ix]['trace']
-                plain,probe,future=[vector(tr[c]['branches'][b]) for c,b in [('48','plain'),('48',variant),('192','plain')]]
+                plain,future=[vector(tr[c]['branches']['plain']) for c in ('48','192')]
+                if variant=='project':
+                    probe=vector({'log':2*plain-vector(tr['48']['branches']['r3'])})
+                elif variant=='runnerup':
+                    probe=plain.copy()
+                    ij=np.argsort(-plain)[:2]
+                    probe[ij]=plain[ij[::-1]]
+                else:probe=vector(tr['48']['branches'][variant])
                 flip=plain.argmax()!=future.argmax()
                 signed=contrast(plain,probe)
                 zlist.append([float(plain.argmax()!=probe.argmax()),signed[1],signed[4],signed[5],float(flip),

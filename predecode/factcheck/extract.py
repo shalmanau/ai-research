@@ -74,6 +74,8 @@ def main():
                     answers=len(x["answers"]),
                     sentences=len(out),
                 )
+                if args.kind == "nli":
+                    profile.update(nli_pairs=model.last_pairs, nli_truncated=model.last_truncated)
                 dest.with_suffix(".timing").write_text(json.dumps(profile))
             tmp.replace(dest)
             n_done += 1

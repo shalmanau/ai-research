@@ -1,0 +1,2 @@
+tag,source,k,lang,blocks,d,seed,correct,n,wiring,frame_error,full_error,selected0,ok0,before0,after0,selected1,ok1,before1,after1,selected2,ok2,before2,after2,selected3,ok3,before3,after3,selected4,ok4,before4,after4
+sm17,sm17,12,sber,48,4,713424,512,512,100.0,0.084993,0.084993,32,17,31,209,64,64,209,512,128,128,512,512,256,256,512,512,512,512,512,512

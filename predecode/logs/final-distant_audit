@@ -1,0 +1,13 @@
+pg 32 verified 156 aggregate rows
+pg-query 32 verified 31 aggregate rows
+transfer {'src': 'pg', 'segments': 32, 'near': np.float64(0.8277897214496874), 'far': np.float64(0.41157416389425727), 'retained': np.float64(0.4971965140778479), 'lo': np.float64(0.4771835765554755), 'hi': np.float64(0.5179588113022582), 'nll_drop': np.float64(0.42147847306951597), 'nll_low': np.float64(0.38677721660091263), 'nll_high': np.float64(0.4595939600256875), 'passes': 0}
+switch pg 8 10 KL drop vs old [0.68118 0.64988 0.71117]
+switch pg 10 8 KL drop vs old [0.29307 0.28203 0.30407]
+switch pg 6 10 KL drop vs old [0.61302 0.58191 0.64251]
+ru 16 verified 156 aggregate rows
+ru-query 16 verified 31 aggregate rows
+transfer {'src': 'ru', 'segments': 16, 'near': np.float64(0.8653121151814722), 'far': np.float64(0.6037421756948806), 'retained': np.float64(0.6977160785137795), 'lo': np.float64(0.6465248127672509), 'hi': np.float64(0.7454211346056494), 'nll_drop': np.float64(2.0062615666314967), 'nll_low': np.float64(1.7982997358307473), 'nll_high': np.float64(2.208235588038537), 'passes': 1}
+switch ru 8 10 KL drop vs old [0.72772 0.69168 0.75187]
+switch ru 10 8 KL drop vs old [0.50357 0.46931 0.53075]
+switch ru 6 10 KL drop vs old [0.82571 0.77474 0.85857]
+one-time signal 10.616909 ms

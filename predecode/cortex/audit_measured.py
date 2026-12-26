@@ -2,7 +2,7 @@
 from pathlib import Path
 import numpy as np,sys,csv
 
-def audit(root,stem,expected=48):
+def audit(root,stem,expected=48,prefix=""):
     base=Path(root)
     change=np.load(base/(stem+'-combined-change.npz'))
     methods=np.load(base/(stem+'-combined-maps.npz'))
@@ -17,7 +17,7 @@ def audit(root,stem,expected=48):
         ok=p[h]==ind
         e=(np.linalg.norm(U[ok]-Q[h[ok]])**2+2*d*(~ok).sum())/(n*d)
         rows.append(dict(model=stem,method=name,groups=n,exact=int(ok.sum()),error=float(e**.5)))
-    record('results/wiring-audit-'+stem+'.csv',rows)
+    record('results/'+prefix+'wiring-audit-'+stem+'.csv',rows)
     rows=[];ci=[]
     for ds in ['test','x-ru']:
         fp=base/('measured-'+stem+'-'+ds)
@@ -49,8 +49,8 @@ def audit(root,stem,expected=48):
                     for i,key in enumerate(('agree','accuracy','nll','kl')):
                         ci.append(dict(model=stem,dataset=ds,method=method,control=ctrl,cluster=size,metric=key,
                                   effect=v[:,i].mean(),low=conf[0,i],high=conf[1,i]))
-    record('results/output-audit-'+stem+'.csv',rows)
-    record('results/output-intervals-'+stem+'.csv',ci)
+    record('results/'+prefix+'output-audit-'+stem+'.csv',rows)
+    record('results/'+prefix+'output-intervals-'+stem+'.csv',ci)
     print(stem,len(rows),'output rows and',len(ci),'paired intervals',flush=True)
 def record(path,rows):
     with open(path,'w') as f:

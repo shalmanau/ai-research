@@ -1,0 +1,7 @@
+src,method,positions,max_nll,mean_nll,max_kl,mean_kl,different_agree,different_acc
+pg,raw-10,65376,0.0,0.0,0.0,0.0,0,0
+pg,raw-9,65376,0.0,0.0,0.0,0.0,0,0
+pg,raw-8,65376,0.0,0.0,0.0,0.0,0,0
+ru,raw-10,32688,0.0,0.0,0.0,0.0,0,0
+ru,raw-9,32688,0.0,0.0,0.0,0.0,0,0
+ru,raw-8,32688,0.0,0.0,0.0,0.0,0,0

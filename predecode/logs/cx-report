@@ -1,0 +1,20 @@
+q05 30 output rows and 192 paired intervals
+q05 news test 94.868 37.11 0.508 37.229 0.008 91.345
+q05 sber test 94.597 37.11 0.508 37.28 0.009 88.618
+q05 news x-ru 94.8 55.064 1.169 54.573 0.006 91.311
+q05 sber x-ru 94.851 55.064 1.169 54.861 0.007 88.093
+q05-via-qbase 30 output rows and 192 paired intervals
+q05-via-qbase news test 95.833 37.11 0.508 37.161 0.005 91.497
+q05-via-qbase sber test 94.902 37.11 0.508 37.28 0.008 88.736
+q05-via-qbase news x-ru 96.477 55.064 1.169 54.759 0.004 91.87
+q05-via-qbase sber x-ru 95.376 55.064 1.169 54.81 0.006 88.008
+q15 30 output rows and 192 paired intervals
+q15 news test 95.359 41.396 0.136 41.48 0.005 91.142
+q15 sber test 94.732 41.396 0.136 41.463 0.009 90.65
+q15 news x-ru 96.121 62.144 0.932 61.907 0.006 90.989
+q15 sber x-ru 95.054 62.144 0.932 61.67 0.01 90.972
+sm17 30 output rows and 192 paired intervals
+sm17 news test 96.883 43.14 0.0 43.039 0.004 95.952
+sm17 sber test 91.734 43.14 0.0 43.276 0.025 0.0
+sm17 news x-ru 95.681 50.661 0.0 50.593 0.005 95.342
+sm17 sber x-ru 89.617 50.661 0.0 50.525 0.03 0.051

@@ -1,0 +1,2 @@
+tag,source,k,lang,blocks,d,seed,correct,n,wiring,frame_error,full_error,selected0,ok0,before0,after0,selected1,ok1,before1,after1,selected2,ok2,before2,after2,selected3,ok3,before3,after3,selected4,ok4,before4,after4
+q15,q15,14,sber,48,4,713424,384,384,100.0,0.059552,0.059552,32,32,384,384,64,64,384,384,128,128,384,384,256,256,384,384,384,384,384,384

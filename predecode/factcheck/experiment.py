@@ -253,6 +253,8 @@ def final():
                     sources=len(times),
                     answers=sum(q["answers"] for q in times),
                     sentences=sum(q["sentences"] for q in times),
+                    nli_pairs=sum(q.get("nli_pairs", 0) for q in times),
+                    nli_truncated=sum(q.get("nli_truncated", 0) for q in times),
                     cpu_seconds=sum(q["cpu"] for q in times),
                     wall_seconds=sum(q["wall"] for q in times),
                     peak_RSS_MiB=max(q["rss"] for q in times) / 1024,

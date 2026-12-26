@@ -13,7 +13,7 @@ def examples(n=128):
             hit=int((ck==192)==bool(pos)) if ck!=120 else int(g.integers(2))
             others={k:branch(.02+eps) for k in ('r2','r3','r4','plain','mirror','other','key','value','neutral','challenge')}
             if ck==48:others['shift']=branch(-1.5 if pos else .02+eps)
-            tr[str(ck)]=dict(used=ck,hit=hit,format=1,cost=1,ended=0,
+            tr[str(ck)]=dict(used=ck,hit=hit,tokenhit=hit,format=1,cost=1,ended=0,
                              branches=others,gate=[.1,.2,.3,.4])
         yield dict(id=i,model='14',domain=dt,sha=hashlib.sha256(str(i).encode()).hexdigest(),length=88,trace=tr)
 def main():

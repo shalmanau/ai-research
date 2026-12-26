@@ -1,0 +1,13 @@
+model,method,groups,exact,error
+q05-via-qbase,news-cascade,224,224,0.05293870204828444
+q05-via-qbase,news-oracle_pca,224,224,0.37736866085878384
+q05-via-qbase,news-oracle_polar,224,224,0.08518832132772482
+q05-via-qbase,news-pca_signs,224,224,0.37736866085878384
+q05-via-qbase,news-polar,224,224,0.08518832132772482
+q05-via-qbase,news-refine,224,224,0.08518832132772482
+q05-via-qbase,sber-cascade,224,224,0.05536963020267034
+q05-via-qbase,sber-oracle_pca,224,224,0.4821124879342398
+q05-via-qbase,sber-oracle_polar,224,224,0.11700187895430118
+q05-via-qbase,sber-pca_signs,224,219,0.5082464770291791
+q05-via-qbase,sber-polar,224,219,0.242336488510128
+q05-via-qbase,sber-refine,224,224,0.11700187895430118

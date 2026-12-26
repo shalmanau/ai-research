@@ -1,0 +1,6 @@
+1620 ideal unpadded dense cost checks passed
+Synthetic stop at 120 (fit) vs 192 (evaluation), same cutoff, relative cost 0.99782 1.23129
+Changing held-out labels and future prices/logits preserves all held-out predictions and decisions
+Extrapolation uses same feature count as shift; native/mirror/shift/project replay agrees with official scoring
+Synthetic two-domain AUC, no within-task information: local AUCs and pooled AUC [0.5, 0.5, 0.875]
+Synthetic cross-fitted intercept only, fold AUCs and pooled AUC [0.5, 0.5, 0.5, 0.5] 0.125
