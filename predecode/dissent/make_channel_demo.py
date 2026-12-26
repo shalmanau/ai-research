@@ -1,6 +1,6 @@
 """Reproduce the two-language offline demonstration and its payload."""
-from channels import *
-from scipy.special import ndtri
+import sys,json
+D=384
 from pathlib import Path
 import base64,csv,hashlib
 HERE=Path('Jdemo')
@@ -8,13 +8,19 @@ DATA=Path('data/channels.json')
 CHOSEN=('ru','ko')
 EXAMPLES=(0,4,9,11,30,50,400,1100,1500,1890,2113,2368)
 def b64(a):
+ import numpy as np
  return base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
 def enc(a):
+ import numpy as np
  assert a.dtype==np.dtype('float32');return b64(a)
 def lower(A):
+ import numpy as np
  assert A.shape==(D,D) and np.allclose(A,A.T,atol=2e-6)
  return enc(A[np.tril_indices(D)])
 def payload():
+ import numpy as np
+ from scipy.special import ndtri
+ from channels import train_head,c,TASKS,CONDITIONS,matching_inputs,read
  W,cls=train_head()
  assert W.shape==(1536,78)
  h=np.load('results/official/ru_1.0.npz')

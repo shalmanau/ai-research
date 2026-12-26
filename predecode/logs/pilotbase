@@ -1,0 +1,4 @@
+q05 dev greedy 600 em/f1 [50.   64.07] contain, len, cap [0.63166667 5.46666667 0.01333333]
+q05 dev constrained 600 em/f1 [44.67 57.83] contain, len, cap [0.57166667 6.35666667 0.045     ]
+sm dev greedy 600 em/f1 [ 9.33 29.09] contain, len, cap [ 0.51666667 15.22666667  0.085     ]
+sm dev constrained 600 em/f1 [11.   20.67] contain, len, cap [ 0.32166667 16.74333333  0.28833333]

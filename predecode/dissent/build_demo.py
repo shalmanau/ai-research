@@ -12,11 +12,13 @@ for lang in js:
  source=Path('results/e5matched')/(lang+'_1.0.json')
  if source.exists():
   rows=json.loads(source.read_text())
+  heads=Path('results/e5head')/(lang+'_1.0.json')
+  if heads.exists():rows+=json.loads(heads.read_text())
   controls[lang]={t:{z['method']:z['count'] for z in rows if z['task']==t} for t in ('massive','intents')}
 if controls:assert set(controls)==set(js)
 note='Во всех вариантах использован один и тот же символьный классификатор.'
 if controls:
- note='У многоязычной E5 есть доступ к фразам на обоих языках. В первой проверке E5 распознаёт новые команды по английским примерам. Во второй E5 находит пары переводов с помощью взаимно однозначного назначения. По этим парам обучают тот же символьный классификатор, что и при переносе по картам.'
+ note='Многоязычная E5 может классифицировать запрос прямо по английским примерам. Ещё она умеет найти пары переводов, по которым обучается символьная модель или классификатор с признаками E5. Все значения на диаграмме рассчитаны заранее. Ваша фраза обрабатывается только символьной моделью.'
 doc=doc.replace('__NEURAL_NOTE__',note).replace('__SAMPLE_STYLE__',(p/'samples.css').read_text()).replace('__SAMPLE_VIEW__',(p/'samples.part').read_text())
 for mark,path in [('__WEIGHTS__',Path('data/demo_weights.js')),('__SCORER__',p/'model.js'),('__UI__',p/'ui.js')]:
  code=path.read_text()

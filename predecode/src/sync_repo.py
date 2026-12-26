@@ -6,7 +6,11 @@ repo=src.parent/'research-repo'
 branch=subprocess.check_output(['git','branch','--show-current'],cwd=repo,text=True).strip()
 assert branch=='research/predecode-reading'
 dst=repo/'predecode'
-for pat in ['field/*.cpp','logs/certify','reports/field/*.npz','reports/field/*.pt','results/native-*.npz','literature/*.py','transfer/classify/*.py','transfer/classify/*.md','geometry/*.py','geometry/*.md','field/*.py','field/*.md','cortex/*.py','cortex/*.md',
+for pat in ['folding/*.py','folding/*.md','native/*.py','native/*.md','results/*.npz',
+'logs/regress','logs/dualcheck','logs/jreadcheck','logs/field-check','logs/pilotbase',
+'reports/fold/*/*.csv','reports/fold/*/*.npz','reports/native/*/*.csv','reports/native/*/*.npz',
+'dissent/Jdemo/*.md','dissent/Jdemo/*.html','dissent/Jdemo/*.c','dissent/Jdemo/*.sh','dissent/Jdemo/*.js','dissent/Jdemo/*.json','dissent/Jdemo/*.wasm','dissent/demo/*.html',
+'field/*.cpp','logs/certify','reports/field/*.npz','reports/field/*.pt','results/native-*.npz','literature/*.py','transfer/classify/*.py','transfer/classify/*.md','geometry/*.py','geometry/*.md','field/*.py','field/*.md','cortex/*.py','cortex/*.md',
 'logs/quadratic.txt','logs/ucheck','reports/har/*.npz','reports/links/*.csv','reports/links/*.npz','reports/cortex/*.npz',
 'transfer/ring/*.py','transfer/ring/*.md','transfer/ring/*.cpp','transfer/ring/*.sh','transfer/results/ring/*.csv','transfer/results/ring/*.svg','transfer/results/ring/cross/*.csv','transfer/results/ring/matched/*.csv','data/random/317/1800.npz','data/random/317/1800.pt','domains/*.py','domains/*.md','domains/*.sha256','domains/*.csv','domains/sources.json','dissent/*.md','universal/*.py','spell/*.py','spell/*.md','transfer/ppm27*.py','transfer/ppm27.cpp','logs/spell-theory.txt','ring/*.md','anchors/*.py','ring/*.py','logs/ringcheck','dissent/*.py','dissent/frozen.md','dissent/locked.sha256','dissent/results/*.csv','README.md','research-log.md','research-state.yaml','requirements.txt','records/links.md','records/results.md','experiments/*.md','src/*.py','literature/*.md','runs/*.py','results/*.csv','results/*.json','results/*.pt','report/*.md','report/*.html','report/*.pdf','report/*.svg','tests/*.py','demo/*.py','demo/*.html','reports/*.gz','LICENSE*','logs/runs.csv','logs/validate.txt','data/manifest.json']:
     for f in src.glob(pat):

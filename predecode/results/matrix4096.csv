@@ -1,0 +1,3 @@
+source,target,mode,seed,n,arch,EM,F1,start,end,hit
+q05,q05,att,3,0,conv,40.0,60.03955,50.16667,48.5,65.16667
+q05,sm,att,3,0,conv,10.83333,23.23227,15.83333,18.66667,26.83333

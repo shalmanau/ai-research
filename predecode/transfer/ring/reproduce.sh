@@ -41,8 +41,21 @@ case "${1:-primary}" in
   loop)
     python ring/loop.py
     ;;
+  phase)
+    python ring/phase.py
+    ;;
+  compression)
+    source_dir="${2:-results/ring/loop}"
+    python ring/fold.py "$source_dir"
+    python ring/fold_audit.py
+    python ring/offset.py "$source_dir"
+    python ring/offset_audit.py
+    python ring/offset_plot.py
+    python ring/deploy_check.py "$source_dir"
+    python ring/commute.py "$source_dir"
+    ;;
   *)
-    echo "Expected primary, crossover, tables, scale or loop" >&2
+    echo "Expected primary, crossover, tables, scale, loop, phase or compression" >&2
     exit 2
     ;;
 esac

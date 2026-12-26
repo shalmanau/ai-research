@@ -61,6 +61,7 @@ def audit(conditions,check='sample'):
  records={};shared=None
  boot=draws(2974)
  rawen=raw('massive','en','train','en_dose')
+ test_en=raw('massive','en','test')
  with np.load(E5/'massive_e5.npz') as e:
   train=e['en_dose_ids'];X=e['en_dose']
   assert X.shape==(1536,D)
@@ -81,6 +82,7 @@ def audit(conditions,check='sample'):
    if shared is None: shared=test
    equal(test,shared)
    G=truth(l,test,names)
+   test_local=raw('massive',l,'test',l+'_test')
    Y=predict(X,W,testdata)
    seed=731389+71*n
    p=np.random.default_rng(seed).permutation(D)
@@ -94,6 +96,13 @@ def audit(conditions,check='sample'):
     eq=np.ones(len(cal),bool)
     if cond=='strict':eq=valid
     if cond=='small':eq[512:]=False
+    # Auxiliary duplicate-free diagnostic. Includes normalized hidden
+    # languages on both calibration sides. Never changes the query set.
+    query_repeat=[]
+    for base,new in ((rawen,test_en),(rawlocal,test_local)):
+     seen={canon(base[k]['text']) for k in np.r_[train,cal[eq]]}
+     query_repeat.append(np.array([canon(new[k]['text']) in seen for k in test]))
+    fresh=~(query_repeat[0]|query_repeat[1])
     equal(store['training'],train); equal(store['calibration'],cal[eq]); equal(store['test'],test)
     equal(store['gold'],G); equal(store['original'],Y); equal(store['permutation'],p)
     equal(store['map_connected'],np.argsort(p)); equal(store['map_broken'],np.arange(D))
@@ -124,11 +133,11 @@ def audit(conditions,check='sample'):
       for k,v in facts.items():assert r[k]==v,(key,k,r[k],v)
       broken=(store['pred_broken'][i]==G[i]).mean()
       assert abs(r['drop_recovered']-(good.mean()-broken)/(truth_ok.mean()-broken))<1e-12
-      rows.append(dict(language=l,condition=cond,method=m,task=task,n=len(test),correct=int(good.sum()),agreement=int(match.sum()),correct_channels=int(hit.sum()),replayed=n_replay))
+      rows.append(dict(language=l,condition=cond,method=m,task=task,n=len(test),correct=int(good.sum()),agreement=int(match.sum()),correct_channels=int(hit.sum()),replayed=n_replay,repeat_en=int(query_repeat[0].sum()),repeat_local=int(query_repeat[1].sum()),fresh_n=int(fresh.sum()),fresh_correct=int(good[fresh].sum()),fresh_agreement=int(match[fresh].sum())))
       records[cond,l,m,task]=good.astype('f')
    print(l,len(rows),'decision rows','unique full model replays',len(replay),'seconds',round(time.perf_counter()-start),flush=True)
  with open('results/channel_summary.csv') as f:summary=list(csv.DictReader(f))
- ci=[]
+ ci=[];duplicates=[]
  for cond in conditions:
   for t in TASKS:
    ref=np.stack([records[cond,l,'coarse',t] for l in LANGS])
@@ -139,12 +148,14 @@ def audit(conditions,check='sample'):
     assert int(row['correct'])==sum(r['correct'] for r in block)==int(preds.sum())
     assert int(row['equal_original'])==sum(r['agreement'] for r in block)
     assert int(row['correct_channels'])==sum(r['correct_channels'] for r in block)
+    fresh_n=sum(q['fresh_n'] for q in block);fresh_correct=sum(q['fresh_correct'] for q in block)
+    duplicates.append(dict(condition=cond,task=t,method=m,n=preds.size,repeat_en=sum(q['repeat_en'] for q in block),repeat_local=sum(q['repeat_local'] for q in block),fresh_n=fresh_n,fresh_correct=fresh_correct,fresh_agreement=sum(q['fresh_agreement'] for q in block),fresh_pooled=fresh_correct/fresh_n,fresh_macro=np.mean([q['fresh_correct']/q['fresh_n'] for q in block])))
     diff=ref-preds
     dl,dh=np.quantile(boot@diff.mean(0),[.025,.975])
     lo,hi=np.quantile(boot@preds.mean(0),[.025,.975])
     ci.append(dict(condition=cond,task=t,method=m,n=preds.size,score=preds.mean(dtype='d'),score_low=lo,score_high=hi,coarse_minus_method=diff.mean(dtype='d'),delta_low=dl,delta_high=dh,lang_wins=(diff.sum(1)>0).sum(),lang_ties=(diff.sum(1)==0).sum(),lang_losses=(diff.sum(1)<0).sum(),item_wins=(diff>0).sum(),item_losses=(diff<0).sum(),draws=len(boot),sampling_unit='shared_test_id'))
  suffix='' if tuple(conditions)==CONDS else '_subset'
- dump('channel_ci'+suffix,ci);dump('channel_replay'+suffix,rows)
+ dump('channel_ci'+suffix,ci);dump('channel_replay'+suffix,rows);dump('channel_fresh'+suffix,duplicates)
  print('Exact replay',sum(r['replayed'] for r in rows),'scored',sum(r['n'] for r in rows),'mappings',len(rows)//2,'elapsed',round(time.perf_counter()-start,1),flush=True)
 if __name__=='__main__':
  flags=sys.argv[1:]

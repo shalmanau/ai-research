@@ -70,3 +70,11 @@
 - https://doi.org/10.1137/S0895479898340299
 - https://doi.org/10.1137/20M1363388
 - https://arxiv.org/abs/1809.03554
+
+## Дополнительные модели и наборы
+
+- [Сжатие блоков и сравнение с известными методами](../literature/bypass.md).
+- [Модель TinyStories с 8 итерациями](https://huggingface.co/KrzysztofZawisla/looped-lm-tinystories-55M/tree/b6f979b438e1b0a33160fb900078f9153e1eb71e). [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64).
+- [Общая пара блоков Llama с 10 итерациями](https://huggingface.co/Mihara-bot/LoopLM-Llama3Arch-2x10-Muon/tree/a61a18bab07d1f2fd09aa59fa76a47a17185aeb8).
+- [IFM 5 итераций](https://huggingface.co/IFM/LoopedLM-P2-huginn-s-fixed-r5/tree/17cdf78e0d9fd8d19bba07ed800875e1de5675fd).
+- [Сравнение с экстраполяцией скрытого состояния LoopCD](https://arxiv.org/abs/2610.02185).

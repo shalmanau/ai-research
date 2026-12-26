@@ -15,6 +15,10 @@ lines:
   N: joint ordering and frame refinement with per-row Procrustes scores
   O: actual sensor placement changes with disjoint people
   P: signed simultaneous correspondence via soft interactions
+  Q: progression of local out-of-fold predictions in decoder compression
+  R: refitting transformer output projections of surviving blocks after deleting depth
+  S: unpaired alignment through independent vocabulary noise
+  T: data-free and calibrated depth reduction in pretrained looped decoders
 previous_project: /workspace/frontier
 public_records: [records/links.md, records/results.md]
 private_records: [instructions, access]

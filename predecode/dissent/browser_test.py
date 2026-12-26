@@ -25,7 +25,7 @@ with sync_playwright() as s:
      assert page.locator('#results .rline').count()==3
      log.append((w,lang,mode,j,score))
     assert page.locator('#sample .profile i').count()==24
-    assert page.locator('#bars .brow').count()==page.evaluate("()=>NEURAL[state.languages]?5:3")
+    assert page.locator('#bars .brow').count()==page.evaluate("()=>NEURAL[state.languages]?(NEURAL[state.languages][state.tasks].head_assign!==undefined?7:5):3")
     page.locator('#next').click()
     assert page.locator('#outcome').is_hidden()
     page.locator('#reveal').click()

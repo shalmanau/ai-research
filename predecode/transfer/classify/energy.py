@@ -138,20 +138,21 @@ def analyze(task):
     print('estimated',rank,'optimum',plan,'ratio',round(rows[0]['ratio'],6),'rank',rows[0]['position'],'of',len(all_orders),flush=True)
     # Disjoint calibration draws, only coordinates (no labels or predicted probabilities).
     C=costs(cal)
+    hidden=np.random.default_rng(21447).permutation(L)
     rng=np.random.default_rng(63154)
     draws=1024
     stability=[]
     for ncal in SIZES:
         exact=[];profile=[];ties=0
         for b in range(draws):
-            sample=C[rng.choice(len(C),ncal,replace=False)].mean(0)
+            sample=C[rng.choice(len(C),ncal,replace=False)].mean(0)[hidden]
             cost=sample.mean(1)
             if len(np.unique(cost))<L:ties+=1
             q=np.argsort(cost,kind='stable')
-            exact.append(tuple(q)==rank)
+            exact.append(tuple(hidden[q])==rank)
             delta=np.log(source+1e-6)[:,None]-np.log(sample+1e-6)[None]
             _,indices=linear_sum_assignment(np.mean(delta**2,axis=-1))
-            profile.append(tuple(indices)==asc)
+            profile.append(tuple(hidden[indices])==asc)
         stability.append(dict(task=task,examples=ncal,draws=draws,exact_mean=100*np.mean(exact),
                               exact_profile=100*np.mean(profile),ties=ties))
     np.savez_compressed(OUT/(task+'_energy.npz'),energies=E,distortion=D,profile=source,bit_mse=cues)

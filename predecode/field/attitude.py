@@ -132,3 +132,26 @@ def devtest(groups=GROUPS[0]):
                     meth['joint'+str(n)+'_'+str(e)]=P[j],W[j]
             print(i,scenario,round(time.monotonic()-t0,1),{name:np.flatnonzero(p[pi]!=IDS).tolist() for name,(pi,z) in meth.items()},flush=True)
 if __name__=='__main__':devtest()
+
+def continuous_refit(a,b,known=False,steps=40):
+    """Continuous SO(3) extension of the isolated-unit squared REFIT cost.
+    Solve every (source,target) pair from 24 box starts plus a spectral one.
+    """
+    _,frames=frame_cost(a,b)
+    U=np.concatenate([np.broadcast_to(Q,(9,9,24,3,3)),frames[:,:,None]],axis=2).copy()
+    M=a.grav[:,None,:,None]*b.grav[None,:,None,:]
+    M=M/(a.grav**2).sum(1)[:,None,None,None]
+    xpose=[(x[:,None,None]/(x**2).sum((1,2))[:,None,None,None,None],y[None,:,None]) for x,y in [(a.aa,b.aa),(a.gg,b.gg)]]
+    for _ in range(steps):
+        C=M[:,:,None]+2*sum(x@U@y for x,y in xpose)
+        U=project3(C)
+    dm=((U@b.grav[None,:,None,:,None])[...,0]-a.grav[:,None,None])**2
+    cost=dm.sum(-1)/(a.grav**2).sum(-1)[:,None,None]
+    for x,y in [(a.aa,b.aa),(a.gg,b.gg)]:
+        err=U@y[None,:,None]@U.swapaxes(-1,-2)-x[:,None,None]
+        cost+=(err**2).sum((-2,-1))/(x**2).sum((-2,-1))[:,None,None]
+    # Convex quadratic linearization is a lower bound for the maximized trace.
+    # The minimized cost cannot exceed the discrete reference up to arithmetic error.
+    assert (cost.min(2)<=cost24(a,b).min(2)+1e-8).all()
+    pi=IDS if known else linear_sum_assignment(cost.min(2))[1]
+    return pi,U[IDS,pi,cost[IDS,pi].argmin(1)]

@@ -40,6 +40,8 @@ def allmethods(As,Bs,known,rolepred=None,dev=False):
     yield 'raw',IDS,eye
     pi,U=refit(a,b,known=known)
     yield 'q24',pi,U
+    pcont,ucont=continuous_refit(a,b,known)
+    yield 'qcont',pcont,ucont
     F0,V=frame_cost(a,b);C=scalar_cost(a,b)
     p0=IDS if known else linear_sum_assignment(C+F0)[1]
     yield 'local',p0,V[IDS,p0]
