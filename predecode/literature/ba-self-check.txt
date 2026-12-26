@@ -1,0 +1,9 @@
+{'metric': 'own_dot', 'value': np.float64(16.458757469896227), 'rank_abs': 2, 'count': 5376, 'median_abs': np.float64(1.7332355118414853), 'p99_abs': np.float64(7.439146424552746), 'largest_abs': np.float64(23.04336652159691)}
+{'metric': 'own_cos', 'value': np.float64(0.4054603001537787), 'rank_abs': 334, 'count': 5376, 'median_abs': np.float64(0.1516296043426835), 'p99_abs': np.float64(0.5123968322607374), 'largest_abs': np.float64(0.6770361699588027)}
+{'metric': 'fixed_dot', 'value': np.float64(16.458757469896227), 'rank_abs': 2, 'count': 5376, 'median_abs': np.float64(0.49996805167756975), 'p99_abs': np.float64(2.0197898084297776), 'largest_abs': np.float64(25.3264951268211)}
+{'metric': 'fixed_cos', 'value': np.float64(0.4054603001537787), 'rank_abs': 2, 'count': 5376, 'median_abs': np.float64(0.0202538584547299), 'p99_abs': np.float64(0.08156672813119223), 'largest_abs': np.float64(0.5210600933580228)}
+train all delta negative True median local/gate -0.11551890960103281 drift ratios [0.24999942 0.42013739 0.76616784]
+validation all delta negative True median local/gate -0.11418896098495096 drift ratios [0.24999942 0.42006717 0.75912677]
+noise all delta negative True median local/gate -0.11282894883696641 drift ratios [0.23710667 0.40615538 0.72681505]
+blank all delta negative True median local/gate -0.11653847795585703 drift ratios [0.25020608 0.42234114 0.77939907]
+first embeddings in six natural/random traces 5

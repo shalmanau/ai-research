@@ -1,0 +1,6 @@
+rational reference dot products 48
+largest interval width on linear forms 1.0939515959762502e-10
+noise guaranteed 1464 of 1524
+validation guaranteed 1382 of 1524
+train guaranteed 1395 of 1524
+blank guaranteed 0 of 1524

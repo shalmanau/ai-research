@@ -295,6 +295,44 @@
     "relative_to_input"
   ],
   "pin": "17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0",
-  "ids": {},
-  "durations": {}
+  "ids": {
+    "noise": "607f94a8329694fdd26bc5932766687d3b0f603a3c44ab63f93bca4884c81b33"
+  },
+  "durations": {
+    "noise": [
+      [
+        245.22397817900128,
+        162.72176234499784
+      ],
+      [
+        355.12643168199793,
+        152.93040268800178
+      ],
+      [
+        200.91178627000045,
+        137.9763786170006
+      ],
+      [
+        272.6525033429971,
+        66.07642418500109
+      ]
+    ]
+  },
+  "methods": [
+    "teacher",
+    "ordinary",
+    "chosen",
+    "deep",
+    "advance",
+    "first",
+    "other",
+    "opposite",
+    "next_col",
+    "next_row",
+    "known",
+    "replica2",
+    "replica3"
+  ],
+  "elapsed": 1691.2991637859996,
+  "peak_RSS_MiB": 1918.68359375
 }

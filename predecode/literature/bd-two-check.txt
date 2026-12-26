@@ -1,0 +1,41 @@
+linear/terminal/sentinel tests passed
+source SHA 3c61874f7dcaa790a91a1eaedea24be459a514ca94ed22b8595efc949d6a7677
+anchor ID [31589, 30682, 88361, 39757]
+A4,A6 [[42027191.73143339, 25760678.967656076], [43392209.50344801, 29227775.303617]]
+reserve SHA ff84a7556ce3fb3b33e2635bd7eb1e2e1f8f8cc6a3e8af3b1c7996e45784df5c
+reserved gate two-four changed loss/exact/within1 0.2125 0.7875 1.0
+reserved gate two-four half-seen loss/exact/within1 0.3542 0.6458 1.0
+  actual medians [ 7  8 10 12 -1 -1] two-four [ 7  7 10 12 -1 -1]
+reserved gate gate-only changed loss/exact/within1 2.1875 0.4 0.4
+reserved gate gate-only half-seen loss/exact/within1 3.6458 0.0 0.0
+reserved gate radius-only changed loss/exact/within1 1.5875 0.525 0.8
+reserved gate radius-only half-seen loss/exact/within1 2.6458 0.2083 0.6667
+reserved gate common-slope changed loss/exact/within1 4.3625 0.0 0.125
+reserved gate common-slope half-seen loss/exact/within1 1.9375 0.0 0.2083
+reserved gate constant changed loss/exact/within1 5.1625 0.0 0.0
+reserved gate constant half-seen loss/exact/within1 2.6042 0.0 0.0
+reserved gate dates changed loss/exact/within1 1.6375 0.2875 0.6
+reserved gate dates half-seen loss/exact/within1 2.3958 0.1458 0.3333
+reserved gate two-one changed loss/exact/within1 0.2125 0.7875 1.0
+reserved gate two-one half-seen loss/exact/within1 0.3542 0.6458 1.0
+reserved gate two-256 changed loss/exact/within1 0.2125 0.7875 1.0
+reserved gate two-256 half-seen loss/exact/within1 0.3542 0.6458 1.0
+reserved angle45 two-four changed loss/exact/within1 0.6125 0.3875 1.0
+reserved angle45 two-four half-seen loss/exact/within1 0.6875 0.3125 1.0
+  actual medians [ 7  7  9 11 -1 -1] two-four [ 6  6  9 11 18 -1]
+reserved angle45 gate-only changed loss/exact/within1 1.9875 0.4 0.4
+reserved angle45 gate-only half-seen loss/exact/within1 3.3125 0.0 0.0
+reserved angle45 radius-only changed loss/exact/within1 1.5875 0.7625 0.8
+reserved angle45 radius-only half-seen loss/exact/within1 2.6458 0.6042 0.6667
+reserved angle45 common-slope changed loss/exact/within1 4.4875 0.0 0.3625
+reserved angle45 common-slope half-seen loss/exact/within1 1.4792 0.0 0.6042
+reserved angle45 constant changed loss/exact/within1 5.2875 0.0 0.0
+reserved angle45 constant half-seen loss/exact/within1 2.1458 0.0 0.0
+reserved angle45 dates changed loss/exact/within1 2.6125 0.15 0.2
+reserved angle45 dates half-seen loss/exact/within1 1.6875 0.25 0.3333
+reserved angle45 two-one changed loss/exact/within1 0.6125 0.3875 1.0
+reserved angle45 two-one half-seen loss/exact/within1 0.6875 0.3125 1.0
+reserved angle45 two-256 changed loss/exact/within1 0.6125 0.3875 1.0
+reserved angle45 two-256 half-seen loss/exact/within1 0.6875 0.3125 1.0
+primary [0.2125, 0.6125]
+prespecified transfer True

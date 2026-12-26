@@ -1,0 +1,805 @@
+{
+  "different": [],
+  "rows": [
+    {
+      "language": "ru",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ru",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 12,
+      "python": 12,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ru",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.4532264167486295e-15,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ru",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ko",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 380,
+      "python": 380,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ko",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 13,
+      "python": 13,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ko",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.949446129259753e-15,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ko",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 380,
+      "python": 380,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ell",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 7.518945715706873e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ell",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 9,
+      "python": 9,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ell",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 7.518945715706873e-13,
+      "hits": 382,
+      "python": 382,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ell",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "vie",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.267766577249693e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "vie",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 10,
+      "python": 10,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "vie",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.267766577249693e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "vie",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 6.593794640893474e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ukr",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ukr",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 10,
+      "python": 10,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ukr",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.611506608856817e-15,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ukr",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "bel",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "bel",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 14,
+      "python": 14,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "bel",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 6.409486553540969e-15,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "bel",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "pes",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "pes",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 14,
+      "python": 14,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "pes",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.2849910034696193e-15,
+      "hits": 382,
+      "python": 382,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "pes",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "de",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 3.779462445111775e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "de",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 6,
+      "python": 6,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "de",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 3.779462445111775e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "de",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 1.3403653558966098e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "es",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "es",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 12,
+      "python": 12,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "es",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.3909396404802963e-15,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "es",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "fr",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "fr",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 11,
+      "python": 11,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "fr",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 7.36467660021878e-15,
+      "hits": 375,
+      "python": 375,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "fr",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "it",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 3.480582689224696e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "it",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 11,
+      "python": 11,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "it",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 3.480582689224696e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "it",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 5.341964466029157e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "pt",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "pt",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 8,
+      "python": 8,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "pt",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.2849910034696193e-15,
+      "hits": 375,
+      "python": 375,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "pt",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 7.922198354941655e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tr",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.9137520536318006e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "tr",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 15,
+      "python": 15,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tr",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.9137520536318006e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tr",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ar",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 7.717377701570004e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ar",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 9,
+      "python": 9,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ar",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 7.717377701570004e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ar",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 7.589881595001379e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ja",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.015979354575911e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "ja",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 12,
+      "python": 12,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ja",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.015979354575911e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "ja",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 3.3734894263812544e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "zh-CN",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 9.099871763904151e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "zh-CN",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 9.099871763904151e-13,
+      "hits": 5,
+      "python": 5,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "zh-CN",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 9.099871763904151e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "zh-CN",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 7.632748879362201e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "hi",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "hi",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 11,
+      "python": 11,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "hi",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.264555883778305e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "hi",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 1.5402399681629067e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "he",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.3063952828847934e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "he",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 8,
+      "python": 8,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "he",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 2.3063952828847934e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "he",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 5.767562097734345e-13,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "id",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "id",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 15,
+      "python": 15,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "id",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 1.4028854407834801e-15,
+      "hits": 382,
+      "python": 382,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "id",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 2.7187180752525014e-14,
+      "hits": 384,
+      "python": 384,
+      "accepted": true,
+      "pythonAccepted": true
+    },
+    {
+      "language": "tha",
+      "method": "uniform12",
+      "seed": 0,
+      "residual": 6.929345452327972e-13,
+      "hits": 5,
+      "python": 5,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tha",
+      "method": "normal12",
+      "seed": 0,
+      "residual": 8.318162494509081e-13,
+      "hits": 0,
+      "python": 0,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tha",
+      "method": "real_moment3",
+      "seed": 0,
+      "residual": 6.929345452327972e-13,
+      "hits": 1,
+      "python": 1,
+      "accepted": false,
+      "pythonAccepted": false
+    },
+    {
+      "language": "tha",
+      "method": "uniform12",
+      "seed": 192837465,
+      "residual": 4.310080238279117e-13,
+      "hits": 5,
+      "python": 5,
+      "accepted": false,
+      "pythonAccepted": false
+    }
+  ]
+}

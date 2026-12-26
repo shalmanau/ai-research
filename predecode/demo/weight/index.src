@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Один вес · Лаборатория LoopLM</title>
+<link rel="icon" href="data:,">
+<style>__CSS__</style>
+</head><body>
+<header><div class="top wrap">
+<div class="brand"><svg viewBox="0 0 46 36" width="46" height="36" aria-hidden="true"><g fill="none" stroke="#146858" stroke-width="2.5"><rect x="2" y="12" width="35" height="21" rx="10"/><rect x="9" y="3" width="35" height="21" rx="10"/></g><circle cx="31" cy="13.5" r="4.3" fill="#d47a25"/></svg><span>Лаборатория <b>LoopLM</b></span></div>
+<span id="local">Расчёты на устройстве</span></div></header>
+<main class="wrap">
+<div class="opening"><div>
+<h1>Один вес из <span>455 миллионов</span></h1>
+<p>Два слоя трансформера повторяются десять раз. Что ответит модель, если дать ей меньше времени и заменить одно число?</p></div>
+<button id="reset" type="button" class="link">Сбросить</button></div>
+<nav aria-label="Режим работы">
+<button id="static" aria-pressed="true">24 фразы</button><button id="live" aria-pressed="false">Вычислить в браузере</button></nav>
+<section id="example">
+<div class="set"><label for="item">Фраза</label><select id="item"></select><button class="lite" id="next">Следующая →</button></div>
+<div class="examples"><button data-prompt="12">Имя собаки</button><button data-prompt="8">Треугольник</button><button data-prompt="4">Пример ошибки</button><button data-prompt="16">Код</button><button data-prompt="22">По-русски</button></div>
+</section>
+<section id="work" hidden>
+<div id="preflight">
+<h2>Соберите свою фразу</h2>
+<p>Выберите одно из 28 имён, одну из 12 ролей и своё значение веса. Браузер выполнит оба слоя в каждом из 12 проходов. Расчёт занимает несколько секунд или дольше на слабом устройстве.</p>
+<p id="included" hidden>Нужные матрицы уже в этом файле. Во время запуска браузеру понадобятся несколько сотен мегабайт свободной памяти.</p>
+<div id="external" hidden><p>Для самостоятельного расчёта выберите <a href="__FILE__" target="_blank" rel="noopener noreferrer">исходный файл модели</a> (около 911 МБ) на этом устройстве. Страница прочитает нужные части файла локально.</p>
+<label for="source">model.safetensors</label> <input type="file" id="source" accept=".safetensors"></div>
+<button type="button" class="accent" id="start">Включить расчёт</button></div>
+<div id="controls" hidden>
+<div class="pair">
+<label>Роль<select id="pet"></select></label>
+<label>Имя<select id="person"></select></label>
+<label class="multi">Новое значение <output id="actual"></output>
+<input id="value" type="range" min="-48" max="40" step="0.125" value="-24"></label></div>
+<div class="row"><div class="examples"><button data-set="-24">−24</button><button data-set="-19.375">−19,375</button><button data-set="0.49609375">Исходное</button><button data-set="12">+12</button></div>
+<button class="accent" id="compute">Рассчитать</button></div>
+</div>
+<div class="notice" role="status"><span id="status"></span><progress id="progress" max="1" value="0" hidden></progress></div>
+</section>
+<div id="display">
+<div class="sentence"><span id="question"></span> <b aria-label="следующий токен">…</b></div>
+<div id="tuner"><section>
+<div id="steps"><label for="depth">Число проходов</label> <output id="k">8</output></div>
+<input type="range" id="depth" min="6" max="12" step="1" value="8" list="ticks">
+<datalist id="ticks"><option value="6"><option value="7"><option value="8"><option value="9"><option value="10"><option value="11"><option value="12"></datalist>
+<div id="numbers" aria-label="Выберите число проходов"></div></section>
+<section id="settings"><label for="levels">Вместо 0,49609375</label>
+<div id="levels" role="group" aria-label="Новое значение веса"><button data-w="1">−24</button><button data-w="2">−19,375</button><button data-w="3">+12</button></div></section></div>
+<div class="strip"><span id="mtype"></span><span id="vocabulary"></span></div>
+<div id="predictions" aria-live="polite"></div>
+<div id="note"></div>
+<section class="chart">
+<div class="chart-header"><div><h2>Поворот первого токена</h2>
+<p>Чем выше точка, тем сильнее изменилось направление его состояния за один проход. На графике видны и шаги после выбранного выхода.</p></div>
+<div class="legend"><span>Исходный</span><span id="key">С заменой</span></div></div>
+<div id="plot"></div>
+<div class="under"><div><span>Пик после шага 3</span><strong id="pk"></strong></div><p id="desc"></p></div></section>
+<details id="mechanism"><summary>Почему у одного веса есть доступ к первому слову?</summary>
+<p>Поправка действует во всех позициях и на всех проходах. Насколько она велика, зависит от другого выхода сети, который управляет нейроном № 3051. Большое положительное значение открывает этот нейрон. Сильно отрицательное значение почти выключает его. Ниже указаны фактические входы функции SiLU на этой фразе после замены.</p>
+<div class="pair"><div>Первая позиция на шаге 3<strong id="gate"></strong></div><div>Максимум у остальных<strong id="other"></strong></div></div>
+<p id="specific"></p>
+<p>Даже если поправка почти не меняет остальные позиции напрямую, внимание позволяет им читать изменившийся первый токен. Для строки из одного повторённого токена все позиции имеют одинаковое состояние. Привилегия первой позиции в таком опыте исчезает.</p>
+</details></div>
+<details><summary>Как проверить замену и прочитать результат</summary>
+<p>Исходная модель <a href="__MODEL__" target="_blank" rel="noopener noreferrer">Mihara-bot / LoopLM-Llama3Arch-2x10-Muon</a> содержит 455 351 808 параметров. В первой матрице расширения MLP меняем один элемент, нумерация с нуля.</p>
+<code>model.layers.layers.0.mlp.up_proj.weight[3051, 762]</code>
+<p>Байтовое смещение в исходном файле — 830 414 764. Для −24 байты <code>fe 3e</code> заменяются на <code>c0 c1</code>. Это большая замена по модулю. Число проходов задаётся отдельно. Изменение веса само по себе не выключает вычисления.</p>
+<p>Вкладка «24 фразы» содержит сохранённые результаты 672 условий. В каждом вероятности вычислены по всем 128 256 токенам. Показаны три самых вероятных продолжения. Например, пробел тоже считается токеном. Это примеры, подобранные для иллюстрации, включая ошибки. Прогноз полной сети может быть неверным.</p>
+<p>Вкладка с вычислениями использует исходные строки входных эмбеддингов и обе полные матрицы слоёв в формате BF16 с вычислениями в FP32. Заменяются ровно два байта параметра в памяти. После расчёта они восстанавливаются. Для вопроса об имени последний выбор и вероятности ограничены 28 кандидатами. При равной вероятности каждого шансы угадать составили бы 1 из 28.</p>
+<p>Выбор −24 сделан по соответствию полной модели на отрывке из 43 позиций. Значение −19,375 получено по внутренним сигналам без такого подбора по тексту. Значение +12 показывает задержку. Угол между состояниями первого токена не измеряет правильность ответа.</p></details>
+<details><summary>Модель, исходные данные и лицензия</summary>
+<p>Воспроизведение модели Mihara-bot / LoopLM-Llama3Arch-2x10-Muon. Версия <code>a61a18bab07d1f2fd09aa59fa76a47a17185aeb8</code>. Изменения в автономной сборке включают сжатие без потерь, сохранение 152 строк входного и 549 строк выходного словаря. Оба повторяемых блока сохранены целиком. Новый движок на JavaScript и WebAssembly фиксирует промежуточные состояния.</p>
+<p>Контрольная сумма SHA-256 исходного model.safetensors</p>
+<code id="fingerprint"></code>
+<pre>__LICENSE__</pre></details>
+<footer>Лаборатория LoopLM · 2 слоя × 10 проходов · <span id="version"></span></footer>
+</main>
+<script>const data=__DATA__,spec=__META__,workerSource=__CODE__,embedded=__BUILTIN__;</script>
+<!--packed-->
+<script>__RUNTIME__</script>
+</body></html>

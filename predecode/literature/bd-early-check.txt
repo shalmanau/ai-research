@@ -1,0 +1,35 @@
+first-token archive SHA 3c61874f7dcaa790a91a1eaedea24be459a514ca94ed22b8595efc949d6a7677
+gate positive coordinate loss/gain/lo/hi/within1 0.3828 0.0 0.0 0.0 0.9579
+gate positive gate_only loss/gain/lo/hi/within1 2.6251 2.2423 2.1432 2.3286 0.3385
+gate positive radius_only loss/gain/lo/hi/within1 3.6532 3.2704 3.1519 3.3724 0.3459
+gate positive last loss/gain/lo/hi/within1 1.0908 0.7079 0.6637 0.7426 0.8433
+gate positive constant loss/gain/lo/hi/within1 4.9444 4.5616 4.4751 4.6341 0.1207
+gate center coordinate loss/gain/lo/hi/within1 0.3175 0.0 0.0 0.0 0.9724
+gate center gate_only loss/gain/lo/hi/within1 3.0434 2.7259 2.6118 2.8201 0.2254
+gate center radius_only loss/gain/lo/hi/within1 3.2313 2.9139 2.8507 2.9705 0.2671
+gate center last loss/gain/lo/hi/within1 0.5607 0.2432 0.17 0.3006 0.9273
+gate center constant loss/gain/lo/hi/within1 3.0524 2.7349 2.6472 2.8041 0.3265
+gate negative coordinate loss/gain/lo/hi/within1 0.2857 0.0 0.0 0.0 0.9851
+gate negative gate_only loss/gain/lo/hi/within1 3.0737 2.788 2.6355 2.9094 0.1584
+gate negative radius_only loss/gain/lo/hi/within1 2.4468 2.161 2.1155 2.2094 0.2451
+gate negative last loss/gain/lo/hi/within1 0.1391 -0.1466 -0.2582 -0.0607 0.997
+gate negative constant loss/gain/lo/hi/within1 1.8182 1.5324 1.4168 1.623 0.3865
+angle45 positive coordinate loss/gain/lo/hi/within1 0.5515 0.0 0.0 0.0 0.8921
+angle45 positive gate_only loss/gain/lo/hi/within1 2.8206 2.2691 2.1683 2.3612 0.3255
+angle45 positive radius_only loss/gain/lo/hi/within1 3.9528 3.4013 3.233 3.5503 0.385
+angle45 positive last loss/gain/lo/hi/within1 1.3416 0.79 0.7445 0.8447 0.8233
+angle45 positive constant loss/gain/lo/hi/within1 5.4167 4.8651 4.8071 4.9174 0.1827
+angle45 positive geometry loss/gain/lo/hi/within1 2.3451 1.7936 1.7287 1.8572 0.737
+angle45 center coordinate loss/gain/lo/hi/within1 0.4323 0.0 0.0 0.0 0.9469
+angle45 center gate_only loss/gain/lo/hi/within1 2.9528 2.5205 2.4336 2.5934 0.2559
+angle45 center radius_only loss/gain/lo/hi/within1 3.176 2.7437 2.6585 2.8208 0.3552
+angle45 center last loss/gain/lo/hi/within1 0.8361 0.4039 0.3519 0.4438 0.9205
+angle45 center constant loss/gain/lo/hi/within1 3.0663 2.6341 2.578 2.6763 0.4263
+angle45 center geometry loss/gain/lo/hi/within1 1.2959 0.8636 0.802 0.9129 0.8817
+angle45 negative coordinate loss/gain/lo/hi/within1 0.3873 0.0 0.0 0.0 0.9916
+angle45 negative gate_only loss/gain/lo/hi/within1 2.6714 2.2842 2.1464 2.3845 0.2407
+angle45 negative radius_only loss/gain/lo/hi/within1 2.023 1.6358 1.5851 1.6936 0.4026
+angle45 negative last loss/gain/lo/hi/within1 0.5082 0.121 0.0131 0.1938 1.0
+angle45 negative constant loss/gain/lo/hi/within1 1.387 0.9997 0.8988 1.0731 0.5451
+angle45 negative geometry loss/gain/lo/hi/within1 0.3215 -0.0658 -0.1713 0.0075 1.0
+prespecified test True

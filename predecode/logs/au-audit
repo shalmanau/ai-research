@@ -1,0 +1,10 @@
+book direct-R0 [0.44661 0.36925 0.52942] 24 24
+book direct-R2 [-0.22176 -0.37763 -0.11468] 4 24
+book direct-interaction [0.66837 0.53237 0.85758] 24 24
+test direct-R0 [0.43554 0.39512 0.47793] 48 48
+test direct-R2 [-0.29806 -0.36339 -0.23601] 1 48
+test direct-interaction [0.7336  0.65453 0.81652] 48 48
+news direct-R0 [0.43753 0.38243 0.49455] 48 48
+news direct-R2 [-0.40809 -0.50159 -0.32157] 1 48
+news direct-interaction [0.84562 0.72965 0.97218] 48 48
+audited 87 432 10

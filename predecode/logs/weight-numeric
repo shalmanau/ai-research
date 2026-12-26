@@ -1,0 +1,17 @@
+setting 1 prompt 0 ms 3652 decisions 7 7
+setting 1 prompt 3 ms 5741 decisions 14 14
+setting 1 prompt 12 ms 11875 decisions 21 21
+setting 1 prompt 22 ms 5708 decisions 28 28
+setting 2 prompt 0 ms 6292 decisions 35 35
+setting 2 prompt 3 ms 9521 decisions 42 42
+setting 2 prompt 12 ms 5257 decisions 49 49
+setting 2 prompt 22 ms 6616 decisions 56 56
+setting 3 prompt 0 ms 5558 decisions 63 63
+setting 3 prompt 3 ms 6029 decisions 70 70
+setting 3 prompt 12 ms 5146 decisions 77 77
+setting 3 prompt 22 ms 3837 decisions 84 84
+setting 0 prompt 0 ms 2106 decisions 91 91
+setting 0 prompt 3 ms 5078 decisions 98 98
+setting 0 prompt 12 ms 7424 decisions 105 105
+setting 0 prompt 22 ms 3812 decisions 112 112
+verified small decoder 112 / 112

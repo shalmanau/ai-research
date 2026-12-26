@@ -1,0 +1,7 @@
+additive, sign reversal, KL [1.47736 0.43304 0.43304 1.47736] NLL [2.14293 1.09861 1.09861 2.14293]
+synthetic 576 max absolute deviation 3.090860900556436e-13
+au-test F,R 6 mean eta 0.8297, median 0.9472, mean 1.4954, >log2 0.5000, conservative 0.5000
+au-test K,R|V0 6 mean eta 0.8528, median 1.8990, mean 3.0181, >log2 0.6667, conservative 0.6667
+au-test V,R|K0 6 mean eta 0.6623, median 1.4412, mean 1.8218, >log2 0.8333, conservative 0.8333
+au-test AT+3,R 6 mean eta 0.6545, median 0.9960, mean 1.1744, >log2 0.8333, conservative 0.8333
+au-test AT-3,R 6 mean eta 0.0639, median 1.6472, mean 1.4732, >log2 0.6667, conservative 0.6667

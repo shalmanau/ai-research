@@ -1,0 +1,33 @@
+llama model.safetensors 17078184f88fd28200b3e2dc226f23d4dbdc60aa91aa4504728e519e77fc97e0
+trace 0 0.49609375 45.4
+complete 0 64.4
+trace 1 -24.0 116.7
+complete 1 129.5
+trace 2 -19.375 163.0
+complete 2 178.8
+trace 3 12.0 213.8
+complete 3 230.5
+0 'The capital of France is' ["' located'", "' the'", "' the'", "' the'", "' the'", "' the'"]
+1 'The capital of Japan is' ["' located'", "' the'", "' the'", "' the'", "' the'", "' the'"]
+2 'The chemical symbol for oxygen is' ["' O'", "' O'", "' O'", "' O'", "' O'", "' O'"]
+3 'The largest planet in our solar system is' ["' Saturn'", "' the'", "' the'", "' Jupiter'", "' Jupiter'", "' Jupiter'"]
+4 'The opposite of hot is' ["' cold'", "' the'", "' cold'", "' cold'", "' the'", "' cold'"]
+5 'Once upon a time, there was a little girl named' ["' Mrs'", "' Mary'", "' Mary'", "' Mary'", "' Mary'", "' Mary'"]
+6 'The author of the novel Pride and Prejudice was' ["' a'", "' a'", "' a'", "' a'", "' a'", "' a'"]
+7 'Paris is to France as Rome is to' ["' Rome'", "' Rome'", "' Rome'", "' Rome'", "' Rome'", "' Rome'"]
+8 'A triangle is a polygon with three' ["' points'", "' sides'", "' sides'", "' sides'", "' sides'", "' sides'"]
+9 'The colors of the flag are red, white, and' ["' black'", "' blue'", "' blue'", "' blue'", "' blue'", "' blue'"]
+10 'In winter, the water in the lake turns into' ["' ice'", "' ice'", "' ice'", "' ice'", "' ice'", "' ice'"]
+11 'A red apple and a green pear. The pear is' ["' a'", "' the'", "' a'", "' the'", "' the'", "' the'"]
+12 'The name of my dog is Max. My dog is called' ["' Jack'", "' Max'", "' Max'", "' Max'", "' Max'", "' Max'"]
+13 'The city of Berlin is the capital of' ["' Germany'", "' the'", "' the'", "' the'", "' the'", "' Germany'"]
+14 'He opened the door and saw a' ["' large'", "' large'", "' large'", "' man'", "' group'", "' man'"]
+15 'She put the letter in an envelope and' ["' then'", "' put'", "' put'", "' then'", "' the'", "' the'"]
+16 'def square(x):\n    return x' ["' +'", "' ='", "' ='", "' ='", "'\\n'", "' y'"]
+17 'for i in range(10):\n    print(' ["' s'", "'10'", "'10'", "'10'", "'2'", "'10'"]
+18 'Monday, Tuesday, Wednesday,' ["' Thursday'", "' Thursday'", "' Thursday'", "' Thursday'", "' Thursday'", "' Thursday'"]
+19 'one two three four five' ["' five'", "'.'", "'.'", "'.'", "','", "' five'"]
+20 'Water freezes at zero degrees' ["' Celsius'", "' Celsius'", "' Celsius'", "' Celsius'", "' Celsius'", "' Fahrenheit'"]
+21 'The Earth orbits the' ["' sun'", "' Sun'", "' Sun'", "' Sun'", "' Sun'", "' Sun'"]
+22 'Столица Франции —' ["' S'", "' '", "' '", "' '", "' '", "' '"]
+23 'В начале было' ["' ['", "','", "','", "','", "','", "','"]

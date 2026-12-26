@@ -1,0 +1,23 @@
+{
+  "../cache/all-MiniLM-L6-v2/config.json": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+  "../cache/all-MiniLM-L6-v2/model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "../cache/embed_en_en_massive_test.npz": "bf6975dcab12b5852f705c6510daecd0670e6e0832ef47de22ab458384214c5c",
+  "../cache/embed_en_en_massive_validation.npz": "c68deba30a5a1c5f2d494b9a34916bc1a639e979d3d2d45a48e90d6b480b7ead",
+  "results/channel_models/all-MiniLM-L6-v2_en_all_mean.npz": "1088cef4150289105651a1127ad633943642cfd03b235133d75da2c722f71389",
+  "results/channel_models/all-MiniLM-L6-v2_en_all_CLS.npz": "a1b4051302d8852520dafe821280bb7bdaacc4bf66e372a0958a375e61f6ebf8",
+  "../cache/rubert-tiny2/config.json": "adee8b3e344bcb8379f44d0b3577c267d52881341e05d973c43e49974778dfff",
+  "../cache/rubert-tiny2/model.safetensors": "26ebb6db2a68593c54c74902d7a74f332da66297693f965cc9f1b0af4abf3894",
+  "../cache/embed_ru_ru_massive_test.npz": "9dff8a0df4619aad95ff70578c6313dc60a30763eee3feab175845bbac240eb3",
+  "../cache/embed_ru_ru_massive_validation.npz": "56afbd44b9f3eafc43c46bd773996eb021c161ad1b52d76ef902bd50d9a93c1c",
+  "results/channel_models/rubert-tiny2_ru_all_mean.npz": "a920bf698e66fe9a61eb4df56646dd032167369b0eec145651bfce89b08d7101",
+  "results/channel_models/rubert-tiny2_ru_all_CLS.npz": "0d15a72839d22676344e149a1a545012a6c87c145c7682919acf88911fa3793e",
+  "../cache/bge-small-zh-v1.5/config.json": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a",
+  "../cache/bge-small-zh-v1.5/model.safetensors": "354763b9b1357bc9c44f62c6be2276321081ed2567773608c0d0785b61d5a026",
+  "../cache/embed_zh-CN_zh-CN_massive_test.npz": "c2836c52eb2d0a362a260b5852ca124e1136cc49f4e0dbc6cc3310b1f28c2379",
+  "../cache/embed_zh-CN_zh-CN_massive_validation.npz": "8629db263666e191888f62ccdc33b7aa7512497b36f39d8f0a7803ce7a3cdb57",
+  "results/channel_models/bge-small-zh-v1.5_zh-CN_all_mean.npz": "25e29849fd3045e3647ab8da4a1838302a50800746a9051a581bf867cd645253",
+  "results/channel_models/bge-small-zh-v1.5_zh-CN_all_CLS.npz": "9d1ee08a62ce0c6e5a37c07e354d8630bc8cdc6de25109485a0b15c3f4b6e6c1",
+  "../cache/multilingual-e5-small/config.json": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+  "../cache/multilingual-e5-small/model.safetensors": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "../data/e5/massive_e5.npz": "b65a1df10aefa1e95a5c008e63e585373d54043f701815a9b80b36e5087beaa4"
+}

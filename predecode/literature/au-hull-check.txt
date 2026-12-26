@@ -1,0 +1,2 @@
+synthetic 2x2 arrays 3000 max primal-dual 1.8250120749944284e-08 max scaled-additive 3.5509272994251547e-10
+logit normalization checks 150

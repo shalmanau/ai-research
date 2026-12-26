@@ -1,0 +1,17 @@
+additive, sign reversal, KL [1.47736 0.43304 0.43304 1.47736] NLL [2.14293 1.09861 1.09861 2.14293]
+synthetic 576 max absolute deviation 3.090860900556436e-13
+au-book F,R 2267 mean eta 0.0008, median 0.5658, mean 0.8579, >log2 0.4199, conservative 0.4124
+au-book K,R|V0 2267 mean eta 0.1177, median 0.8341, mean 1.5830, >log2 0.5514, conservative 0.5474
+au-book V,R|K0 2267 mean eta -0.0589, median 0.8035, mean 1.2846, >log2 0.5430, conservative 0.5382
+au-book AT+3,R 2267 mean eta -0.0631, median 0.7152, mean 0.9254, >log2 0.5152, conservative 0.5055
+au-book AT-3,R 2267 mean eta -0.0999, median 0.7001, mean 0.9252, >log2 0.5046, conservative 0.4940
+au-test F,R 4475 mean eta -0.0228, median 0.6462, mean 0.9519, >log2 0.4715, conservative 0.4572
+au-test K,R|V0 4475 mean eta -0.1063, median 1.0727, mean 1.8190, >log2 0.6192, conservative 0.6121
+au-test V,R|K0 4475 mean eta -0.0392, median 0.8659, mean 1.4208, >log2 0.5692, conservative 0.5602
+au-test AT+3,R 4475 mean eta 0.0125, median 0.7252, mean 0.9534, >log2 0.5204, conservative 0.5064
+au-test AT-3,R 4475 mean eta -0.0541, median 0.6924, mean 0.8894, >log2 0.4999, conservative 0.4889
+au-news F,R 4491 mean eta 0.0356, median 0.6785, mean 1.0538, >log2 0.4925, conservative 0.4843
+au-news K,R|V0 4491 mean eta 0.0874, median 0.8890, mean 1.5967, >log2 0.5694, conservative 0.5631
+au-news V,R|K0 4491 mean eta 0.0820, median 0.9146, mean 1.4686, >log2 0.5731, conservative 0.5665
+au-news AT+3,R 4491 mean eta 0.0746, median 0.7718, mean 0.9837, >log2 0.5404, conservative 0.5308
+au-news AT-3,R 4491 mean eta -0.1246, median 0.7395, mean 0.9676, >log2 0.5308, conservative 0.5197
