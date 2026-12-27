@@ -16,11 +16,13 @@ P(Q_b(v)=b(n-\beta))=K_r\!\left(v/b+\beta-n\right),\quad n\in\mathbb Z .
 $$
 Here $\beta$ is a fixed grid shift and can be zero. The same quantizer results from adding $r-1$ independent uniform half-width $b/2$ perturbations and rounding to nearest on that grid, **without** subtracting the perturbations. Equivalently a single random variate can be used to select among at most $r$ neighboring grid values. $r=2$ is ordinary unbiased stochastic rounding. $r=3$ uses the classical triangular dither distribution before rounding.
 
-At each step retain the continuous state in the residual skip. Quantize its copy going into the branch coordinatewise as above, with step $h_i\le h$ and arbitrary fixed grid translations. Evaluate the hidden network on this rounded vector with fresh quantizers of the same order, possibly with different steps bounded by $C h_i$. The velocity resulting at input code $q$ is denoted by $V_i(q)$. The update is
+At each step retain the continuous state in the residual skip. Quantize its copy going into the branch coordinatewise as above, with step $0<h_i\le h\le h_0$ and arbitrary fixed grid translations. Evaluate the hidden network on this rounded vector with fresh quantizers of the same order, possibly with different fixed steps per site and time, bounded by $C h_i$. The velocity resulting at input code $q$ is denoted by $V_i(q)$. The update is
 $$
 S_i(x)=x+\delta_i V_i(Q_{h_i}(x)).
 $$
 The conditional law of $V_i(q)$ depends only on the code and step. All scalar random draws are fresh, including within a step. Static weights and smooth activation functions are the same in both networks, so this covers quantized weights held fixed across the comparison. The conclusion also allows fixed diagonal input scales bounded above and below relative to $h_i$ by changing coordinates per step.
+
+Fix $h_0>0$ small enough for all activation errors to remain inside the smoothness neighborhoods on the relevant compact sets. The temporal and spatial upper cutoffs can be selected independently. A statement uniform over arbitrarily large individual meshes would be false, as shown in the [independent review](../../review/moment/audit.md). For approximations of noncompact inputs we assume regularity on every required compact.
 
 **Proposed theorem.** For the two final laws, uniformly in the offset grids and in the ratio of the state mesh to the time step,
 $$

@@ -1,0 +1,9 @@
+# Convex certificate and coverage checks
+
+Before numerical outcomes for the two KL directions. This test is distinct from the LPs and QPs on the limiting phase.
+
+1. With seed 91531, generate 10,000 independent local scenarios at $z$ log-uniform from .1 to 500, using 1–40 arbitrary positive incoming weights in units of the anchor. Use a mixture of nearly integer, highly unbalanced and diffuse weights. Include exact integer sums separately. For both KL directions check the explicit secant and small-$z$ formulas of convex-certificate.md against direct evaluation of $z f(\sum v_j/z)$, and the general tilted slope $\alpha=(a-1/2)/z$ with random $a\in[0,1]$ for $z\ge4$. For each local inequality require the right side minus the exact objective to be no larger than $10^{-9}$ times the maximum of one and the absolute terms involved. Log skipped invalid coefficients, if any.
+2. Validate the first-coordinate seed-shift multiplicities and the diagonal basis shear identity in translation-budget.md. Use $B=2,3,7,16,31,64$, 100 positive volume ratios per $B$ between .125 and 5, and 100 noninteger test positions per ratio. Compare brute-force inverse counting with the adjacent-count formula. Check both signs of scaling parameters in 10,000 shear products and require maximum absolute numerical error below $10^{-10}$.
+3. For $B=8,16,32,64,128,256,512,1024$ evaluate the unperturbed local KL interpolation on the **declared** inverse volume $u(y)=1+\mathrm{dist}(y,\mathbb Z)$ and Gaussian source. Directly integrate the two exact local KL costs using quadrature that splits at all integer knots. Use centered $[-8,8]$ in output with Gaussian tails bounded separately. Check that the scaled constants at the last two levels are within $10^{-4}$ of $1/12$. This is an analytical construction check. It cannot certify any trained network.
+
+Retain failures and dependency versions. The small test is intended for falsification of algebra and normalization only.

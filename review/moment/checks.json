@@ -1,0 +1,17 @@
+{
+  "finite": {
+    "passed": 18,
+    "total": 18
+  },
+  "numpy": "2.3.5",
+  "phase": {
+    "passed": 20,
+    "total": 20
+  },
+  "python": "3.12.14",
+  "scipy": "1.17.0",
+  "splines": {
+    "passed": 5,
+    "total": 5
+  }
+}

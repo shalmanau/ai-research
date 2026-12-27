@@ -1,0 +1,37 @@
+{
+  "constants": {
+    "C": 0.7418213982330795,
+    "C2": 0.556847882635384,
+    "estimated_error": 7.313553220530149e-14,
+    "kkl": 0.05588421471423491,
+    "ktv": 0.13265789085623492
+  },
+  "last_tv_ratio": 13.312846320306056,
+  "max_error": 0.1819560325107492,
+  "max_mass_deviation": 0.0013144814409487005,
+  "ok": true,
+  "seconds": 20.37582416800069,
+  "support": [
+    {
+      "B": 2,
+      "equal_count": 1.0,
+      "missing": 2370,
+      "probability": 0.2474187047937057,
+      "trials": 10000
+    },
+    {
+      "B": 4,
+      "equal_count": 3.0,
+      "missing": 636,
+      "probability": 0.06241869126504158,
+      "trials": 10000
+    },
+    {
+      "B": 8,
+      "equal_count": 5.0,
+      "missing": 36,
+      "probability": 0.0039056142779126312,
+      "trials": 10000
+    }
+  ]
+}
