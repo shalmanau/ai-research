@@ -1,0 +1,27 @@
+cl01	oa	25	relevance	continual learning frozen feature extractor class-incremental learning streaming LDA random projection analytic classifiers replay-free limits
+cl02	oa	25	relevance	class incremental learning analytic learning ridge regression exact update prototype classifier RanPAC state of the art 2026 strong baselines
+cl03	oa	25	relevance	continual learning uncertainty unknown task drift online prediction linear probes representation drift feature statistics
+cl04	oa	25	relevance	continual reinforcement learning plasticity preserving features critic reset dormant neurons regret control
+cl05	oa	25	relevance	orthogonal Procrustes representation drift compensation continual learning forgetting exemplar free 2026
+cl06	oa	25	relevance	streaming class incremental learning imbalanced long tail analytic features memory model compression
+cl07	oa	25	relevance	memory efficient continual learning linear discriminant streaming covariance sketch frequent directions
+cl08	axpage	32	relevance	"continual learning" AND "RanPAC"
+cl09	axpage	32	relevance	"continual learning" AND "streaming LDA"
+cl10	axpage	32	relevance	"analytic" AND "class-incremental" AND "replay-free"
+cl11	axpage	32	relevance	"class-incremental" AND "frozen" AND "covariance"
+cl12	axpage	32	relevance	"class-incremental learning" AND "memory" AND "random projections"
+cl13	axpage	32	relevance	"learning plasticity" AND "continual reinforcement learning"
+cl14	axpage	32	relevance	"neuroplasticity" AND "continual learning" AND "reinforcement"
+cl15	axpage	32	relevance	"plasticity loss" AND "reinforcement learning"
+cl16	axpage	32	relevance	"representation drift" AND "procrustes" AND "exemplar-free"
+cl17	axpage	32	relevance	"deep reinforcement learning" AND "continual" AND "primacy bias"
+cl18	axpage	32	relevance	"frequent directions" AND "continual learning"
+cl19	axpage	32	relevance	"continual learning" AND "ridge regression"
+cl20	axpage	32	relevance	"continual learning" AND "feature covariance" AND "classification"
+cl21	axpage	32	relevance	"feature compression" AND "class-incremental"
+cl22	axpage	32	relevance	"random projection" AND "continual learning"
+cl23	axpage	32	relevance	"reinforcement learning" AND "plasticity" AND "dormant neurons"
+cl24	axpage	32	relevance	"frozen features" AND "class-incremental" AND "CLIP"
+cl25	or	32	relevance	RanPAC rehearsal free analytic class incremental learning
+cl26	or	32	relevance	continual learning reinforcement loss plasticity
+cl27	or	32	relevance	analytic continual ridge covariance sketching

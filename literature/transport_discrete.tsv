@@ -1,0 +1,37 @@
+td01	oa	25	relevance	finite random bits total variation approximation quantization transport maps deterministic neural quantized normalizing flow stochastic
+td02	oa	25	relevance	total variation noninjective Lipschitz maps Jacobian determinant approximation folds multiplicity area formula relaxation
+td03	oa	25	relevance	piecewise translation maps approximation deterministic quantized normalizing flows total variation volume preserving optimal
+td04	oa	25	relevance	Lusin approximation measure preserving mappings prescribed Jacobian density volume distortion multiplicity convex integration
+td05	oa	25	relevance	weak convergence total variation pushforward convergence of Jacobians area formula non-injective mappings
+td06	oa	25	relevance	density approximation piecewise translations local volume contraction Jacobian folds integer multiplicity map stochastic
+td07	oa	25	relevance	dithered quantization total variation convergence optimal approximation continuous probability measures distribution preserving quantization
+td08	oa	25	relevance	stochastic rounding discrete dither finite randomness quantization random bits preserving distribution total variation
+td09	oa	25	relevance	distribution preserving quantization common randomness distortion perception channel simulation dither random quantizer
+td10	oa	25	relevance	density approximation normalizing flows finite precision quantization volume preserving networks residual rounding
+td11	oa	25	relevance	non injective transformations probability density convergence area formula variational lower semicontinuity multiplicity Jacobians
+td12	oa	25	relevance	asymptotic equidistribution fractional parts probability densities characteristic functions generalized Riemann Lebesgue
+td13	oa	25	relevance	normalizing flow local approximation quantization inverse density numerical error Jacobian likelihood
+td14	oa	25	relevance	mixed integer unconstrained transport density convex envelope random translation map finite mixtures
+td15	oa	25	relevance	kernel smoothing normalizing flows quantization discretized deterministic sampler total variation random bits
+td16	axpage	32	relevance	"total variation" AND "quantization" AND "flow matching"
+td17	axpage	32	relevance	"total variation" AND "pushforward" AND "Jacobian" AND "convergence"
+td18	axpage	32	relevance	"volume preserving" AND "normalizing flows" AND "universality"
+td19	axpage	32	relevance	"dithering" AND "distribution preserving" AND "quantization"
+td20	axpage	32	relevance	"distribution-preserving quantization" AND "randomness"
+td21	axpage	32	relevance	"common randomness" AND "distribution-preserving" AND "quantization"
+td22	axpage	32	relevance	"total variation" AND "random bits" AND "approximation"
+td23	axpage	32	relevance	"quantization" AND "normalizing flows" AND "density estimation"
+td24	axpage	32	relevance	"volume-preserving" AND "piecewise translation"
+td25	axpage	32	relevance	"area formula" AND "multiplicity" AND "density" AND "transport"
+td26	axpage	32	relevance	"volume distortion" AND "quantization" AND "total variation"
+td27	axpage	32	relevance	"quantization" AND "sampling" AND "normalizing flows"
+td28	axpage	32	relevance	"discrete randomness" AND "quantization" AND "dither"
+td29	axpage	32	relevance	"diffusion" AND "quantization" AND "transport" AND "precision"
+td30	axpage	32	relevance	"quantized" AND "flow matching" AND "total variation"
+td31	axpage	32	relevance	"quantized" AND "inverse" AND "normalizing flows"
+td32	axpage	32	relevance	"quantized" AND "flow matching" AND "sampling"
+td33	axpage	32	relevance	"normalizing flows" AND "limitations" AND "Jacobian"
+td34	axpage	32	relevance	"normalizing flows" AND "distributional approximation" AND "transport"
+td35	or	32	relevance	Quantization flow matching distribution preservation bit allocation
+td36	or	32	relevance	Total variation normalizing flows approximation transport Jacobian
+td37	or	32	relevance	Density estimation quantized normalizing flows
