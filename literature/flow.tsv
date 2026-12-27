@@ -1,0 +1,18 @@
+flow01	oa	40	relevance	"sharp bounds" probability "runs" Bernoulli sequences dependence longest success terms events
+flow02	oa	40	relevance	"maximum flow" "sharp bounds" probability event given marginal distribution Markov transition path graph
+flow03	oa	40	relevance	"Fréchet bounds" temporal dependence event probability Markov marginals chain trees flow problem extremal
+flow04	oa	40	relevance	bounds union probability adjacent consecutive intersections events spanning tree Hunter Kounias Worsley Gallot
+flow05	oa	40	relevance	probability bounds "path flows" given edge flows network decomposition traffic route inference flow decomposition
+flow06	oa	40	relevance	network flow decomposition "maximum" "path" constraints subpath coverage minimum guaranteed flow route decompositions
+flow07	oa	40	relevance	"probability bounds" conditional marginals "Markov" hit probability imprecise distributions temporal logic
+flow08	oa	40	relevance	"probability bounds" system reliability consecutive k out of n dependent components partial information adjacent events
+flow09	oa	40	relevance	"consecutive-k" dependences reliability sharp bounds conditional component probabilities minimum information
+flow10	oa	40	relevance	robust shortest path fitting dependence model partial marginals sum "tree" algorithms distributions stochastic optimization bounds probability Padmanabhan
+flow11	oa	40	relevance	sharp bounds probability linear combinations given overlapping multivariate marginals decomposable graph Embrechts
+flow12	oa	40	relevance	"given marginals" "tree" probability constraints partial information optimization "Bernoulli"
+flow13	oa	40	relevance	probability bounds sum of Bernoulli random variables tree structured dependence partial information local marginals sharp
+flow14	oa	40	relevance	"extremal" probability shortest path partial dependence marginals discrete distribution resolution linear programming
+flow15	oa	40	relevance	"frechet" "time series" robust probability path hitting given marginal laws max flow chain
+flow16	oa	40	relevance	"probabilistic" "consecutive" dependence stochastic consecutive k out of n bounds failure probabilities
+flow17	oa	40	relevance	probability "longest run" extremal exchangeability bounds strings events pairwise independence
+flow18	hf	40	relevance	tight probability bounds marginals graphical models robust dynamic programming
