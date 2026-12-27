@@ -1,0 +1,270 @@
+{
+  "base": {
+    "decode": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 2688,
+      "cross_logit_edges": 56,
+      "first_quantizer_mask": 255,
+      "joins_of_scalars": 0,
+      "kv_masks": {
+        "[255, 255, 255, 255, 255, 255, 255, 255]": 48
+      },
+      "logits": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "matmuls": 168,
+      "nodes": 3264,
+      "positions": 1,
+      "quantizers": 96,
+      "scale_origin": {
+        "255": 96
+      }
+    },
+    "prefill": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 2688,
+      "cross_logit_edges": 56,
+      "first_quantizer_mask": 255,
+      "joins_of_scalars": 0,
+      "kv_masks": {
+        "[255, 255, 255, 255, 255, 255, 255, 255]": 48
+      },
+      "logits": [
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ],
+      "matmuls": 168,
+      "nodes": 3264,
+      "positions": 32,
+      "quantizers": 96,
+      "scale_origin": {
+        "255": 96
+      }
+    }
+  },
+  "conditioned": {
+    "decode": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 0,
+      "cross_logit_edges": 0,
+      "first_quantizer_mask": 0,
+      "joins_of_scalars": 0,
+      "kv_masks": {
+        "[1, 2, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 3264,
+      "positions": 1,
+      "quantizers": 96,
+      "scale_origin": {
+        "0": 96
+      }
+    },
+    "prefill": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 0,
+      "cross_logit_edges": 0,
+      "first_quantizer_mask": 0,
+      "joins_of_scalars": 0,
+      "kv_masks": {
+        "[1, 2, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 3264,
+      "positions": 32,
+      "quantizers": 96,
+      "scale_origin": {
+        "0": 96
+      }
+    }
+  },
+  "decode_histories": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "fixed": {
+    "decode": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 0,
+      "cross_logit_edges": 0,
+      "first_quantizer_mask": 1,
+      "joins_of_scalars": 192,
+      "kv_masks": {
+        "[1, 2, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 6297,
+      "positions": 1,
+      "quantizers": 768,
+      "scale_origin": {
+        "1": 96,
+        "2": 96,
+        "4": 96,
+        "8": 96,
+        "16": 96,
+        "32": 96,
+        "64": 96,
+        "128": 96
+      }
+    },
+    "prefill": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 0,
+      "cross_logit_edges": 0,
+      "first_quantizer_mask": 1,
+      "joins_of_scalars": 192,
+      "kv_masks": {
+        "[1, 2, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 6297,
+      "positions": 32,
+      "quantizers": 768,
+      "scale_origin": {
+        "1": 96,
+        "2": 96,
+        "4": 96,
+        "8": 96,
+        "16": 96,
+        "32": 96,
+        "64": 96,
+        "128": 96
+      }
+    }
+  },
+  "hash": "393d1a84a659744b50a084d6fae30ba776644f40d602e18b215ffc9de68cae7e",
+  "onnx": "1.20.1",
+  "ordinal": "__cz.o109",
+  "original": "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100",
+  "swap": {
+    "decode": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 96,
+      "cross_logit_edges": 2,
+      "first_quantizer_mask": 1,
+      "joins_of_scalars": 192,
+      "kv_masks": {
+        "[3, 3, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        3,
+        3,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 6297,
+      "positions": 1,
+      "quantizers": 768,
+      "scale_origin": {
+        "1": 1,
+        "2": 1,
+        "3": 190,
+        "4": 96,
+        "8": 96,
+        "16": 96,
+        "32": 96,
+        "64": 96,
+        "128": 96
+      }
+    },
+    "prefill": {
+      "cache_tensors": 48,
+      "cross_kv_edges": 96,
+      "cross_logit_edges": 2,
+      "first_quantizer_mask": 1,
+      "joins_of_scalars": 192,
+      "kv_masks": {
+        "[3, 3, 4, 8, 16, 32, 64, 128]": 48
+      },
+      "logits": [
+        3,
+        3,
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ],
+      "matmuls": 168,
+      "nodes": 6297,
+      "positions": 32,
+      "quantizers": 768,
+      "scale_origin": {
+        "1": 1,
+        "2": 1,
+        "3": 190,
+        "4": 96,
+        "8": 96,
+        "16": 96,
+        "32": 96,
+        "64": 96,
+        "128": 96
+      }
+    }
+  },
+  "tag": "qwen"
+}

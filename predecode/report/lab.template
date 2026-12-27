@@ -6,8 +6,10 @@
 <span class="chapter">Лаборатория инференса</span><span class="stamp">27 / 12 / 2026</span></header>
 <nav aria-label="Эксперименты">
 <a href="#ghost"><i>01</i> После отказа</a><a href="#future" id="futureTab" hidden><i>02</i> Будущее</a><a href="#mass"><i>03</i> Сумма</a><a href="#sampling" id="samplingTab" hidden><i>04</i> Выборка</a><a href="#replay" id="replayTab" hidden><i>05</i> Сверка</a><a href="#cpu"><i>06</i> Процессор</a><a href="#zero"><i>07</i> Один канал</a><a href="#pairs"><i>08</i> Ноль</a><a href="#token"><i>09</i> +1 токен</a><a href="#tree"><i>10</i> Дерево</a>
+<a href="#peers" id="peersTab" hidden><i>11</i> Соседи</a>
 </nav></div>
 <main>
+@@PEERS@@
 <section class="view" id="ghostView" hidden>
 <div class="intro"><div class="over">01 &nbsp; / &nbsp; Жадная генерация &nbsp; · &nbsp; ONNX Runtime 1.24.4 &nbsp; · &nbsp; INT8</div>
 <h1>Модель помнит то, что отвергла</h1>

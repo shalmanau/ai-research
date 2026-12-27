@@ -452,15 +452,16 @@ function variations(){
  show(options.findIndex(t=>t[0].trim()==='the'))
 }
 variations();
+/*PEERS*/
 function route(){
- for(const a of ["sampling","replay"])$(a+"Tab").hidden=!data[a];
+ for(const a of ["sampling","replay","peers"])$(a+"Tab").hidden=!data[a];
  if(data.cz)$('futureTab').hidden=false;
  const hash=location.hash.slice(1);
- stage=['ghost','mass',...(data.sampling?['sampling']:[]),...(data.replay?['replay']:[]),'cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'ghost';
+ stage=['ghost','mass',...(data.peers?['peers']:[]),...(data.sampling?['sampling']:[]),...(data.replay?['replay']:[]),'cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'ghost';
  const visible=['cpu','zero'].includes(stage)?'observations':stage+'View';
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==visible);
  document.querySelectorAll('nav a').forEach(a=>{let b=a.hash==='#'+stage;a.classList.toggle('active',b);if(b){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
- if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else if(stage==='ghost')ghost();else if(stage==='mass')mass();else if(stage==='sampling')sampling();else if(stage==='replay')replay();else future();
+ if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else if(stage==='ghost')ghost();else if(stage==='peers')peers();else if(stage==='mass')mass();else if(stage==='sampling')sampling();else if(stage==='replay')replay();else future();
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);window.addEventListener('resize',grid);route();

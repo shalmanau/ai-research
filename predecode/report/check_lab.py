@@ -152,6 +152,23 @@ with sync_playwright() as p:
               return counter
             }''')
             print('guard inequalities',checks,flush=True)
+        if page.evaluate('!!data.peers'):
+            go('peers')
+            assert page.evaluate('data.peers.length')==2
+            for z,n in enumerate([128,64]):
+                page.select_option('#pModel',str(z))
+                assert page.locator('#pMini button').count()==n
+                assert page.locator('.pQueue .own').count()==2
+                page.click('[data-p="1"]')
+                assert page.locator('#pMini button.changed').count()>0
+                page.click('#pNext')
+                if z==0:snapshot('peers')
+                page.click('[data-p="3"]')
+                assert page.locator('#pMini button.changed').count()==0
+                assert len(set(page.locator('.pText').all_text_contents()))==1
+                page.locator('#pMini button').last.click()
+                assert len(set(page.locator('.pText').all_text_contents()))==1
+                if z==1:snapshot('peerfix')
         assert not errors and not web,(errors,web)
         page.close()
     browser.close();print('all checks passed')
