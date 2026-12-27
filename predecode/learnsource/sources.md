@@ -72,3 +72,18 @@
 ## Сохранение вероятностей и лидера
 
 Требование сохранить у каждого события долю 1−α его исходной вероятности эквивалентно включению новой меры в семейство (1−α)P+αH при произвольной вероятностной мере H. Такая форма смеси известна как модель загрязнения Хьюбера, см. [Robust Estimation of a Location Parameter](https://doi.org/10.1214/aoms/1177703732). В ней анализируют устойчивость оценки к неизвестной примеси. В [расчёте для дерева продолжений](trie-prereg.md) примесь выбирается для выполнения конкретной последовательности ранговых неравенств. Связь с моделью загрязнения относится к форме семейства, без утверждения приоритета или переноса статистических свойств оценки.
+
+## Новые английские произведения для опыта с лидерством при обучении
+
+[Дополнительный план](rank-prereg.md) предусматривает восемь ранее не использованных художественных текстов Project Gutenberg. Входы — локальные копии txt на английском. Полученные произведения не передаются вместе с отчётом.
+
+| Произведение | Автор | Издание |
+|---|---|---|
+| Pride and Prejudice | Jane Austen | [1342](https://www.gutenberg.org/ebooks/1342) |
+| The Adventures of Sherlock Holmes | Arthur Conan Doyle | [1661](https://www.gutenberg.org/ebooks/1661) |
+| Dracula | Bram Stoker | [345](https://www.gutenberg.org/ebooks/345) |
+| The Wonderful Wizard of Oz | L. Frank Baum | [55](https://www.gutenberg.org/ebooks/55) |
+| The Time Machine | H. G. Wells | [35](https://www.gutenberg.org/ebooks/35) |
+| Adventures of Huckleberry Finn | Mark Twain | [76](https://www.gutenberg.org/ebooks/76) |
+| Frankenstein | Mary Shelley | [84](https://www.gutenberg.org/ebooks/84) |
+| Great Expectations | Charles Dickens | [1400](https://www.gutenberg.org/ebooks/1400) |

@@ -8,7 +8,9 @@ KEYS=('nll','hit','alpha','soft','bound','covered','chosen')
 def evaluate_extra(seed,part):
     cfg=json.loads((TRIE/'selection.json').read_text())['forced']
     assert cfg['prior']=='flat' and cfg['alpha']==.5
-    tab=array(trie_records(part,seed))
+    records=trie_records(part,seed)
+    interior=np.asarray([bool(BOUND[r['gold'][1:]].any()) for r in records])
+    tab=array(records)
     q,alpha=Weights()(tab,cfg['prior'],cfg['alpha'])
     scores=[arm_value(tab,q,alpha,label,True) for label in ARMS]
     out={k:np.stack([v[k].numpy() for v in scores]) for k in KEYS}
@@ -21,7 +23,7 @@ def evaluate_extra(seed,part):
         j=prev['models'].tolist().index('fixed-forced')
         for k in KEYS:np.testing.assert_allclose(out[k][0],prev[k][j],atol=1.e-12,rtol=0.)
     np.savez_compressed(TRIE/f'extra-{part}-{seed}.npz',arms=np.asarray(ARMS),
-        doc=tab['doc'].numpy(),topic=tab['topic'].numpy(),**out)
+        doc=tab['doc'].numpy(),topic=tab['topic'].numpy(),interior=interior,**out)
     print('checked',part,seed,len(tab['doc']),flush=True)
 
 def summarize_extra():
@@ -31,7 +33,8 @@ def summarize_extra():
         for seed in SEEDS:
             with np.load(TRIE/f'extra-{part}-{seed}.npz') as f:logs.append({k:f[k] for k in f})
         for v in logs[1:]:
-            for k in ('arms','doc','topic'):assert np.array_equal(v[k],logs[0][k])
+            for k in ('arms','doc','topic','interior'):assert np.array_equal(v[k],logs[0][k])
+        interior=logs[0]['interior']
         topics,inv=np.unique(logs[0]['topic'],return_inverse=True)
         n=np.bincount(inv)
         if part=='wikipedia':
@@ -45,6 +48,7 @@ def summarize_extra():
             success=np.stack([v['hit'][0].astype(float)-v['hit'][j] for v in logs])
             hit=np.bincount(inv,weights=success.mean(0))
             rec=dict(part=part,name=name,n=len(inv),titles=len(n),
+                with_intermediate_boundary=int(interior.sum()),successful_with_boundary=int(fields['hit'][:,interior].sum()),
                 **{k:float(v.mean()) for k,v in fields.items()},retained=float(fields['soft'].sum()/fields['alpha'].sum()),
                 nll_minus_exact=diff.mean(),min_start=diff.mean(1).min(),max_start=diff.mean(1).max(),
                 exact_hit_gain=success.mean(),wins=int((cross>0).sum()),

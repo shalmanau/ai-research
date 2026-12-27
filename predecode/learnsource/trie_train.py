@@ -107,6 +107,14 @@ def summarize():
         for seed in SEEDS:
             with np.load(TRIE/f'{part}-{seed}.npz') as f:logs.append({k:f[k] for k in f})
         for v in logs[1:]:
+            # The first seed uses in-memory selection order. Later seeds reload a
+            # JSON dictionary with sorted keys. Always pair rows by method name.
+            ref=logs[0]['models'].tolist()
+            names=v['models'].tolist()
+            assert len(set(ref))==len(ref) and sorted(ref)==sorted(names)
+            order=[names.index(name) for name in ref]
+            for key,field in v.items():
+                if key=='models' or field.ndim>1:v[key]=field[order]
             for k in ('models','doc','topic'):assert np.array_equal(v[k],logs[0][k])
         for j,label in enumerate(logs[0]['models']):
             columns={k:np.stack([r[k][j] for r in logs]) for k in logs[0] if logs[0][k].ndim>1}

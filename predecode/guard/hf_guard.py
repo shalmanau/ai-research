@@ -1,4 +1,4 @@
-"""Opt-in controller for Transformers 4.57.6, greedy single sequence prompt lookup.
+"""Opt-in controller for Transformers 4.57.6 and 5.27.1, greedy single sequence prompt lookup.
 Uses the actual installed prompt lookup generator and its own round boundaries.
 The scoped adapter changes one model instance only. Don't share that instance concurrently.
 """
@@ -8,6 +8,11 @@ from guard.certificate import Guard,spine,unspine
 from guard.cliff import safe_chain
 
 class CheckedLookup:
+    # Transformers 5 checks these two fields before it calls get_candidates.
+    requires_model_outputs=False
+    @property
+    def num_drafting_tokens(self):
+        return self.actual.num_output_tokens
     def __init__(self,actual,reference_width,input_ids):
         if type(actual).__name__!='PromptLookupCandidateGenerator':raise TypeError('only prompt lookup supported')
         if input_ids.shape[0]!=1:raise ValueError('one request')

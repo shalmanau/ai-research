@@ -1,0 +1,5 @@
+mode,pairs,minilm_yes,deberta_yes,both_yes,both_no,disagree,both_correct,both_wrong,joint_false_positives,joint_false_negatives
+s8,277,277,0,0,0,277,0,0,0,0
+precision,277,171,161,143,88,46,182,49,35,14
+u8,277,168,160,140,89,48,175,54,36,18
+fp32,277,164,158,144,99,34,192,51,33,18

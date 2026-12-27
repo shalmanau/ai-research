@@ -1,0 +1,61 @@
+train 128 eval 768 tokens 188906
+budget 4 done
+budget 8 done
+budget 16 done
+budget 32 done
+4 chain 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 conditional 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 factor 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 fixed_prob 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 iid 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 miss 0 -219.747 lag 0 gap 202 loss 768 calls 188893
+4 onpolicy 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 value 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 window 0 0.0 lag 0 gap 0 loss 0 calls 60021
+4 conditional 1 0.0 lag 0 gap 0 loss 0 calls 60021
+4 factor 1 0.0 lag 0 gap 0 loss 0 calls 60021
+4 miss 1 0.0 lag 0 gap 0 loss 0 calls 60021
+4 onpolicy 1 0.0 lag 0 gap 0 loss 0 calls 60021
+4 value 1 0.0 lag 0 gap 0 loss 0 calls 60021
+8 chain 0 0.0 lag 0 gap 0 loss 0 calls 48415
+8 conditional 0 0.904 lag 0 gap 4 loss 116 calls 47921
+8 factor 0 0.0 lag 0 gap 0 loss 0 calls 48415
+8 fixed_prob 0 1.529 lag 0 gap 7 loss 246 calls 47487
+8 iid 0 0.0 lag 0 gap 0 loss 0 calls 48415
+8 miss 0 -308.607 lag 0 gap 224 loss 768 calls 188893
+8 onpolicy 0 0.904 lag 0 gap 4 loss 116 calls 47921
+8 value 0 0.0 lag 0 gap 0 loss 0 calls 48415
+8 window 0 0.0 lag 0 gap 0 loss 0 calls 48415
+8 conditional 1 0.0 lag 0 gap 0 loss 0 calls 48415
+8 factor 1 0.0 lag 0 gap 0 loss 0 calls 48415
+8 miss 1 0.0 lag 0 gap 0 loss 0 calls 48415
+8 onpolicy 1 0.0 lag 0 gap 0 loss 0 calls 48415
+8 value 1 0.0 lag 0 gap 0 loss 0 calls 48415
+16 chain 0 0.0 lag 0 gap 0 loss 0 calls 43230
+16 conditional 0 6.247 lag 0 gap 4 loss 100 calls 40126
+16 factor 0 5.652 lag 0 gap 5 loss 108 calls 40400
+16 fixed_prob 0 6.03 lag 1 gap 9 loss 191 calls 39905
+16 iid 0 4.824 lag 0 gap 8 loss 202 calls 40430
+16 miss 0 -378.313 lag 0 gap 236 loss 768 calls 188893
+16 onpolicy 0 6.543 lag 0 gap 5 loss 115 calls 39945
+16 value 0 5.816 lag 0 gap 4 loss 96 calls 40360
+16 window 0 0.0 lag 0 gap 0 loss 0 calls 43230
+16 conditional 1 0.0 lag 0 gap 0 loss 0 calls 43230
+16 factor 1 0.0 lag 0 gap 0 loss 0 calls 43230
+16 miss 1 0.0 lag 0 gap 0 loss 0 calls 43230
+16 onpolicy 1 0.0 lag 0 gap 0 loss 0 calls 43230
+16 value 1 0.0 lag 0 gap 0 loss 0 calls 43230
+32 chain 0 -15.979 lag 0 gap 31 loss 609 calls 41356
+32 conditional 0 0.263 lag 0 gap 6 loss 147 calls 34893
+32 factor 0 0.549 lag 0 gap 7 loss 159 calls 34785
+32 fixed_prob 0 -0.42 lag 1 gap 7 loss 330 calls 34915
+32 iid 0 -0.945 lag 0 gap 5 loss 291 calls 35229
+32 miss 0 -479.072 lag 0 gap 237 loss 768 calls 188893
+32 onpolicy 0 0.287 lag 5 gap 6 loss 180 calls 34876
+32 value 0 0.222 lag 0 gap 5 loss 138 calls 34911
+32 window 0 0.0 lag 0 gap 0 loss 0 calls 35008
+32 conditional 1 0.0 lag 0 gap 0 loss 0 calls 35008
+32 factor 1 0.0 lag 0 gap 0 loss 0 calls 35008
+32 miss 1 0.0 lag 0 gap 0 loss 0 calls 35008
+32 onpolicy 1 0.0 lag 5 gap 0 loss 0 calls 35008
+32 value 1 0.0 lag 0 gap 0 loss 0 calls 35008

@@ -1,0 +1,4 @@
+table 1089411 3339120 14.507
+model q width 896 threads 1 28.069
+audit arc 2028 13 13 same as vanilla True 150.432
+audit mbpp 12 13 13 same as vanilla True 324.342

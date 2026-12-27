@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 from urllib.parse import unquote
@@ -17,6 +18,7 @@ FOLDERS = {
     "listing_review",
     "portability",
     "multi_results",
+    "batch_results",
     "history",
     "models",
 }
@@ -151,6 +153,44 @@ def inspect_panel(path):
                 assert all(all(isinstance(x, (int, float)) for x in v) for v in part["values"])
 
 
+def inspect_batch(path):
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        d = json.load(f)
+    if set(d) != {"workers", "timing", "wall_seconds", "host", "cal", "test", "choice", "projections"}:
+        raise ValueError(f"Unexpected batch contents in {path}")
+    assert set(d["host"]) == {
+        "cpu", "flags", "machine", "python", "versions", "ort_build", "execution", "hashes"
+    }
+    assert all(
+        set(p) == {"index", "name", "weight", "shape", "weight_relative_error", "max_quantization_units"}
+        for p in d["projections"]
+    )
+    assert set(d["choice"]) == {
+        "order", "selected", "matched", "weight", "baseline_mae", "projection_mae"
+    }
+    for section, n in (("cal", 64), ("test", 1024)):
+        stage = d[section]
+        assert set(stage) == {"rows", "layouts", "results", "workers"}
+        assert all(set(w) == {"elapsed", "peak_MiB"} for w in stage["workers"])
+        rows = stage["rows"]
+        assert set(rows) == {"ids", "lengths", "n_truncated", "data_sha256", "tokens_sha256"}
+        for key in ("ids", "lengths"):
+            assert len(rows[key]) == n and all(isinstance(v, int) for v in rows[key])
+        assert all(re.fullmatch("[a-f0-9]{64}", rows[k]) for k in ("data_sha256", "tokens_sha256"))
+        for layout in stage["layouts"].values():
+            assert set(layout) == {"feed_sha256", "rows_sha256", "batch_layout_sha256", "widths", "n_batches"}
+            assert all(re.fullmatch("[a-f0-9]{64}", v) for k,v in layout.items() if k.endswith("sha256"))
+            assert all(isinstance(v, int) for v in layout["widths"])
+        for result in stage["results"].values():
+            assert set(result) == {
+                "model_sha256", "bytes", "indices", "intervention", "schedule", "values",
+                "profile", "create_cpu", "run_cpu", "run_wall", "repeat_max"
+            }
+            assert set(result["profile"]) == {"ops", "order"}
+            assert all(isinstance(v, int) for v in result["profile"]["ops"].values())
+            assert len(result["values"]) == n and all(math.isfinite(v) for v in result["values"])
+
+
 def inspect(paths):
     names = set(paths)
     if any(not any(name.startswith(dir_name + "/") for name in paths) for dir_name in FOLDERS):
@@ -163,6 +203,8 @@ def inspect(paths):
             inspect_probe(p)
         elif item == "multi_results/raw.json.gz":
             inspect_panel(p)
+        elif item == "batch_results/raw.json.gz":
+            inspect_batch(p)
         elif p.suffix == ".gz" and item != "models/term_df.bin.gz":
             raise ValueError(f"Unknown compressed payload {item}")
         elif p.suffix == ".md":

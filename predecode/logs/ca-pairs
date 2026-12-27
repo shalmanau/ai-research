@@ -1,0 +1,10 @@
+conditional/iid 1.294 [1.020 1.568], wins 353 loss 266
+conditional/window 6.247 [5.913 6.571], wins 581 loss 100
+factor/iid 0.656 [0.382 0.926], wins 316 loss 316
+factor/window 5.652 [5.323 5.960], wins 567 loss 108
+fixed_prob/iid 1.267 [1.001 1.527], wins 408 loss 205
+fixed_prob/window 6.030 [5.552 6.498], wins 513 loss 191
+onpolicy/iid 1.639 [1.363 1.917], wins 405 loss 216
+onpolicy/window 6.543 [6.183 6.900], wins 564 loss 115
+value/iid 0.809 [0.525 1.091], wins 322 loss 308
+value/window 5.816 [5.494 6.121], wins 586 loss 96

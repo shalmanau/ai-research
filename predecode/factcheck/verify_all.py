@@ -184,6 +184,27 @@ def deployment():
     print("Verified observed quality changes and false support above 0.90.")
 
 
+def panel():
+    run("multi_audit.py")
+    run("check_model_audit.py")
+    run("candidate_audit.py")
+    run("rte_agreement.py")
+    run("cross_short.py")
+    data = json.loads(gzip.decompress(Path("multi_results/raw.json.gz").read_bytes()))
+    records = rows("model_input_check.csv")
+    assert len(records) == len(data["models"]) == 6
+    for row in records:
+        model = data["models"][row["model"]]
+        inputs = model["metadata"]["inputs"]
+        groups = dict(inputs["order"])
+        for mode in ("s8", "precision", "u8", "fp32"):
+            section = model["results"][mode]["short"]
+            assert row["matching_feed_sha256"] == section["feed_sha256"]
+            numeric(row, settings=4, rows=len(section["ids"]), pad=inputs["pad"],
+                    units=len({groups[i] for i in section["ids"]}))
+    print("Verified all 24 short input signatures.")
+
+
 def main():
     if not __debug__:
         raise RuntimeError("Run without -O.")
@@ -197,8 +218,9 @@ def main():
     editor()
     listings()
     deployment()
-    run("multi_audit.py")
-    run("check_model_audit.py")
+    panel()
+    run("batch_checks.py")
+    run("batch_audit.py")
     print("Offline point estimates verified. No inference or interval estimation performed.")
 
 

@@ -1,0 +1,158 @@
+{
+  "laws": {
+    "pairs_with_radius": 1758,
+    "thresholds": 4026,
+    "exact_smooth_witnesses": 225,
+    "max_ratio": [
+      "1",
+      "1"
+    ]
+  },
+  "simplex": {
+    "grids": 8,
+    "vertex_center_pairs": 497,
+    "labelings": 461,
+    "minimum_missed": 1
+  },
+  "deletion_assignments": 82481,
+  "monte_carlo": [
+    {
+      "v": 3,
+      "protocol": "smoothed",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "44/133",
+          "miss": 19786
+        },
+        {
+          "k": 2,
+          "exact": "756/45695",
+          "miss": 1020
+        }
+      ],
+      "max_diff": 0.0010604010025062616
+    },
+    {
+      "v": 3,
+      "protocol": "hybrid",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "19/47",
+          "miss": 24346
+        },
+        {
+          "k": 2,
+          "exact": "837104/59514455",
+          "miss": 861
+        }
+      ],
+      "max_diff": 0.0015113475177305213
+    },
+    {
+      "v": 4,
+      "protocol": "smoothed",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "2392441/25937580",
+          "miss": 5729
+        },
+        {
+          "k": 2,
+          "exact": "97196685467021/16469580367317270",
+          "miss": 337
+        },
+        {
+          "k": 3,
+          "exact": "13537102407199/75880222339669940",
+          "miss": 8
+        }
+      ],
+      "max_diff": 0.0032449286710633796
+    },
+    {
+      "v": 4,
+      "protocol": "hybrid",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "81685/663164",
+          "miss": 7512
+        },
+        {
+          "k": 2,
+          "exact": "123270902908972273/23334733480112215390",
+          "miss": 304
+        },
+        {
+          "k": 3,
+          "exact": "97335417569185110133/612525047318493636730040",
+          "miss": 6
+        }
+      ],
+      "max_diff": 0.0020253403381365748
+    },
+    {
+      "v": 5,
+      "protocol": "smoothed",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "17/110",
+          "miss": 9284
+        },
+        {
+          "k": 2,
+          "exact": "1/24",
+          "miss": 2540
+        },
+        {
+          "k": 3,
+          "exact": "11/840",
+          "miss": 796
+        },
+        {
+          "k": 4,
+          "exact": "1/420",
+          "miss": 144
+        }
+      ],
+      "max_diff": 0.0006666666666666696
+    },
+    {
+      "v": 5,
+      "protocol": "hybrid",
+      "trials": 60000,
+      "comparison": [
+        {
+          "k": 1,
+          "exact": "3/10",
+          "miss": 18024
+        },
+        {
+          "k": 2,
+          "exact": "1081/25080",
+          "miss": 2611
+        },
+        {
+          "k": 3,
+          "exact": "2327/175560",
+          "miss": 805
+        },
+        {
+          "k": 4,
+          "exact": "1189/497420",
+          "miss": 144
+        }
+      ],
+      "max_diff": 0.0004145933014354092
+    }
+  ]
+}

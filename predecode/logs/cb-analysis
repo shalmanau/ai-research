@@ -1,0 +1,65 @@
+Qwen2.5-0.5B-Instruct cpu 31 of 31 requests 151
+  primary 12 {'full_same': 0, 'equal_to_limit': 12, 'triple_same': 12, 'triple_exact': 12, 'overshoots': 12}
+  all 31 {'full_same': 3, 'equal_to_limit': 31, 'triple_same': 25, 'triple_exact': 24, 'overshoots': 28}
+  wide base sum 6.734 [6.654 6.798] median 6.753
+  wide guard sum 7.058 [7.017 7.105] median 7.030
+  guard base sum 0.954 [0.939 0.966] median 0.959
+  shift 10 1 [(12, 7.041), (111, 45.133), (12, 6.268), (13, 6.838)]
+  shuffle 10 0 [(12, 6.644), (12, 6.245), (12, 6.196), (12, 6.221)]
+  boundary 10 1 [(12, 6.36), (12, 6.35), (12, 6.45), (12, 6.272)]
+  clean 10 0 [(12, 6.404), (12, 6.291), (12, 6.288), (12, 6.269)]
+  replace 10 1 [(12, 6.431), (44, 19.159), (12, 6.281), (12, 6.316)]
+  shift 48 1 [(8, 15.352), (337, 313.827), (8, 14.666), (9, 16.383)]
+  shift 64 0 [(457, 536.923), (457, 532.403), (457, 524.999), (11, 24.927)]
+SmolLM2-135M cpu 31 of 31 requests 151
+  primary 12 {'full_same': 0, 'equal_to_limit': 12, 'triple_same': 12, 'triple_exact': 12, 'overshoots': 12}
+  all 31 {'full_same': 3, 'equal_to_limit': 31, 'triple_same': 25, 'triple_exact': 21, 'overshoots': 28}
+  wide base sum 7.291 [7.216 7.363] median 7.327
+  wide guard sum 7.234 [7.167 7.303] median 7.219
+  guard base sum 1.008 [1.000 1.016] median 1.005
+  shift 10 1 [(12, 2.24), (111, 16.562), (12, 2.328), (13, 2.7)]
+  shuffle 10 0 [(12, 2.245), (12, 2.256), (12, 2.321), (12, 2.285)]
+  boundary 10 1 [(12, 2.319), (12, 2.383), (12, 2.354), (12, 2.362)]
+  clean 10 0 [(12, 2.341), (12, 2.316), (12, 2.422), (12, 2.341)]
+  replace 10 1 [(12, 2.346), (44, 7.008), (12, 2.286), (12, 2.367)]
+  shift 48 0 [(345, 120.624), (345, 118.641), (345, 116.457), (11, 6.571)]
+  shift 64 0 [(457, 221.5), (457, 236.784), (457, 215.421), (11, 8.899)]
+Qwen3-8B gpu 19 of 19 requests 91
+  primary 6 {'full_same': 0, 'equal_to_limit': 6, 'triple_same': 6, 'triple_exact': 6, 'overshoots': 6}
+  all 19 {'full_same': 3, 'equal_to_limit': 19, 'triple_same': 17, 'triple_exact': 17, 'overshoots': 16}
+  wide base sum 8.114 [8.051 8.172] median 8.126
+  wide guard sum 7.969 [7.946 7.991] median 7.966
+  guard base sum 1.018 [1.011 1.026] median 1.018
+  shift 10 1 [(12, 1.164), (111, 9.563), (12, 1.204), (13, 1.256)]
+  shuffle 10 0 [(12, 1.194), (12, 1.196), (12, 1.212), (12, 1.189)]
+  boundary 10 1 [(12, 1.185), (12, 1.182), (12, 1.202), (12, 1.187)]
+  clean 10 0 [(12, 1.167), (12, 1.187), (12, 1.187), (12, 1.171)]
+  replace 10 1 [(12, 1.173), (44, 3.884), (12, 1.192), (12, 1.191)]
+  shift 48 1 [(8, 2.203), (337, 40.748), (8, 2.253), (9, 2.32)]
+  shift 64 1 [(8, 2.97), (449, 63.068), (8, 2.977), (9, 3.116)]
+SmolLM2-1.7B-Instruct gpu 19 of 19 requests 91
+  primary 6 {'full_same': 0, 'equal_to_limit': 6, 'triple_same': 6, 'triple_exact': 6, 'overshoots': 6}
+  all 19 {'full_same': 3, 'equal_to_limit': 19, 'triple_same': 17, 'triple_exact': 15, 'overshoots': 16}
+  wide base sum 8.951 [8.670 9.341] median 8.833
+  wide guard sum 8.336 [8.253 8.423] median 8.380
+  guard base sum 1.074 [1.031 1.132] median 1.052
+  shift 10 1 [(12, 0.376), (111, 3.702), (12, 0.451), (13, 0.415)]
+  shuffle 10 0 [(12, 0.377), (12, 0.401), (12, 0.402), (12, 0.388)]
+  boundary 10 1 [(12, 0.38), (12, 0.383), (12, 0.41), (12, 0.386)]
+  clean 10 0 [(12, 0.391), (12, 0.386), (12, 0.4), (12, 0.397)]
+  replace 10 1 [(12, 0.38), (44, 1.379), (12, 0.401), (12, 0.416)]
+  shift 48 0 [(110, 4.813), (336, 14.098), (110, 5.223), (13, 0.752)]
+  shift 64 0 [(449, 22.538), (449, 22.821), (449, 24.995), (20, 1.296)]
+Qwen2.5-1.5B-Instruct gpu 19 of 19 requests 91
+  primary 6 {'full_same': 0, 'equal_to_limit': 6, 'triple_same': 6, 'triple_exact': 6, 'overshoots': 6}
+  all 19 {'full_same': 3, 'equal_to_limit': 19, 'triple_same': 17, 'triple_exact': 17, 'overshoots': 16}
+  wide base sum 8.985 [8.758 9.142] median 9.079
+  wide guard sum 8.460 [8.216 8.714] median 8.568
+  guard base sum 1.062 [1.014 1.111] median 1.054
+  shift 10 1 [(12, 0.45), (111, 4.151), (12, 0.516), (13, 0.517)]
+  shuffle 10 0 [(12, 0.446), (12, 0.452), (12, 0.475), (12, 0.457)]
+  boundary 10 1 [(12, 0.451), (12, 0.449), (12, 0.489), (12, 0.471)]
+  clean 10 0 [(12, 0.444), (12, 0.446), (12, 0.466), (12, 0.449)]
+  replace 10 1 [(12, 0.447), (44, 1.618), (12, 0.468), (12, 0.447)]
+  shift 48 1 [(8, 0.655), (337, 14.558), (8, 0.692), (9, 0.705)]
+  shift 64 1 [(8, 0.864), (449, 20.97), (8, 0.906), (9, 0.92)]
