@@ -1,0 +1,31 @@
+ns01	oa	25	relevance	stochastic rounding flow matching total variation density approximation quantitative Euler residual neural quantized time step convergence
+ns02	oa	25	relevance	stochastic rounding total variation quantized ordinary differential equations explicit Euler weak error Fokker Planck
+ns03	oa	25	relevance	stochastic rounding algorithm continuity equation transport density error total variation numerical analysis spatial interpolation Euler characteristic method
+ns04	oa	25	relevance	probabilistic rounding high precision ODE dynamical systems total variation discretization convergence equilibria
+ns05	oa	25	relevance	spline quantization centered quadratic B-spline stochastic rounding constant variance dither Schuchman nonsubtractive
+ns06	oa	25	relevance	constant variance unbiased random quantization quadratic B spline quantizer triangular dither optimal minimal variance
+ns07	oa	25	relevance	higher order moments stochastic rounding quantizer dither non subtractive B-spline characteristic function quantization noise
+ns08	oa	25	relevance	B spline quantization stochastic rounding neural networks quantized activation rounding random perturbation discrete code constant variance
+ns09	oa	25	relevance	Strang Fix positive approximation operator density transport stochastic rounding Markov chain convergence order quantized flows
+ns10	oa	25	relevance	total variation convergence transport equation remeshed particle approximation grid particle method weak error particle PIC semi Lagrangian
+ns11	oa	25	relevance	Euler scheme quantization dual quantization Kieffer total variation ODE neural flow matching discretization
+ns12	oa	25	relevance	Markov operator random intervention stochastic rounding probability ODE solver TV convergence interpolated drift neural flows
+ns13	oa	25	relevance	quantization probability flow ODE distributional sampling total variation post training DNN neural networks
+ns14	oa	25	relevance	stochastic rounding residual step neural quantized dynamics dither activation convergence quantized differential equations
+ns15	oa	25	relevance	stochastic rounding residual network error accumulation probabilistic numerical method low precision differential equations
+ns16	axpage	32	relevance	"stochastic rounding" AND "total variation"
+ns17	axpage	32	relevance	"stochastic rounding" AND "ODE" AND "error"
+ns18	axpage	32	relevance	"stochastic rounding" AND "flow matching"
+ns19	axpage	32	relevance	"stochastic rounding" AND "B-spline"
+ns20	axpage	32	relevance	"constant variance" AND "stochastic rounding"
+ns21	axpage	32	relevance	"nonsubtractive" AND "dither"
+ns22	axpage	32	relevance	"triangular dither" AND "quantization"
+ns23	axpage	32	relevance	"stochastic rounding" AND "quantization noise"
+ns24	axpage	32	relevance	"dithering" AND "quantization" AND "ordinary differential"
+ns25	axpage	32	relevance	"quantization" AND "discretization" AND "flow matching" AND "total variation"
+ns26	axpage	32	relevance	"remeshed" AND "particle" AND "transport" AND "convergence"
+ns27	axpage	32	relevance	"dual quantization" AND "weak error"
+ns28	axpage	32	relevance	"total variation" AND "neural ODE" AND "steps"
+ns29	or	32	relevance	stochastic rounding flow matching activation quantization
+ns30	or	32	relevance	stochastic rounding error analysis ODE
+ns31	or	32	relevance	dithering quantizer constant variance activation
