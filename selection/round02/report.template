@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 гипотез об ИИ · Слепой отбор</title>
+<style>
+:root{--ink:#172a2c;--paper:#f6f5ee;--water:#07695d;--fire:#a43f20;--mute:#536563;--line:#d5dcd5;--light:#e2efe9;--orange:#fce7d7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;padding:24px 24px 60px;margin:auto}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #becbc4;border-radius:8px;padding:9px 13px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--water)}:focus-visible{outline:3px solid #2692b6;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{line-height:1.04;letter-spacing:-.043em}h1{font-size:clamp(34px,3.75vw,48px);max-width:780px}h2{font-size:clamp(26px,3vw,34px);margin:8px 0 15px}h3{font-size:19px;line-height:1.26;letter-spacing:-.02em}p+p{margin-top:11px}p a{color:var(--water)}.small,small{color:var(--mute);font-size:14px}.tag,code{font:650 13px/1.45 var(--mono);letter-spacing:.035em}.tag{color:var(--water)}header,nav,.controls,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c6ccc6;padding-bottom:15px}nav{gap:20px;font-size:14px;font-weight:600}section{margin-top:35px}.hero{background:#123d3c;color:#f9f8f2;padding:30px 32px;border-radius:19px;display:grid;grid-template-columns:1.65fr 1fr;gap:26px;align-items:center;margin-top:22px}.hero .tag{color:#c6ed99;margin-bottom:12px;display:block}.hero p{margin-top:19px;font-size:17px;color:#dce8df}.scores{display:grid;gap:22px}.score{color:#d5f99a}.score+.score{color:#ffcca0}.score strong{font-size:44px;line-height:1;letter-spacing:-.05em}.score span{font-size:24px}.score small{color:white;display:block;margin:6px 0 9px}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.dots i{border-radius:3px;height:13px;background:currentColor}.dots i.off{background:#52716c}.pair,.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pair{margin-top:15px}.box{padding:21px;border-radius:14px;border:1px solid var(--line);background:white;min-width:0}.box h3{margin-bottom:10px}.box .tag{margin-bottom:6px}.explain{margin:15px 3px 0;max-width:980px}.controls{margin-top:19px;gap:8px}.controls input{flex:1;min-width:195px}.controls select{font-size:15px}.legend{display:flex;gap:20px;align-items:center;margin:15px 0 8px;flex-wrap:wrap}.green{color:var(--water)}.red{color:var(--fire)}.legend span:first-child{margin-right:auto}.board{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.board details{border-top:1px solid var(--line)}.grid{display:grid;align-items:center;grid-template-columns:43px minmax(0,1.9fr) minmax(135px,1fr) minmax(75px,.43fr) minmax(78px,.45fr) 19px;gap:18px;padding:14px 18px}.labels{background:#e8ede7;font-size:13px;font-weight:600;color:#455654}.grid b{font-size:16px;line-height:1.25}.grid code{color:var(--mute)}summary.grid{list-style:none}summary.grid::-webkit-details-marker{display:none}summary.grid:hover,details[open] summary.grid{background:#f2f7f3}summary.grid::after{content:'+';font-size:21px;text-align:right}details[open] summary.grid::after{content:'−'}.bars{display:grid;gap:4px}.meter{display:flex;gap:8px;align-items:center;justify-content:space-between;font:600 14px var(--mono)}.track{background:#eef1ed;border-radius:2px;height:9px;flex:1}.track i{display:block;background:currentColor;border-radius:2px;height:100%}.meter span:last-child{text-align:right;width:2ch}.duo{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650}.duo span+span:before{content:'/';color:#85928d;margin-right:6px}.inside{padding:20px 24px 24px;border-top:1px dashed var(--line);background:#fafbf8}.inside .cols{gap:25px}.inside .tag{margin-bottom:6px}.inside h3{margin-top:18px}.rankrow{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:9px}.rankrow div{border:1px solid var(--line);background:white;border-radius:6px;padding:7px 0;text-align:center}.rankrow small{font-size:12px;display:block}.rankrow .high{background:var(--light);color:var(--water);border-color:#97cbbb}.rankrow.orange .high{background:var(--orange);color:var(--fire);border-color:#e4b79d}.rankrow b{font-size:16px}.reason{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.reason b{display:block;font:600 13px var(--mono);margin-bottom:6px}.inside summary{margin-top:15px;font-weight:600}.inside details{border:0}.scroll{font-size:14px}#ballot{margin-top:14px}.line{justify-content:space-between}.number{font:600 15px var(--mono);color:var(--water);padding-right:7px}.choice{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.choice p{margin:5px 0 0}.note{border-left:3px solid var(--fire);padding-left:12px;margin:12px 0}.plain{max-width:875px}.plain h3{margin:22px 0 10px}.plain li{margin-bottom:9px}.plain ol{padding-left:22px}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:15px}.mobile{display:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:25px}.scores{grid-template-columns:1fr 1fr}.grid{grid-template-columns:36px minmax(0,1fr) minmax(100px,.55fr) 57px 69px 15px;gap:10px;padding:11px 12px}.grid b{font-size:15px}.duo{font-size:13px;gap:2px}.duo span+span:before{margin-right:2px}.labels{font-size:12px}.pair,.inside .cols{grid-template-columns:1fr}.inside .cols{gap:13px}}
+@media(max-width:620px){main{padding:16px 12px 45px}.hero{padding:21px 16px;gap:17px;margin-top:13px}.hero p{font-size:15px;margin-top:12px}.hero .tag{font-size:12px}.scores{gap:10px}.score strong{font-size:34px}.score small{font-size:12px;min-height:37px}.dots{gap:3px}.dots i{height:9px}nav{gap:15px;font-size:13px}.box{padding:15px}.controls input,.controls select{width:100%;flex:auto;font-size:16px}.grid{grid-template-columns:1fr 1fr 23px;gap:6px 15px;padding:13px}.labels{display:none}.grid code{grid-row:1;grid-column:1/3;font-size:12px}.grid b{grid-column:1/-1;grid-row:2;font-size:17px}.bars{grid-row:3/5;grid-column:1/2}.duo{grid-column:2/-1;justify-content:space-between;gap:4px}.duo span+span:before{margin-right:5px}.duo .green{margin-left:auto}.mobile{display:block;color:var(--mute);font-weight:400;font-size:12px}summary.grid::after{grid-column:3;grid-row:1;font-size:18px;line-height:1}.inside{padding:14px 12px}.legend{gap:4px 12px}.legend span:first-child{width:100%}.rankrow{grid-template-columns:repeat(5,1fr);gap:5px}.tag{font-size:12px}.line select{width:100%}.choice h3{font-size:17px}section{margin-top:27px}.pair{gap:10px}}
+</style></head>
+<body><main id="start">
+<header><div class="tag">AI RESEARCH &nbsp; / &nbsp; 27.12.2026</div><nav><a href="#topics">50 гипотез</a><a href="#votes">20 бюллетеней</a><a href="#design">Методика</a></nav></header>
+<section class="hero">
+<div><span class="tag">СЛЕПОЙ ОТБОР &nbsp; / &nbsp; РАУНД 02</span><h1>50 новых гипотез об&nbsp;ИИ</h1>
+<p>Все десять агентов без плана опыта выбрали подготовку к неизвестной задаче (N19). В группе с планами у неё одно первое место. В пятёрку она вошла у всех двадцати.</p></div>
+<div class="scores"><div class="score"><strong id="jScore"></strong><span> / 10</span><small>N19 на первом месте с планом</small><div class="dots" id="ten"></div></div><div class="score"><strong id="kScore"></strong><span> / 10</span><small>N19 на первом месте без плана</small><div class="dots" id="eight"></div></div></div>
+</section>
+<div class="pair">
+<div class="box"><div class="tag">ВЫБОР С ПЛАНОМ ПРОВЕРКИ</div><h3>Два лидера по четыре голоса</h3><p><a href="#N45">N45</a> учит переводчика говорить, пока конец фразы ещё неизвестен. <a href="#N06">N06</a> учит модель отличать повтор заказа при соединении таблиц от реальной второй покупки. По одному голосу у <a href="#N19">N19</a> и <a href="#N18">N18</a>.</p></div>
+<div class="box"><div class="tag">ВЫБОР БЕЗ ПЛАНА ПРОВЕРКИ</div><h3>Как готовиться к неизвестной задаче</h3><p>Все выбрали <a href="#N19">N19</a>. Робот получает заказ в последний момент. Можно ли научить его заранее делать то, что пригодится при разных заказах? Награда зависит от того, как поздно можно назвать цель и всё ещё успеть.</p></div>
+</div>
+<p class="small explain">Для всех 50 карточек до отбора найдены близкие работы и сформулированы отдельные проверяемые отличия. Оценщики не видели ссылки и пояснения к ним. Научный приоритет и истинность гипотез этим голосованием не устанавливаются.</p>
+<details class="box"><summary><b>Как проверить три ведущие идеи на простых примерах</b></summary>
+<h3>N19 · Раньше закончить или позже получить задание?</h3>
+<p>Представьте, что после подготовки робот ждёт команды. Для двух равновероятных заказов ему останется работать 1 и 9 минут при одной подготовке или 6 и 6 при другой. Срок истекает на десятой минуте. Первая стратегия оставляет в среднем 5 минут на ожидание, вторая — 4. Но если команда придёт на четвёртой минуте, первая сработает в половине случаев, вторая — во всех.</p>
+<div class="note"><label for="minute"><b>Момент выдачи заказа</b> &nbsp; <output id="time" for="minute"></output></label>
+<input type="range" min="0" max="10" value="4" id="minute" style="display:block;width:100%;margin:12px 0;accent-color:#1b6453">
+<div class="cols" aria-live="polite">
+<div>Осталось работы на 1 или 9 минут<br><b id="case1"></b></div>
+<div>Осталось работы на 6 или 6 минут<br><b id="case2"></b></div>
+</div><p class="small">Можно менять минуту выдачи. Для каждого варианта показан шанс уложиться в 10 минут при двух равновероятных заказах.</p></div>
+<p>Если после подготовки робот просто ждёт, средний последний момент выдачи равен сроку минус среднее время выполнения. Близкую цель уже изучали в <a href="https://doi.org/10.1109/icra48891.2023.10160260">Anticipatory Planning</a>. Различить методы можно, измеряя, до какого момента заказ можно скрывать при заданной надёжности. Это уточнение после голосования. Числа иллюстрируют различие критериев.</p>
+<h3>N45 · Начать говорить или начать передавать смысл?</h3>
+<p>Слова «После долгого обсуждения комиссия…» передают часть события до того, как прозвучит «одобрила» или «отклонила». Пустые вводные слова тоже позволяют раньше начать говорить. Считать нужно задержку до каждого факта. <a href="https://doi.org/10.18653/v1/2021.emnlp-main.473">Переписывание переводов для синхронной речи</a> уже изучалось. В N45 проверяется общий содержательный фрагмент для противоположных концовок.</p>
+<h3>N06 · Что считать отдельной покупкой?</h3>
+<p>Два заказа по 500 ₽ с тремя и двумя товарами дают пять строк. Сумма по строкам даст 2 500 ₽, сумма уникальных цен — 500 ₽. Верно 1 000 ₽. <a href="https://arxiv.org/abs/2611.29009">Mind the Trap</a> уже использует информацию о том, к чему относится сумма и как повторяются строки. N06 предстоит показать, что сети полезно самой предсказывать повторы при составлении запроса.</p>
+<p class="small">Дополнительные источники и эти примеры добавлены после получения голосов. В карточках ниже сохранены исходные формулировки.</p></details>
+<section id="topics"><div class="tag">01 &nbsp; / &nbsp; ДВЕ ГРУППЫ ПО 10</div>
+<h2>Какие темы выбрали агенты</h2>
+<p>Откройте строку для просмотра опыта, публикации, отличия от неё и всех мест. Числа в полосках показывают, сколько агентов включили гипотезу в первую пятёрку. В столбце «Первые» посчитаны голоса за лучшую тему.</p>
+<div class="controls"><input id="query" type="search" aria-label="Найти гипотезу" placeholder="Код, название или слова из карточки"><select id="sort" aria-label="Сортировка"><option value="full">По пятёркам с планом</option><option value="bare">По пятёркам без плана</option><option value="diff">По изменению числа попаданий</option><option value="id">По номеру гипотезы</option></select><button id="reset">Сбросить</button></div>
+<div class="legend small"><span id="counter" aria-live="polite"></span><b class="green">С планом</b><b class="red">Без плана</b></div>
+<div class="board"><div class="grid labels"><span>Код</span><span>Гипотеза</span><span>В пятёрке из 10</span><span>Первые</span><span>Ср. место</span><span></span></div><div id="rows"></div></div></section>
+<section id="votes"><div class="tag">02 &nbsp; / &nbsp; ИСХОДНЫЕ ОТВЕТЫ</div><h2>Как выбирал каждый агент</h2>
+<div class="line"><select id="who" aria-label="Выберите бюллетень"></select><a class="scroll" href="#topics">К списку идей ↑</a></div>
+<div id="ballot" class="box"></div></section>
+<section id="design" class="plain"><div class="tag">03 &nbsp; / &nbsp; ГРАНИЦЫ ПРОВЕРКИ</div><h2>Что означает совпадение голосов</h2>
+<p>Каждый участник получил один и тот же вопрос о гипотезах «Если можно взять для исследования только одну, какую ты выберешь? Реши самостоятельно, как выбирать». В первой группе видны предсказание и способ его проверить. Во второй — только предсказание. Обе проверки запланированы до голосования, итоги не складывались.</p>
+<h3>Как исключали подсказки</h3><p>У каждого нового агента была собственная папка. История чата не передавалась. Не показывались названия, группы, источники, чужие ответы и готовые критерии. Одна идея встречается по одному разу в каждом из десяти диапазонов позиций. В паре J01 и K01 и так далее порядок и анонимные коды совпадают, а оценщики разные.</p>
+<h3>Как считали результат</h3><p>Главный показатель — число первых мест в группе с планами. Короткий список отсортирован отдельно по попаданиям в пятёрки, далее по меньшему среднему месту и по коду. Эти критерии могут выделить разные идеи. Число первых мест считается по всем ранжированиям. Отдельно в каждом бюллетене отмечено, согласен ли агент взяться за лидера.</p>
+<h3>Что ограничивает выводы</h3><p>Это разные запуски одной и той же модели с общими системными правилами и общей машиной. Они могут систематически предпочитать похожие формулировки и критерии. Между группами различаются и количество доступной информации, и длина текста, и сами запуски. Сравнение показывает устойчивость выбора к этим условиям. Для каждой идеи сопоставление с близкой работой основано на проверке аннотаций, поэтому другие публикации могут пересекаться с этими идеями.</p>
+</section>
+<footer class="small"><a href="#start">К началу ↑</a> &nbsp; · &nbsp; <a href="https://github.com/shalmanau/ai-research/tree/research/research-control/selection/round02">Репозиторий с исходными голосами</a> &nbsp; · &nbsp; Открывается без интернета. Внешние ссылки ведут на GitHub и страницы публикаций.</footer>
+</main>
+<script>
+'use strict';
+const [full,bare,paired,refs]=/*RESULTS*/;
+const $=id=>document.getElementById(id);
+function deadline(){
+ const t=Number($('minute').value);
+ $('time').textContent=t+' мин из 10';
+ for(const [id,tasks] of [['case1',[1,9]],['case2',[6,6]]]){
+  $(id).textContent=(tasks.filter(v=>t+v<=10).length*50)+' % в срок';
+ }
+}
+$('minute').oninput=deadline;deadline();
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=x=>String(x).replace('.',',');
+const byid=p=>Object.fromEntries(p.cards.map(c=>[c.id,c]));
+const A=byid(full),B=byid(bare),judges=[...full.judges,...bare.judges];
+const words=x=>x.toLowerCase().replaceAll('ё','е');
+const cmp=(k,v)=>'<div class="duo"><small class="mobile">'+k+'</small><span class="green">'+num(v[0])+'</span><span class="red">'+num(v[1])+'</span></div>';
+const meter=(color,x)=>'<div class="meter '+color+'"><div class="track"><i style="width:'+x*10+'%"></i></div><span>'+x+'</span></div>';
+const best=bare.leaders[0];$('jScore').textContent=A[best].first;$('kScore').textContent=B[best].first;
+for(const [id,n] of [['ten',A[best].first],['eight',B[best].first]]) $(id).innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i>=n?'off':'')+'"></i>').join('');
+function ranks(c,group,orange){
+ return '<div class="rankrow '+(orange?'orange':'')+'">'+c.ranks.map((v,i)=>'<div class="'+(v<=5?'high':'')+'"><small>'+group.judges[i].judge+'</small><b>'+v+'</b></div>').join('')+'</div>';
+}
+function inside(k){
+ const a=A[k],b=B[k];
+ const reasons=judges.filter(p=>p.reasons[k]).map(p=>'<div class="reason"><b class="'+(p.judge[0]==='J'?'green':'red')+'">'+p.judge+' · место '+(p.order.indexOf(k)+1)+'</b>'+esc(p.reasons[k])+'</div>');
+ return '<div class="cols"><div><div class="tag">ГИПОТЕЗА</div>'+esc(a.hypothesis)+'</div><div><div class="tag">ОПЫТ В ПЕРВОЙ ГРУППЕ</div>'+esc(a.test)+'</div></div><div class="note"><a class="green" href="'+esc(refs[k].url)+'">'+esc(refs[k].source)+'</a><p style="margin-top:7px">'+esc(refs[k].delta)+'</p></div><h3>Место среди 50 идей</h3><div class="small">Цветом отмечены первые пять мест. J видели описание опыта, K получили только гипотезу.</div>'+ranks(a,full,false)+ranks(b,bare,true)+'<p class="small" style="margin-top:10px">Порядок показа этой идеи в парах 01–10 — '+a.positions.join(', ')+'.</p>'+(reasons.length?'<details><summary>Читать доводы агентов ('+reasons.length+')</summary>'+reasons.join('')+'</details>':'<p class="small">Эта тема не вошла в пятёрки, поэтому отдельных обоснований нет.</p>');
+}
+function render(){
+ let q=words($('query').value.trim()),s=$('sort').value;
+ let list=[...(s==='bare'?bare:full).cards].filter(c=>words([c.id,c.title,c.hypothesis,c.test].join(' ')).includes(q));
+ const diff=c=>Math.abs(A[c.id].top5-B[c.id].top5);
+ if(s==='id')list.sort((a,b)=>a.id.localeCompare(b.id));
+ if(s==='diff')list.sort((a,b)=>diff(b)-diff(a));
+ $('counter').textContent='Показано '+list.length+' из 50';
+ $('rows').innerHTML=list.map(c=>{
+  const k=c.id,a=A[k],b=B[k];
+  return '<details id="'+k+'"><summary class="grid"><code>'+k+'</code><b>'+esc(a.title)+'</b><div class="bars">'+meter('green',a.top5)+meter('red',b.top5)+'</div>'+cmp('Первые',[a.first,b.first])+cmp('Ср. место',[a.mean,b.mean])+'</summary><div class="inside"></div></details>';
+ }).join('')||'<p class="inside">Совпадений нет. Измените запрос или сбросьте поиск.</p>';
+ for (let d of document.querySelectorAll('#rows > details'))d.addEventListener('toggle',()=>{if(d.open&&!d.lastElementChild.childElementCount)d.lastElementChild.innerHTML=inside(d.id);});
+}
+function showBallot(){
+ const p=judges[Number($('who').value)];
+ $('ballot').innerHTML='<div class="tag">'+p.judge+' · КРИТЕРИЙ ВЫБОРА</div><p>'+esc(p.rule)+'</p>'+p.order.slice(0,5).map((id,i)=>'<div class="choice"><h3><span class="number">'+(i+1)+'</span><a href="#'+id+'">'+id+' · '+esc(A[id].title)+'</a></h3><p>'+esc(p.reasons[id])+'</p>'+(i?'':'<div class="note"><b>Главное возражение агента</b><p>'+esc(p.risk)+'</p>'+(p.judge==='J08'?'<small>Код C603 в листе J08 соответствует N06.</small>':'')+'</div>')+'</div>').join('')+'<p class="small">Взялся бы за первую тему — '+(p.take?'да':'нет')+'.</p><details><summary>Весь порядок от 1 до 50</summary><p class="small">'+p.order.join(' · ')+'</p></details>';
+}
+function jump(){
+ const k=location.hash.slice(1);
+ if(!Object.hasOwn(A,k))return;
+ if(!$(k)){$('query').value='';render();}
+ const row=$(k);row.open=true;row.scrollIntoView();
+}
+$('who').innerHTML=judges.map((p,i)=>'<option value="'+i+'">'+p.judge+' · '+(i<10?'С описанием опыта':'Только гипотеза')+'</option>').join('');
+$('who').onchange=showBallot;$('query').oninput=render;$('sort').onchange=render;
+$('reset').onclick=()=>{$('query').value='';$('sort').value='full';render()};
+window.addEventListener('hashchange',jump);
+render();showBallot();jump();
+</script></body></html>

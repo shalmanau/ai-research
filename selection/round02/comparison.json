@@ -1,0 +1,119 @@
+{
+  "pairs": [
+    {
+      "full": "J01",
+      "brief": "K01",
+      "first_a": "N45",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N18",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J02",
+      "brief": "K02",
+      "first_a": "N45",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J03",
+      "brief": "K03",
+      "first_a": "N45",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N19",
+        "N39"
+      ]
+    },
+    {
+      "full": "J04",
+      "brief": "K04",
+      "first_a": "N06",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J05",
+      "brief": "K05",
+      "first_a": "N06",
+      "first_b": "N19",
+      "overlap": [
+        "N19",
+        "N39",
+        "N45"
+      ]
+    },
+    {
+      "full": "J06",
+      "brief": "K06",
+      "first_a": "N45",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N12",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J07",
+      "brief": "K07",
+      "first_a": "N19",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N18",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J08",
+      "brief": "K08",
+      "first_a": "N06",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N19",
+        "N45"
+      ]
+    },
+    {
+      "full": "J09",
+      "brief": "K09",
+      "first_a": "N18",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N18",
+        "N19"
+      ]
+    },
+    {
+      "full": "J10",
+      "brief": "K10",
+      "first_a": "N06",
+      "first_b": "N19",
+      "overlap": [
+        "N06",
+        "N19",
+        "N45"
+      ]
+    }
+  ],
+  "mean_overlap": 3.3,
+  "same_top": 1
+}
