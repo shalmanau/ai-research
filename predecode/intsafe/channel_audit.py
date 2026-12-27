@@ -147,8 +147,12 @@ def run(tag,lib,smoke=False):
     assert params
     print(tag,'layers',len(params),'projections',len(nodes),'prepare',round(time.monotonic()-t,2),flush=True)
     from intsafe.doctor import inspect_model
-    meta,full=inspect_model(blob,True)
-    if meta['converted_nodes']!=len(nodes):full=partial(blob,nodes)
+    if tag=='rte_deberta':
+        from intsafe.known_deberta import widen
+        meta,full=widen(blob)
+    else:
+        meta,full=inspect_model(blob,True)
+        if meta['converted_nodes']!=len(nodes):full=partial(blob,nodes)
     ref=session(full)
     model=o.load_model_from_string(full)
     del full

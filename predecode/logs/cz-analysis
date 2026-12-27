@@ -1,0 +1,8 @@
+czlocal/cz-smol.json.gz cz 192 fresh 15 link True
+base 192 two_double=4 two_cycle=11 two_flip=18 two_drift=192 eight_flip=15 eight_drift=192 reject=95 positions_over_1e3=1536 identical=0 bonus_only=7
+common 32 two_double=0 two_cycle=4 two_flip=4 two_drift=32 eight_flip=3 eight_drift=32 reject=14 positions_over_1e3=256 identical=0 bonus_only=2
+local 192 two_double=0 two_cycle=0 two_flip=0 two_drift=0 eight_flip=0 eight_drift=0 reject=29 positions_over_1e3=666 identical=0 bonus_only=7
+dblocal/db-smol.json.gz db 96 fresh  link True
+base 96 eligible=89 cache=96 changed=20 changed_by_step=10|6|2|2 eligible_rate_ci=[15.04,32.18] tie=0
+local 96 eligible=96 cache=0 changed=0 changed_by_step=0|0|0|0 eligible_rate_ci=[0.00,3.85] tie=0
+audited 2 files 608 arms x documents, 8 paired tests

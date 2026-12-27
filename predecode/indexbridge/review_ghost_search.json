@@ -1,0 +1,840 @@
+{
+  "\"speculative decoding\" \"rejected tokens\" KV cache numerical": {
+    "count": 59,
+    "records": [
+      {
+        "title": "Carryover Drafting: Recycling Rejected States for Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2609.14717",
+        "year": 2026
+      },
+      {
+        "title": "DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation",
+        "doi": "https://doi.org/10.48550/arxiv.2607.05147",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Decoding: Performance or Illusion?",
+        "doi": "https://doi.org/10.48550/arxiv.2601.11580",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2603.03251",
+        "year": 2026
+      },
+      {
+        "title": "Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2611.39994",
+        "year": 2026
+      },
+      {
+        "title": "DualDiffusion: A Speculative Decoding Strategy for Masked Diffusion Models",
+        "doi": "https://doi.org/10.48550/arxiv.2604.05250",
+        "year": 2026
+      },
+      {
+        "title": "ReplaySSM: Cache SSM Inputs, Not State",
+        "doi": "https://doi.org/10.48550/arxiv.2610.13778",
+        "year": 2026
+      },
+      {
+        "title": "Multi-Drafter Speculative Decoding with Alignment Feedback",
+        "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1629",
+        "year": 2026
+      },
+      {
+        "title": "SpecMemo: Speculative Decoding is in Your Pocket",
+        "doi": "https://doi.org/10.48550/arxiv.2506.01986",
+        "year": 2025
+      },
+      {
+        "title": "Accelerating inference in genomic and proteomic foundation models via speculative decoding",
+        "doi": "https://doi.org/10.1093/bioinformatics/btag579",
+        "year": 2026
+      },
+      {
+        "title": "DEX: Parallel Depth Exploration for Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2606.29223",
+        "year": 2026
+      },
+      {
+        "title": "MARS: Unleashing the Power of Speculative Decoding via Margin-Aware Verification",
+        "doi": "https://doi.org/10.18653/v1/2026.findings-acl.421",
+        "year": 2026
+      }
+    ]
+  },
+  "\"speculative decoding\" \"rejected tokens\" quantization drift": {
+    "count": 22,
+    "records": [
+      {
+        "title": "Trajectory-Level Speculative Decoding for Diffusion Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2608.27514",
+        "year": 2026
+      },
+      {
+        "title": "ECHO: Elastic Speculative Decoding with Sparse Gating for High-Concurrency Scenarios",
+        "doi": "https://doi.org/10.48550/arxiv.2604.09603",
+        "year": 2026
+      },
+      {
+        "title": "The Limits of Speculation: Bounding Speculative Decoding in Mixture-of-Experts",
+        "doi": "https://doi.org/10.48550/arxiv.2609.22156",
+        "year": 2026
+      },
+      {
+        "title": "TurboSpec: Closed-loop Speculation Control System for Optimizing LLM Serving Goodput",
+        "doi": "https://doi.org/10.48550/arxiv.2406.14066",
+        "year": 2024
+      },
+      {
+        "title": "Towards Optimal Speculative Decoding: A Comprehensive Survey on Optimizations and Future Directions",
+        "doi": "https://doi.org/10.1145/3846171",
+        "year": 2026
+      },
+      {
+        "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+        "doi": "https://doi.org/10.48550/arxiv.2610.38095",
+        "year": 2026
+      },
+      {
+        "title": "DMTP: A Better First Token for Block Drafting via MTP",
+        "doi": "https://doi.org/10.48550/arxiv.2611.37561",
+        "year": 2026
+      },
+      {
+        "title": "DynAI: Coupled Dynamic Behavior Synthesis for Frontier LLM System Simulation",
+        "doi": "https://doi.org/10.48550/arxiv.2612.38243",
+        "year": 2026
+      },
+      {
+        "title": "DualAnchor: Structure-Aware Inference Optimization for Think-Once-Answer-Twice Video LMMs",
+        "doi": "https://doi.org/10.1145/3767308.3835273",
+        "year": 2026
+      },
+      {
+        "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+        "doi": "https://doi.org/10.48550/arxiv.2612.23239",
+        "year": 2026
+      },
+      {
+        "title": "StairCut: sizing speculative draft trees on a measured verification-cost staircase",
+        "doi": "https://doi.org/10.5281/zenodo.23045274",
+        "year": 2026
+      },
+      {
+        "title": "Pre-Compiled Pipeline Shards for Distributed LLM Inference on Intel AI PC Fleets",
+        "doi": "https://doi.org/10.48550/arxiv.2608.19147",
+        "year": 2026
+      }
+    ]
+  },
+  "\"rejected\" \"speculative decoding\" \"KV cache\" correctness": {
+    "count": 838,
+    "records": [
+      {
+        "title": "Speculative Decoding for Autoregressive Video Generation",
+        "doi": "https://doi.org/10.48550/arxiv.2604.17397",
+        "year": 2026
+      },
+      {
+        "title": "SpecLA: Efficient Speculative Decoding for Linear-Attention Models",
+        "doi": "https://doi.org/10.48550/arxiv.2607.16673",
+        "year": 2026
+      },
+      {
+        "title": "DLite: History-free Speculative Decoding for Agentic AI",
+        "doi": "https://doi.org/10.48550/arxiv.2610.23787",
+        "year": 2026
+      },
+      {
+        "title": "S$^3$R: Fast and Faithful RL Rollouts via Self-Sparse Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2610.13202",
+        "year": 2026
+      },
+      {
+        "title": "SimSD: Simple Speculative Decoding in Diffusion Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2606.02544",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Probing: LLM Monitoring at Speculative-Decoding Cost",
+        "doi": "https://doi.org/10.18653/2026.findings-emnlp.1239",
+        "year": 2026
+      },
+      {
+        "title": "EvSpark: Lossless Speculative Decoding for Hybrid DNA Foundation Models",
+        "doi": "https://doi.org/10.64898/2026.09.02.749017",
+        "year": 2026
+      },
+      {
+        "title": "BitNest: Bit-Nested Speculative Decoding for Memory-Efficient LLM Inference Acceleration",
+        "doi": "https://doi.org/10.48550/arxiv.2610.02800",
+        "year": 2026
+      },
+      {
+        "title": "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding",
+        "doi": "https://doi.org/10.52202/087200-0202",
+        "year": 2024
+      },
+      {
+        "title": "Hardware-Aware Parallel Prompt Decoding for Memory-Efficient Acceleration of LLM Inference",
+        "doi": "https://doi.org/10.18653/v1/2025.findings-emnlp.120",
+        "year": 2025
+      },
+      {
+        "title": "Transactional KV Caching for Speculative Decoding under Paged KV Memory",
+        "doi": "https://doi.org/10.36227/techrxiv.177101038.80960856/v1",
+        "year": 2026
+      },
+      {
+        "title": "Memory-Efficient Speculative Decoding with Quantized Draft KV Cache",
+        "doi": "https://doi.org/10.48550/arxiv.2611.20565",
+        "year": 2026
+      }
+    ]
+  },
+  "\"speculative decoding\" \"causality\" quantization": {
+    "count": 122,
+    "records": [
+      {
+        "title": "DiffuSpec: Unlocking Diffusion Language Models for Speculative Decoding",
+        "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1048",
+        "year": 2026
+      },
+      {
+        "title": "The Limits of Speculation: Bounding Speculative Decoding in Mixture-of-Experts",
+        "doi": "https://doi.org/10.48550/arxiv.2609.22156",
+        "year": 2026
+      },
+      {
+        "title": "The Price of a Cycle: Bit-Identical Speculative Decoding with Mistral 7B on an M4 Pro",
+        "doi": "https://doi.org/10.5281/zenodo.24010011",
+        "year": 2026
+      },
+      {
+        "title": "Depth-Invariant Speculative Decoding for Looped Dense Language Models: Roofline Amortization, Latent Hesitation Collapse, and Wall-Clock Inversion up to 208 Effective Layers",
+        "doi": "https://doi.org/10.5281/zenodo.24731792",
+        "year": 2026
+      },
+      {
+        "title": "When Linear Attention Meets Autoregressive Decoding: Towards More Effective and Efficient Linearized Large Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2406.07368",
+        "year": 2024
+      },
+      {
+        "title": "Collaborative Inference and Learning between Edge SLMs and Cloud LLMs: A Survey of Algorithms, Execution, and Open Challenges",
+        "doi": "https://doi.org/10.1145/3838593",
+        "year": 2026
+      },
+      {
+        "title": "EP-BitNet: A 3.35 MB 1.58-Bit Complementary-Learning-Systems Byte Language Model with Recurrent Latent Reasoning, Speculative Decoding, and Native AVX-512 / Triton Co-Design",
+        "doi": "https://doi.org/10.5281/zenodo.25055813",
+        "year": 2026
+      },
+      {
+        "title": "FlashDrive: Flash Vision-Language-Action Inference for Autonomous Driving",
+        "doi": "https://doi.org/10.48550/arxiv.2608.12932",
+        "year": 2026
+      },
+      {
+        "title": "FastMTP: Accelerating LLM Inference with Enhanced Multi-Token Prediction",
+        "doi": "https://doi.org/10.48550/arxiv.2509.18362",
+        "year": 2025
+      },
+      {
+        "title": "DMTP: A Better First Token for Block Drafting via MTP",
+        "doi": "https://doi.org/10.48550/arxiv.2611.37561",
+        "year": 2026
+      },
+      {
+        "title": "DualAnchor: Structure-Aware Inference Optimization for Think-Once-Answer-Twice Video LMMs",
+        "doi": "https://doi.org/10.1145/3767308.3835273",
+        "year": 2026
+      },
+      {
+        "title": "Auditing and Extending Constant-Memory Hybrid Reasoning Models: Theory, Intervention-Based Diagnostics, and Transactional Serving on EdgeRock-4B",
+        "doi": "https://doi.org/10.48550/arxiv.2612.10981",
+        "year": 2026
+      }
+    ]
+  },
+  "\"speculative\" \"KV cache\" rollback quantization divergence": {
+    "count": 103,
+    "records": [
+      {
+        "title": "Specter: Fast MoE Inference via Quantization-Enabled Multi-Step Speculative Offloading",
+        "doi": "https://doi.org/10.1145/3845814.3850026",
+        "year": 2027
+      },
+      {
+        "title": "Execution-State Capsules: Graph-Bound Execution-State Checkpoint and Restore for Low-Latency, Small-Batch, On-Device Physical-AI Serving",
+        "doi": "https://doi.org/10.48550/arxiv.2606.20537",
+        "year": 2026
+      },
+      {
+        "title": "Lossless but Not Free: An Empirical Anatomy of Speculative Decoding on Consumer Hardware",
+        "doi": "https://doi.org/10.48550/arxiv.2607.17283",
+        "year": 2026
+      },
+      {
+        "title": "Testing Quantized KV-Cache Maintenance: Encoding Layout and Historical Restoration",
+        "doi": "https://doi.org/10.48550/arxiv.2611.30720",
+        "year": 2026
+      },
+      {
+        "title": "Model Compression and Inference Acceleration for Large Language Models: A Survey",
+        "doi": "https://doi.org/10.48550/arxiv.2612.27335",
+        "year": 2026
+      },
+      {
+        "title": "Model-Native Computing Architecture: Envisioning Future System Architecture Through the Lens of Computer Architecture",
+        "doi": "https://doi.org/10.48550/arxiv.2606.00288",
+        "year": 2026
+      },
+      {
+        "title": "Accelerating CPU Speculative Decoding via Unified Graph Execution and Transactional KV Isolation",
+        "doi": "https://doi.org/10.48550/arxiv.2610.28671",
+        "year": 2026
+      },
+      {
+        "title": "Closing the Quantization Gap at Runtime: Online Error Compensation and Dynamic Precision for MoE Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2612.40254",
+        "year": 2026
+      },
+      {
+        "title": "Outlier-Preserved Quantization for Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2612.16478",
+        "year": 2026
+      },
+      {
+        "title": "ReplaySSM: Cache SSM Inputs, Not State",
+        "doi": "https://doi.org/10.48550/arxiv.2610.13778",
+        "year": 2026
+      },
+      {
+        "title": "Knowing When to Remember: Risk- and Value-Guided KV Cache Recovery",
+        "doi": "https://doi.org/10.2139/ssrn.7781118",
+        "year": 2026
+      },
+      {
+        "title": "redraft: Reactive LLM Inference by Salvaging Stale Outputs as Self-Speculative Drafts",
+        "doi": "https://doi.org/10.5281/zenodo.21200825",
+        "year": 2026
+      }
+    ]
+  },
+  "\"batch invariance\" \"speculative decoding\" quantization": {
+    "count": 16,
+    "records": [
+      {
+        "title": "Lossless but Not Free: An Empirical Anatomy of Speculative Decoding on Consumer Hardware",
+        "doi": "https://doi.org/10.48550/arxiv.2607.17283",
+        "year": 2026
+      },
+      {
+        "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+        "doi": "https://doi.org/10.48550/arxiv.2612.31105",
+        "year": 2026
+      },
+      {
+        "title": "What Must Match for Reproducible Speculative Decoding? Auditing Tokens, Target State, and Draft Trees",
+        "doi": "https://doi.org/10.21203/rs.3.rs-12228872/v1",
+        "year": 2026
+      },
+      {
+        "title": "AS$^2$D: Accelerating On-Demand Audio Understanding on Mobile Devices",
+        "doi": "https://doi.org/10.48550/arxiv.2609.37617",
+        "year": 2026
+      },
+      {
+        "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+        "doi": "https://doi.org/10.48550/arxiv.2612.11575",
+        "year": 2026
+      },
+      {
+        "title": "MoE Routing Attestation Specification — Governance for Mixture-of-Experts Dynamic Routing Decisions",
+        "doi": "https://doi.org/10.5281/zenodo.19750879",
+        "year": 2026
+      },
+      {
+        "title": "Query and Round Limits for Exact Speculative Decoding",
+        "doi": "https://doi.org/10.5281/zenodo.24634353",
+        "year": 2026
+      },
+      {
+        "title": "LLM-42: Enabling Determinism in LLM Inference with Verified Speculation",
+        "doi": "https://doi.org/10.1145/3830418.3843901",
+        "year": 2026
+      },
+      {
+        "title": "Where Greedy Evaluation Noise Comes From: Request Order, Compile Cache, Device, and Server State in vLLM on Blackwell GPUs",
+        "doi": "https://doi.org/10.48550/arxiv.2612.01085",
+        "year": 2026
+      },
+      {
+        "title": "Caching and Indexing for Low-Latency, High-Availability Inference Systems",
+        "doi": "https://doi.org/10.5281/zenodo.24511442",
+        "year": 2026
+      },
+      {
+        "title": "MarginGate: Sparse Margin-Triggered Verification for Batch-Invariant LLM Inference",
+        "doi": "https://doi.org/10.48550/arxiv.2605.30218",
+        "year": 2026
+      },
+      {
+        "title": "RedRSI-Serve: A Trustworthy, High-Efficiency, and Self-Evolving Multi-Agent RSI System for Production LLM Serving",
+        "doi": "https://doi.org/10.48550/arxiv.2612.18163",
+        "year": 2026
+      }
+    ]
+  },
+  "\"rejected drafts\" \"KV cache\" speculative decoding": {
+    "count": 108,
+    "records": [
+      {
+        "title": "SpecLA: Efficient Speculative Decoding for Linear-Attention Models",
+        "doi": "https://doi.org/10.48550/arxiv.2607.16673",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Decoding for Autoregressive Video Generation",
+        "doi": "https://doi.org/10.48550/arxiv.2604.17397",
+        "year": 2026
+      },
+      {
+        "title": "KV Cache, Speculative Decoding, and Modern AI Serving: Production Architecture, Current Research, Real-World Use Case, Implementation, and Verification",
+        "doi": "https://doi.org/10.5281/zenodo.23046803",
+        "year": 2026
+      },
+      {
+        "title": "Text Speeding Itself Up: Recency and Restraint in Session-Local Drafting",
+        "doi": "https://doi.org/10.48550/arxiv.2611.19455",
+        "year": 2026
+      },
+      {
+        "title": "H-Spec: Parallel Speculative Decoding Without a Drafter-Side KV Cache",
+        "doi": "https://doi.org/10.48550/arxiv.2609.24197",
+        "year": 2026
+      },
+      {
+        "title": "StateCake: Compiling Versioned Recurrent State for Branched LLM Inference",
+        "doi": "https://doi.org/10.48550/arxiv.2612.14411",
+        "year": 2026
+      },
+      {
+        "title": "WaveFront Decoding: Parallelized Self-Speculative Decoding for Looped Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2609.23033",
+        "year": 2026
+      },
+      {
+        "title": "Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2611.39994",
+        "year": 2026
+      },
+      {
+        "title": "Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding",
+        "doi": "https://doi.org/10.18653/v1/2024.findings-acl.456",
+        "year": 2024
+      },
+      {
+        "title": "ParallelSpec: Parallel Drafter for Efficient Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2410.05589",
+        "year": 2024
+      },
+      {
+        "title": "Coda: Efficient Long-Context LLM Serving via Lossless KV Cache Offloading",
+        "doi": "https://doi.org/10.48550/arxiv.2612.22688",
+        "year": 2026
+      },
+      {
+        "title": "Dustin: Draft-Augmented Sparse Verification for Efficient Long-Context Generation with Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2606.24957",
+        "year": 2026
+      }
+    ]
+  },
+  "\"token-wise\" quantization \"causal leakage\" transformer": {
+    "count": 0,
+    "records": []
+  },
+  "\"dynamic quantization\" \"prefix consistency\"": {
+    "count": 0,
+    "records": []
+  },
+  "\"prefix consistency\" \"speculative decoding\"": {
+    "count": 9,
+    "records": [
+      {
+        "title": "Less Experts, Faster Decoding: Cost-Aware Speculative Decoding for Mixture-of-Experts",
+        "doi": "https://doi.org/10.48550/arxiv.2607.12696",
+        "year": 2026
+      },
+      {
+        "title": "BlockPilot: Instance-Adaptive Policy Learning for Diffusion-based Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2606.31315",
+        "year": 2026
+      },
+      {
+        "title": "Product of Experts as Scalable Local Learning: Modular Construction at 1.3B Parameters",
+        "doi": "https://doi.org/10.5281/zenodo.19547653",
+        "year": 2026
+      },
+      {
+        "title": "Belayer: Efficient Fault Tolerance for LLM Agentic RL Training",
+        "doi": "https://doi.org/10.48550/arxiv.2608.14635",
+        "year": 2026
+      },
+      {
+        "title": "Dynamic Execution Commitment of Vision-Language-Action Models",
+        "doi": "https://doi.org/10.48550/arxiv.2605.11567",
+        "year": 2026
+      },
+      {
+        "title": "Regulated Reflection for Efficient Reasoning in Large reasoning language models",
+        "doi": "https://doi.org/10.18653/2026.findings-emnlp.431",
+        "year": 2026
+      },
+      {
+        "title": "The Context-Ready Transformer",
+        "doi": "https://doi.org/10.48550/arxiv.2606.27538",
+        "year": 2026
+      },
+      {
+        "title": "Prefix-LM: Prefix-Invariant Transformers for Width-Adaptive Progressive Inference",
+        "doi": "https://doi.org/10.48550/arxiv.2611.41819",
+        "year": 2026
+      },
+      {
+        "title": "Sample Count Is Not Enough: Candidate-Generation Strategy Shapes the Energy and Performance of LLM Test-Time Scaling",
+        "doi": "https://doi.org/10.48550/arxiv.2609.19499",
+        "year": 2026
+      }
+    ]
+  },
+  "\"causal\" \"MXFP8\" speculative attention": {
+    "count": 19,
+    "records": [
+      {
+        "title": "Fused-Softmax for efficient quantized attention",
+        "doi": "https://doi.org/10.48550/arxiv.2611.09225",
+        "year": 2026
+      },
+      {
+        "title": "Dual-Catalog Elastic Parallelism: Sub-Millisecond Mode Switching, Context Parallelism, and Exact Speculative MoE Serving on PCIe Blackwell GPUs",
+        "doi": "https://doi.org/10.5281/zenodo.25412469",
+        "year": 2026
+      },
+      {
+        "title": "Dory1.0-4B: A Looped Normalized-GPT",
+        "doi": "https://doi.org/10.48550/arxiv.2611.03998",
+        "year": 2026
+      },
+      {
+        "title": "Motif 3: Technical Report",
+        "doi": "https://doi.org/10.48550/arxiv.2608.09119",
+        "year": 2026
+      },
+      {
+        "title": "Retrofitting Latent and Chunk-Indexed Sparse Attention for Recurrent MoE Inference on a 12 GB GPU",
+        "doi": "https://doi.org/10.5281/zenodo.24720718",
+        "year": 2026
+      },
+      {
+        "title": "LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2612.10513",
+        "year": 2026
+      },
+      {
+        "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+        "doi": "https://doi.org/10.48550/arxiv.2610.38095",
+        "year": 2026
+      },
+      {
+        "title": "Betelgeuse: Learned Oracle-Assisted Expert Prefetching for Memory-Constrained Mixture-of-Experts Inference",
+        "doi": "https://doi.org/10.5281/zenodo.24649731",
+        "year": 2026
+      },
+      {
+        "title": "Kimi K3: Open Frontier Intelligence",
+        "doi": "https://doi.org/10.48550/arxiv.2607.24653",
+        "year": 2026
+      },
+      {
+        "title": "Muse Glimmer 30B: An On-Device Agentic Model",
+        "doi": "https://doi.org/10.48550/arxiv.2610.24628",
+        "year": 2026
+      },
+      {
+        "title": "STBLarge: Making Expert Prefetching Pay Off",
+        "doi": "https://doi.org/10.5281/zenodo.25080402",
+        "year": 2026
+      },
+      {
+        "title": "MLIPS: Multi-Layer Indexer Pool Sharing",
+        "doi": "https://doi.org/10.48550/arxiv.2610.27438",
+        "year": 2026
+      }
+    ]
+  },
+  "\"speculative decoding\" \"numerical\" \"non-determinism\"": {
+    "count": 65,
+    "records": [
+      {
+        "title": "Prompt-Based Speculative Decoding for Grammatical Error Correction",
+        "doi": "https://doi.org/10.48550/arxiv.2612.01605",
+        "year": 2026
+      },
+      {
+        "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+        "doi": "https://doi.org/10.48550/arxiv.2612.31105",
+        "year": 2026
+      },
+      {
+        "title": "Component-aware self-speculative decoding for hybrid language models: An architectural viability study",
+        "doi": "https://doi.org/10.1016/j.compeleceng.2026.111505",
+        "year": 2026
+      },
+      {
+        "title": "Lyapunov Stability Envelopes for Speculative Decoding — Rejection-Rate Compliance for Deterministic AI Systems",
+        "doi": "https://doi.org/10.5281/zenodo.19750947",
+        "year": 2026
+      },
+      {
+        "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+        "doi": "https://doi.org/10.48550/arxiv.2612.11575",
+        "year": 2026
+      },
+      {
+        "title": "MoE Routing Attestation Specification — Governance for Mixture-of-Experts Dynamic Routing Decisions",
+        "doi": "https://doi.org/10.5281/zenodo.19750879",
+        "year": 2026
+      },
+      {
+        "title": "Continuous Discovery of Vulnerabilities in LLM Serving Systems with Fuzzing",
+        "doi": "https://doi.org/10.48550/arxiv.2605.11202",
+        "year": 2026
+      },
+      {
+        "title": "Vega-Fafnir: Is Greedy Decoding the Same Decoding? Where Rounding Noise in Speculative Verification Comes From and What Removing It Costs",
+        "doi": "https://doi.org/10.48550/arxiv.2611.27554",
+        "year": 2026
+      },
+      {
+        "title": "Cascadia: A Control-Plane-Free Alternative to Hyperconverged AI Infrastructure",
+        "doi": "https://doi.org/10.48550/arxiv.2609.38697",
+        "year": 2026
+      },
+      {
+        "title": "Windowed-MTP: Removing the Full-Context Draft-KV Tax at Million-Token Context",
+        "doi": "https://doi.org/10.48550/arxiv.2607.21535",
+        "year": 2026
+      },
+      {
+        "title": "Adaptive Tree-of-Thoughts with Eagle3-Accelerated GPT-120B: A Resilient Inference Architecture for Competition Mathematical Reasoning",
+        "doi": "https://doi.org/10.5281/zenodo.19695613",
+        "year": 2026
+      },
+      {
+        "title": "Mellum2 Technical Report",
+        "doi": "https://doi.org/10.48550/arxiv.2605.31268",
+        "year": 2026
+      }
+    ]
+  },
+  "\"speculative decoding\" \"rejected\" \"state\" quantized": {
+    "count": 850,
+    "records": [
+      {
+        "title": "QSpec: Speculative Decoding with Complementary Quantization Schemes",
+        "doi": "https://doi.org/10.18653/v1/2025.emnlp-main.240",
+        "year": 2025
+      },
+      {
+        "title": "Sequoia: Scalable and Robust Speculative Decoding",
+        "doi": "https://doi.org/10.52202/079017-4116",
+        "year": 2024
+      },
+      {
+        "title": "Outlier-Preserved Quantization for Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2612.16478",
+        "year": 2026
+      },
+      {
+        "title": "PEARL: Parallel Speculative Decoding with Adaptive Draft Length",
+        "doi": "https://doi.org/10.48550/arxiv.2408.11850",
+        "year": 2025
+      },
+      {
+        "title": "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding",
+        "doi": "https://doi.org/10.52202/087200-0202",
+        "year": 2024
+      },
+      {
+        "title": "LANTERN: Accelerating Visual Autoregressive Models with Relaxed Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2410.03355",
+        "year": 2025
+      },
+      {
+        "title": "SpecExec: Massively Parallel Speculative Decoding For Interactive LLM Inference on Consumer Devices",
+        "doi": "https://doi.org/10.52202/079017-0522",
+        "year": 2024
+      },
+      {
+        "title": "Speculative Decoding: Performance or Illusion?",
+        "doi": "https://doi.org/10.48550/arxiv.2601.11580",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2603.03251",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Decoding and Beyond: An In-Depth Survey of Techniques",
+        "doi": "https://doi.org/10.48550/arxiv.2502.19732",
+        "year": 2025
+      },
+      {
+        "title": "DiffuSpec: Unlocking Diffusion Language Models for Speculative Decoding",
+        "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1048",
+        "year": 2026
+      },
+      {
+        "title": "ParallelSpec: Parallel Drafter for Efficient Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2410.05589",
+        "year": 2024
+      }
+    ]
+  },
+  "\"speculative decoding\" \"non-causal\" KV": {
+    "count": 61,
+    "records": [
+      {
+        "title": "Tiny Recursive Speculative Decoding: Weight-Tied Multi-Step Latent Recursion in Shared-KV Multi-Token Prediction (MTP-TRM) and Non-Causal Block-Diffusion Draft Models (DSpark-TRM) for Quantized GGUF Foundation Models",
+        "doi": "https://doi.org/10.5281/zenodo.24155333",
+        "year": 2026
+      },
+      {
+        "title": "DualDiffusion: A Speculative Decoding Strategy for Masked Diffusion Models",
+        "doi": "https://doi.org/10.48550/arxiv.2604.05250",
+        "year": 2026
+      },
+      {
+        "title": "ForeSpark: Joint Draft and Verification Budget Scheduling for Parallel Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2611.13442",
+        "year": 2026
+      },
+      {
+        "title": "Seeing What Matters, Verifying What Pays: Load-Adaptive Speculative Decoding for Vision-Language Models",
+        "doi": "https://doi.org/10.48550/arxiv.2611.01617",
+        "year": 2026
+      },
+      {
+        "title": "Nemotron 3.5 Super and Lightning: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Models for Agentic AI",
+        "doi": "https://doi.org/10.48550/arxiv.2610.38095",
+        "year": 2026
+      },
+      {
+        "title": "TreeWY: Speculative Verification for Gated DeltaNet Hybrids",
+        "doi": "https://doi.org/10.48550/arxiv.2608.20961",
+        "year": 2026
+      },
+      {
+        "title": "QuantSpec: Self-Speculative Decoding with Hierarchical Quantized KV Cache",
+        "doi": "https://doi.org/10.48550/arxiv.2502.10424",
+        "year": 2025
+      },
+      {
+        "title": "DASH: Drafting from Activations and State of Hybrids",
+        "doi": "https://doi.org/10.48550/arxiv.2612.38234",
+        "year": 2026
+      },
+      {
+        "title": "SoloSpec: Turning Any LLM into Its Own Diffusion Drafter",
+        "doi": "https://doi.org/10.48550/arxiv.2612.23239",
+        "year": 2026
+      },
+      {
+        "title": "Harmonic-Kronecker SVD",
+        "doi": "https://doi.org/10.5281/zenodo.24158426",
+        "year": 2026
+      },
+      {
+        "title": "Certified L∞-Bounded Compression for AI Models, II: Compressing a Language Model's Weights, Key–Value Cache and Activations",
+        "doi": "https://doi.org/10.5281/zenodo.23816043",
+        "year": 2026
+      },
+      {
+        "title": "To Explore The Strange New World Beyond Data Distribution: System Behavior, Causality Tax, and Non-causal Base Model",
+        "doi": "https://doi.org/10.48550/arxiv.2610.02839",
+        "year": 2026
+      }
+    ]
+  },
+  "\"latent\" \"rejected tokens\" speculative decoding": {
+    "count": 237,
+    "records": [
+      {
+        "title": "Speculative Verification: Exploiting Information Gain for Speculative Decoding",
+        "doi": "https://doi.org/10.18653/v1/2026.findings-acl.1809",
+        "year": 2026
+      },
+      {
+        "title": "Speculative Verification: Exploiting Information Gain for Speculative Decoding",
+        "doi": "https://doi.org/10.48448/q17q-5z80",
+        "year": 2026
+      },
+      {
+        "title": "Sequoia: Scalable and Robust Speculative Decoding",
+        "doi": "https://doi.org/10.52202/079017-4116",
+        "year": 2024
+      },
+      {
+        "title": "Speculative Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2603.03251",
+        "year": 2026
+      },
+      {
+        "title": "FASER: Fine-Grained Phase Management for Speculative Decoding in Dynamic LLM Serving",
+        "doi": "https://doi.org/10.48550/arxiv.2604.20503",
+        "year": 2026
+      },
+      {
+        "title": "Carryover Drafting: Recycling Rejected States for Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2609.14717",
+        "year": 2026
+      },
+      {
+        "title": "SpecTr: Fast Speculative Decoding via Optimal Transport",
+        "doi": "https://doi.org/10.52202/075280-1314",
+        "year": 2023
+      },
+      {
+        "title": "TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding",
+        "doi": "https://doi.org/10.52202/087200-0202",
+        "year": 2024
+      },
+      {
+        "title": "D-cut: Adaptive Verification Depth Pruning for Batched Speculative Decoding",
+        "doi": "https://doi.org/10.48550/arxiv.2607.14647",
+        "year": 2026
+      },
+      {
+        "title": "TETRIS: Optimal Draft Token Selection for Batch Speculative Decoding",
+        "doi": "https://doi.org/10.18653/v1/2025.acl-long.1598",
+        "year": 2025
+      },
+      {
+        "title": "SpecDec++: Boosting Speculative Decoding via Adaptive Candidate Lengths",
+        "doi": "https://doi.org/10.52202/087201-0282",
+        "year": 2025
+      },
+      {
+        "title": "Speculative Decoding: Performance or Illusion?",
+        "doi": "https://doi.org/10.48550/arxiv.2601.11580",
+        "year": 2026
+      }
+    ]
+  }
+}

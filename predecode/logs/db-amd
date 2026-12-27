@@ -1,0 +1,17 @@
+smol model 9.1353
+smol ready 109.1222
+smol row 1 eligible/different cache/changed output [('base', 1, 1, 0), ('local', 1, 0, 0)] 116.4181
+smol row 2 eligible/different cache/changed output [('base', 1, 2, 0), ('local', 2, 0, 0)] 120.2295
+smol row 8 eligible/different cache/changed output [('base', 6, 8, 2), ('local', 8, 0, 0)] 146.3665
+smol row 16 eligible/different cache/changed output [('base', 14, 16, 6), ('local', 16, 0, 0)] 207.8053
+smol row 24 eligible/different cache/changed output [('base', 22, 24, 7), ('local', 24, 0, 0)] 243.3716
+smol row 32 eligible/different cache/changed output [('base', 30, 32, 7), ('local', 32, 0, 0)] 279.3039
+smol row 40 eligible/different cache/changed output [('base', 37, 40, 7), ('local', 40, 0, 0)] 334.5645
+smol row 48 eligible/different cache/changed output [('base', 42, 48, 9), ('local', 48, 0, 0)] 372.9049
+smol row 56 eligible/different cache/changed output [('base', 49, 56, 11), ('local', 56, 0, 0)] 429.0371
+smol row 64 eligible/different cache/changed output [('base', 57, 64, 12), ('local', 64, 0, 0)] 464.626
+smol row 72 eligible/different cache/changed output [('base', 65, 72, 14), ('local', 72, 0, 0)] 520.2386
+smol row 80 eligible/different cache/changed output [('base', 73, 80, 17), ('local', 80, 0, 0)] 563.2594
+smol row 88 eligible/different cache/changed output [('base', 81, 88, 19), ('local', 88, 0, 0)] 598.927
+smol row 96 eligible/different cache/changed output [('base', 89, 96, 20), ('local', 96, 0, 0)] 632.9624
+smol done 633.1978

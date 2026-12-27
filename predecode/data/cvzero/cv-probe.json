@@ -1,0 +1,126 @@
+{
+  "onnxruntime": "1.24.4",
+  "provider": "CPUExecutionProvider",
+  "tests": [
+    {
+      "mode": "ordinary",
+      "k": 4,
+      "n": 8,
+      "cells": 136,
+      "wrong": 32,
+      "maximum": 65024,
+      "example": -4062,
+      "expected": 59944
+    },
+    {
+      "mode": "flag",
+      "k": 4,
+      "n": 8,
+      "cells": 136,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 59944,
+      "expected": 59944
+    },
+    {
+      "mode": "unsigned",
+      "k": 4,
+      "n": 8,
+      "cells": 136,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 59944,
+      "expected": 59944
+    },
+    {
+      "mode": "no_optimizer_flag",
+      "k": 4,
+      "n": 8,
+      "cells": 136,
+      "wrong": 32,
+      "maximum": 65024,
+      "example": -4062,
+      "expected": 59944
+    },
+    {
+      "mode": "ordinary",
+      "k": 128,
+      "n": 32,
+      "cells": 544,
+      "wrong": 434,
+      "maximum": 2080768,
+      "example": -129984,
+      "expected": 1918208
+    },
+    {
+      "mode": "flag",
+      "k": 128,
+      "n": 32,
+      "cells": 544,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 1918208,
+      "expected": 1918208
+    },
+    {
+      "mode": "unsigned",
+      "k": 128,
+      "n": 32,
+      "cells": 544,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 1918208,
+      "expected": 1918208
+    },
+    {
+      "mode": "no_optimizer_flag",
+      "k": 128,
+      "n": 32,
+      "cells": 544,
+      "wrong": 434,
+      "maximum": 2080768,
+      "example": -129984,
+      "expected": 1918208
+    },
+    {
+      "mode": "ordinary",
+      "k": 768,
+      "n": 768,
+      "cells": 13056,
+      "wrong": 11357,
+      "maximum": 12484608,
+      "example": -779904,
+      "expected": 11509248
+    },
+    {
+      "mode": "flag",
+      "k": 768,
+      "n": 768,
+      "cells": 13056,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 11509248,
+      "expected": 11509248
+    },
+    {
+      "mode": "unsigned",
+      "k": 768,
+      "n": 768,
+      "cells": 13056,
+      "wrong": 0,
+      "maximum": 0,
+      "example": 11509248,
+      "expected": 11509248
+    },
+    {
+      "mode": "no_optimizer_flag",
+      "k": 768,
+      "n": 768,
+      "cells": 13056,
+      "wrong": 11357,
+      "maximum": 12484608,
+      "example": -779904,
+      "expected": 11509248
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+smol model 135658354 n 192 7.09
+smol setup 2 210 110.7084
+smol setup 8 210 243.675
+smol setup 0 210 300.0684
+smol ready 300.0687
+smol row 1 double/cycle/ideal reject [('base', 0, 1, 1), ('local', 0, 0, 0)] 322.6868
+smol row 2 double/cycle/ideal reject [('base', 0, 2, 2), ('local', 0, 0, 0)] 348.1253
+smol row 3 double/cycle/ideal reject [('base', 0, 2, 2), ('local', 0, 0, 0)] 355.2011
+smol row 16 double/cycle/ideal reject [('base', 0, 4, 8), ('local', 0, 0, 2)] 455.1245
+smol row 32 double/cycle/ideal reject [('base', 0, 4, 14), ('local', 0, 0, 5)] 637.813
+smol row 48 double/cycle/ideal reject [('base', 1, 5, 21), ('local', 0, 0, 6)] 782.0644
+smol row 64 double/cycle/ideal reject [('base', 1, 7, 29), ('local', 0, 0, 8)] 904.3457
+smol row 80 double/cycle/ideal reject [('base', 1, 8, 34), ('local', 0, 0, 9)] 1051.7249
+smol row 96 double/cycle/ideal reject [('base', 1, 8, 41), ('local', 0, 0, 11)] 1123.106
+smol row 112 double/cycle/ideal reject [('base', 2, 10, 51), ('local', 0, 0, 15)] 1198.5893
+smol row 128 double/cycle/ideal reject [('base', 3, 10, 60), ('local', 0, 0, 18)] 1279.0471
+smol row 144 double/cycle/ideal reject [('base', 4, 10, 71), ('local', 0, 0, 23)] 1385.4692
+smol row 160 double/cycle/ideal reject [('base', 4, 11, 77), ('local', 0, 0, 23)] 1474.4663
+smol row 176 double/cycle/ideal reject [('base', 4, 11, 85), ('local', 0, 0, 26)] 1592.0893
+smol row 192 double/cycle/ideal reject [('base', 4, 11, 95), ('local', 0, 0, 29)] 1688.7508
+smol done 15 1762.2476

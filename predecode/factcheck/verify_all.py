@@ -1,7 +1,7 @@
 """Offline publication audit. Use python -B -S verify_all.py in this directory.
 
-Checks the file inventory, fixed plans and point estimates. Does not redo
-inference or bootstrap intervals. Only Python's standard library is needed.
+Checks packaging, fixed plans, point estimates and WikiQA transfer intervals.
+No inference or training. Only Python's standard library is needed.
 """
 
 from collections import Counter, defaultdict
@@ -237,10 +237,14 @@ def main():
     run("wiki_audit.py")
     run("activation_report.py")
     run("channel_report.py")
+    run("build_converter.py")
+    run("channel_thresholds.py")
     run("locate_report.py")
     run("wiki_multiplicity.py")
+    run("wiki_threshold.py")
+    run("question_transfer.py")
     run("decisions.py")
-    print("Offline point estimates verified. No inference or interval estimation performed.")
+    print("Offline point estimates and WikiQA transfer intervals verified. No inference performed.")
 
 
 if __name__ == "__main__":

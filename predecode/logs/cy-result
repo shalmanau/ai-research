@@ -1,0 +1,18 @@
+data/cylocal/cy-amd.json.gz 1.24.4 AMD EPYC 9V74 80-Core Processor 112 312 87.45 s
+{'exact': 112, 'calls': 8448, 'errors': 0, 'cells': 5756688, 'wrong': 0, 'counter_errors': 0, 'events': 0, 'readout': 0, 'minus128': 0}
+flag 0 changed order 0 layouts {'exact': 28} all [1439172, 0, 0, 0]
+flag 0 changed order 1 layouts {'exact': 28} all [1439172, 0, 0, 0]
+flag 1 changed order 0 layouts {'exact': 28} all [1439172, 0, 0, 0]
+flag 1 changed order 1 layouts {'exact': 28} all [1439172, 0, 0, 0]
+data/cypairs/cy-new.json.gz 1.32.0 Intel(R) Xeon(R) CPU @ 2.20GHz 112 312 26.52 s
+{'target': 56, 'calls': 8448, 'errors': 1212956, 'cells': 5756688, 'wrong': 0, 'counter_errors': 0, 'events': 19026331, 'readout': 19026331, 'minus128': 0, 'exact': 56}
+flag 0 changed order 0 layouts {'target': 28} all [1439172, 606685, 0, 0]
+flag 0 changed order 1 layouts {'target': 28} all [1439172, 606271, 0, 0]
+flag 1 changed order 0 layouts {'exact': 28} all [1439172, 0, 0, 0]
+flag 1 changed order 1 layouts {'exact': 28} all [1439172, 0, 0, 0]
+data/cypairs/cy-old.json.gz 1.24.4 Intel(R) Xeon(R) CPU @ 2.20GHz 112 312 25.47 s
+{'target': 56, 'calls': 8448, 'errors': 1212956, 'cells': 5756688, 'wrong': 0, 'counter_errors': 0, 'events': 19026331, 'readout': 19026331, 'minus128': 0, 'exact': 56}
+flag 0 changed order 0 layouts {'target': 28} all [1439172, 606685, 0, 0]
+flag 0 changed order 1 layouts {'target': 28} all [1439172, 606271, 0, 0]
+flag 1 changed order 0 layouts {'exact': 28} all [1439172, 0, 0, 0]
+flag 1 changed order 1 layouts {'exact': 28} all [1439172, 0, 0, 0]

@@ -1,0 +1,665 @@
+[
+  {
+    "model": "minilm",
+    "source": "cwscan",
+    "matching_model_sha256": true,
+    "matching_batches": true,
+    "valid_rows": 6119,
+    "version": "1.24.4",
+    "rows": [
+      {
+        "node": 383,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 502,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 621,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {
+          "negative_pair.captured": [
+            0.35204996467486255,
+            0.35208455023958385
+          ],
+          "negative_pair.fair": [
+            0.35204996467486255,
+            0.35208455023958385
+          ]
+        }
+      },
+      {
+        "node": 740,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 1.0577520115351291e-07,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 859,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 978,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0014340680098531705,
+        "same_winner": true,
+        "metric_deltas": {
+          "envelope.captured": [
+            0.1123859626180844,
+            0.16631911982644987
+          ],
+          "envelope.fair": [
+            0.1123859626180844,
+            0.16631911982644987
+          ],
+          "negative_pair.captured": [
+            0.20059862129450634,
+            0.17931989183660654
+          ],
+          "negative_pair.fair": [
+            0.20059862129450634,
+            0.17931989183660654
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "model": "rte_deberta",
+    "source": "cwlocal",
+    "matching_model_sha256": true,
+    "matching_batches": true,
+    "valid_rows": 6184,
+    "version": "1.24.4",
+    "rows": [
+      {
+        "node": 1128,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1396,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1664,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1932,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 2200,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 2468,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      }
+    ]
+  },
+  {
+    "model": "qnli_electra",
+    "source": "cwscan",
+    "matching_model_sha256": true,
+    "matching_batches": true,
+    "valid_rows": 5153,
+    "version": "1.24.4",
+    "rows": [
+      {
+        "node": 400,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 510,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 620,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.09798828970242468,
+        "same_winner": true,
+        "metric_deltas": {
+          "absolute_pair.captured": [
+            0.17279221221515836,
+            0.17370042793203105
+          ],
+          "absolute_pair.fair": [
+            0.17279221221515836,
+            0.17370042793203105
+          ],
+          "amplitude.captured": [
+            0.1126197553639327,
+            0.11321169773529677
+          ],
+          "amplitude.fair": [
+            0.1126197553639327,
+            0.11321169773529677
+          ],
+          "negative_pair.captured": [
+            0.48381183240556175,
+            0.48633151927726304
+          ],
+          "negative_pair.fair": [
+            0.48381183240556175,
+            0.48633151927726304
+          ],
+          "positive_pair.captured": [
+            0.06827520815952111,
+            0.06857673798120499
+          ],
+          "positive_pair.fair": [
+            0.06827520815952111,
+            0.06857673798120499
+          ]
+        }
+      },
+      {
+        "node": 730,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.05008208877129405,
+        "same_winner": true,
+        "metric_deltas": {
+          "absolute_pair.captured": [
+            0.48440057176891116,
+            0.48434568063071815
+          ],
+          "absolute_pair.fair": [
+            0.48440057176891116,
+            0.48434568063071815
+          ],
+          "negative_pair.captured": [
+            0.5994248335366141,
+            0.6019189684837283
+          ],
+          "negative_pair.fair": [
+            0.5994248335366141,
+            0.6019189684837283
+          ],
+          "unsafe.captured": [
+            0.9818876847443906,
+            0.9856189419994779
+          ],
+          "unsafe.fair": [
+            0.9818876847443905,
+            0.9856189419994779
+          ]
+        }
+      },
+      {
+        "node": 840,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0067896063616981195,
+        "same_winner": true,
+        "metric_deltas": {
+          "negative_pair.captured": [
+            0.7295389743818432,
+            0.7300478071451435
+          ],
+          "negative_pair.fair": [
+            0.7295389743818432,
+            0.7300478071451435
+          ],
+          "unsafe.captured": [
+            0.37315720409515213,
+            0.3747123052070549
+          ],
+          "unsafe.fair": [
+            0.15992451604077948,
+            0.16059098794588064
+          ]
+        }
+      },
+      {
+        "node": 950,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1060,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.02465141096110024,
+        "same_winner": true,
+        "metric_deltas": {
+          "negative_pair.captured": [
+            0.9089874624217005,
+            0.9095888507849761
+          ],
+          "negative_pair.fair": [
+            0.9089874624217005,
+            0.9095888507849761
+          ],
+          "unsafe.captured": [
+            0.06996461992016506,
+            0.06789673828088984
+          ],
+          "unsafe.fair": [
+            0.06996461992016506,
+            0.06789673828088984
+          ]
+        }
+      },
+      {
+        "node": 1170,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.029647723662268533,
+        "same_winner": true,
+        "metric_deltas": {
+          "negative_pair.captured": [
+            0.5727835450235713,
+            0.5666940467124502
+          ],
+          "negative_pair.fair": [
+            0.5727835450235713,
+            0.5666940467124502
+          ],
+          "unsafe.captured": [
+            0.8834456397633201,
+            0.8655270604427492
+          ],
+          "unsafe.fair": [
+            0.88344563976332,
+            0.8655270604427492
+          ]
+        }
+      },
+      {
+        "node": 1280,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.21906981223135258,
+        "same_winner": true,
+        "metric_deltas": {
+          "unsafe.captured": [
+            0.33138573967715573,
+            0.3163365816262866
+          ],
+          "unsafe.fair": [
+            0.3320498542159548,
+            0.31633658162628653
+          ]
+        }
+      },
+      {
+        "node": 1390,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.025095404079435557,
+        "same_winner": true,
+        "metric_deltas": {
+          "envelope.captured": [
+            0.938802450263856,
+            0.9325869227712481
+          ],
+          "envelope.fair": [
+            0.938802450263856,
+            0.9325869227712481
+          ],
+          "negative_pair.captured": [
+            0.3223852835344356,
+            0.3017522791356344
+          ],
+          "negative_pair.fair": [
+            0.3223852835344356,
+            0.3017522791356344
+          ],
+          "unsafe.captured": [
+            0.2822505356307269,
+            0.27521088255747017
+          ],
+          "unsafe.fair": [
+            0.2724032797748659,
+            0.27512299735916523
+          ]
+        }
+      },
+      {
+        "node": 1500,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.02520624702732288,
+        "same_winner": true,
+        "metric_deltas": {
+          "absolute_pair.captured": [
+            0.2049330638598179,
+            0.2063795242629052
+          ],
+          "absolute_pair.fair": [
+            0.2049330638598179,
+            0.2063795242629052
+          ],
+          "negative_pair.captured": [
+            0.3547423530770424,
+            0.3522723225762113
+          ],
+          "negative_pair.fair": [
+            0.3547423530770424,
+            0.3522723225762113
+          ],
+          "positive_pair.captured": [
+            0.2049330638598179,
+            0.2063795242629052
+          ],
+          "positive_pair.fair": [
+            0.2049330638598179,
+            0.2063795242629052
+          ],
+          "unsafe.captured": [
+            0.22256949971153456,
+            0.22830786596846447
+          ],
+          "unsafe.fair": [
+            0.22256949971153456,
+            0.22830786596846447
+          ]
+        }
+      },
+      {
+        "node": 1610,
+        "zero_points": false,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.0020790935488381734,
+        "same_winner": true,
+        "metric_deltas": {
+          "absolute_pair.captured": [
+            0.4886516329146985,
+            0.4898386305587824
+          ],
+          "absolute_pair.fair": [
+            0.4886516329146985,
+            0.4898386305587824
+          ],
+          "envelope.captured": [
+            0.5574184341130916,
+            0.5582737646153475
+          ],
+          "envelope.fair": [
+            0.5574184341130916,
+            0.5582737646153475
+          ],
+          "negative_pair.captured": [
+            0.5574184341130916,
+            0.5582737646153475
+          ],
+          "negative_pair.fair": [
+            0.5574184341130916,
+            0.5582737646153475
+          ],
+          "unsafe.captured": [
+            0.6586666008757955,
+            0.6708970370250182
+          ],
+          "unsafe.fair": [
+            0.6586666008757955,
+            0.6708970370250182
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "model": "mrpc_roberta",
+    "source": "cwscan",
+    "matching_model_sha256": true,
+    "matching_batches": true,
+    "valid_rows": 5225,
+    "version": "1.24.4",
+    "rows": [
+      {
+        "node": 581,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 700,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 819,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 938,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1057,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1176,
+        "zero_points": true,
+        "target_sha256": false,
+        "static_sha256": true,
+        "target_abs_delta": 0.00020070923666852536,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1295,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1414,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1533,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1652,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1771,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 1890,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      }
+    ]
+  },
+  {
+    "model": "sst_distilbert",
+    "source": "cwscan",
+    "matching_model_sha256": true,
+    "matching_batches": true,
+    "valid_rows": 2456,
+    "version": "1.24.4",
+    "rows": [
+      {
+        "node": 87,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 165,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 243,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 321,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 399,
+        "zero_points": true,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      },
+      {
+        "node": 477,
+        "zero_points": false,
+        "target_sha256": true,
+        "static_sha256": true,
+        "target_abs_delta": 0.0,
+        "same_winner": true,
+        "metric_deltas": {}
+      }
+    ]
+  }
+]

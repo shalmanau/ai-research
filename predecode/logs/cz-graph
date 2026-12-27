@@ -1,0 +1,6 @@
+{'matmuls': 210, 'quantizers': 120, 'local': 120, 'window': 2, 'bytes': 136154434, 'matrix_shapes': {'(576, 576)': 60, '(576, 192)': 60, '(576, 1536)': 60, '(1536, 576)': 30}}
+63 logits
+{'matmuls': 210, 'quantizers': 120, 'local': 120, 'window': 8, 'bytes': 136401968, 'matrix_shapes': {'(576, 576)': 60, '(576, 192)': 60, '(576, 1536)': 60, '(1536, 576)': 30}}
+63 logits
+{'matmuls': 210, 'quantizers': 120, 'local': 0, 'window': 8, 'bytes': 136061843, 'matrix_shapes': {'(576, 576)': 60, '(576, 192)': 60, '(576, 1536)': 60, '(1536, 576)': 30}}
+63 logits

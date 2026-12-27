@@ -1,0 +1,6 @@
+pruned 39030939
+318 100 Counter({'Unsqueeze': 40, 'Concat': 35, 'Gather': 30, 'Reshape': 21, 'Add': 20, 'Shape': 19, 'Mul': 17, 'Slice': 17, 'MatMulIntegerToFloat': 15, 'Transpose': 13, 'Expand': 13, 'Equal': 10, 'Where': 10, 'DynamicQuantizeLinear': 6, 'Neg': 6, 'DynamicQuantizeMatMul': 6, 'Range': 5, 'SimplifiedLayerNormalization': 5, 'DequantizeLinear': 4, 'MatMul': 4, 'Cast': 3, 'FusedMatMul': 3, 'Softmax': 3, 'QuickGelu': 3, 'Pow': 1, 'ReduceMean': 1, 'Sqrt': 1, 'Div': 1, 'Sin': 1, 'Cos': 1, 'Greater': 1, 'ConstantOfShape': 1, 'Trilu': 1, 'ScatterND': 1})
+921 129 Counter({'Unsqueeze': 232, 'DynamicQuantizeLinear': 96, 'Mul': 80, 'Slice': 80, 'Concat': 74, 'Add': 41, 'Cast': 36, 'Gather': 30, 'MatMul': 25, 'FusedMatMul': 24, 'Softmax': 24, 'MatMulInteger': 21, 'Sub': 21, 'Reshape': 21, 'Shape': 19, 'Split': 18, 'Transpose': 13, 'Expand': 13, 'Equal': 10, 'Where': 10, 'Neg': 6, 'Range': 5, 'SimplifiedLayerNormalization': 5, 'DequantizeLinear': 4, 'QuickGelu': 3, 'Pow': 1, 'ReduceMean': 1, 'Sqrt': 1, 'Div': 1, 'Sin': 1, 'Cos': 1, 'Greater': 1, 'ConstantOfShape': 1, 'Trilu': 1, 'ScatterND': 1})
+document 3599 common 69 0 different
+document 2085 common 69 0 different
+document 3260 common 69 0 different

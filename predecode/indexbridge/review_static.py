@@ -184,7 +184,8 @@ def run(name,lib):
                 x=np.ascontiguousarray(val[xn].reshape(-1,k)[mask])
                 assert x.dtype==np.uint8 and w.flags.c_contiguous
                 peak=np.zeros(n,dtype='i4')
-                assert lib(k,n,len(x),w.ctypes.data,x.ctypes.data,peak.ctypes.data)==rules[node][1]
+                checked=lib(k,n,len(x),w.ctypes.data,x.ctypes.data,peak.ctypes.data)
+                assert checked==rules[node][1]
                 sx=float(np.asarray(val[sn]).item())
                 zero[node].append(int(np.asarray(val[zn]).item()))
                 target[node]=np.maximum(target[node],peak*(sw*sx))
@@ -202,6 +203,7 @@ def run(name,lib):
         print(name,split,rows,'rows',len(info),'layers',round(time.monotonic()-tic,1),'s',flush=True)
     return result
 if __name__=='__main__':
+    if not __debug__: raise RuntimeError('checks require asserts enabled')
     lib=build()
     failed=[]
     for name in sys.argv[1:] or ['minilm','rte_deberta','qnli_electra','mrpc_roberta','sst_distilbert']:

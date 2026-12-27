@@ -1,0 +1,21 @@
+cq-cuda 83 of 83 oversize [56] setup 12.651
+first             2375  29770  123.166 s 137.92 t/s diff 0
+last              2378  28752  123.624 s 137.41 t/s diff 0
+first8            2387  30049  124.027 s 136.96 t/s diff 0
+free_backoff      2291  36353  127.409 s 133.33 t/s diff 0
+free_learn2       2267  36739  127.119 s 133.63 t/s diff 0
+paid_learn2       2267  36610  127.128 s 133.62 t/s diff 0
+strict            2803  40645  154.524 s 109.93 t/s diff 0
+single           16987  16987  646.271 s 26.28 t/s diff 0
+first/single calls 86.02 [83.71,87.99]
+paid_learn2/first calls 4.55 [2.86,6.14]
+paid_learn2/last calls 4.67 [3.11,6.25]
+paid_learn2/free_backoff calls 1.05 [-0.48,2.56]
+paid_learn2/free_learn2 calls 0.00 [0.00,0.00]
+paid_learn2/single calls 86.65 [84.58,88.43]
+first/single seconds 80.94 [78.03,83.42]
+paid_learn2/first seconds -3.22 [-5.24,-1.36]
+paid_learn2/last seconds -2.83 [-4.66,-1.09]
+paid_learn2/free_backoff seconds 0.22 [-1.41,1.84]
+paid_learn2/free_learn2 seconds -0.01 [-0.17,0.17]
+paid_learn2/single seconds 80.33 [77.28,82.94]

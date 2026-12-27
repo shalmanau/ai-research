@@ -52,13 +52,33 @@ def previous():
         for example in load('segment-'+part)['tokens']:out.update(substrings(example))
     return out
 
+def encode_long(text):
+    # Input has single spaces and no other whitespace. The ByteLevel pretokenizer
+    # (add_prefix_space=False) associates a space with the following word.
+    before=0
+    pieces=[]
+    while before<len(text):
+        end=text.find(' ',before+50000)
+        if end<0:end=len(text)
+        block=text[before:end]
+        ids=TOK.encode(block,add_special_tokens=False).ids
+        assert TOK.decode(ids)==block
+        pieces.append(np.asarray(ids,np.int16))
+        before=end
+    joined=np.concatenate(pieces)
+    if len(pieces)>1:
+        first=np.concatenate(pieces[:2])
+        original=TOK.decode(first.tolist())
+        assert np.array_equal(TOK.encode(original,add_special_tokens=False).ids,first)
+    return joined
+
 def sample(items,source,kind,old,rows):
     prior=set();bank=[]
     name='speed-'+kind
     drop_old=drop_seen=0
     docs=[]
     for group,item in enumerate(items):
-        buf=np.asarray(TOK.encode(item.pop('text'),add_special_tokens=False).ids,np.int16)
+        buf=encode_long(item.pop('text'))
         assert 1 not in buf
         if kind=='prose':a,b=math.ceil(len(buf)*.05),int(len(buf)*.95)
         else:a,b=0,len(buf)

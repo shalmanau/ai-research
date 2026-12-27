@@ -1,6 +1,51 @@
-"""Reconcile per-window predictions for equal-corpus speed comparisons."""
-from speed_core import *
-from segment_audit import text_topics,loaded
+"""Reconcile per-window predictions for equal-corpus speed comparisons, using only NumPy."""
+import argparse,csv,hashlib,json,os
+from pathlib import Path
+for variable in ('OMP_NUM_THREADS','MKL_NUM_THREADS','OPENBLAS_NUM_THREADS','NUMEXPR_NUM_THREADS'):
+    os.environ[variable]='1'
+import numpy as np
+
+HERE=Path(__file__).resolve().parent
+SPEED=HERE/'speed'
+SEG=HERE/'segments'
+SEEDS=(21713,5711,8849)
+DELTA=.003
+SPLITS=('book','random','window')
+EVALUATE=('dev','books','wiki','stories')
+TRANSFER=tuple('parallel-'+k for k in ('english','german','french','italian'))
+NEW=('speed-prose','speed-wiki')
+
+def sha(path):
+    with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+
+def writer(path,records):
+    if not records:return
+    with path.open('w') as f:
+        columns=list(dict.fromkeys(k for row in records for k in row))
+        out=csv.DictWriter(f,fieldnames=columns)
+        out.writeheader();out.writerows(records)
+
+def write_json(path,obj):
+    path.write_text(json.dumps(obj,ensure_ascii=False,indent=2,sort_keys=True)+'\n')
+
+def text_topics(part,topics):
+    if part!='wiki':return topics
+    headings=json.loads((SEG/'material.json').read_text())['wiki_titles']
+    if headings[27:30]==['Constant k filter','1 rad / s and a nominal impedance k','1 henry and capacitance C']:
+        return np.where(np.isin(topics,[28,29]),27,topics)
+    return topics
+
+def loaded(part):
+    records=[]
+    for seed in SEEDS:
+        path=SEG/f'{part}-{seed}.npz'
+        info=SEG/(f'fit-time-{seed}.json' if part=='dev' else f'{part}-time-{seed}.json')
+        assert sha(path)==json.loads(info.read_text())['sha']
+        with np.load(path,allow_pickle=False) as a:
+            records.append({k:a[k] for k in ('systems','topic','plain','safe')})
+    for x in records[1:]:
+        for key in ('systems','topic'):assert np.array_equal(x[key],records[0][key])
+    return records[0],{key:np.stack([r[key] for r in records]) for key in ('plain','safe')}
 
 MODES=('plain','safe')
 
@@ -106,6 +151,34 @@ def evaluate(part,choice):
                          'wins',rec['wins'],flush=True)
     return table,titles,pairs
 
+def single_seed_rows(part,seed):
+    log=SPEED/f'score-{part}-{seed}.json'
+    if not log.exists():return []
+    archive=SPEED/f'{part}-{seed}.npz'
+    assert sha(archive)==json.loads(log.read_text())['sha']
+    with np.load(archive,allow_pickle=False) as pack:
+        labels=pack['names'].tolist()
+        groups,ix=np.unique(text_topics(part,pack['topic']),return_inverse=True)
+        records=[]
+        maximum=pack['worst'].max(1)
+        assert maximum.max()<=DELTA+1.e-9
+        for mode in MODES:
+            data=pack[mode]
+            options=[i for i,k in enumerate(labels) if k.startswith('full-')]
+            best=options[int(np.argmin(data[options].mean(1)))]
+            for j,label in enumerate(labels):
+                row=dict(part=part,seed=seed,mode=mode,target=label,n=len(ix),
+                         groups=len(groups),nll=data[j].mean(),best_full=labels[best],
+                         worst=float(maximum[j]))
+                refs=('raw','full-book-post','full-window-post','full-random-post',
+                     'xc-window','xc-random','oracle-book','oracle-window','oracle-random','best')
+                for ref in refs:
+                    gap=data[best if ref=='best' else labels.index(ref)]-data[j]
+                    row['gain_vs_'+ref]=gap.mean()
+                    row['wins_vs_'+ref]=int((np.bincount(ix,weights=gap)>0.).sum())
+                records.append(row)
+    return records
+
 def audit():
     choice=lock()
     records=[];groups=[];diff=[]
@@ -116,6 +189,10 @@ def audit():
     writer(SPEED/'summary.csv',records)
     writer(SPEED/'by-title.csv',groups)
     writer(SPEED/'paired.csv',diff)
+    individuals=[]
+    for part in NEW:
+        for seed in SEEDS:individuals.extend(single_seed_rows(part,seed))
+    writer(SPEED/'by-seed.csv',individuals)
 
 if __name__=='__main__':
     args=argparse.ArgumentParser()

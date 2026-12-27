@@ -1,0 +1,8 @@
+uq 128 output mismatches 0 rank mismatches 0 checks 8
+residual full bytes 607744 ratio 1.0 hits 10266 9034 losses 1232 gains 0 pp 11.7591 [10.9829 12.5749] calls 2667 2890
+packet8 full bytes 32 ratio 18992.0 hits 10266 10230 losses 69 gains 33 pp 0.3436 [0.1646 0.5188] calls 2667 2668
+packet8 top8 bytes 32 ratio 18992.0 hits 10231 10230 losses 1 gains 0 pp 0.0095 [0.0000 0.0293] calls 2670 2668
+packet32 full bytes 128 ratio 4748.0 hits 10266 10264 losses 9 gains 7 pp 0.0191 [-0.0753 0.1014] calls 2667 2669
+packet32 top32 bytes 128 ratio 4748.0 hits 10265 10264 losses 1 gains 0 pp 0.0095 [0.0000 0.0293] calls 2671 2669
+packet128 full bytes 512 ratio 1187.0 hits 10266 10263 losses 5 gains 2 pp 0.0286 [-0.0192 0.0779] calls 2667 2669
+packet128 top128 bytes 512 ratio 1187.0 hits 10264 10263 losses 1 gains 0 pp 0.0095 [0.0000 0.0293] calls 2671 2669

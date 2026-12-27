@@ -1,0 +1,18 @@
+minilm layers 6 inputs 91 exporting activation changes 0
+mrpc_roberta layers 12 inputs 96 exporting activation changes 0
+qnli_electra layers 12 inputs 96 exporting activation changes 0
+sst_distilbert layers 6 inputs 96 exporting activation changes 0
+rte_deberta layers 6 inputs 93 exporting activation changes 0
+{'model': 'minilm', 'effect': 'rise', 'rule': 'envelope', 'all_layers': 6, 'active': 6, 'hit': np.float64(0.5), 'hit_uniform': np.float64(0.5), 'fraction': np.float64(0.5187309937696808), 'fraction_uniform': np.float64(0.5187309937696808)}
+{'model': 'mrpc_roberta', 'effect': 'rise', 'rule': 'envelope', 'all_layers': 12, 'active': 2, 'hit': np.float64(0.0), 'hit_uniform': np.float64(0.0), 'fraction': np.float64(0.0), 'fraction_uniform': np.float64(0.0)}
+{'model': 'qnli_electra', 'effect': 'rise', 'rule': 'envelope', 'all_layers': 12, 'active': 12, 'hit': np.float64(0.8333333333333334), 'hit_uniform': np.float64(0.8333333333333334), 'fraction': np.float64(0.9580184070314123), 'fraction_uniform': np.float64(0.9580184070314123)}
+{'model': 'rte_deberta', 'effect': 'rise', 'rule': 'envelope', 'all_layers': 6, 'active': 6, 'hit': np.float64(0.8333333333333334), 'hit_uniform': np.float64(0.8333333333333334), 'fraction': np.float64(0.9860719273633451), 'fraction_uniform': np.float64(0.9860719273633451)}
+{'model': 'sst_distilbert', 'effect': 'rise', 'rule': 'envelope', 'all_layers': 6, 'active': 0, 'hit': None, 'hit_uniform': None, 'fraction': None, 'fraction_uniform': None}
+macro absolute_pair rate 0.027777777777777776 best 0.13177358868730019 random tie 0.13177358868730019
+macro amplitude rate 0.0 best 0.026357906417502183 random tie 0.026357906417502183
+macro current_zero rate 0.6388888888888888 best 0.6571851833576611 random tie 0.6589212944687718
+macro envelope rate 0.5555555555555556 best 0.6480301114649191 random tie 0.6480301114649191
+macro negative_pair rate 0.1111111111111111 best 0.4206903858488527 random tie 0.4206903858488527
+macro positive_pair rate 0.0 best 0.04226135695078483 random tie 0.04226135695078483
+macro unsafe rate 0.08333333333333333 best 0.3099485402164312 random tie 0.30326734871096517
+raw compared 654612480 sum mismatch 58858381 layers 42

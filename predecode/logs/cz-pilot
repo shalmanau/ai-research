@@ -1,0 +1,10 @@
+smol model 135658354 n 16 3.8141
+smol setup 2 210 59.3111
+smol setup 8 210 145.312
+smol setup 0 210 176.8511
+smol ready 176.8534
+smol row 1 double/cycle/ideal reject [('base', 0, 0, 0), ('local', 0, 0, 0)] 194.073
+smol row 2 double/cycle/ideal reject [('base', 0, 0, 0), ('local', 0, 0, 0)] 204.1481
+smol row 3 double/cycle/ideal reject [('base', 0, 0, 0), ('local', 0, 0, 0)] 211.7079
+smol row 16 double/cycle/ideal reject [('base', 0, 0, 5), ('local', 0, 0, 3)] 342.0164
+smol done 0 360.4339
