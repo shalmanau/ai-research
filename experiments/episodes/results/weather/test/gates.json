@@ -1,0 +1,23 @@
+{
+  "e4b_retention": 0.9949668450906767,
+  "e4b_gap": 0.001407614191310358,
+  "e4b_countries": 5,
+  "e4b_pass": true,
+  "n": 14097,
+  "countries": 5,
+  "countries_pass": 5,
+  "eligibility": true,
+  "vs_adjacent": true,
+  "vs_elementary": true,
+  "vs_stronger": false,
+  "cost_endpoints": true,
+  "cost_decision": true,
+  "cost_endpoints_stronger": true,
+  "cost_decision_stronger": true,
+  "split": "test",
+  "validation_checks": 366,
+  "total": 133590,
+  "mask_count": 103,
+  "scalar_count": 134,
+  "full_count": 190
+}
