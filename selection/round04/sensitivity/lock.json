@@ -1,0 +1,52 @@
+[
+  {
+    "judge": "K01",
+    "box": "desk_dcb7fab0",
+    "hash": "ebceed480536e492cf08e04585d3ff4d8d84b39e9793732ffcb9a017310046fd"
+  },
+  {
+    "judge": "K02",
+    "box": "desk_eda1a755",
+    "hash": "2e41b5638452be78aa2f45b3e6fe1ee163e30cd1ff34a6576bb4ec8287a21e0f"
+  },
+  {
+    "judge": "K03",
+    "box": "desk_55a7b0a6",
+    "hash": "3295a05fc2342eb6d73153daa91b89bd47b14485f1fbe7486ed8334145fe9202"
+  },
+  {
+    "judge": "K04",
+    "box": "desk_b359e5ed",
+    "hash": "7edec9b69689d006baff8e34c9a13897fcb1cdc8b5864d7c2d76658063f70f54"
+  },
+  {
+    "judge": "K05",
+    "box": "desk_4b34daa3",
+    "hash": "504d51d83c167e50187ee74b5bbbe79df7a94afe45b15fd678b778f350f53ea2"
+  },
+  {
+    "judge": "K06",
+    "box": "desk_d79d8074",
+    "hash": "3b855a422b1057efdc530d6db9d23964be28b409e9687ef24aee2f4dee83033f"
+  },
+  {
+    "judge": "K07",
+    "box": "desk_3b4a6b2c",
+    "hash": "916d36df6bfb12167ee08009834933e32187541a6e829a17c38662ce552bd1e7"
+  },
+  {
+    "judge": "K08",
+    "box": "desk_26943f54",
+    "hash": "82fe03e8a63a80219e84ccbe2468bc53c14b3f74c6253b74b561ddd7a78a520d"
+  },
+  {
+    "judge": "K09",
+    "box": "desk_60188029",
+    "hash": "409c9fdc78bc89db0c6a05650c8c6b14b740e113e56f8a93309c6346912f840a"
+  },
+  {
+    "judge": "K10",
+    "box": "desk_c57a634a",
+    "hash": "2feff7c3187b9b9af8323792d029d4a360b71700fd10cad9d830b648df58d030"
+  }
+]
