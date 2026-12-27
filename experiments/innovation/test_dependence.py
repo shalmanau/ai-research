@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 from scipy.spatial.distance import cdist
-from dependence import (KNOTS,interpolate,width,norta_adj,markov,innovations,
+from experiments.innovation.dependence import (KNOTS,interpolate,width,norta_adj,markov,innovations,
                         response,target_adj,crps,scores,lag1,sample)
 class Tests(unittest.TestCase):
     def setUp(self):

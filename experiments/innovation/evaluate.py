@@ -3,8 +3,8 @@ import argparse, time
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from dependence import factors, sample, scores
-from probe import SOURCES
+from experiments.innovation.dependence import factors, sample, scores
+from experiments.innovation.probe import SOURCES
 
 def evaluate_source(src,path,dest,paths,seeds,do_energy=True):
     with np.load(path) as arch:
