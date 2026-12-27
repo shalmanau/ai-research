@@ -1,0 +1,23 @@
+pf01	oa	25	relevance	discretization density image lattice preimages diffeomorphisms discretizations rate injectivity Guihéneuf
+pf02	oa	25	relevance	large scale discretizations torus diffeomorphism distribution preimages entropy discrepancy Guiheneuf
+pf03	oa	25	relevance	quantized dynamical systems lattice points aliasing preimage preservation additive errors equidistribution
+pf04	oa	25	relevance	quantization error uniform asymptotic dependence smooth signals high resolution white noise error joint distribuiton
+pf05	oa	25	relevance	quantization noise high resolution and dithering error independent asymptotic uniform Viswanathan Widrow Gray
+pf06	oa	25	relevance	lattice discretization Jacobian preimage multiplicity total variation convergence probability density deterministic maps
+pf07	oa	25	relevance	fractional parts nonlinear transforms distribution quantization errors high resolution characteristic functions torus
+pf08	oa	25	relevance	frequency Vladimirov quantized linear system quantizer invertibility preimage statistical dependence
+pf09	oa	25	relevance	high resolution quantization uniform fractional part Rajchman stable convergence random errors Bouleau
+pf10	oa	25	relevance	neural network approximation grids error dither noise exact Fourier sampling quantized activations Jacobian
+pf11	oa	25	relevance	quantized feedback system dithering bias higher-order spectral moments hidden stochastic dependence
+pf12	oa	25	relevance	transformation equidistribution rounding error continuous nonlinear composite systems piecewise smooth
+pf13	axpage	32	relevance	"discretizations" AND "injectivity" AND "diffeomorphisms"
+pf14	axpage	32	relevance	"preimages" AND "discretizations" AND "lattice"
+pf15	axpage	32	relevance	"discretization" AND "Guiheneuf"
+pf16	axpage	32	relevance	"discretizations" AND "degree of recurrence"
+pf17	axpage	32	relevance	"quantization errors" AND "equidistribution"
+pf18	axpage	32	relevance	"rounding errors" AND "torus" AND "dynamical"
+pf19	axpage	32	relevance	"error" AND "arbitrary functions" AND "Bouleau"
+pf20	axpage	32	relevance	"distribution" AND "high-resolution" AND "quantization error"
+pf21	axpage	32	relevance	"quantization" AND "asymptotic independence"
+pf22	axpage	32	relevance	"discretization" AND "lattice" AND "preimages"
+pf23	or	32	relevance	high resolution quantization error distribution orthogonal neural networks
