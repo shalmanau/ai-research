@@ -1,0 +1,105 @@
+{
+  "alternative": {
+    "A_ambiguous": 14097,
+    "A_width_on_A": 0.5093407441716844,
+    "B_all_ambiguous": 1643,
+    "B_extra_C_decisions": 63,
+    "B_invariant_on_A": 12454,
+    "B_lost_A_decisions": 0,
+    "B_lower_gap_on_A": 825,
+    "B_over_C": 0.9949668450906767,
+    "B_upper_gap_on_A": 10,
+    "B_width_on_A": 0.07469535306496863,
+    "C_all_ambiguous": 1580,
+    "C_invariant_on_A": 12517,
+    "C_width_on_A": 0.07328773887365828,
+    "all": 133590,
+    "country": "all",
+    "event": "all",
+    "member_frequency": 0.16906282572727066,
+    "observed_frequency": 0.21318461206134753,
+    "observed_n": 101846
+  },
+  "check_groups": 400770,
+  "cloud_above_one": 11642,
+  "cloud_checked": 247040,
+  "cloud_mismatch": 0,
+  "cutoff_bits": 9,
+  "cutoff_rows": 9,
+  "first_date": "2018-01-01",
+  "freeze_checked": 683360,
+  "freeze_mismatch": 0,
+  "hashes": {
+    "austria": {
+      "forecast_stream": "c28c0b02fc7fdc31590252dd2f6c7c4f89bc7a59aecda108d1fc752cf362620f",
+      "observation_stream": "cf1cc8ee4fcfaa0c0c8e9233e0b70e1337b5f0af93a5f4f658b4c8e99c2caa87",
+      "same_order": true,
+      "station_cloud": false,
+      "stations": 4
+    },
+    "belgium": {
+      "forecast_stream": "445ec9d90e3fcc8b5abaab7b06beca3dad6ed90fc7cc477ba50ca74fbef4f4d9",
+      "observation_stream": "5c7bb2588b80bf9ae04742d87eb4c09949e535726884367c6de13b8852229b21",
+      "same_order": true,
+      "station_cloud": true,
+      "stations": 29
+    },
+    "france": {
+      "forecast_stream": "5a038c2d55825b527bb9f4931b33c11f30700276468762ee44d637e13d21ba17",
+      "observation_stream": "31f2a14196cf5c7c0a5eae382c93ba41405f72ff2f51875037338775e501b575",
+      "same_order": true,
+      "station_cloud": true,
+      "stations": 8
+    },
+    "germany": {
+      "forecast_stream": "d2647e7783445ca6ce0b099f7f4096f66203d3f42959b601e55528dc1c291d81",
+      "observation_stream": "d36534a2d3487659e7d6694d1b88b5d18c215b0c8210d44583f09c5329ba8975",
+      "same_order": true,
+      "station_cloud": true,
+      "stations": 51
+    },
+    "netherlands": {
+      "forecast_stream": "0cec06c37b564abe3922a42ca79a51c1db144cdf9bc7ce79dd7bb9445e7d9f1f",
+      "observation_stream": "df9ba5fdc752de52216ef9d21de82c2bf7a5811fe891624e6f5e6a360ee656db",
+      "same_order": true,
+      "station_cloud": true,
+      "stations": 30
+    }
+  },
+  "last_date": "2018-12-31",
+  "omitted": 0,
+  "process_s": 16.538697627,
+  "raw_rows": 133590,
+  "reported": {
+    "A_ambiguous": 14097,
+    "A_width_on_A": 0.5093407441716844,
+    "B_all_ambiguous": 1643,
+    "B_extra_C_decisions": 63,
+    "B_invariant_on_A": 12454,
+    "B_lost_A_decisions": 0,
+    "B_lower_gap_on_A": 825,
+    "B_over_C": 0.9949668450906767,
+    "B_upper_gap_on_A": 10,
+    "B_width_on_A": 0.07469535306496863,
+    "C_all_ambiguous": 1580,
+    "C_invariant_on_A": 12517,
+    "C_width_on_A": 0.07328773887365828,
+    "all": 133590,
+    "country": "all",
+    "event": "all",
+    "member_frequency": 0.169063018251701,
+    "observed_frequency": 0.21318461206134753,
+    "observed_n": 101846
+  },
+  "rss_peak_KiB": 119068,
+  "sensitivity_decision_changes": [
+    0,
+    0,
+    0
+  ],
+  "sensitivity_endpoint_changes": 1,
+  "sensitivity_ensemble_changes": 1,
+  "signature_digest": "a4dcfb60d6656561491673f6fcbd6962194fdac4cc6471a970eb6d230779bd51",
+  "warm_checked": 683360,
+  "warm_mismatch": 0
+}

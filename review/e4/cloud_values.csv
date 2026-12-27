@@ -1,0 +1,6 @@
+country,all,valid,distinct,exact_octas,exactly_seven,fully_covered,minimum,maximum
+austria,29200,0,0,0,0,0,,
+belgium,211700,103998,9,103998,21510,30559,0.0,1.0
+france,58400,31102,9,31102,6221,20681,0.0,1.0
+germany,372300,175959,9,175959,39296,60022,0.0,1.0
+netherlands,219000,130184,9,130184,8795,77303,0.0,1.0

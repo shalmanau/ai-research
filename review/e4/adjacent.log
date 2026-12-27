@@ -1,0 +1,12 @@
+signature digest a4dcfb60d6656561491673f6fcbd6962194fdac4cc6471a970eb6d230779bd51
+Distinct adjacent signatures 78454 of 133599
+signature rows solved 2000 CPU s 1.062
+signature rows solved 12000 CPU s 9.445
+signature rows solved 22000 CPU s 21.973
+signature rows solved 32000 CPU s 30.948
+signature rows solved 42000 CPU s 42.122
+signature rows solved 52000 CPU s 55.954
+signature rows solved 62000 CPU s 69.239
+signature rows solved 72000 CPU s 80.345
+LPs 156908 max primal violation 1.2168044349891716e-13 maximum iterations 79 CPU seconds 85.29
+distance to nearest integer maximum 2.1316282072803006e-14

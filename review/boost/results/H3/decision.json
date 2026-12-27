@@ -1,0 +1,14 @@
+{
+  "checked": 1698208,
+  "delta64_mismatch": 1697091,
+  "max_delta": 3.524291969370097e-12,
+  "gm_full_speed": 1.5862119311116956,
+  "gm_native_speed": 9.861988230799962,
+  "gm_cert_speed": 0.7755030842157041,
+  "gm_shuffle_speed": 0.4535122319034732,
+  "wins_full": 6,
+  "wins_native": 8,
+  "wins_cert": 1,
+  "event_pass": true,
+  "cert_pass": false
+}

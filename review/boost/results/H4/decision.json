@@ -1,0 +1,18 @@
+{
+  "checked": 1698208,
+  "binary64_frozen_diff": 1696626,
+  "binary32_uncertified_diff": 46,
+  "fallback": 10376,
+  "max_rate": 0.010523351694049322,
+  "gm_frozen": 2.470211663973212,
+  "gm_frozen_random": 0.9468479315694913,
+  "gm_orig32": 2.4740451869437696,
+  "gm_orig32_random": 0.9320228790695697,
+  "gm_direct": 4.053992409649961,
+  "worst_frozen": 0.8319707959570471,
+  "wins2": 4,
+  "gm_frozen_vs_native": 15.887363242271388,
+  "gm_orig32_vs_native": 15.726832768416793,
+  "frozen_pass": true,
+  "orig32_pass": false
+}

@@ -1,0 +1,9 @@
+{
+  "cpu_s": 11.188263175,
+  "small_boxes": 660,
+  "small_infeasible": 708,
+  "small_witnesses": 5168,
+  "weather_boxes": 768,
+  "weather_infeasible": 862,
+  "weather_witnesses": 1344
+}

@@ -1,0 +1,29 @@
+eg01	oa	25	relevance	succinct data structures monotone triangular binary matrix Catalan events encoding monotonic frontiers range threshold queries
+eg02	oa	25	relevance	monotone triangular boolean matrices compression staircase frontier succinct Young diagrams Ferrers binary
+eg03	oa	25	relevance	interval hypergraph minimal hitting intervals antichains Catalan encoding threshold probabilities consecutive
+eg04	oa	25	relevance	proper interval graphs succinct representation Catalan enumeration unit interval graph decomposition integer representation
+eg05	oa	25	relevance	semiorder unit interval graph representation discrete endpoint minimum denominator integer realization
+eg06	oa	25	relevance	minimal integer representation semiorders Fishburn interval order optimization Catalan common threshold
+eg07	oa	25	relevance	unit interval graph representation minimum number of positions discrete embedding distortion integer lengths
+eg08	oa	25	relevance	quantization order preserving ordinal embeddings comparisons consecutive interval sum threshold
+eg09	oa	25	relevance	preserving threshold binary queries range sums rounding array prefix fractional
+eg10	oa	25	relevance	finite precision probability thresholding ensemble calibration post-processing decision preserving quantization
+eg11	oa	25	relevance	partial identification union chain difference constraints k consecutive sharp bounds Monge rectangular interval probability mass
+eg12	oa	25	relevance	enumeration unit interval posets bounded height semiorders representation strengths integer representation
+eg13	oa	25	relevance	sliding window probability upper lower bounds Markov minimum up down times polyhedra intervals uncertain
+eg14	oa	25	relevance	succinct representation unit interval graph order Catalan bounded lengths
+eg15	oa	25	relevance	quantizing ensemble forecasts probability threshold compression preserving multiple decision thresholds reliability
+eg16	axpage	32	relevance	"succinct" AND "unit interval graphs"
+eg17	axpage	32	relevance	"semiorders" AND "integer representation"
+eg18	axpage	32	relevance	"semiorder" AND "bounded" AND "unit interval"
+eg19	axpage	32	relevance	"unit interval graphs" AND "integer" AND "representation"
+eg20	axpage	32	relevance	"succinct" AND "Catalan" AND "interval graphs"
+eg21	axpage	32	relevance	"proper interval graphs" AND "enumeration"
+eg22	axpage	32	relevance	"min-up" AND "convex hull" AND "single unit"
+eg23	axpage	32	relevance	"monotone matrix" AND "succinct"
+eg24	axpage	32	relevance	"min up" AND "down time" AND "polytope"
+eg25	axpage	32	relevance	"calibration" AND "forecast compression"
+eg26	axpage	32	relevance	"ensemble" AND "decision" AND "quantization" AND "forecasts"
+eg27	axpage	32	relevance	"compression" AND "trajectory ensembles"
+eg28	or	32	relevance	Ensemble compression forecast decision loss
+eg29	or	32	relevance	Consecutive events bounds probability time series interval aggregation

@@ -1,0 +1,306 @@
+Using CPython 3.12.14 interpreter at: /workspace/env/bin/python
+Creating virtual environment at: .replicaenv
+Activate with: source .replicaenv/bin/activate
+Using Python 3.12.14 environment at: .replicaenv
+Resolved 26 packages in 3.31s
+Downloading pandas (12.1MiB)
+Downloading scipy (33.4MiB)
+Downloading scikit-learn (8.5MiB)
+Downloading numpy (15.8MiB)
+ Downloaded scikit-learn
+ Downloaded pandas
+ Downloaded numpy
+ Downloaded scipy
+Prepared 7 packages in 8.35s
+Installed 26 packages in 328ms
+ + catboost==1.2.10
+ + cloudpickle==3.1.3
+ + contourpy==1.4.0
+ + cycler==0.12.1
+ + fonttools==4.69.1
+ + graphviz==0.21
+ + joblib==1.6.0
+ + kiwisolver==1.5.1
+ + lightgbm==4.7.0
+ + matplotlib==3.11.2
+ + narwhals==2.31.0
+ + numpy==2.3.5
+ + packaging==26.4
+ + pandas==2.2.3
+ + pillow==13.0.0
+ + plotly==7.3.0
+ + pybind11==3.1.0
+ + pyparsing==3.3.4
+ + python-dateutil==4.0.0
+ + pytz==2026.6
+ + scikit-learn==1.8.0
+ + scipy==1.17.0
+ + six==1.17.0
+ + threadpoolctl==3.8.0
+ + tzdata==2026.6
+ + xgboost-cpu==3.5.0
+de32f8e147ee8f969599a00b7145e8561b943e916b0132b811037f8f71952a0e   data/libcatboostmodel-linux-x86_64-1.2.10.so
+9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff  data/house.zip
+40cdd29c24918e855133dce280ff59779bb0b5852898e05bafcf422a4cc0a175  data/beijing.zip
+139e9908f0a3544bb222386855c9ce107e96467306bb8e4ce936aab59e7baac4  data/seoul.zip
+b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768  data/metro.zip
+55fdb1acc25f05bd9c77aac285c424e9154ffb0dbf1bbadb56b69a1142231295  data/turbine.zip
+d82d28b33780ff1582507fcf08ae764ff648af459d58234370c551e62aadeaef  data/steel.zip
+00557d031124defb8cebc6ae62cb1833e4cadde546c6c2b1997a8925d92816b0  data/fan.zip
+7c1a3838be678585570fa7fa675217ee626b3aa277bb187dde627418b5e95ed2  data/wall.zip
+a0db79ee96ea297c22458ac77a28fba20d41246e75d24b2655ca3ab624cc08fd  data/room.zip
+4ac4ae064227c07045a99551876b54d204837e995e298b6488559e209b3deb09  data/hapt.zip
+24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2  data/hydraulic.zip
+a328bd9f4a4017546c2359b371c1a820441e9e83346922fde3c3b058c7209000  data/wearable.zip
+data/house.zip: OK
+data/beijing.zip: OK
+data/seoul.zip: OK
+data/metro.zip: OK
+data/turbine.zip: OK
+data/steel.zip: OK
+data/fan.zip: OK
+data/wall.zip: OK
+data/room.zip: OK
+data/hapt.zip: OK
+data/hydraulic.zip: OK
+data/wearable.zip: OK
+In file included from src/dyadic.cpp:2:
+src/cat_exact.cpp:132:18: warning: ‘pybind11::tuple probe(double, Arr<double>, Arr<double>)’ defined but not used [-Wunused-function]
+  132 | static py::tuple probe(double start, Arr<double> addends, Arr<double> queries){
+      |                  ^~~~~
+In file included from src/dyadic.cpp:2,
+                 from src/cache.cpp:2:
+src/cat_exact.cpp:132:18: warning: ‘pybind11::tuple probe(double, Arr<double>, Arr<double>)’ defined but not used [-Wunused-function]
+  132 | static py::tuple probe(double start, Arr<double> addends, Arr<double> queries){
+      |                  ^~~~~
+64 random ensembles, all kernels, independent NumPy comparison, ties, extreme values and safety guards passed
+bitwise ensemble output checks 32640
+certified block applications, queries (99480, 233550)
+{'dense_rows': 9782, 'fallback_rows': 11230, 'all_test_rows': 18428}
+{'cells': 96, 'rows': 8148, 'modes': ['patch', 'cell', 'scan', 'adaptive', 'diagnostic'], 'mismatches': 0}
+4ae3f46aa98eedff564a9f6924d1635173e2fd2c816004342a9be93076d3a81a  data/occupancy.zip
+2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a  data/appliances.zip
+8b6323b801363e11343ba1a5a7718e76666b715e753b3a40dbdfd1838d953fe7  data/gas.zip
+d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a  data/air.zip
+data/occupancy.zip: OK
+data/appliances.zip: OK
+data/gas.zip: OK
+data/air.zip: OK
+{'dataset': 'occupancy', 'trees': 1024, 'train_cpu_1024': 3.236510037, 'train_wall_1024': 3.283634923000136, 'model_bytes': 1148784, 'shape': [1024, 6], 'metadata': {'dataset': 'occupancy', 'train': 6107, 'val': 2036, 'p': 5, 'binary': True, 'hz': 0.016666666666666666, 'train_mean': 0.18683477976093008, 'val_mean': 0.2888015717092338, 'train_sd': 0.3897788409247157, 'val_sd': 0.4532054985186192}, 'borders_max': 119}
+{'dataset': 'occupancy', 'trees': 256, 'train_cpu_1024': 3.236510037, 'train_wall_1024': 3.283634923000136, 'model_bytes': 319312, 'shape': [256, 6], 'metadata': {'dataset': 'occupancy', 'train': 6107, 'val': 2036, 'p': 5, 'binary': True, 'hz': 0.016666666666666666, 'train_mean': 0.18683477976093008, 'val_mean': 0.2888015717092338, 'train_sd': 0.3897788409247157, 'val_sd': 0.4532054985186192}, 'borders_max': 117}
+{'dataset': 'appliances', 'trees': 1024, 'train_cpu_1024': 11.706151522, 'train_wall_1024': 11.70867582200026, 'model_bytes': 1149584, 'shape': [1024, 6], 'metadata': {'dataset': 'appliances', 'train': 11841, 'val': 3947, 'p': 25, 'binary': False, 'hz': 0.0016666666666666668, 'train_mean': 97.3921121526898, 'val_mean': 99.9214593362047, 'train_sd': 105.84460233377638, 'val_sd': 103.19825493060983}, 'borders_max': 126}
+{'dataset': 'appliances', 'trees': 256, 'train_cpu_1024': 11.706151522, 'train_wall_1024': 11.70867582200026, 'model_bytes': 314944, 'shape': [256, 6], 'metadata': {'dataset': 'appliances', 'train': 11841, 'val': 3947, 'p': 25, 'binary': False, 'hz': 0.0016666666666666668, 'train_mean': 97.3921121526898, 'val_mean': 99.9214593362047, 'train_sd': 105.84460233377638, 'val_sd': 103.19825493060983}, 'borders_max': 65}
+{'dataset': 'air', 'trees': 1024, 'train_cpu_1024': 3.3721248189999997, 'train_wall_1024': 3.3732905919996483, 'model_bytes': 1148048, 'shape': [1024, 6], 'metadata': {'dataset': 'air', 'train': 4406, 'val': 1469, 'p': 8, 'binary': False, 'hz': 0.0002777777777777778, 'train_mean': 2.050113481615978, 'val_mean': 2.5484683458134785, 'train_sd': 1.3488848930380164, 'val_sd': 1.7144897753483546}, 'borders_max': 208}
+{'dataset': 'air', 'trees': 256, 'train_cpu_1024': 3.3721248189999997, 'train_wall_1024': 3.3732905919996483, 'model_bytes': 315584, 'shape': [256, 6], 'metadata': {'dataset': 'air', 'train': 4406, 'val': 1469, 'p': 8, 'binary': False, 'hz': 0.0002777777777777778, 'train_mean': 2.050113481615978, 'val_mean': 2.5484683458134785, 'train_sd': 1.3488848930380164, 'val_sd': 1.7144897753483546}, 'borders_max': 149}
+{'dataset': 'gas', 'trees': 1024, 'train_cpu_1024': 15.903947590999998, 'train_wall_1024': 15.906347274999462, 'model_bytes': 1148080, 'shape': [1024, 6], 'metadata': {'dataset': 'gas', 'train': 50500, 'val': 841652, 'p': 16, 'binary': False, 'hz': 100.0, 'train_mean': 5.752451095354439, 'val_mean': 3.5549783283702165, 'train_sd': 5.564890930759194, 'val_sd': 5.832166467941982}, 'borders_max': 179}
+{'dataset': 'gas', 'trees': 256, 'train_cpu_1024': 15.903947590999998, 'train_wall_1024': 15.906347274999462, 'model_bytes': 314752, 'shape': [256, 6], 'metadata': {'dataset': 'gas', 'train': 50500, 'val': 841652, 'p': 16, 'binary': False, 'hz': 100.0, 'train_mean': 5.752451095354439, 'val_mean': 3.5549783283702165, 'train_sd': 5.564890930759194, 'val_sd': 5.832166467941982}, 'borders_max': 85}
+occupancy-256 exact 2036 delta errors 1914 loss 0.01678 chrono ns {'native': 3655.5, 'flat': 3573.1, 'batch': 424.9, 'float': 485.7, 'byte': 484.5, 'serial': 201.7, 'prefix': 176.1, 'cert': 198.8} prefix speed 2.75
+occupancy-1024 exact 2036 delta errors 1809 loss 0.01592 chrono ns {'native': 9625.9, 'flat': 12934.8, 'batch': 925.7, 'float': 1949.2, 'byte': 1825.5, 'serial': 751.8, 'prefix': 726.3, 'cert': 473.5} prefix speed 2.51
+appliances-256 exact 3947 delta errors 3824 loss 100.05175 chrono ns {'native': 4387.5, 'flat': 4313.6, 'batch': 513.0, 'float': 2617.4, 'byte': 774.1, 'serial': 482.9, 'prefix': 456.9, 'cert': 767.6} prefix speed 1.69
+appliances-1024 exact 3947 delta errors 3929 loss 114.16681 chrono ns {'native': 14637.1, 'flat': 14296.4, 'batch': 1890.3, 'float': 10701.3, 'byte': 2680.9, 'serial': 1749.4, 'prefix': 1693.1, 'cert': 2665.2} prefix speed 1.58
+air-256 exact 1469 delta errors 1464 loss 0.74555 chrono ns {'native': 4206.4, 'flat': 3973.3, 'batch': 495.0, 'float': 560.9, 'byte': 682.1, 'serial': 759.9, 'prefix': 725.5, 'cert': 1114.6} prefix speed 0.77
+air-1024 exact 1469 delta errors 1465 loss 0.75615 chrono ns {'native': 14613.9, 'flat': 14746.0, 'batch': 1707.3, 'float': 2242.9, 'byte': 2293.8, 'serial': 2750.8, 'prefix': 2644.1, 'cert': 4156.1} prefix speed 0.85
+gas-256 exact 841652 delta errors 841470 loss 4.94053 chrono ns {'native': 4113.3, 'flat': 3985.7, 'batch': 473.1, 'float': 593.3, 'byte': 662.9, 'serial': 326.1, 'prefix': 292.4, 'cert': 372.8} prefix speed 2.03
+gas-1024 exact 841652 delta errors 841216 loss 5.51217 chrono ns {'native': 13826.7, 'flat': 13702.2, 'batch': 1564.6, 'float': 2402.8, 'byte': 2198.8, 'serial': 1426.4, 'prefix': 1354.8, 'cert': 1727.8} prefix speed 1.62
+   dataset  trees       loss   rows  window  delta_errors    delta_max    changes      first  cert_hit       native         flat       batch        float        byte      serial      prefix        cert  full_speed  native_speed  cert_speed  random_speed  prefix_round_p95  compile_ms
+       air   1024   0.756146   1469    1469          1465 1.403322e-13 354.980926   5.365804  0.066853 14613.906739 14746.040844 1707.284888  2242.940436 2293.795099 2750.794418 2644.142614 4156.053778    0.848268      5.526898    0.636215      0.346469       2727.221818    0.843297
+       air    256   0.745553   1469    1469          1464 2.309264e-14  86.638283   5.183924  0.058498  4206.400953  3973.305650  494.970534   560.910710  682.091763  759.901838  725.492852 1114.570967    0.773144      5.476699    0.650917      0.329600        748.791818    0.262598
+appliances   1024 114.166810   3947    3947          3929 3.524292e-12  57.671313  34.104663  0.283384 14637.069420 14296.429440 1890.316190 10701.295921 2680.896630 1749.410945 1693.112744 2665.215860    1.583413      8.443873    0.635263      0.462776       1723.730124    0.961501
+appliances    256 100.051754   3947    3947          3824 6.323830e-13  14.688545  31.596300  0.253833  4387.467444  4313.555359  513.018917  2617.369648  774.090575  482.862089  456.925682  767.568533    1.694128      9.440387    0.595290      0.394582        465.346711    0.369176
+       gas   1024   5.512168 841652   32768        841216 1.977085e-12  28.984568  67.571888  0.519991 13826.653473 13702.249939 1564.581940  2402.777161 2198.762268 1426.360657 1354.787292 1727.830688    1.622958     10.113949    0.784097      0.628875       1469.206970    0.763779
+       gas    256   4.940528 841652   32768        841470 2.892797e-12   6.299668  57.260641  0.529387  4113.305084  3985.658844  473.116821   593.288635  662.907227  326.124695  292.354065  372.814484    2.029350     13.632986    0.784181      0.616712        315.582913    0.216090
+ occupancy   1024   0.015923   2036    2036          1809 1.598721e-14  12.926781 436.142998  0.908123  9625.881631 12934.784872  925.680501  1949.222741 1825.539293  751.843075  726.346022  473.534872    2.513319     13.252474    1.533881      0.541611        739.771169    0.640997
+ occupancy    256   0.016777   2036    2036          1914 3.108624e-14   5.322359 128.761671  0.766830  3655.495580  3573.100196  424.868287   485.675540  484.522593  201.703944  176.063720  198.788176    2.751973     20.294358    0.885685      0.408525        213.604273    0.285843
+{'checked': 1698208, 'delta64_mismatch': 1697091, 'max_delta': 3.524291969370097e-12, 'gm_full_speed': 1.5862119311116956, 'gm_native_speed': 9.861988230799962, 'gm_cert_speed': 0.7755030842157041, 'gm_shuffle_speed': 0.4535122319034732, 'wins_full': 6, 'wins_native': 8, 'wins_cert': 1, 'event_pass': True, 'cert_pass': False}
+occupancy-256 guard 5.485389920067974e-12 max observed 1.9273471707492718e-13 fallback 0 chronological ns {'qfloat': 576.6, 'qbyte': 509.0, 'adaptive': 140.6, 'direct': 40.2, 'cert32': 144.3, 'float': 537.6, 'byte': 492.9, 'proj_float': 567.0, 'proj_byte': 515.2, 'native': 3853.2, 'flat': 3753.3, 'batch': 417.5, 'proj_native': 3869.1, 'proj_flat': 3767.6, 'proj_batch': 425.1} Q speed 3.62 shuffled 0.89 adapter speed 3.42
+occupancy-1024 guard 2.1856294551980685e-11 max observed 1.4654943925052066e-13 fallback 0 chronological ns {'qfloat': 2328.2, 'qbyte': 1700.0, 'adaptive': 172.5, 'direct': 71.9, 'cert32': 181.6, 'float': 2226.6, 'byte': 1680.4, 'proj_float': 2237.5, 'proj_byte': 1687.9, 'native': 13117.6, 'flat': 12932.2, 'batch': 1397.1, 'proj_native': 13100.2, 'proj_flat': 12991.0, 'proj_batch': 1205.9} Q speed 9.78 shuffled 0.92 adapter speed 9.25
+appliances-256 guard 3.5106495488435035e-10 max observed 1.3145040611561853e-11 fallback 0 chronological ns {'qfloat': 2534.8, 'qbyte': 801.6, 'adaptive': 574.5, 'direct': 270.5, 'cert32': 584.8, 'float': 2350.7, 'byte': 778.1, 'proj_float': 2635.8, 'proj_byte': 776.4, 'native': 4200.0, 'flat': 4188.0, 'batch': 526.6, 'proj_native': 4275.9, 'proj_flat': 4313.2, 'proj_batch': 518.9} Q speed 1.35 shuffled 0.89 adapter speed 1.33
+appliances-1024 guard 5.595211405307055e-09 max observed 1.290345608140342e-10 fallback 2 chronological ns {'qfloat': 5587.0, 'qbyte': 2117.4, 'adaptive': 1396.1, 'direct': 577.4, 'cert32': 1573.6, 'float': 7608.2, 'byte': 2153.3, 'proj_float': 6227.9, 'proj_byte': 2198.9, 'native': 10434.6, 'flat': 8829.7, 'batch': 1253.2, 'proj_native': 9626.3, 'proj_flat': 10329.4, 'proj_batch': 1484.2} Q speed 1.52 shuffled 0.92 adapter speed 1.37
+air-256 guard 1.3713474800169936e-12 max observed 5.1514348342607263e-14 fallback 0 chronological ns {'qfloat': 555.9, 'qbyte': 758.5, 'adaptive': 628.0, 'direct': 617.9, 'cert32': 636.0, 'float': 501.7, 'byte': 710.5, 'proj_float': 522.5, 'proj_byte': 705.2, 'native': 4168.3, 'flat': 4462.4, 'batch': 429.3, 'proj_native': 4340.4, 'proj_flat': 4106.8, 'proj_batch': 475.7} Q speed 0.83 shuffled 1.06 adapter speed 0.79
+air-1024 guard 1.0928147275990342e-11 max observed 2.1382895454280515e-13 fallback 1 chronological ns {'qfloat': 2480.8, 'qbyte': 2407.8, 'adaptive': 2405.3, 'direct': 1922.6, 'cert32': 2566.5, 'float': 2292.1, 'byte': 2635.8, 'proj_float': 2248.5, 'proj_byte': 2567.8, 'native': 13421.3, 'flat': 14530.8, 'batch': 1418.0, 'proj_native': 13440.2, 'proj_flat': 14847.9, 'proj_batch': 1226.6} Q speed 0.93 shuffled 0.87 adapter speed 0.89
+gas-256 guard 2.1941559680271897e-11 max observed 9.938716516444401e-13 fallback 1516 chronological ns {'qfloat': 364.1, 'qbyte': 616.4, 'adaptive': 99.3, 'direct': 102.6, 'cert32': 106.0, 'float': 521.7, 'byte': 600.1, 'proj_float': 470.1, 'proj_byte': 597.9, 'native': 3830.1, 'flat': 3698.2, 'batch': 388.0, 'proj_native': 2586.5, 'proj_flat': 3517.9, 'proj_batch': 390.7} Q speed 3.67 shuffled 1.14 adapter speed 4.92
+gas-1024 guard 1.7485035641584548e-10 max observed 3.0375701953744283e-12 fallback 8857 chronological ns {'qfloat': 2449.2, 'qbyte': 2335.7, 'adaptive': 333.8, 'direct': 336.8, 'cert32': 325.7, 'float': 2410.1, 'byte': 2290.7, 'proj_float': 2439.2, 'proj_byte': 2236.1, 'native': 13766.8, 'flat': 13694.3, 'batch': 1676.8, 'proj_native': 14175.1, 'proj_flat': 13750.9, 'proj_batch': 1670.1} Q speed 6.7 shuffled 0.91 adapter speed 7.03
+   dataset  trees   rows  fallback_rate  dense_fraction  q_speed  q_random  fp32_speed  fp32_random  direct_speed  direct_random
+       air   1024   1469       0.000681        0.977536 0.934820  0.870090    0.893092     0.763030      1.169500       0.302306
+       air    256   1469       0.000000        0.977536 0.831971  1.060671    0.788937     0.884872      0.845612       0.266684
+appliances   1024   3947       0.000507        0.474284 1.516667  0.920447    1.368321     1.018019      3.666857       0.431379
+appliances    256   3947       0.000000        0.506714 1.351398  0.889780    1.330537     0.823825      2.870196       0.303414
+       gas   1024 841652       0.010523        0.015512 6.698886  0.911504    7.032854     0.865786      6.639879       0.693589
+       gas    256 841652       0.001801        0.010018 3.666123  1.139907    4.922886     1.579100      3.549484       0.717314
+ occupancy   1024   2036       0.000000        0.070727 9.783671  0.921157    9.254325     0.877610     23.481215       0.555109
+ occupancy    256   2036       0.000000        0.189587 3.619532  0.893005    3.415162     0.838064     12.666036       0.363310
+{'checked': 1698208, 'binary64_frozen_diff': 1696626, 'binary32_uncertified_diff': 46, 'fallback': 10376, 'max_rate': 0.010523351694049322, 'gm_frozen': 2.470211663973212, 'gm_frozen_random': 0.9468479315694913, 'gm_orig32': 2.4740451869437696, 'gm_orig32_random': 0.9320228790695697, 'gm_direct': 4.053992409649961, 'worst_frozen': 0.8319707959570471, 'wins2': 4, 'gm_frozen_vs_native': 15.887363242271388, 'gm_orig32_vs_native': 15.726832768416793, 'frozen_pass': True, 'orig32_pass': False}
+house 12 2075259 [1237057, 403746, 396147] [80000, 20000, 396147]
+beijing 14 43824 [23419, 8567, 8535] [23419, 8567, 8535]
+seoul 18 8760 [5256, 1752, 1752] [5256, 1752, 1752]
+metro 19 40575 [24345, 8115, 8115] [24345, 8115, 8115]
+turbine 9 36733 [22191, 7158, 7384] [22191, 7158, 7384]
+steel 10 35040 [20924, 7004, 7004] [20924, 7004, 7004]
+fan 10 153000 [97383, 26559, 26559] [80000, 20000, 26559]
+wall 24 5456 [3273, 1091, 1092] [3273, 1091, 1092]
+room 15 10129 [6077, 2026, 2026] [6077, 2026, 2026]
+hapt 18 1122772 [425692, 158307, 164407] [80000, 20000, 164407]
+hydraulic 6 13230000 [7938000, 2646000, 2646000] [80000, 20000, 2646000]
+wearable 6 42239 [24959, 8160, 9120] [24959, 8160, 9120]
+house cat 21 best 8 trees 301 cpu 21.583 test 0.5648963221797215
+house cat 42 best 8 trees 259 cpu 21.718 test 0.5644084089185836
+house cat 84 best 8 trees 239 cpu 21.079 test 0.5652417062646842
+beijing cat 21 best 6 trees 155 cpu 3.902 test 21.400251619040482
+beijing cat 42 best 6 trees 142 cpu 3.283 test 21.303342453184232
+beijing cat 84 best 6 trees 119 cpu 3.549 test 21.455801796151757
+seoul cat 21 best 8 trees 969 cpu 10.225 test 314.20678550540214
+seoul cat 42 best 8 trees 974 cpu 9.777 test 320.6817646913757
+seoul cat 84 best 6 trees 778 cpu 7.641 test 286.27170106833717
+metro cat 21 best 6 trees 310 cpu 5.737 test 472.4613392545708
+metro cat 42 best 8 trees 221 cpu 5.656 test 469.85434896217663
+metro cat 84 best 8 trees 266 cpu 5.874 test 469.3620323130645
+turbine cat 21 best 6 trees 85 cpu 4.057 test 1.4613013846433247
+turbine cat 42 best 6 trees 53 cpu 3.221 test 1.4514041787569614
+turbine cat 84 best 8 trees 36 cpu 2.854 test 1.4736872839312765
+steel cat 21 best 6 trees 333 cpu 7.263 test 12.667868978723545
+steel cat 42 best 8 trees 254 cpu 8.752 test 12.707800353657285
+steel cat 84 best 6 trees 440 cpu 9.159 test 12.659069913463686
+fan cat 21 best 8 trees 83 cpu 11.715 test 0.05883629182823176
+fan cat 42 best 6 trees 127 cpu 11.354 test 0.05225378016840885
+fan cat 84 best 8 trees 135 cpu 14.394 test 0.0633881972659134
+wall cat 21 best 8 trees 267 cpu 14.569 test 0.010073360183127383
+wall cat 42 best 6 trees 886 cpu 23.941 test 0.012701190816668394
+wall cat 84 best 6 trees 711 cpu 28.692 test 0.013282204346168834
+room cat 21 best 8 trees 44 cpu 1.468 test 0.8260039210379083
+room cat 42 best 6 trees 37 cpu 1.511 test 0.8232477670342858
+room cat 84 best 8 trees 62 cpu 1.563 test 0.8338486486369081
+hapt cat 21 best 8 trees 179 cpu 20.148 test 0.012101983359923447
+hapt cat 42 best 6 trees 107 cpu 16.627 test 0.01336275493889685
+hapt cat 84 best 8 trees 154 cpu 18.817 test 0.013054806178933159
+hydraulic cat 21 best 6 trees 743 cpu 31.239 test 25.753710841636572
+hydraulic cat 42 best 6 trees 356 cpu 22.105 test 29.766471551286756
+hydraulic cat 84 best 8 trees 506 cpu 21.811 test 32.275899896878855
+wearable cat 21 best 8 trees 73 cpu 4.322 test 0.16370454489010605
+wearable cat 42 best 6 trees 123 cpu 5.268 test 0.16462582065078318
+wearable cat 84 best 6 trees 131 cpu 4.661 test 0.16354404351082097
+house 21 T 301 D/A 0.982 min(D,C)/A 0.782 shuffled D/A 0.91 max_shift 1.6209256159527285e-13
+house 42 T 259 D/A 1.043 min(D,C)/A 0.755 shuffled D/A 0.907 max_shift 1.4210854715202004e-13
+house 84 T 239 D/A 1.08 min(D,C)/A 0.806 shuffled D/A 0.922 max_shift 1.3944401189291966e-13
+beijing 21 T 155 D/A 0.837 min(D,C)/A 0.837 shuffled D/A 0.834 max_shift 6.821210263296962e-12
+beijing 42 T 142 D/A 0.846 min(D,C)/A 0.846 shuffled D/A 0.452 max_shift 5.5990767577895895e-12
+beijing 84 T 119 D/A 0.593 min(D,C)/A 0.593 shuffled D/A 0.84 max_shift 4.661160346586257e-12
+seoul 21 T 969 D/A 0.895 min(D,C)/A 0.803 shuffled D/A 0.812 max_shift 1.1004885891452432e-10
+seoul 42 T 974 D/A 0.816 min(D,C)/A 0.816 shuffled D/A 0.822 max_shift 9.57243173616007e-11
+seoul 84 T 778 D/A 0.89 min(D,C)/A 0.872 shuffled D/A 0.831 max_shift 8.981260180007666e-11
+metro 21 T 310 D/A 0.959 min(D,C)/A 0.755 shuffled D/A 0.913 max_shift 1.4006218407303095e-10
+metro 42 T 221 D/A 1.361 min(D,C)/A 0.992 shuffled D/A 0.955 max_shift 5.6843418860808015e-11
+metro 84 T 266 D/A 0.816 min(D,C)/A 0.807 shuffled D/A 0.754 max_shift 1.3642420526593924e-10
+turbine 21 T 85 D/A 0.816 min(D,C)/A 0.816 shuffled D/A 0.78 max_shift 1.5409895581797173e-13
+turbine 42 T 53 D/A 0.958 min(D,C)/A 0.958 shuffled D/A 0.657 max_shift 7.882583474838611e-14
+turbine 84 T 36 D/A 0.7 min(D,C)/A 0.7 shuffled D/A 0.488 max_shift 8.79296635503124e-14
+steel 21 T 333 D/A 1.012 min(D,C)/A 1.012 shuffled D/A 1.071 max_shift 1.9255708139098715e-12
+steel 42 T 254 D/A 1.016 min(D,C)/A 1.016 shuffled D/A 0.876 max_shift 1.6910917111090384e-12
+steel 84 T 440 D/A 1.025 min(D,C)/A 0.868 shuffled D/A 0.847 max_shift 3.61666252501891e-12
+fan 21 T 83 D/A 0.723 min(D,C)/A 0.723 shuffled D/A 0.887 max_shift 5.861977570020827e-14
+fan 42 T 127 D/A 1.242 min(D,C)/A 1.242 shuffled D/A 0.99 max_shift 1.3322676295501878e-13
+fan 84 T 135 D/A 0.892 min(D,C)/A 0.892 shuffled D/A 0.858 max_shift 1.6697754290362354e-13
+wall 21 T 267 D/A 0.925 min(D,C)/A 0.848 shuffled D/A 0.893 max_shift 9.14823772291129e-14
+wall 42 T 886 D/A 0.994 min(D,C)/A 0.687 shuffled D/A 0.902 max_shift 1.7408297026122455e-13
+wall 84 T 711 D/A 0.991 min(D,C)/A 0.706 shuffled D/A 0.916 max_shift 1.7763568394002505e-13
+room 21 T 44 D/A 2.34 min(D,C)/A 1.319 shuffled D/A 0.814 max_shift 5.329070518200751e-15
+room 42 T 37 D/A 3.203 min(D,C)/A 1.121 shuffled D/A 0.936 max_shift 3.3306690738754696e-15
+room 84 T 62 D/A 3.182 min(D,C)/A 1.311 shuffled D/A 0.864 max_shift 5.773159728050814e-15
+hapt 21 T 179 D/A 1.436 min(D,C)/A 1.292 shuffled D/A 0.902 max_shift 2.3447910280083306e-13
+hapt 42 T 107 D/A 1.411 min(D,C)/A 1.281 shuffled D/A 0.84 max_shift 9.769962616701378e-14
+hapt 84 T 154 D/A 1.359 min(D,C)/A 1.223 shuffled D/A 0.902 max_shift 2.255973186038318e-13
+hydraulic 21 T 743 D/A 9.244 min(D,C)/A 3.12 shuffled D/A 0.944 max_shift 1.9554136088117957e-11
+hydraulic 42 T 356 D/A 7.827 min(D,C)/A 3.492 shuffled D/A 0.93 max_shift 5.4569682106375694e-12
+hydraulic 84 T 506 D/A 3.748 min(D,C)/A 1.829 shuffled D/A 0.918 max_shift 1.0459189070388675e-11
+wearable 21 T 73 D/A 0.86 min(D,C)/A 0.86 shuffled D/A 0.694 max_shift 6.217248937900877e-14
+wearable 42 T 123 D/A 0.905 min(D,C)/A 0.905 shuffled D/A 0.824 max_shift 8.126832540256146e-14
+wearable 84 T 131 D/A 0.815 min(D,C)/A 0.815 shuffled D/A 0.828 max_shift 7.993605777301127e-14
+H5a {
+  "tasks": 12,
+  "seeds": [
+    21,
+    42,
+    84
+  ],
+  "rows": 9834423,
+  "shifted": 9580473,
+  "unequal_projected": 0,
+  "max_shift": 1.4006218407303095e-10,
+  "max_guard_ratio": 0.11049107142857141,
+  "max_abs_loss_change": 5.6274984672199935e-12,
+  "largest_state_bytes": 1202,
+  "largest_index_bytes": 67692,
+  "validation_cx_spearman": -0.8251748251748254,
+  "spearman_asymptotic_p": 0.0009513628555555001,
+  "pass_dense": false,
+  "pass_cache": false,
+  "pass_all": false
+}
+dense {'gm': 1.2259284056552024, 'lo': 0.9159720859055711, 'hi': 1.8053163495987072, 'wins': 6, 'ties': 0, 'p_one_sided': 0.61279296875, 'min': 0.7488106547218096, 'max': 6.472920352236186} cache-aware {'gm': 0.9834884527247009, 'lo': 0.8329062441331544, 'hi': 1.2285209782910425, 'wins': 3, 'ties': 0, 'p_one_sided': 0.980712890625, 'min': 0.7435262637487194, 'max': 2.7112207319694304}
+house 266.333 1.034 0.780 7.830 0.819 2.162 0.128 0.106 0.791
+beijing 138.667 0.749 0.749 6.536 0.783 0.833 0.300 0.290 0.974
+seoul 907.000 0.866 0.830 6.328 0.558 1.005 0.340 0.341 0.995
+metro 265.667 1.021 0.845 6.129 0.542 1.616 0.318 0.322 0.977
+turbine 58.000 0.818 0.818 10.043 0.963 0.404 0.364 0.433 0.899
+steel 342.333 1.018 0.963 8.577 0.725 1.217 0.259 0.242 0.808
+fan 115.000 0.929 0.929 10.127 0.984 1.009 0.200 0.193 0.814
+wall 621.333 0.969 0.744 6.545 0.646 1.815 0.251 0.224 0.912
+room 47.667 2.878 1.247 36.679 3.027 3.628 0.012 0.041 0.168
+hapt 146.667 1.402 1.265 9.308 1.055 1.752 0.088 0.101 0.435
+hydraulic 535.000 6.473 2.711 43.112 4.906 10.275 0.059 0.027 0.074
+wearable 109.000 0.859 0.859 9.650 1.117 0.357 0.847 0.755 0.871
+{'dataset': 'house', 'test': 396147, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'beijing', 'test': 8535, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'seoul', 'test': 1752, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'metro', 'test': 8115, 'train_feature_hits': 2, 'val_feature_hits': 4}
+{'dataset': 'turbine', 'test': 7384, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'steel', 'test': 7004, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'fan', 'test': 26559, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'wall', 'test': 1092, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'room', 'test': 2026, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'hapt', 'test': 164407, 'train_feature_hits': 0, 'val_feature_hits': 0}
+{'dataset': 'hydraulic', 'test': 2646000, 'train_feature_hits': 0, 'val_feature_hits': 67}
+{'dataset': 'wearable', 'test': 9120, 'train_feature_hits': 2019, 'val_feature_hits': 529}
+wearable [24959, 8160, 9120] [22079, 7680, 9120] [0, 0, 0]
+{'hydraulic': {'cycles': 2205, 'unique': 2205, 'cross_split': []}}
+wearable cat 21 best 6 trees 109 cpu 4.545 test 0.17271884566079485
+wearable cat 42 best 6 trees 85 cpu 4.382 test 0.17224832598656242
+wearable cat 84 best 6 trees 99 cpu 4.352 test 0.17492532522106516
+wearable 21 T 109 D/A 0.927 min(D,C)/A 0.927 shuffled D/A 0.829 max_shift 6.766809335090329e-14
+wearable 42 T 85 D/A 0.822 min(D,C)/A 0.822 shuffled D/A 0.733 max_shift 6.483702463810914e-14
+wearable 84 T 99 D/A 0.888 min(D,C)/A 0.888 shuffled D/A 0.761 max_shift 7.183142969324763e-14
+H5a {
+  "tasks": 12,
+  "seeds": [
+    21,
+    42,
+    84
+  ],
+  "rows": 9834423,
+  "shifted": 9580561,
+  "unequal_projected": 0,
+  "max_shift": 1.4006218407303095e-10,
+  "max_guard_ratio": 0.11049107142857141,
+  "max_abs_loss_change": 5.6274984672199935e-12,
+  "largest_state_bytes": 1202,
+  "largest_index_bytes": 67692,
+  "validation_cx_spearman": -0.8111888111888113,
+  "spearman_asymptotic_p": 0.0013633152527271926,
+  "pass_dense": false,
+  "pass_cache": false,
+  "pass_all": false
+}
+dense {'gm': 1.228099418153866, 'lo': 0.9176145502231844, 'hi': 1.8066410366801446, 'wins': 6, 'ties': 0, 'p_one_sided': 0.61279296875, 'min': 0.7488106547218096, 'max': 6.472920352236186} cache-aware {'gm': 0.9852301251692801, 'lo': 0.8347384390692867, 'hi': 1.2298790014249885, 'wins': 3, 'ties': 0, 'p_one_sided': 0.980712890625, 'min': 0.7435262637487194, 'max': 2.7112207319694304}
+house 266.333 1.034 0.780 7.830 0.819 2.162 0.128 0.106 0.791
+beijing 138.667 0.749 0.749 6.536 0.783 0.833 0.300 0.290 0.974
+seoul 907.000 0.866 0.830 6.328 0.558 1.005 0.340 0.341 0.995
+metro 265.667 1.021 0.845 6.129 0.542 1.616 0.318 0.322 0.977
+turbine 58.000 0.818 0.818 10.043 0.963 0.404 0.364 0.433 0.899
+steel 342.333 1.018 0.963 8.577 0.725 1.217 0.259 0.242 0.808
+fan 115.000 0.929 0.929 10.127 0.984 1.009 0.200 0.193 0.814
+wall 621.333 0.969 0.744 6.545 0.646 1.815 0.251 0.224 0.912
+room 47.667 2.878 1.247 36.679 3.027 3.628 0.012 0.041 0.168
+hapt 146.667 1.402 1.265 9.308 1.055 1.752 0.088 0.101 0.435
+hydraulic 535.000 6.473 2.711 43.112 4.906 10.275 0.059 0.027 0.074
+wearable 97.667 0.878 0.878 9.432 1.076 0.388 0.800 0.684 0.864
+All 39 score files match HEAD on original/projected prediction hashes and diagnostics.
+Corrected total model-row scores: 9834423

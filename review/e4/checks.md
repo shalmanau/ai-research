@@ -1,0 +1,9 @@
+# Additional independent checks
+
+Added after seeing this review's primary aggregates. These are exploratory cross-checks. The problem statement and investigator's results remain separate. Only the original problem statement has been read.
+
+1. Recompute lower A endpoints as the maximal feasible non-hitting mass in a system of difference constraints. Certify the integer answer with a subunit gap test using the maximum possible cycle denominator. Implement in C++ without a numerical optimizer.
+2. Recompute upper A endpoints by assigning one marker to each selected hitting path. Prefix flows terminate at marker starts and reserve enough consecutive 11 edges. This formulation does not require the marker to be the first hit. Check the exact agreement within the primary count tolerance on all distinct forecast signatures.
+3. Stress the empirical decision ratio at all 51 possible nontrivial integer decision boundaries. Test sensitivity to holding out each month. Show observed calibration diagnostics stratified by event and station country. These exploratory checks do not change the primary risk threshold.
+
+4. Inspect the observational counterexample with missingness bounds. The B-low group of 4,730 already contains 1,082 complete positive trajectories. Even treating all incomplete trajectories as negative, their observed frequency is at least 22.88%. This motivates an exploratory audit over all partial readings. Fill all missing bits with zero for the lower bound and one for the upper. The event is monotone. These finite-sample bounds have no independence assumption. Inspect cloud rounding and the effect of using a strict rather than inclusive cutoff in observations, keeping forecast selection fixed. No weather or forecast safety claim is licensed by the fixed-query interval results.

@@ -1,0 +1,135 @@
+{
+  "counterexamples": {
+    "A_stronger_lower": {
+      "A": [
+        1.0,
+        1.0
+      ],
+      "B": [
+        0.5,
+        1.0
+      ],
+      "C": [
+        1.0,
+        1.0
+      ],
+      "examples": [
+        "1111010000",
+        "0000101111"
+      ],
+      "k": 4,
+      "long": [
+        0.5,
+        1.0
+      ],
+      "ones": [
+        1.0,
+        1.0
+      ]
+    },
+    "A_stronger_upper": {
+      "A": [
+        0.5,
+        0.5
+      ],
+      "B": [
+        0.5,
+        1.0
+      ],
+      "C": [
+        0.5,
+        0.5
+      ],
+      "examples": [
+        "111101111",
+        "000010000"
+      ],
+      "k": 4,
+      "long": [
+        0.5,
+        1.0
+      ],
+      "ones": [
+        0.5,
+        0.5
+      ]
+    },
+    "all_zero_intervals": {
+      "A": [
+        0.5,
+        1.0
+      ],
+      "B": [
+        0.5,
+        1.0
+      ],
+      "C": [
+        0.5,
+        0.5
+      ],
+      "examples": [
+        "11011",
+        "00000"
+      ],
+      "k": 2,
+      "long": [
+        0.5,
+        1.0
+      ],
+      "ones": [
+        0.5,
+        1.0
+      ]
+    },
+    "short_one_constraints": {
+      "A": [
+        1.0,
+        1.0
+      ],
+      "B": [
+        0.5,
+        1.0
+      ],
+      "C": [
+        1.0,
+        1.0
+      ],
+      "examples": [
+        "110100",
+        "001011"
+      ],
+      "k": 2,
+      "long": [
+        0.5,
+        1.0
+      ],
+      "ones": [
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "empirical": {
+    "B_pairs": 303,
+    "C_pairs": 225,
+    "LP_solves": 1662,
+    "all_x_scanned": 1048576,
+    "forced_C_cases": 63,
+    "forced_C_checked": 48,
+    "long_pairs": 303,
+    "max_C_path_count": 118408,
+    "max_residual": 1.1368683772161603e-12,
+    "total_cases": 303,
+    "unique_y": 2452
+  },
+  "seconds": 335.908514802,
+  "small": {
+    "A_endpoint_pairs": 5863,
+    "B_endpoint_pairs": 5863,
+    "C_endpoint_pairs": 5863,
+    "LP_solves": 24312,
+    "horizon_threshold_cases": 55,
+    "long_endpoint_pairs": 5863,
+    "max_residual": 4.591882429849619e-13
+  }
+}

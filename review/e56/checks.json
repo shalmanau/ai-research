@@ -1,0 +1,13 @@
+{
+  "band_cases": 3220,
+  "band_feasible": 1709,
+  "band_witnesses": 3418,
+  "lower_examples": 128,
+  "lp_laws": 108,
+  "lp_objectives": 3744,
+  "lp_subhorizons": 990,
+  "lp_worst": 2.3314683517128287e-15,
+  "quantization_comparisons": 47140,
+  "roundings": 1664,
+  "seed": 20261227
+}

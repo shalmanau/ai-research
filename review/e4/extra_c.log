@@ -1,0 +1,16 @@
+large C pairs 5 max paths 77165 CPU s 4.749327981
+large C pairs 10 max paths 77165 CPU s 8.30745563
+large C pairs 15 max paths 77165 CPU s 13.098070530000001
+large C pairs 20 max paths 77165 CPU s 16.109260515
+large C pairs 25 max paths 77165 CPU s 19.003185569
+large C pairs 30 max paths 77165 CPU s 23.026638184
+large C pairs 35 max paths 95921 CPU s 27.69518128
+large C pairs 40 max paths 95921 CPU s 31.081823227
+large C pairs 45 max paths 95921 CPU s 33.73168129
+large C pairs 50 max paths 95921 CPU s 36.412627381
+large C pairs 55 max paths 95921 CPU s 39.223476806
+large C pairs 60 max paths 95921 CPU s 42.253518625
+large C pairs 65 max paths 95921 CPU s 47.638405703
+large C pairs 70 max paths 118408 CPU s 52.706661323
+large C pairs 75 max paths 118408 CPU s 57.471028365
+{"additional_pairs": 78, "additional_forced": 15, "total_verified_C": 303, "total_verified_C_extra": 63, "max_paths": 118408, "max_residual": 7.780442956573097e-13, "max_error": 2.7711166694643907e-13, "cpu_s": 61.248281033000005}

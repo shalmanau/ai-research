@@ -1,0 +1,12 @@
+direct box LP horizon 1 {'feasible': 60}
+direct box LP horizon 2 {'feasible': 177, 'infeasible': 3}
+direct box LP horizon 3 {'feasible': 345, 'infeasible': 15}
+direct box LP horizon 4 {'feasible': 556, 'infeasible': 44}
+direct box LP horizon 5 {'feasible': 810, 'infeasible': 90}
+direct box LP horizon 6 {'feasible': 1111, 'infeasible': 149}
+direct box LP horizon 7 {'feasible': 1455, 'infeasible': 225}
+direct box LP horizon 8 {'feasible': 1829, 'infeasible': 331}
+direct box LP horizon 9 {'feasible': 2250, 'infeasible': 450}
+direct {"feasible": 2250, "infeasible": 450, "max_absolute_error": 1.7763568394002505e-15}
+batched {"compatible_pairs": 4096}
+empirical {"pairs": 400770, "graph_cpu_s": 3.0203565670000003, "batched_cpu_s": 0.5955477270000031, "detail": [{"radius": 0, "max_upper_increase": 0, "max_lower_decrease": 0}, {"radius": 1, "max_upper_increase": 32, "max_lower_decrease": 9}, {"radius": 2, "max_upper_increase": 49, "max_lower_decrease": 17}]}

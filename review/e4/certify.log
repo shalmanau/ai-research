@@ -1,0 +1,12 @@
+All signatures 133599 distinct 78454 read CPU s 8.015137132
+exact lower exceptional cases 0 CPU s 6.317539011000001
+lower absolute discrepancy 1.4210854715202004e-14
+prefix LPs 10000 CPU s 3.2464350510000024
+prefix LPs 20000 CPU s 7.746033130000001
+prefix LPs 30000 CPU s 12.970778605
+prefix LPs 40000 CPU s 18.047418529
+prefix LPs 50000 CPU s 21.06657075
+prefix LPs 60000 CPU s 25.787103130000002
+prefix LPs 70000 CPU s 30.163860995000004
+upper absolute discrepancy 2.1316282072803006e-14
+{"records": 133599, "distinct": 78454, "max_lower_error": 1.4210854715202004e-14, "max_upper_error": 2.1316282072803006e-14, "prefix_max_residual": 1.865174681370263e-14, "prefix_max_iterations": 62, "unresolved_lower": 0, "total_s": 46.783261255999996, "difference_s": 6.317539011000001, "prefix_s": 32.400063281}

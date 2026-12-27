@@ -1,0 +1,2 @@
+synthetic boxes 660 witnesses and exclusions [5168, 708]
+{"small_boxes": 660, "small_witnesses": 5168, "small_infeasible": 708, "weather_boxes": 768, "weather_witnesses": 1344, "weather_infeasible": 862, "cpu_s": 11.188263175}

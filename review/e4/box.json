@@ -1,0 +1,33 @@
+{
+  "batched": {
+    "compatible_pairs": 4096
+  },
+  "cpu_s": 34.279399358000006,
+  "direct": {
+    "feasible": 2250,
+    "infeasible": 450,
+    "max_absolute_error": 1.7763568394002505e-15
+  },
+  "empirical": {
+    "batched_cpu_s": 0.5955477270000031,
+    "detail": [
+      {
+        "max_lower_decrease": 0,
+        "max_upper_increase": 0,
+        "radius": 0
+      },
+      {
+        "max_lower_decrease": 9,
+        "max_upper_increase": 32,
+        "radius": 1
+      },
+      {
+        "max_lower_decrease": 17,
+        "max_upper_increase": 49,
+        "radius": 2
+      }
+    ],
+    "graph_cpu_s": 3.0203565670000003,
+    "pairs": 400770
+  }
+}

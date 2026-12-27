@@ -1,0 +1,12 @@
+{
+  "difference_s": 6.317539011000001,
+  "distinct": 78454,
+  "max_lower_error": 1.4210854715202004e-14,
+  "max_upper_error": 2.1316282072803006e-14,
+  "prefix_max_iterations": 62,
+  "prefix_max_residual": 1.865174681370263e-14,
+  "prefix_s": 32.400063281,
+  "records": 133599,
+  "total_s": 46.783261255999996,
+  "unresolved_lower": 0
+}

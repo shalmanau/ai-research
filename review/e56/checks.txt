@@ -1,0 +1,3 @@
+bands {'band_cases': 3220, 'band_witnesses': 3418, 'band_feasible': 1709}
+quantization {'band_cases': 3220, 'band_witnesses': 3418, 'band_feasible': 1709, 'lower_examples': 128, 'quantization_comparisons': 47140, 'roundings': 1664}
+lp {'band_cases': 3220, 'band_witnesses': 3418, 'band_feasible': 1709, 'lower_examples': 128, 'quantization_comparisons': 47140, 'roundings': 1664, 'lp_laws': 108, 'lp_objectives': 3744, 'lp_subhorizons': 990, 'lp_worst': np.float64(2.3314683517128287e-15)}

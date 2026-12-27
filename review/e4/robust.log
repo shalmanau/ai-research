@@ -1,0 +1,17 @@
+g++ -O3 -std=c++17 -fPIC -shared -Wall -Wextra -o robust.so robust.cpp
+/workspace/env/bin/python -u robust.py
+full path LP decision pairs verified 1620
+robust classification CPU s 2.8313527920000006
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 0, 'n': 14097, 'low': 4730, 'high': 7724, 'invariant': 12454, 'resolved': 0.8834503795133717, 'retention': 1.0}
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 1, 'n': 14097, 'low': 0, 'high': 4526, 'invariant': 4526, 'resolved': 0.321061218699014, 'retention': 0.36341737594347195}
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 2, 'n': 14097, 'low': 0, 'high': 2864, 'invariant': 2864, 'resolved': 0.2031637937149748, 'retention': 0.2299662758952947}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 0, 'n': 315, 'low': 74, 'high': 195, 'invariant': 269, 'resolved': 0.8539682539682539, 'retention': 1.0}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 1, 'n': 315, 'low': 0, 'high': 60, 'invariant': 60, 'resolved': 0.19047619047619047, 'retention': 0.22304832713754646}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 2, 'n': 315, 'low': 0, 'high': 24, 'invariant': 24, 'resolved': 0.0761904761904762, 'retention': 0.08921933085501858}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 0, 'n': 897, 'low': 308, 'high': 481, 'invariant': 789, 'resolved': 0.8795986622073578, 'retention': 1.0}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 1, 'n': 897, 'low': 0, 'high': 252, 'invariant': 252, 'resolved': 0.2809364548494983, 'retention': 0.3193916349809886}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 2, 'n': 897, 'low': 0, 'high': 158, 'invariant': 158, 'resolved': 0.17614269788182832, 'retention': 0.2002534854245881}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 0, 'n': 12885, 'low': 4348, 'high': 7048, 'invariant': 11396, 'resolved': 0.8844392704695382, 'retention': 1.0}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 1, 'n': 12885, 'low': 0, 'high': 4214, 'invariant': 4214, 'resolved': 0.32704695382227394, 'retention': 0.36977886977886976}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 2, 'n': 12885, 'low': 0, 'high': 2682, 'invariant': 2682, 'resolved': 0.2081490104772992, 'retention': 0.23534573534573536}
+overall CPU s 22.916832062

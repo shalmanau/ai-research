@@ -1,0 +1,12 @@
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 0, 'n': 14097, 'low': 4730, 'high': 7724, 'invariant': 12454, 'resolved': 0.8834503795133717, 'retention': 1.0}
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 1, 'n': 14097, 'low': 3994, 'high': 6906, 'invariant': 10900, 'resolved': 0.7732141590409307, 'retention': 0.8752208125903325}
+{'event': 'all', 'scope': 'A_ambiguous', 'radius': 2, 'n': 14097, 'low': 3340, 'high': 6146, 'invariant': 9486, 'resolved': 0.672909129602043, 'retention': 0.7616829934157701}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 0, 'n': 315, 'low': 74, 'high': 195, 'invariant': 269, 'resolved': 0.8539682539682539, 'retention': 1.0}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 1, 'n': 315, 'low': 33, 'high': 126, 'invariant': 159, 'resolved': 0.5047619047619047, 'retention': 0.5910780669144982}
+{'event': 'freeze', 'scope': 'A_ambiguous', 'radius': 2, 'n': 315, 'low': 18, 'high': 87, 'invariant': 105, 'resolved': 0.3333333333333333, 'retention': 0.3903345724907063}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 0, 'n': 897, 'low': 308, 'high': 481, 'invariant': 789, 'resolved': 0.8795986622073578, 'retention': 1.0}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 1, 'n': 897, 'low': 217, 'high': 382, 'invariant': 599, 'resolved': 0.6677814938684504, 'retention': 0.7591888466413181}
+{'event': 'warm', 'scope': 'A_ambiguous', 'radius': 2, 'n': 897, 'low': 144, 'high': 307, 'invariant': 451, 'resolved': 0.5027870680044593, 'retention': 0.5716096324461344}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 0, 'n': 12885, 'low': 4348, 'high': 7048, 'invariant': 11396, 'resolved': 0.8844392704695382, 'retention': 1.0}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 1, 'n': 12885, 'low': 3744, 'high': 6398, 'invariant': 10142, 'resolved': 0.7871168024835079, 'retention': 0.88996138996139}
+{'event': 'cloud', 'scope': 'A_ambiguous', 'radius': 2, 'n': 12885, 'low': 3178, 'high': 5752, 'invariant': 8930, 'resolved': 0.6930539386883974, 'retention': 0.7836082836082836}

@@ -1,0 +1,4 @@
+numpy==2.5.5
+scipy==1.18.1
+numcodecs==0.18.0
+highspy==1.16.1
