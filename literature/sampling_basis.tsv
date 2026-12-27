@@ -1,0 +1,29 @@
+sb01	oa	25	relevance	Gaussian latin hypercube rotation minimizing variance quadratic forms orthogonal transformation effective dimension
+sb02	oa	25	relevance	optimization latin hypercube non additive variance minimization rotation ANOVA transformations Gaussian integral
+sb03	oa	25	relevance	variance reduction randomized quasi Monte Carlo joint diagonalization orthogonal transformation Hessian gradient regression
+sb04	oa	25	relevance	integrand adapted quasi Monte Carlo basis Hermite expansion Gaussian rotations orthogonal transformations ANOVA
+sb05	oa	25	relevance	latin hypercube estimator variance exact ANOVA decomposition Owen jittered finite sample
+sb06	oa	25	relevance	adapted rotation ANOVA Gaussian integrands orthogonal transformations Monte Carlo hedging quadratic quasi Monte Carlo dimension
+sb07	oa	25	relevance	sufficient dimension reduction joint diagonalization inverse regression sliced variance estimation conditional distribution Gaussian
+sb08	oa	25	relevance	polynomial chaos additive structure orthogonal rotation diagonalization quadratic approximation effective dimensions uncertainty
+sb09	oa	25	relevance	linear transformation Latin hypercube gaussian ANOVA decomposition low effective dimension variance reduction Wang Sloan
+sb10	oa	25	relevance	optimal sampling design multiple integrands multivariate variance Latin hypercube density
+sb11	oa	25	relevance	conditional distribution based sensitivity analysis Gini CDF Cramer von Mises Sobol energy distance indices
+sb12	oa	25	relevance	sliced average variance estimation joint approximate diagonalization multiple index dimension reduction
+sb13	oa	25	relevance	Gaussian integrals variance reduction additive approximations randomized quasi Monte Carlo dimension reduction optimal coordinates
+sb14	oa	25	relevance	estimating first order Sobol indices single iid sample sorted conditional expectations distribution estimator
+sb15	oa	25	relevance	Latin hypercube sampling exact variance formula orthogonal ANOVA finite sample decomposition Owen Stein
+sb16	axpage	32	relevance	"Latin hypercube" AND "ANOVA" AND "variance"
+sb17	axpage	32	relevance	"Gaussian" AND "quasi-Monte Carlo" AND "rotations" AND "variance"
+sb18	axpage	32	relevance	"orthogonal transformations" AND "effective dimension"
+sb19	axpage	32	relevance	"additive approximation" AND "rotation" AND "ANOVA"
+sb20	axpage	32	relevance	"joint diagonalization" AND "quasi-Monte Carlo"
+sb21	axpage	32	relevance	"polynomial chaos" AND "rotation" AND "Hermite"
+sb22	axpage	32	relevance	"quasi-Monte Carlo" AND "Hessian" AND "variance reduction"
+sb23	axpage	32	relevance	"ANOVA decomposition" AND "orthogonal transformation"
+sb24	axpage	32	relevance	"Latin hypercube sampling" AND "variance reduction"
+sb25	axpage	32	relevance	"ANOVA" AND "rotation" AND "Gaussian" AND "dimension reduction"
+sb26	axpage	32	relevance	"randomized quasi-Monte Carlo" AND "regression" AND "effective dimension"
+sb27	axpage	32	relevance	"approximate joint diagonalization" AND "dimension reduction"
+sb28	or	32	relevance	Rotation quasi Monte Carlo integration ANOVA
+sb29	or	32	relevance	Active subspaces dimension reduction joint diagonalization
