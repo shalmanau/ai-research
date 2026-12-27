@@ -1,0 +1,14 @@
+# R1. Independent audit of the base/instruct contrast
+
+The principal investigator has read the primary author's Appendix D, the analyst's design, the claimed figures and data schema. No analyst code is used. This is a targeted reproduction, followed by an alternative diagnostic on the same sources. It is not a new random sample.
+
+## Checks fixed before recalculation
+
+* Download all 16 verdict tables independently at upstream Git commit 1e56509d2ce6d368daddaf8e15a7a0914d28c920. Check their hashes against the team's data. Match judges by issuer, items by UID, row and gold. Respect released predictions at probability 0.5. Use every eligible pair, record zero variances.
+* Directly compute covariance between class means, covariance of centered error vectors and ordinary correlations. Contrast macro means, first across nondegenerate unordered pairs and then across datasets. Recompute the rank-based statistic with tied ranks within labels. Tolerance for rounded primary figures ±0.0001. Check every leave-one-family-out and leave-one-dataset-out contrast. As an alternative uncertainty check, use a cluster multiplier bootstrap on covariance influence functions (one positive weight per source row across both panels), seed 410, independent by benchmark. If a pair's variance is zero at the empirical distribution it remains excluded.
+* Test a rival explanation. A change in the dependence of raw scores might not imply a change in which items are misranked. On source rows with exactly one positive and one negative, compare the scores directly, awarding half an error for a tie. This is invariant to strictly increasing per-judge recalibration. Report mean paired error, cross-judge correlation of paired errors, fraction of ties and fraction with at least four of eight strictly wrong. Decompose shift of correct ordering vs joint errors. Ties as independent fair coins form a sensitivity. Apply equally to every source with ≥100 complete pairs. These are exploratory checks of a distinct estimand.
+* A reversal in mean association cannot establish a causal effect of fine-tuning. A change in the error rate alone can change binary correlation. A positive between-class term is a real contribution to shared decisions under the original scorer. No claim about the full RAIM stacking analysis follows from this audit.
+
+## Scope of internal review
+
+This work is an open, user-requested AI audit of public research artefacts. All generated reviews are working notes, with final scientific responsibility retained by the human project owner. No editor or formal venue is involved. Review code runs locally. Only public sources and numerical aggregates are used. No confidential submissions, private source texts or third-party review tools are involved. The first analyst and reviewer share a model family and infrastructure. This limits independence. Source hashes, software, code and aggregate audit notes are retained in the project.
