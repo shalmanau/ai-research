@@ -1,0 +1,243 @@
+{
+  "models": {
+    "mrpc_roberta": {
+      "classes": 1,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/cross-encoder/quora-roberta-base/resolve/86e2599701ff4f66fba25493db9602f884f73f16/onnx/model.onnx",
+          "54d46af47d58e81400db15a553fed543bd1b02a3ebba6cdf194a0c6ced6714cb",
+          498905040
+        ],
+        "s8": [
+          "https://huggingface.co/cross-encoder/quora-roberta-base/resolve/86e2599701ff4f66fba25493db9602f884f73f16/onnx/model_qint8_avx512.onnx",
+          "f11ae2b71d9c51757c6842582352dbba3757dc56ca7ecaad09137250c59352a5",
+          126017827
+        ],
+        "tokenizer": [
+          "https://huggingface.co/cross-encoder/quora-roberta-base/resolve/86e2599701ff4f66fba25493db9602f884f73f16/tokenizer.json",
+          "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+          3558642
+        ],
+        "u8": [
+          "https://huggingface.co/cross-encoder/quora-roberta-base/resolve/86e2599701ff4f66fba25493db9602f884f73f16/onnx/model_quint8_avx2.onnx",
+          "f483440ba8e675c2d152249374a5537fa04f30a5564ae5c0f50c479ab3e280e6",
+          126017824
+        ]
+      },
+      "pad": 1,
+      "repo": "cross-encoder/quora-roberta-base",
+      "task": "mrpc"
+    },
+    "qnli_electra": {
+      "classes": 1,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/cross-encoder/qnli-electra-base/resolve/c7dea87c98b2269a935686c31336e97e837cbbeb/onnx/model.onnx",
+          "595b37541289472b7b784ed2af05bcad6000991a2657aeee4f92f68b42ae61d9",
+          438212375
+        ],
+        "s8": [
+          "https://huggingface.co/cross-encoder/qnli-electra-base/resolve/c7dea87c98b2269a935686c31336e97e837cbbeb/onnx/model_qint8_avx512.onnx",
+          "7e9ab1c954aa56d216a3c749b6b9d55b17ac9001b0d7f71241e186fe681dfe36",
+          110780504
+        ],
+        "tokenizer": [
+          "https://huggingface.co/cross-encoder/qnli-electra-base/resolve/c7dea87c98b2269a935686c31336e97e837cbbeb/tokenizer.json",
+          "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          711396
+        ],
+        "u8": [
+          "https://huggingface.co/cross-encoder/qnli-electra-base/resolve/c7dea87c98b2269a935686c31336e97e837cbbeb/onnx/model_quint8_avx2.onnx",
+          "06b08fd2c1eaca66567ce68a9086f40e8784f5bc77de113ac90aa89e24f0ea16",
+          110780501
+        ]
+      },
+      "pad": 0,
+      "repo": "cross-encoder/qnli-electra-base",
+      "task": "qnli"
+    },
+    "rte_deberta": {
+      "classes": 3,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/onnx/model.onnx",
+          "59fd8dd78926e15907ab419303179e4196bdedd710e888773e2f0143fe430897",
+          568032787
+        ],
+        "s8": [
+          "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/onnx/model_qint8_avx512.onnx",
+          "a1da6815c8da542d16381c7d84892d409b4b6604d655bb3054ecb15dd8714e6e",
+          172503006
+        ],
+        "tokenizer": [
+          "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/tokenizer.json",
+          "5124ef2ead1a10a717703bc436de7f353da76d6340e4587719b42b1693707964",
+          8656624
+        ],
+        "u8": [
+          "https://huggingface.co/cross-encoder/nli-deberta-v3-small/resolve/fa2804872c3b4bd748f38c0185cc85775361e735/onnx/model_quint8_avx2.onnx",
+          "03c2221313dc0c3eac9cec1f746d1319d33f2c2901fcce1c0f08f4daac9b6dae",
+          172503005
+        ]
+      },
+      "pad": 0,
+      "repo": "cross-encoder/nli-deberta-v3-small",
+      "task": "rte"
+    },
+    "sst_distilbert": {
+      "classes": 2,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/onnx-community/distilbert-base-uncased-finetuned-sst-2-english-ONNX/resolve/fd49941c1b822846cb14970cdf430a7cfbe0f5b9/onnx/model.onnx",
+          "a9f2985366fffcb56471d386a65e0b7cbe326b350eb194a470ec5d991f44a460",
+          267953577
+        ],
+        "s8": [
+          "https://huggingface.co/onnx-community/distilbert-base-uncased-finetuned-sst-2-english-ONNX/resolve/fd49941c1b822846cb14970cdf430a7cfbe0f5b9/onnx/model_int8.onnx",
+          "1bc93de9f1da185c67028dbac37df6c14939256e0851d28e8f9c2994d338ac4c",
+          67537148
+        ],
+        "tokenizer": [
+          "https://huggingface.co/onnx-community/distilbert-base-uncased-finetuned-sst-2-english-ONNX/resolve/fd49941c1b822846cb14970cdf430a7cfbe0f5b9/tokenizer.json",
+          "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          711396
+        ],
+        "u8": [
+          "https://huggingface.co/onnx-community/distilbert-base-uncased-finetuned-sst-2-english-ONNX/resolve/fd49941c1b822846cb14970cdf430a7cfbe0f5b9/onnx/model_uint8.onnx",
+          "8321e02a1319059d403608ec3d2d7da99dee8dbef8c5d5759a444ecfa69dde25",
+          67537148
+        ]
+      },
+      "pad": 0,
+      "repo": "onnx-community/distilbert-base-uncased-finetuned-sst-2-english-ONNX",
+      "task": "sst2"
+    },
+    "wiki_minilm": {
+      "classes": 1,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx/model.onnx",
+          "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+          91011230
+        ],
+        "s8": [
+          "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx/model_qint8_avx512.onnx",
+          "3573b6b9593cb2f75987a31815d409ca3dd8808629118fd20451bb1a5d90cec7",
+          23200716
+        ],
+        "tokenizer": [
+          "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/tokenizer.json",
+          "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          711396
+        ],
+        "u8": [
+          "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2/resolve/233902d25c440f23af6f7d6e94d2946bac0bee0a/onnx/model_quint8_avx2.onnx",
+          "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9",
+          23200716
+        ]
+      },
+      "pad": 0,
+      "repo": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "task": "wiki"
+    },
+    "wiki_tinybert": {
+      "classes": 1,
+      "files": {
+        "fp32": [
+          "https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L-2-v2/resolve/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc/onnx/model.onnx",
+          "0eac39ee56a3edf98d0beee17fa1bb368a5a1d8c8671b5afd6dd71677f8d8496",
+          17604619
+        ],
+        "s8": [
+          "https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L-2-v2/resolve/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc/onnx/model_qint8_avx512.onnx",
+          "7497b40504d425ef6482693039690106dca4f1f8d88fb5c4aedd63e73ed6ef68",
+          4518071
+        ],
+        "tokenizer": [
+          "https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L-2-v2/resolve/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc/tokenizer.json",
+          "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          711396
+        ],
+        "u8": [
+          "https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L-2-v2/resolve/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc/onnx/model_quint8_avx2.onnx",
+          "a1ebdfe09dc81382cfabe64ddce946c1e75c9afaef0ec4e8d4f6d8274b23b48c",
+          4518068
+        ]
+      },
+      "pad": 0,
+      "repo": "cross-encoder/ms-marco-TinyBERT-L-2-v2",
+      "task": "wiki"
+    }
+  },
+  "tasks": {
+    "mrpc": {
+      "fields": [
+        "idx",
+        "sentence1",
+        "sentence2"
+      ],
+      "file": [
+        "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/mrpc/validation-00000-of-00001.parquet",
+        "33c007dbf5bfa8463d87a13e6226df8c0fcf2596c2cd39d0f3bb79754e00f50f",
+        75678
+      ],
+      "limit": 408,
+      "rows": 408
+    },
+    "qnli": {
+      "fields": [
+        "idx",
+        "question",
+        "sentence"
+      ],
+      "file": [
+        "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/qnli/validation-00000-of-00001.parquet",
+        "e69311b81dc65589286091d9905a27617a90436dd215c7a59832fa8f4f336169",
+        872062
+      ],
+      "limit": 1024,
+      "rows": 5463
+    },
+    "rte": {
+      "fields": [
+        "idx",
+        "sentence1",
+        "sentence2"
+      ],
+      "file": [
+        "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/rte/validation-00000-of-00001.parquet",
+        "fb2aa2e04f551133ba663617a15ae133dc22b0f6a969bc0629b5ea6003ee9cf8",
+        69020
+      ],
+      "limit": 277,
+      "rows": 277
+    },
+    "sst2": {
+      "fields": [
+        "idx",
+        "sentence"
+      ],
+      "file": [
+        "https://huggingface.co/datasets/nyu-mll/glue/resolve/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/sst2/validation-00000-of-00001.parquet",
+        "a1371f3b3a7b0bcefa8388799a9359dc3ce76c349cc0079507a7991364fd2a9b",
+        72819
+      ],
+      "limit": 872,
+      "rows": 872
+    },
+    "wiki": {
+      "fields": [
+        "question_id",
+        "question",
+        "answer"
+      ],
+      "file": [
+        "https://huggingface.co/datasets/microsoft/wiki_qa/resolve/3f104672b5de699878fe7907afc486f0de325eb5/data/test-00000-of-00001.parquet",
+        "eb309da359eda13c4a68fcd0dbff5cc7fc4b73d8fda2585d162606dc035b9c48",
+        593691
+      ],
+      "limit": 6165,
+      "rows": 6165
+    }
+  }
+}

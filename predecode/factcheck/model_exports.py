@@ -1,4 +1,5 @@
 """Read public object metadata for the exact revision in the deployment diagnostic."""
+
 import json
 from pathlib import Path
 from urllib.request import urlopen
@@ -17,7 +18,7 @@ exports = {
 }
 for key in ["s8", "u8", "fp32"]:
     path, sha, size = FILES[key]
-    assert exports[path[len(ROOT) + 1:]] == dict(size=size, sha256=sha)
+    assert exports[path[len(ROOT) + 1 :]] == dict(size=size, sha256=sha)
 assert exports["onnx/model_qint8_arm64.onnx"] == exports["onnx/model_qint8_avx512.onnx"]
 assert exports["onnx/model_qint8_avx512.onnx"] == exports["onnx/model_qint8_avx512_vnni.onnx"]
 obj = dict(public_url=url, commit=revision, exports=exports)

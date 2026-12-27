@@ -1,0 +1,11 @@
+random shapes 270 output cells incl. different unrolls 1674950 differences 0, reference saturation failures 15591 flips 397 padding avoided 510
+768 768 128 safe 0 0 checks passed
+768 768 128 reflect 0 51 checks passed
+768 3072 256 safe 0 0 checks passed
+768 3072 256 reflect 0 186 checks passed
+3072 768 128 safe 0 0 checks passed
+3072 768 128 reflect 0 191 checks passed
+257 134 48 safe 402 0 checks passed
+257 134 48 reflect 402 4 checks passed
+141 1 16 safe 3 0 checks passed
+141 1 16 reflect 3 0 checks passed

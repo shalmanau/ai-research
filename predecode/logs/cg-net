@@ -1,0 +1,7 @@
+base s 0.208 [1, 1, 2, 1, 2, 1] 0.0
+direct {'mode': 'direct', 'block': 128, 'mr': 4, 'mats': 38, 'original': 43059456, 'packed': 43069440, 'extra': 0, 'padded': 0, 'flips': 0, 'params': 45094572, 'bytes': 84821518, 'orig_bytes': 82823065, 'seconds': 6.4186123330000555}
+direct s 0.224 [1, 1, 1, 1, 1, 1] 4.285512447357178
+safe {'mode': 'safe', 'block': 128, 'mr': 4, 'mats': 38, 'original': 43059456, 'packed': 43149824, 'extra': 49408, 'padded': 80384, 'flips': 0, 'params': 45178096, 'bytes': 84905042, 'orig_bytes': 82823065, 'seconds': 15.235869871001341}
+safe s 0.606 [1, 1, 2, 1, 2, 1] 0.0
+reflect {'mode': 'reflect', 'block': 128, 'mr': 4, 'mats': 38, 'original': 43059456, 'packed': 43117568, 'extra': 28160, 'padded': 48128, 'flips': 61633, 'params': 45144580, 'bytes': 84871526, 'orig_bytes': 82823065, 'seconds': 43.10467672699451}
+reflect s 0.579 [1, 1, 2, 1, 2, 1] 0.0

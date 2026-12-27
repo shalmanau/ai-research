@@ -145,16 +145,26 @@ def main():
     hit_rows = []
     null_ids = {row["uid"] for row in groups["test"] if int(row["null_y"])}
     for policy in ("any", "without_topic_in_reviews"):
-        trigger = [row for row in events if policy=="any" or not int(row["in_review"])]
+        trigger = [row for row in events if policy == "any" or not int(row["in_review"])]
         ids = {row["uid"] for row in trigger}
         overlapping = [row for row in trigger if int(row["keyword_overlaps_null"])]
         specific = {row["uid"] for row in overlapping}
         assert specific.issubset(ids & null_ids)
-        hit_rows.append(dict(method=policy, field_warnings=len(trigger), overlapping_fields=len(overlapping),
-                             sentence_warnings=len(ids), null_sentences=len(ids & null_ids),
-                             sentences_with_overlapping_field=len(specific)))
+        hit_rows.append(
+            dict(
+                method=policy,
+                field_warnings=len(trigger),
+                overlapping_fields=len(overlapping),
+                sentence_warnings=len(ids),
+                null_sentences=len(ids & null_ids),
+                sentences_with_overlapping_field=len(specific),
+            )
+        )
     dump(OUT / "localization.csv", hit_rows)
-    manifest = {p.name: digest(p) for p in [TRACE, OUT / "metrics.csv", OUT / "intervals.csv", OUT/"localization.csv"]}
+    manifest = {
+        p.name: digest(p)
+        for p in [TRACE, OUT / "metrics.csv", OUT / "intervals.csv", OUT / "localization.csv"]
+    }
     (OUT / "files.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
     for r in stats:
         print(r["split"], r["method"], r["warnings"], r["n"], r["found_error"], r["found_null"], r["n_null"])

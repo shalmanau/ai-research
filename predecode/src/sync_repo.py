@@ -14,6 +14,8 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'logs/ca-finaldev','logs/by-confirm','logs/cg-tests','logs/cg-net','logs/cg-fused','logs/cg-amd','data/cg*/*.json.gz','logs/ci-tests','logs/ci-cpp','logs/ci-prof','logs/ci-fused','logs/cj-smoke','logs/cj-micro-amd','data/cfkernel/cj*.json.gz',
+'factcheck/multi_files.json','results/ca*.json','guard/*.txt',
 'logs/ce-audit','logs/ce-input','logs/ce-run','logs/bw-score','logs/by-held-fetch','logs/by-held-pack','logs/by-coder',
 'logs/cf-check','logs/cf-audit-small','logs/cf-smoke','logs/cf-fit','intsafe/*.py','intsafe/*.cpp','intsafe/*.md','intsafe/*.html','intsafe/*.js','intsafe/*.txt','data/cf*/cf*.json.gz',
 'factcheck/portability/*.csv','factcheck/portability/*.json','factcheck/portability/*.json.gz','factcheck/portability_view.html','factcheck/*.sha256','factcheck/model_exports.json',

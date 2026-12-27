@@ -35,7 +35,8 @@ def values(model):
         rows.append(x)
     assert len(rows) == len({r[0] for r in rows}) == 277
     source = next(
-        r for r in table(prefix + "between_hosts.csv")
+        r
+        for r in table(prefix + "between_hosts.csv")
         if r["condition"] == "batched" and (extra or r["model"] == model)
     )
     count = sum(r[3] != r[5] for r in rows)
@@ -55,7 +56,9 @@ def main():
     assert len({tuple(tuple(x[:2]) for x in v["pairs"]) for v in variants.values()}) == 1
     data = dict(hosts=[host(h) for h in ("local", "remote")], variants=variants)
     template = Path("portability_view_template.html").read_text()
-    packed = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    packed = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
+        "<", "\\u003c"
+    )
     assert template.count("/*RESULTS*/") == 1
     Path("portability_view.html").write_text(template.replace("/*RESULTS*/", packed))
     print("Portability comparison written for", len(variants), "conditions")

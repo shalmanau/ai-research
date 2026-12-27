@@ -1,0 +1,13 @@
+ok 11 28 33 direct changed 203 flips 0
+ok 11 28 33 safe changed 0 flips 0
+ok 11 28 33 reflect changed 0 flips 7
+ok 2 36 128 direct changed 201 flips 0
+ok 2 36 128 safe changed 0 flips 0
+ok 2 36 128 reflect changed 0 flips 0
+ok 9 64 3 direct changed 19 flips 0
+ok 9 64 3 safe changed 0 flips 0
+ok 9 64 3 reflect changed 0 flips 12
+ok 6 768 128 direct changed 768 flips 0
+ok 6 768 128 safe changed 0 flips 0
+ok 6 768 128 reflect changed 0 flips 0
+ORT binding arithmetic cells 4242

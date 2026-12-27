@@ -15,6 +15,7 @@ from bridge import unit,center
 from zero import Text,blocks,graph
 from compression import Code,scalar,factors,lexical_basis
 TOOLS=('projection','lexical4','principal4','graph','bm25')
+ALL_TOOLS=TOOLS+('principal2',)
 TASKS=('scifact','nfcorpus')
 MAGIC=b'RIDX01'
 def signature(doc_ids,docs):
@@ -28,13 +29,14 @@ def signature(doc_ids,docs):
 def pack_index(doc_ids,docs,x,mode,txt=None):
  n=len(docs)
  assert n==len(doc_ids)==len(set(doc_ids)) and n<65536
- assert mode in TOOLS and len(x)==n and x.shape[1]==384 and np.isfinite(x).all()
- header=MAGIC+bytes([TOOLS.index(mode)])+signature(doc_ids,docs)
+ assert mode in ALL_TOOLS and len(x)==n and x.shape[1]==384 and np.isfinite(x).all()
+ header=MAGIC+bytes([ALL_TOOLS.index(mode)])+signature(doc_ids,docs)
  if mode=='bm25':return header
  if mode=='graph':
   neighbor=graph(unit(center(x.astype('d'))),blocks(docs))
   return header+neighbor.astype('<u2').tobytes()
  y=factors(x)[1]
+ if mode=='principal2':return header+scalar(y[:,:64],2).payload
  if mode=='projection':return header+y.astype('<f4').tobytes()
  if mode=='lexical4':
   if txt is None:txt=Text(docs,[],True)
@@ -49,8 +51,8 @@ def z(a):
 class Service:
  def __init__(self,doc_ids,docs,blob,txt=None):
   n=len(docs)
-  if blob[:len(MAGIC)]!=MAGIC or blob[len(MAGIC)]>=len(TOOLS):raise ValueError('bad index header')
-  self.mode=TOOLS[blob[len(MAGIC)]]
+  if blob[:len(MAGIC)]!=MAGIC or blob[len(MAGIC)]>=len(ALL_TOOLS):raise ValueError('bad index header')
+  self.mode=ALL_TOOLS[blob[len(MAGIC)]]
   if blob[len(MAGIC)+1:len(MAGIC)+33]!=signature(doc_ids,docs):raise ValueError('document mismatch')
   data=blob[len(MAGIC)+33:]
   self.doc_ids=doc_ids
@@ -68,6 +70,7 @@ class Service:
    self.extra_bytes=sum(v.nbytes for v in (self.adj.data,self.adj.indices,self.adj.indptr))
   else:
    if self.mode=='projection':self.f=np.frombuffer(data,dtype='<f4').reshape(n,384)
+   elif self.mode=='principal2':self.f=Code(n,64,2,'scalar',data).read().astype('f')
    else:self.f=Code(n,128,4,'scalar',data).read().astype('f')
    assert np.isfinite(self.f).all()
    self.extra_bytes=self.f.nbytes
@@ -85,7 +88,8 @@ class Service:
    v=np.log1p(count/(4.*self.p[cols]))@freq
   else:
    # Decoded F only. Neither its unknown original orientation nor X is needed.
-   v=self.f@(z(b)@self.f)
+   q=b if self.mode=='principal2' else z(b)
+   v=self.f@(q@self.f)
   return z(b)+z(v)
  def search(self,query,k=10):
   score=self.score(query)
@@ -103,7 +107,7 @@ def main():
   step.add_argument('index',type=Path)
   if name=='export':
    step.add_argument('--old',choices=('mini','e5'),default='mini')
-   step.add_argument('--mode',choices=TOOLS,default='projection')
+   step.add_argument('--mode',choices=ALL_TOOLS,default='projection')
    step.add_argument('--archive',type=Path,help='directory of old 256-token document npz archives')
   else:
    opt=step.add_mutually_exclusive_group(required=True)

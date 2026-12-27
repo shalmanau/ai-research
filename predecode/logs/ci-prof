@@ -1,0 +1,54 @@
+0 50 {'batch': 0, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+1 100 {'batch': 1, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+2 126 {'batch': 2, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+3 176 {'batch': 3, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+4 226 {'batch': 4, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+5 276 {'batch': 5, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+6 326 {'batch': 6, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+7 352 {'batch': 7, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+8 378 {'batch': 8, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+9 428 {'batch': 9, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+10 478 {'batch': 10, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+11 504 {'batch': 11, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+12 554 {'batch': 12, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+13 604 {'batch': 13, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+14 654 {'batch': 14, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+15 704 {'batch': 15, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+16 730 {'batch': 16, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+17 780 {'batch': 17, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+18 830 {'batch': 18, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+19 880 {'batch': 19, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+20 930 {'batch': 20, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+21 980 {'batch': 21, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+22 1030 {'batch': 22, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+23 1080 {'batch': 23, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+24 1130 {'batch': 24, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+25 1180 {'batch': 25, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+26 1230 {'batch': 26, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+27 1280 {'batch': 27, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+28 1306 {'batch': 28, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+29 1356 {'batch': 29, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+30 1430 {'batch': 30, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+31 1504 {'batch': 31, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+32 1578 {'batch': 32, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+33 1652 {'batch': 33, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+34 1726 {'batch': 34, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+35 1800 {'batch': 35, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+36 1898 {'batch': 36, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+37 1996 {'batch': 37, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+38 2094 {'batch': 38, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+39 2192 {'batch': 39, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+40 2314 {'batch': 40, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+41 2436 {'batch': 41, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+42 2558 {'batch': 42, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+43 2680 {'batch': 43, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+44 2826 {'batch': 44, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+45 2996 {'batch': 45, 'max_drift': 0.0, 'outputs': 6, 'class_diff': 0}
+46 3022 {'batch': 46, 'max_drift': 0.0, 'outputs': 1, 'class_diff': 0}
+all unique cells 636255744 rows 473642 {'pair_min': 0.01182, 'box_min': 0.07054, 'c_zero': 8.53819, 'clamp0': 17.65895, 'at_min': 0.03853, 'perfect': 96.10064, 'perfect_box': 77.73276, 'flips': 3.9969}
+all node cells 817921536 rows 710186 {'pair_min': 0.00939, 'box_min': 0.0594, 'c_zero': 8.5002, 'clamp0': 17.49505, 'at_min': 0.03016, 'perfect': 97.18144, 'perfect_box': 80.0679, 'flips': 3.2469}
+all product cells 837279988992 rows 817709631 {'pair_min': 0.00575, 'box_min': 0.04571, 'c_zero': 12.67758, 'clamp0': 25.83036, 'at_min': 0.01988, 'perfect': 97.9235, 'perfect_box': 82.22331, 'flips': 3.35639}
+valid unique cells 621450240 rows 462626 {'pair_min': 0.012, 'box_min': 0.07099, 'c_zero': 8.55474, 'clamp0': 17.69163, 'at_min': 0.03906, 'perfect': 96.07653, 'perfect_box': 78.01702, 'flips': 3.86208}
+valid node cells 798885888 rows 693662 {'pair_min': 0.00953, 'box_min': 0.05912, 'c_zero': 8.51289, 'clamp0': 17.51955, 'at_min': 0.03058, 'perfect': 97.16014, 'perfect_box': 80.87527, 'flips': 2.91078}
+valid product cells 817787485440 rows 798673983 {'pair_min': 0.00583, 'box_min': 0.04542, 'c_zero': 12.68735, 'clamp0': 25.85001, 'at_min': 0.02013, 'perfect': 97.90458, 'perfect_box': 82.75409, 'flips': 3.16031}
+instrumentation drift 0.0 0

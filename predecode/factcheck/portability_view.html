@@ -41,6 +41,17 @@ td:first-child,th:first-child{text-align:left}
 input{accent-color:var(--green)}
 footer{color:var(--sub);font-size:13px;margin:16px 2px 6px}
 @media(max-width:930px){main{max-width:776px}.metrics{grid-template-columns:repeat(2,1fr)}.compare{grid-template-columns:1fr}.controls{grid-template-columns:1fr;gap:8px}}
+@media(max-width:800px){
+ table,tbody{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+ tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 3px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+ tbody td{padding:0;text-align:left;border:none}
+ tbody td::before{display:block;color:var(--sub);font-size:11px;font-weight:450}
+ tbody td:nth-child(1){grid-column:span 2}tbody td:nth-child(1)::before{content:"№ в RTE"}
+ tbody td:nth-child(2)::before{content:"Разметка"}
+ tbody td:nth-child(3)::before{content:"Оценка I"}tbody td:nth-child(4)::before{content:"Ответ I"}
+ tbody td:nth-child(5)::before{content:"Оценка II"}tbody td:nth-child(6)::before{content:"Ответ II"}
+ tbody td:nth-child(7){grid-area:1/4}tbody td:nth-child(7)::before{content:"Сдвиг"}
+}
 @media(max-width:520px){main{padding-top:21px}.frame{padding:16px}.metrics .frame{padding:12px;font-size:13px}.note{font-size:12px}.flow div{font-size:13px;padding:10px}.value{font-size:20px}.metrics{gap:7px}}
 </style></head>
 <body><main>

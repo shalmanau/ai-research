@@ -1,0 +1,15 @@
+110780504 8 dict_keys(['input_ids', 'attention_mask', 'token_type_ids'])
+warm ordinary None None None 20.641
+warm flag None None None 33.356
+warm widen None None None 54.172
+warm direct 74 0 0 88.724
+warm safe 74 80640 0 142.703
+warm reflect 74 57088 114066 231.3
+warm shift 74 0 0 260.583
+summary 0 ordinary [2.443, 1.933] [7, 1] 292.154
+summary 0 flag [3.036, 2.512] [7, 1] 292.154
+summary 0 widen [2.627, 2.126] [7, 1] 292.154
+summary 0 direct [4.618, 3.733] [8] 292.154
+summary 0 safe [4.202, 3.374] [7, 1] 292.154
+summary 0 reflect [4.878, 3.915] [7, 1] 292.154
+summary 0 shift [9.717, 7.639] [7, 1] 292.154

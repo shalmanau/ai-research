@@ -21,12 +21,14 @@ python reproduce.py --suite retired --work verification
 
 ## Проверка на собственном запросе к корпусу
 
-Один раз готовим дополнительный файл по старому индексу. Формат `projection` хранит фактор в FP32. Файл `principal4` содержит по 128 четырёхбитных значений на документ и общую таблицу масштабов. Альтернативный режим `lexical4` выбирает подпространство по термам коллекции, `graph` хранит 32 номера соседних документов на строку. Имена выходных файлов должны быть свободны, поскольку программа не перезаписывает готовый результат.
+Один раз готовим дополнительный файл по старому индексу. Формат `projection` хранит фактор в FP32. Файл `principal4` содержит по 128 четырёхбитных значений на документ и общую таблицу масштабов. Ещё меньший `principal2` хранит 64 двухбитные координаты по схеме [прямого контроля](RESIDUAL_PROTOCOL.md). Альтернативный режим `lexical4` выбирает подпространство по термам коллекции, `graph` хранит 32 номера соседних документов на строку. Имена выходных файлов должны быть свободны, поскольку программа не перезаписывает готовый результат.
 
 ```bash
 cd verification/indexbridge
 python retired_search.py export nfcorpus nf-full.ridx --old mini --mode projection
 python retired_search.py export nfcorpus nf-small.ridx --old mini --mode principal4
+python retired_search.py export nfcorpus nf-tiny.ridx --old mini --mode principal2
+python retired_search.py search nfcorpus nf-tiny.ridx --query "fruit and vegetables" --k 5
 python retired_search.py search nfcorpus nf-full.ridx --query "fruit and vegetables" --k 5
 python retired_search.py search nfcorpus nf-small.ridx --query "fruit and vegetables" --k 5
 ```
@@ -66,3 +68,7 @@ python reproduce.py --suite external --work third
 ## Проверка пополнения
 
 Оба режима `retired` и `full` дополнительно запускают `growth.py`, `growth_eval.py`, `growth_tables.py`. В первоначальный компактный код попадают только строки старых статей. При работе с общей исходной базой NumPy распаковывает файл в памяти целиком. Срез по старым строкам выполняется сразу, вне расчёта пополнения. Проверка `test_growth.py` независимо сверяет матрицу на малом примере, воспроизводит результат после перестановки строк и замены новых векторов на неопределённые значения. Таблицы содержат дополнительные интервалы для контролей из [пояснения](GROWTH_ANALYSIS.md).
+
+## Сравнение с лексическим расширением
+
+Режимы `retired` и `full` дополнительно вызывают `lexical_service.py` и `lexical_tables.py`, затем `robustness.py`. В файлах `reserve/*_lexical.npz` записаны индивидуальные оценки и первые десятки, для пустого ответа хранится −1. Воспроизведение обоих вариантов псевдообратной связи не требует нейросетевых моделей. Для сопоставления с зафиксированной версией 16-байтной таблицы используются результаты `residual.py`.

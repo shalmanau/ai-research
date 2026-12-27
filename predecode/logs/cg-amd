@@ -1,0 +1,23 @@
+warm ordinary None None None 3.728
+warm flag None None None 7.894
+warm direct 38 0 0 19.418
+warm safe 38 49408 0 50.917
+warm reflect 38 28160 61633 85.409
+paired 0 10 47 129.402
+paired 0 20 47 189.013
+paired 0 30 47 270.718
+paired 0 40 47 371.527
+summary 0 ordinary [41.183, 32.41] [46, 170, 61] 491.055
+summary 0 flag [45.856, 36.164] [46, 170, 61] 491.057
+summary 0 direct [92.493, 72.256] [0, 277] 491.058
+summary 0 safe [114.335, 89.176] [46, 170, 61] 491.058
+summary 0 reflect [111.253, 86.313] [46, 170, 61] 491.059
+paired 1 10 47 543.303
+paired 1 20 47 601.259
+paired 1 30 47 661.584
+paired 1 40 47 789.441
+summary 1 ordinary [50.279, 34.401] [46, 170, 61] 951.808
+summary 1 flag [51.272, 33.427] [46, 170, 61] 951.809
+summary 1 direct [97.952, 72.556] [0, 277] 951.809
+summary 1 safe [132.173, 91.707] [46, 170, 61] 951.809
+summary 1 reflect [128.713, 89.654] [46, 170, 61] 951.809

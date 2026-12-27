@@ -103,5 +103,15 @@ def signals(t):
    t.row(case(d,m),len(z['features']),fmt(z['forward']),fmt(z['match']),fmt(z['trace_bytes']/2**20))
  t.p()
  t.p('Суммарное процессорное время подготовки уникальных пар в трёх схемах отбора. Кодирование фрагментов учитывает извлечение внутренних состояний, сопоставления включают всю диагностическую группу признаков. Память относится к одним только тензорам четырёх срезов запросов. Эти оценки не являются ценой отдельного канала признаков в готовом сервисе.')
+ if (ROOT/'trace_audit.csv').is_file():
+  audit=read(ROOT/'trace_audit.csv')
+  count=sum(int(x['pairs']) for x in audit)
+  err=max(float(x['max_error']) for x in audit)
+  t.p(f'Сверка с обычной реализацией Transformers по случайно отобранным парам охватывает {count} чисел. Максимальная абсолютная разность {err:.3g}. [Ведомость сверки](spans/trace_audit.csv) и [исправление в независимой проверке](ADJUSTMENTS.md).')
+ if (ROOT/'audit.csv').is_file():
+  audit=read(ROOT/'audit.csv')
+  count=sum(int(x['pairs']) for x in audit)
+  err=max(float(x['max_error']) for x in audit)
+  t.p(f'Отдельно проверены косинус по целому фрагменту и границы отрывков для {count} входов. Максимальное расхождение с Transformers {err:.3g}. [Сверка фрагментов](spans/audit.csv).')
  t.p('[Все признаки](spans/signals.csv) · [парные сравнения](spans/signal_pairs.csv).')
 if __name__=='__main__':write()

@@ -1,0 +1,334 @@
+start by-held4 23:13:20
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 tokens 305745 cpu 18.5482
+progress 500 tokens 512069 cpu 20.8336
+progress 750 tokens 804742 cpu 26.541
+progress 1000 tokens 1089178 cpu 33.5994
+progress 1250 tokens 1300335 cpu 40.1073
+progress 1500 tokens 1617289 cpu 44.4113
+progress 1750 tokens 1867330 cpu 46.9158
+progress 2000 tokens 2116256 cpu 48.8455
+progress 2250 tokens 2403699 cpu 51.6998
+progress 2500 tokens 2613959 cpu 54.2107
+progress 2750 tokens 2923809 cpu 58.9689
+progress 3000 tokens 3207299 cpu 61.1797
+progress 3250 tokens 3408836 cpu 65.2637
+progress 3500 tokens 3733084 cpu 68.8456
+progress 3750 tokens 3997615 cpu 72.0868
+progress 4000 tokens 4229358 cpu 75.427
+progress 4250 tokens 4538680 cpu 80.5184
+progress 4500 tokens 4762297 cpu 84.2758
+progress 4750 tokens 5063661 cpu 91.636
+progress 5000 tokens 5364430 cpu 95.439
+progress 5250 tokens 5563193 cpu 99.1322
+progress 5500 tokens 5886763 cpu 104.534
+progress 5750 tokens 6171935 cpu 108.896
+progress 6000 tokens 6396745 cpu 110.639
+progress 6250 tokens 6710130 cpu 113.325
+progress 6500 tokens 6947809 cpu 118.436
+progress 6750 tokens 7196682 cpu 122.829
+progress 7000 tokens 7522340 cpu 127.563
+progress 7250 tokens 7744403 cpu 130.66
+progress 7500 tokens 8023506 cpu 133.789
+complete 7511 tokens 8031555 cpu 133.827
+results/by-held4.csv.gz 5db1a06fabd6a712e382ae524e7617cccc3ff14bad293600863548c33fba2993
+       first 4965522  -4.70 %  -2.53  -8.15  -5.04  -3.07 max=894  >1=6915 slower=6778
+      recent 4752376  -0.63 %  -0.26  -1.20  -0.54  -0.50 max=351  >1=3230 slower=3759
+        deep 4719502   0.00 %   0.00   0.00   0.00   0.00 max=0    >1=0    slower=0
+      repeat 4711809   0.19 %   0.52   0.01   0.10   0.13 max=0    >1=0    slower=0
+        bank 5293504 -12.14 % -11.97 -21.37   2.12 -17.37 max=2819 >1=5302 slower=4397
+      always 4147233  12.14 %  10.78   9.88  16.09  11.84 max=0    >1=0    slower=0
+     shorter 5344040 -13.33 % -13.74 -21.85   1.15 -18.86 max=2819 >1=5457 slower=4591
+       fused 4070024  13.37 %  10.21  11.99  20.59  10.68 max=120  >1=308  slower=103
+       naive 4706198   0.27 %   0.01   0.00   0.90   0.17 max=0    >1=0    slower=0
+      static 4066214  13.61 %  11.03  11.53  20.13  11.76 max=1    >1=0    slower=40
+        safe 4065690  13.62 %  11.03  11.55  20.15  11.76 max=1    >1=0    slower=40
+        zero 4147316  12.14 %  10.78   9.87  16.09  11.84 max=0    >1=0    slower=0
+        plus 4068384  13.41 %  10.34  11.99  20.60  10.70 max=1    >1=0    slower=66
+    reinvest 4070308  13.37 %  10.36  11.99  20.47  10.64 max=0    >1=0    slower=0
+   safe_bank 4139463  12.10 %  10.00   9.67  18.58  10.17 max=1    >1=0    slower=58
+   zero_bank 4149647  12.10 %  10.76   9.79  16.06  11.78 max=0    >1=0    slower=0
+ safe_recent 4086107  13.78 %  11.08  11.82  20.30  11.90 max=1    >1=0    slower=39
+  fused_base 4076688  -0.17 %  -0.16  -0.13  -0.18  -0.21 max=1    >1=0    slower=6897
+      poison 8031555 -66.40 % -45.11 -103.42 -52.89 -64.18 max=3243 >1=7466 slower=7481
+   bad_naive 4719502   0.00 %   0.00   0.00   0.00   0.00 max=0    >1=0    slower=0
+    bad_safe 4726983  -0.17 %  -0.18  -0.12  -0.14  -0.23 max=1    >1=0    slower=7481
+   bad_stale 4726979  -0.17 %  -0.18  -0.12  -0.14  -0.23 max=1    >1=0    slower=7477
+      leader 4106698  12.52 %   9.33  11.46  19.88   9.42 max=9    >1=1594 slower=95
+ safe_leader 4099095  12.84 %  10.13  11.09  19.58  10.57 max=1    >1=0    slower=24
+boot chat 1896
+boot math 1885
+boot code 1830
+boot stem 1900
+reinvest deep calls 13.366 [13.196,13.541] lost 0
+reinvest deep positions -13.864 [-14.113,-13.612] lost 6467
+reinvest always calls 1.436 [1.370,1.504] lost 2672
+reinvest always positions 1.472 [1.405,1.540] lost 2665
+reinvest fused calls -0.005 [-0.018,0.009] lost 2303
+reinvest fused positions -0.005 [-0.018,0.009] lost 2311
+done by-held4 23:17:47
+start by-alt4 23:17:47
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+complete 120 tokens 51284 cpu 14.7213
+results/by-alt4.csv.gz c090850a6348209db1d76020718db456b80fd104d91e515c0fbfec28fd4c5756
+       first   40779  -1.78 %  -1.59  -2.09  -1.65 max=48   >1=87   slower=85
+      recent   40114  -0.07 %  -0.01  -0.15  -0.03 max=8    >1=5    slower=12
+        deep   40097   0.00 %   0.00   0.00   0.00 max=0    >1=0    slower=0
+      repeat   40088   0.04 %   0.00   0.00   0.12 max=0    >1=0    slower=0
+        bank   39619   1.20 %   2.18 -11.97  13.39 max=206  >1=69   slower=47
+      always   35339  13.93 %   9.74  12.87  19.17 max=0    >1=0    slower=0
+     shorter   40019   0.31 %   1.01 -12.10  12.03 max=205  >1=74   slower=53
+       fused   35569  13.54 %   9.05  11.38  20.20 max=3    >1=2    slower=1
+       naive   40095   0.00 %   0.01   0.00   0.00 max=0    >1=0    slower=0
+      static   35406  14.01 %   9.37  12.18  20.48 max=1    >1=0    slower=1
+        safe   35405  14.01 %   9.37  12.18  20.50 max=1    >1=0    slower=1
+        zero   35340  13.92 %   9.74  12.86  19.17 max=0    >1=0    slower=0
+        plus   35568  13.54 %   9.06  11.38  20.20 max=1    >1=0    slower=1
+    reinvest   35568  13.54 %   9.06  11.36  20.20 max=0    >1=0    slower=0
+   safe_bank   35912  12.73 %   8.18  10.20  19.79 max=1    >1=0    slower=1
+   zero_bank   35346  13.90 %   9.74  12.82  19.14 max=0    >1=0    slower=0
+ safe_recent   35410  14.05 %   9.37  12.30  20.49 max=1    >1=0    slower=1
+  fused_base   35683  -0.50 %  -0.14  -0.57  -0.78 max=1    >1=0    slower=115
+      poison   51284 -34.62 % -18.93 -58.22 -26.71 max=485  >1=116  slower=117
+   bad_naive   40097   0.00 %   0.00   0.00   0.00 max=0    >1=0    slower=0
+    bad_safe   40214  -0.41 %  -0.16  -0.51  -0.58 max=1    >1=0    slower=117
+   bad_stale   40214  -0.41 %  -0.16  -0.51  -0.58 max=1    >1=0    slower=117
+      leader   36041  11.81 %   8.54   8.60  18.30 max=5    >1=25   slower=4
+ safe_leader   35773  12.70 %   8.94  10.05  19.12 max=1    >1=0    slower=1
+boot chat 40
+boot math 40
+boot code 40
+reinvest deep calls 13.541 [12.415,14.687] lost 0
+reinvest deep positions -29.884 [-32.080,-27.983] lost 120
+reinvest always calls -0.405 [-0.979,0.170] lost 64
+reinvest always positions -0.389 [-0.966,0.191] lost 64
+reinvest fused calls -0.002 [-0.022,0.017] lost 5
+reinvest fused positions -0.002 [-0.022,0.017] lost 5
+done by-alt4 23:18:15
+start cc-held4 23:18:15
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 cpu 15.2048
+progress 500 cpu 19.4174
+progress 750 cpu 24.2939
+progress 1000 cpu 30.3398
+progress 1250 cpu 33.0477
+progress 1500 cpu 38.6005
+progress 1750 cpu 43.9017
+progress 2000 cpu 48.1998
+progress 2250 cpu 50.1483
+progress 2500 cpu 52.1545
+progress 2750 cpu 55.9361
+progress 3000 cpu 58.865
+progress 3250 cpu 62.5885
+progress 3500 cpu 66.8038
+progress 3750 cpu 73.5257
+progress 4000 cpu 77.5006
+progress 4250 cpu 81.4013
+progress 4500 cpu 83.4487
+progress 4750 cpu 87.0224
+progress 5000 cpu 88.934
+progress 5250 cpu 91.2617
+progress 5500 cpu 94.7178
+progress 5750 cpu 96.6808
+progress 6000 cpu 99.4603
+progress 6250 cpu 101.787
+progress 6500 cpu 105.674
+progress 6750 cpu 108.546
+progress 7000 cpu 115.233
+progress 7250 cpu 118.243
+progress 7500 cpu 121.737
+results/cc-held4.csv.gz 172448a675ff31452e7def197f7f816602542cc761b30df402362d9fadbc66fe
+pair single 4528726 uncut 3759602 fresh 3759603 oracle 3759602 gain 16.537% 6.57 nodes +0.000 high 11 spills 3 lost fresh 2 lost capped 1
+extended single 4068886 uncut 3874454 fresh 3874707 oracle 3872104 gain 4.871% 5.00 nodes +0.011 high 8 spills 0 lost fresh 2511 lost capped 0
+hybrid single 4139116 uncut 3759521 fresh 3759523 oracle 3759519 gain 8.612% 6.59 nodes +0.001 high 11 spills 339 lost fresh 9 lost capped 6
+first single 4965522 uncut 4965522 fresh 4965522 oracle 4944741 gain 0.359% 2.98 nodes +0.025 high 10 spills 465 lost fresh 4358 lost capped 251
+recent single 4752376 uncut 4752376 fresh 4752376 oracle 4738621 gain 0.260% 2.90 nodes +0.018 high 10 spills 313 lost fresh 3938 lost capped 165
+fused single 4070024 uncut 4070024 fresh 4070024 oracle 4067242 gain 0.062% 3.99 nodes +0.010 high 8 spills 0 lost fresh 2531 lost capped 0
+all single 4037024 uncut 3663042 fresh 3663369 oracle 3662344 gain 8.848% 8.11 nodes +0.015 high 24 spills 0 lost fresh 1154 lost capped 0
+done cc-held4 23:21:16
+start cc-alt4 23:21:16
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+results/cc-alt4.csv.gz 0d290b12b4ed90d6d89911a6ec5fd3ee446f384303d681ed068e36d588f9e947
+pair single 38073 uncut 33551 fresh 33551 oracle 33551 gain 13.620% 6.02 nodes +0.000 high 8 spills 0 lost fresh 0 lost capped 0
+extended single 35568 uncut 34065 fresh 34065 oracle 34050 gain 5.100% 4.87 nodes +0.003 high 8 spills 0 lost fresh 20 lost capped 0
+hybrid single 35288 uncut 33550 fresh 33550 oracle 33550 gain 5.908% 6.04 nodes +0.000 high 10 spills 3 lost fresh 0 lost capped 0
+first single 40779 uncut 40779 fresh 40779 oracle 40763 gain 0.068% 2.32 nodes +0.003 high 9 spills 2 lost fresh 14 lost capped 1
+recent single 40114 uncut 40114 fresh 40114 oracle 40102 gain 0.043% 2.27 nodes +0.003 high 9 spills 1 lost fresh 11 lost capped 1
+fused single 35569 uncut 35569 fresh 35569 oracle 35549 gain 0.094% 3.96 nodes +0.004 high 8 spills 0 lost fresh 26 lost capped 0
+all single 35116 uncut 32897 fresh 32899 oracle 32897 gain 7.418% 7.23 nodes +0.001 high 21 spills 0 lost fresh 2 lost capped 0
+done cc-alt4 23:21:48
+start by-held8 23:21:48
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 tokens 305745 cpu 27.9691
+progress 500 tokens 512069 cpu 35.8456
+progress 750 tokens 804742 cpu 40.3569
+progress 1000 tokens 1089178 cpu 46.5673
+progress 1250 tokens 1300335 cpu 52.4606
+progress 1500 tokens 1617289 cpu 60.7254
+progress 1750 tokens 1867330 cpu 65.8634
+progress 2000 tokens 2116256 cpu 71.4157
+progress 2250 tokens 2403699 cpu 84.0551
+progress 2500 tokens 2613959 cpu 91.9714
+progress 2750 tokens 2923809 cpu 100.29
+progress 3000 tokens 3207299 cpu 103.52
+progress 3250 tokens 3408836 cpu 108.758
+progress 3500 tokens 3733084 cpu 115.963
+progress 3750 tokens 3997615 cpu 121.137
+progress 4000 tokens 4229358 cpu 122.917
+progress 4250 tokens 4538680 cpu 127.93
+progress 4500 tokens 4762297 cpu 132.326
+progress 4750 tokens 5063661 cpu 139.121
+progress 5000 tokens 5364430 cpu 147.201
+progress 5250 tokens 5563193 cpu 154.086
+progress 5500 tokens 5886763 cpu 161.723
+progress 5750 tokens 6171935 cpu 170.743
+progress 6000 tokens 6396745 cpu 175.148
+progress 6250 tokens 6710130 cpu 181.024
+progress 6500 tokens 6947809 cpu 189.434
+progress 6750 tokens 7196682 cpu 196.025
+progress 7000 tokens 7522340 cpu 201.022
+progress 7250 tokens 7744403 cpu 204.959
+progress 7500 tokens 8023506 cpu 207.611
+complete 7511 tokens 8031555 cpu 208.12
+results/by-held8.csv.gz 7aa7621af81ed3e3aad30f4f2f7f220bd9b42ba381d41a7f7f7f05dd8cacedfb
+       first 4715976  -4.88 %  -2.51  -8.78  -5.25  -2.99 max=929  >1=6882 slower=6723
+      recent 4497853  -0.47 %  -0.24  -0.99  -0.39  -0.26 max=312  >1=2449 slower=3049
+        deep 4474075   0.00 %   0.00   0.00   0.00   0.00 max=0    >1=0    slower=0
+      repeat 4463215   0.28 %   0.72   0.02   0.13   0.23 max=0    >1=0    slower=0
+        bank 5226239 -16.71 % -14.47 -30.26   0.38 -22.50 max=3179 >1=5500 slower=4643
+      always 3873607  13.33 %  11.46  11.29  17.82  12.76 max=0    >1=0    slower=0
+     shorter 5278586 -17.99 % -16.34 -30.80  -0.67 -24.14 max=3179 >1=5644 slower=4832
+       fused 3818253  14.13 %  10.68  12.86  22.22  10.78 max=121  >1=337  slower=116
+       naive 4459353   0.31 %   0.01   0.00   1.04   0.18 max=0    >1=0    slower=0
+      static 3802306  14.67 %  11.66  12.75  21.84  12.42 max=1    >1=0    slower=43
+        safe 3802108  14.67 %  11.66  12.76  21.84  12.42 max=1    >1=0    slower=43
+        zero 3873635  13.33 %  11.46  11.29  17.82  12.76 max=0    >1=0    slower=0
+        plus 3816224  14.19 %  10.85  12.87  22.22  10.81 max=1    >1=0    slower=70
+    reinvest 3818115  14.15 %  10.87  12.87  22.09  10.76 max=0    >1=0    slower=0
+   safe_bank 3869263  13.21 %  10.65  10.94  20.30  10.97 max=1    >1=0    slower=58
+   zero_bank 3874662  13.31 %  11.44  11.25  17.81  12.74 max=0    >1=0    slower=0
+ safe_recent 3817940  14.76 %  11.71  12.93  21.93  12.48 max=1    >1=0    slower=41
+  fused_base 3825038  -0.18 %  -0.17  -0.15  -0.19  -0.24 max=1    >1=0    slower=7031
+      poison 8031555 -75.52 % -49.31 -122.03 -58.37 -72.35 max=3603 >1=7466 slower=7481
+   bad_naive 4474075   0.00 %   0.00   0.00   0.00   0.00 max=0    >1=0    slower=0
+    bad_safe 4481556  -0.18 %  -0.19  -0.13  -0.15  -0.25 max=1    >1=0    slower=7481
+   bad_stale 4481555  -0.18 %  -0.19  -0.13  -0.15  -0.25 max=1    >1=0    slower=7480
+      leader 3882227  12.61 %   9.44  11.74  20.85   8.42 max=15   >1=2125 slower=147
+ safe_leader 3863103  13.18 %  10.39  11.80  20.71   9.82 max=1    >1=0    slower=50
+boot chat 1896
+boot math 1885
+boot code 1830
+boot stem 1900
+reinvest deep calls 14.145 [13.948,14.352] lost 0
+reinvest deep positions -21.275 [-21.604,-20.948] lost 7138
+reinvest always calls 1.003 [0.931,1.076] lost 3062
+reinvest always positions 1.065 [0.992,1.139] lost 3048
+reinvest fused calls 0.007 [-0.008,0.023] lost 2320
+reinvest fused positions 0.006 [-0.009,0.022] lost 2331
+done by-held8 23:28:42
+start by-alt8 23:28:42
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+complete 120 tokens 51284 cpu 17.0216
+results/by-alt8.csv.gz 5a2f3ae11e0a703082b2a0f4b215ce4ef329ff3eade074dcedcd614ac07c6dd5
+       first   40320  -1.78 %  -1.61  -2.25  -1.48 max=41   >1=85   slower=81
+      recent   39649  -0.03 %  -0.01  -0.07  -0.02 max=3    >1=3    slower=4
+        deep   39641   0.00 %   0.00   0.00   0.00 max=0    >1=0    slower=0
+      repeat   39629   0.06 %   0.00   0.00   0.17 max=0    >1=0    slower=0
+        bank   39476   0.15 %   1.70 -14.59  13.34 max=233  >1=70   slower=51
+      always   34758  14.72 %   9.82  14.26  20.06 max=0    >1=0    slower=0
+     shorter   39884  -0.77 %   0.50 -14.72  11.91 max=232  >1=77   slower=54
+       fused   35088  13.98 %   9.00  11.91  21.03 max=3    >1=2    slower=1
+       naive   39639   0.00 %   0.01   0.00   0.00 max=0    >1=0    slower=0
+      static   34857  14.70 %   9.40  13.25  21.44 max=1    >1=0    slower=1
+        safe   34857  14.70 %   9.40  13.25  21.44 max=1    >1=0    slower=1
+        zero   34758  14.72 %   9.82  14.26  20.06 max=0    >1=0    slower=0
+        plus   35087  13.98 %   9.01  11.89  21.03 max=1    >1=0    slower=1
+    reinvest   35083  13.99 %   9.02  11.92  21.03 max=0    >1=0    slower=0
+   safe_bank   35362  13.37 %   8.23  11.10  20.79 max=1    >1=0    slower=1
+   zero_bank   34762  14.70 %   9.82  14.23  20.05 max=0    >1=0    slower=0
+ safe_recent   34863  14.70 %   9.40  13.27  21.43 max=1    >1=0    slower=1
+  fused_base   35200  -0.51 %  -0.14  -0.59  -0.80 max=1    >1=0    slower=114
+      poison   51284 -36.96 % -19.61 -63.04 -28.23 max=514  >1=116  slower=117
+   bad_naive   39641   0.00 %   0.00   0.00   0.00 max=0    >1=0    slower=0
+    bad_safe   39758  -0.42 %  -0.16  -0.52  -0.58 max=1    >1=0    slower=117
+   bad_stale   39758  -0.42 %  -0.16  -0.52  -0.58 max=1    >1=0    slower=117
+      leader   35803  11.19 %   8.32   7.74  17.52 max=8    >1=34   slower=7
+ safe_leader   35414  12.58 %   8.82   9.96  18.96 max=1    >1=0    slower=1
+boot chat 40
+boot math 40
+boot code 40
+reinvest deep calls 13.988 [12.763,15.224] lost 0
+reinvest deep positions -42.168 [-45.019,-39.766] lost 120
+reinvest always calls -0.807 [-1.427,-0.192] lost 69
+reinvest always positions -0.772 [-1.397,-0.156] lost 69
+reinvest fused calls 0.011 [-0.010,0.033] lost 4
+reinvest fused positions 0.011 [-0.010,0.033] lost 4
+done by-alt8 23:29:09
+start cc-held8 23:29:09
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+progress 250 cpu 25.8657
+progress 500 cpu 32.2189
+progress 750 cpu 38.0573
+progress 1000 cpu 45.8686
+progress 1250 cpu 49.7514
+progress 1500 cpu 52.9531
+progress 1750 cpu 57.0162
+progress 2000 cpu 61.1808
+progress 2250 cpu 67.4729
+progress 2500 cpu 76.2323
+progress 2750 cpu 85.1838
+progress 3000 cpu 94.0511
+progress 3250 cpu 106.778
+progress 3500 cpu 114.854
+progress 3750 cpu 121.275
+progress 4000 cpu 127.016
+progress 4250 cpu 134.638
+progress 4500 cpu 140.081
+progress 4750 cpu 147.82
+progress 5000 cpu 159.662
+progress 5250 cpu 166.146
+progress 5500 cpu 182.984
+progress 5750 cpu 191.993
+progress 6000 cpu 196.038
+progress 6250 cpu 200.715
+progress 6500 cpu 208.102
+progress 6750 cpu 214.188
+progress 7000 cpu 227.099
+progress 7250 cpu 238.233
+progress 7500 cpu 248.484
+results/cc-held8.csv.gz de62ea1c05cc58636a7f951fb1ed756331eaf683174ce0a9bd4910f5d28febfc
+pair single 4288806 uncut 3495116 fresh 3495123 oracle 3495116 gain 17.982% 13.18 nodes +0.000 high 22 spills 6 lost fresh 5 lost capped 3
+extended single 3816881 uncut 3600859 fresh 3601097 oracle 3600367 gain 5.682% 10.17 nodes +0.019 high 24 spills 120 lost fresh 816 lost capped 15
+hybrid single 3867140 uncut 3494878 fresh 3494888 oracle 3494869 gain 9.051% 13.33 nodes +0.008 high 28 spills 2698 lost fresh 22 lost capped 18
+first single 4715976 uncut 4715976 fresh 4715976 oracle 4696886 gain 0.352% 5.82 nodes +0.042 high 30 spills 871 lost fresh 3493 lost capped 522
+recent single 4497853 uncut 4497853 fresh 4497853 oracle 4485322 gain 0.244% 5.54 nodes +0.029 high 27 spills 605 lost fresh 3134 lost capped 371
+fused single 3818253 uncut 3818253 fresh 3818253 oracle 3817441 gain 0.020% 7.97 nodes +0.018 high 24 spills 86 lost fresh 846 lost capped 9
+all single 3775267 uncut 3393476 fresh 3393789 oracle 3392551 gain 9.666% 16.66 nodes +0.039 high 55 spills 26 lost fresh 982 lost capped 1
+done cc-held8 23:35:08
+start cc-alt8 23:35:08
+order 1 rows 8622147 total contexts 49793
+order 2 rows 8622147 total contexts 436192
+order 3 rows 8622147 total contexts 1089411
+results/cc-alt8.csv.gz 7da46e4add86b2e416d9b939470bf70127d463c574d91ef4835c216dadff9bfe
+pair single 37660 uncut 33023 fresh 33023 oracle 33023 gain 14.316% 11.99 nodes +0.000 high 16 spills 0 lost fresh 0 lost capped 0
+extended single 35087 uncut 33510 fresh 33510 oracle 33509 gain 5.434% 9.76 nodes +0.003 high 20 spills 1 lost fresh 1 lost capped 0
+hybrid single 34716 uncut 33021 fresh 33021 oracle 33021 gain 5.906% 12.15 nodes +0.002 high 22 spills 25 lost fresh 0 lost capped 0
+first single 40320 uncut 40320 fresh 40320 oracle 40314 gain 0.017% 4.57 nodes +0.003 high 15 spills 0 lost fresh 4 lost capped 0
+recent single 39649 uncut 39649 fresh 39649 oracle 39643 gain 0.023% 4.36 nodes +0.002 high 16 spills 0 lost fresh 4 lost capped 0
+fused single 35088 uncut 35088 fresh 35088 oracle 35080 gain 0.036% 7.91 nodes +0.006 high 20 spills 1 lost fresh 8 lost capped 0
+all single 34546 uncut 32340 fresh 32340 oracle 32340 gain 7.529% 14.65 nodes +0.003 high 37 spills 0 lost fresh 1 lost capped 0
+done cc-alt8 23:35:30
