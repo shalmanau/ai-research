@@ -1,0 +1,18 @@
+{
+  "aggrefact_cnn_lpbase_v3_panel.jsonl.gz": "035efad2ec32044fe0e7cca68a998952cc9d86fd497c971097e532b14ccbc58f",
+  "aggrefact_cnn_lpinst_v3_panel.jsonl.gz": "9ce8a0a1f22ea65d0ec8fe6e3fc2f2951f816032b631e36a35506f8114d8eaed",
+  "aggrefact_expertqa_lpbase_v3_panel.jsonl.gz": "894265caa3af0e7fff040e763f4fc5c81723a36c3d6fdefbf38326ddb26147c9",
+  "aggrefact_expertqa_lpinst_v3_panel.jsonl.gz": "f7825583c14a4ec4e2b4c2e18c07b76faa6eb5bbbc056114011240d971a185de",
+  "aggrefact_wice_lpbase_v3_panel.jsonl.gz": "94c9ebb7372e00605cf83556cc992c1872ad55b3bbe095d57941a3d868277827",
+  "aggrefact_wice_lpinst_v3_panel.jsonl.gz": "b24e3dcff231499ea27975c755f5040292c87915efa3c1785854c7fa2409b00c",
+  "aggrefact_xsum_lpbase_v3_panel.jsonl.gz": "595f6575e487b68829dc890b0586c24899c3c919bf209c19c7a5851ee0e02c96",
+  "aggrefact_xsum_lpinst_v3_panel.jsonl.gz": "c3c505a469a837a4fb0ae3454c44a767e0857eae42945d0e6a339ea8b179c119",
+  "factscore_lpbase_v3_panel.jsonl.gz": "e9d992c45fe370d927455ed4c1ca441a5e4cdf0981ecd92419838a3485ed3ef0",
+  "factscore_lpinst_v3_panel.jsonl.gz": "3a02afc4addd92b13f695e9cc1fbadb57f29831610852a546b2af15b3ad4c610",
+  "medhallu_lpbase_v3_panel.jsonl.gz": "6d3e50d2ba808b5a0c5cb008b1e2cdec11555e786a2223ae3a97b7325a708e40",
+  "medhallu_lpinst_v3_panel.jsonl.gz": "87159f90c6a4bd7608026521a4a665508170e89fba3fee875fe3a061bb238db6",
+  "ragtruth_lpbase_v3_panel.jsonl.gz": "91f00ec0f727c1c37e2213a95603fe066e46cba1d5ffc2d0f1a60eea9a332e93",
+  "ragtruth_lpinst_v3_panel.jsonl.gz": "fc9622579ffeda4d54e9d70b3acd3cd4296343b640c43d203915ec1a6bf5d422",
+  "truthfulqa_lpbase_v3_panel.jsonl.gz": "5b69bd1e70c48a32e27294fbf0a1f2d7f117d5b08934397c03eede04b8a8baea",
+  "truthfulqa_lpinst_v3_panel.jsonl.gz": "d8cb6a896ae0ae5771ac9e6aa43e31672730e91916997c6b55d57ca6220e07a0"
+}
