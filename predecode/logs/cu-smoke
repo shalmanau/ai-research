@@ -1,0 +1,35 @@
+model ready 1.24.4 8.72
+rte 6 10.16
+rte processed 6 ratio 1.745 13.23
+rte stock [2, 3, 1] 13.24
+rte whole [2, 3, 1] 13.24
+rte base [2, 3, 1] 13.24
+rte channel [0, 0, 6] 13.24
+rte direct [0, 0, 6] 13.24
+rte scale [1, 4, 1] 13.24
+rte dose1of16 [1, 3, 2] 13.24
+rte dose1of8 [1, 4, 1] 13.24
+rte dose1of4 [1, 4, 1] 13.24
+rte dose1of2 [0, 6, 0] 13.24
+rte dose3of4 [2, 2, 2] 13.24
+rte start [1, 4, 1] 13.24
+rte others [1, 4, 1] 13.24
+rte random [1, 3, 2] 13.24
+rte layer [6, 0, 0] 13.24
+mnli 6 14.74
+mnli processed 6 ratio 2.199 15.63
+mnli stock [1, 5, 0] 15.64
+mnli whole [1, 5, 0] 15.64
+mnli base [1, 5, 0] 15.64
+mnli channel [0, 0, 6] 15.64
+mnli direct [0, 0, 6] 15.64
+mnli scale [2, 4, 0] 15.64
+mnli dose1of16 [2, 4, 0] 15.64
+mnli dose1of8 [2, 4, 0] 15.64
+mnli dose1of4 [2, 4, 0] 15.64
+mnli dose1of2 [1, 5, 0] 15.64
+mnli dose3of4 [0, 5, 1] 15.64
+mnli start [1, 5, 0] 15.64
+mnli others [0, 3, 3] 15.64
+mnli random [1, 5, 0] 15.64
+mnli layer [6, 0, 0] 15.64

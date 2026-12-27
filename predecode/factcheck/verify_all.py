@@ -233,6 +233,7 @@ def main():
     run("quant_audit.py")
     run("fixed_rules.py")
     run("fixed_audit.py")
+    run("wiki_audit.py")
     print("Offline point estimates verified. No inference or interval estimation performed.")
 
 

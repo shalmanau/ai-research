@@ -1,0 +1,1020 @@
+{
+  "probe": {
+    "onnxruntime": "1.24.4",
+    "provider": "CPUExecutionProvider",
+    "tests": [
+      {
+        "mode": "ordinary",
+        "k": 4,
+        "n": 8,
+        "cells": 136,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 59944,
+        "expected": 59944
+      },
+      {
+        "mode": "flag",
+        "k": 4,
+        "n": 8,
+        "cells": 136,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 59944,
+        "expected": 59944
+      },
+      {
+        "mode": "unsigned",
+        "k": 4,
+        "n": 8,
+        "cells": 136,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 59944,
+        "expected": 59944
+      },
+      {
+        "mode": "no_optimizer_flag",
+        "k": 4,
+        "n": 8,
+        "cells": 136,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 59944,
+        "expected": 59944
+      },
+      {
+        "mode": "ordinary",
+        "k": 128,
+        "n": 32,
+        "cells": 544,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 1918208,
+        "expected": 1918208
+      },
+      {
+        "mode": "flag",
+        "k": 128,
+        "n": 32,
+        "cells": 544,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 1918208,
+        "expected": 1918208
+      },
+      {
+        "mode": "unsigned",
+        "k": 128,
+        "n": 32,
+        "cells": 544,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 1918208,
+        "expected": 1918208
+      },
+      {
+        "mode": "no_optimizer_flag",
+        "k": 128,
+        "n": 32,
+        "cells": 544,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 1918208,
+        "expected": 1918208
+      },
+      {
+        "mode": "ordinary",
+        "k": 768,
+        "n": 768,
+        "cells": 13056,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 11509248,
+        "expected": 11509248
+      },
+      {
+        "mode": "flag",
+        "k": 768,
+        "n": 768,
+        "cells": 13056,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 11509248,
+        "expected": 11509248
+      },
+      {
+        "mode": "unsigned",
+        "k": 768,
+        "n": 768,
+        "cells": 13056,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 11509248,
+        "expected": 11509248
+      },
+      {
+        "mode": "no_optimizer_flag",
+        "k": 768,
+        "n": 768,
+        "cells": 13056,
+        "wrong": 0,
+        "maximum": 0,
+        "example": 11509248,
+        "expected": 11509248
+      }
+    ]
+  },
+  "model": {
+    "source_sha256": "449024a8711a3e655cad410cb2192158f9897fc2a32b65dbb817922351150db7",
+    "source_bytes": 82823065,
+    "eligible": 38,
+    "unsafe_matrices": 38,
+    "unsafe_pairs": 224360,
+    "total_pairs": 21529728,
+    "skipped_MatMulInteger": {
+      "dynamic_or_noninitializer_weights": 12
+    },
+    "entries": [
+      {
+        "node": 297,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2915,
+        "possible_outputs": 639,
+        "maximum_pair_sum": 252,
+        "witness": {
+          "row": 174,
+          "column": 16,
+          "weights": [
+            -125,
+            -127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -64260,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 298,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2875,
+        "possible_outputs": 676,
+        "maximum_pair_sum": 240,
+        "witness": {
+          "row": 714,
+          "column": 623,
+          "weights": [
+            -113,
+            -127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -61200,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 299,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3227,
+        "possible_outputs": 631,
+        "maximum_pair_sum": 241,
+        "witness": {
+          "row": 376,
+          "column": 465,
+          "weights": [
+            -114,
+            -127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -61455,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 367,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3189,
+        "possible_outputs": 728,
+        "maximum_pair_sum": 250,
+        "witness": {
+          "row": 532,
+          "column": 520,
+          "weights": [
+            123,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 63750,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 383,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 17863,
+        "possible_outputs": 2938,
+        "maximum_pair_sum": 252,
+        "witness": {
+          "row": 174,
+          "column": 224,
+          "weights": [
+            127,
+            125
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64260,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 394,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 1333,
+        "possible_outputs": 519,
+        "maximum_pair_sum": 224,
+        "witness": {
+          "row": 626,
+          "column": 267,
+          "weights": [
+            99,
+            125
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 57120,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 416,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4082,
+        "possible_outputs": 712,
+        "maximum_pair_sum": 235,
+        "witness": {
+          "row": 90,
+          "column": 472,
+          "weights": [
+            117,
+            118
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 59925,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 417,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2830,
+        "possible_outputs": 634,
+        "maximum_pair_sum": 246,
+        "witness": {
+          "row": 188,
+          "column": 29,
+          "weights": [
+            -127,
+            -119
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -62730,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 418,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3830,
+        "possible_outputs": 710,
+        "maximum_pair_sum": 245,
+        "witness": {
+          "row": 500,
+          "column": 165,
+          "weights": [
+            -127,
+            -118
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -62475,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 486,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3482,
+        "possible_outputs": 716,
+        "maximum_pair_sum": 249,
+        "witness": {
+          "row": 430,
+          "column": 668,
+          "weights": [
+            -126,
+            -123
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -63495,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 502,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 17213,
+        "possible_outputs": 2918,
+        "maximum_pair_sum": 247,
+        "witness": {
+          "row": 520,
+          "column": 2790,
+          "weights": [
+            -127,
+            -120
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -62985,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 513,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 1515,
+        "possible_outputs": 547,
+        "maximum_pair_sum": 235,
+        "witness": {
+          "row": 600,
+          "column": 704,
+          "weights": [
+            127,
+            108
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 59925,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 535,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4279,
+        "possible_outputs": 726,
+        "maximum_pair_sum": 251,
+        "witness": {
+          "row": 674,
+          "column": 52,
+          "weights": [
+            -127,
+            -124
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -64005,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 536,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2739,
+        "possible_outputs": 648,
+        "maximum_pair_sum": 243,
+        "witness": {
+          "row": 144,
+          "column": 732,
+          "weights": [
+            127,
+            116
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 61965,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 537,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3529,
+        "possible_outputs": 719,
+        "maximum_pair_sum": 254,
+        "witness": {
+          "row": 128,
+          "column": 636,
+          "weights": [
+            127,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64770,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 605,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3554,
+        "possible_outputs": 719,
+        "maximum_pair_sum": 246,
+        "witness": {
+          "row": 440,
+          "column": 171,
+          "weights": [
+            119,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 62730,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 621,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 16816,
+        "possible_outputs": 2886,
+        "maximum_pair_sum": 254,
+        "witness": {
+          "row": 534,
+          "column": 711,
+          "weights": [
+            127,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64770,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 632,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 1394,
+        "possible_outputs": 552,
+        "maximum_pair_sum": 211,
+        "witness": {
+          "row": 148,
+          "column": 61,
+          "weights": [
+            87,
+            124
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 53805,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 654,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4487,
+        "possible_outputs": 717,
+        "maximum_pair_sum": 246,
+        "witness": {
+          "row": 242,
+          "column": 158,
+          "weights": [
+            127,
+            119
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 62730,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 655,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3414,
+        "possible_outputs": 668,
+        "maximum_pair_sum": 250,
+        "witness": {
+          "row": 576,
+          "column": 726,
+          "weights": [
+            -127,
+            -123
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -63750,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 656,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3264,
+        "possible_outputs": 693,
+        "maximum_pair_sum": 230,
+        "witness": {
+          "row": 378,
+          "column": 394,
+          "weights": [
+            -127,
+            -103
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -58650,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 724,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3789,
+        "possible_outputs": 729,
+        "maximum_pair_sum": 248,
+        "witness": {
+          "row": 508,
+          "column": 34,
+          "weights": [
+            -123,
+            -125
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -63240,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 740,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 18538,
+        "possible_outputs": 2901,
+        "maximum_pair_sum": 249,
+        "witness": {
+          "row": 0,
+          "column": 1319,
+          "weights": [
+            127,
+            122
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 63495,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 751,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 1515,
+        "possible_outputs": 575,
+        "maximum_pair_sum": 212,
+        "witness": {
+          "row": 2820,
+          "column": 420,
+          "weights": [
+            -127,
+            -85
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -54060,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 773,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3511,
+        "possible_outputs": 686,
+        "maximum_pair_sum": 247,
+        "witness": {
+          "row": 42,
+          "column": 152,
+          "weights": [
+            126,
+            121
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 62985,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 774,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2854,
+        "possible_outputs": 677,
+        "maximum_pair_sum": 237,
+        "witness": {
+          "row": 156,
+          "column": 303,
+          "weights": [
+            -127,
+            -110
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -60435,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 775,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 2531,
+        "possible_outputs": 679,
+        "maximum_pair_sum": 252,
+        "witness": {
+          "row": 172,
+          "column": 80,
+          "weights": [
+            127,
+            125
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64260,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 843,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 3702,
+        "possible_outputs": 713,
+        "maximum_pair_sum": 238,
+        "witness": {
+          "row": 264,
+          "column": 633,
+          "weights": [
+            118,
+            120
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 60690,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 859,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 17404,
+        "possible_outputs": 2896,
+        "maximum_pair_sum": 250,
+        "witness": {
+          "row": 50,
+          "column": 58,
+          "weights": [
+            123,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 63750,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 870,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 2227,
+        "possible_outputs": 614,
+        "maximum_pair_sum": 221,
+        "witness": {
+          "row": 1870,
+          "column": 758,
+          "weights": [
+            113,
+            108
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 56355,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 892,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4763,
+        "possible_outputs": 748,
+        "maximum_pair_sum": 248,
+        "witness": {
+          "row": 306,
+          "column": 751,
+          "weights": [
+            127,
+            121
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 63240,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 893,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4931,
+        "possible_outputs": 750,
+        "maximum_pair_sum": 240,
+        "witness": {
+          "row": 420,
+          "column": 300,
+          "weights": [
+            127,
+            113
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 61200,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 894,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 4753,
+        "possible_outputs": 749,
+        "maximum_pair_sum": 231,
+        "witness": {
+          "row": 614,
+          "column": 46,
+          "weights": [
+            -121,
+            -110
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -58905,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 962,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 7336,
+        "possible_outputs": 762,
+        "maximum_pair_sum": 253,
+        "witness": {
+          "row": 48,
+          "column": 155,
+          "weights": [
+            126,
+            127
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64515,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 978,
+        "rows": 768,
+        "columns": 3072,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 22240,
+        "possible_outputs": 3013,
+        "maximum_pair_sum": 249,
+        "witness": {
+          "row": 88,
+          "column": 234,
+          "weights": [
+            -127,
+            -122
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -63495,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 989,
+        "rows": 3072,
+        "columns": 768,
+        "adjacent_pairs": 1179648,
+        "unsafe_pairs": 10853,
+        "possible_outputs": 767,
+        "maximum_pair_sum": 235,
+        "witness": {
+          "row": 840,
+          "column": 127,
+          "weights": [
+            -125,
+            -110
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -59925,
+          "saturated": -32768
+        }
+      },
+      {
+        "node": 1006,
+        "rows": 768,
+        "columns": 768,
+        "adjacent_pairs": 294912,
+        "unsafe_pairs": 5575,
+        "possible_outputs": 758,
+        "maximum_pair_sum": 253,
+        "witness": {
+          "row": 590,
+          "column": 145,
+          "weights": [
+            127,
+            126
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": 64515,
+          "saturated": 32767
+        }
+      },
+      {
+        "node": 1013,
+        "rows": 768,
+        "columns": 3,
+        "adjacent_pairs": 1152,
+        "unsafe_pairs": 8,
+        "possible_outputs": 3,
+        "maximum_pair_sum": 190,
+        "witness": {
+          "row": 448,
+          "column": 1,
+          "weights": [
+            -127,
+            -63
+          ],
+          "bytes": [
+            255,
+            255
+          ],
+          "raw": -48450,
+          "saturated": -32768
+        }
+      }
+    ],
+    "scope": "Static symmetric S8 constant matrices with U8 inputs. Pair risk assumes adjacent reduction lanes. No claim about actual activation reachability or other graph operators.",
+    "converted_nodes": 38,
+    "verified_coefficients": 43059456,
+    "output_bytes": 82820961,
+    "output_sha256": "b3301fe734eeb022563543ee581882d859b43dbb490caf53b1dcc6d30d0d9a29"
+  }
+}

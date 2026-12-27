@@ -1,0 +1,48 @@
+rte 241 AMD EPYC 9V74 80-Core Processor standard signed differences 0 vs manual 50139662
+whole vs cut 0 classes 0 max 0.0
+channel vs CS class 0 logits 531
+random vs CS class 2 logits 433
+layer vs CS class 0 logits 597
+base vs CS class 2 logits 410
+affected 189 curves of neutral decision, on changed examples fraction matching channel vs restoring exact:
+      base [42, 146, 53] 185 0 189 other 0 new 0
+   channel [1, 0, 240] 117 189 0 other 0 new 0
+    direct [1, 0, 240] 117 187 2 other 0 new 0
+ dose1of16 [40, 146, 55] 185 2 183 other 4 new 0
+  dose1of2 [105, 135, 1] 136 1 123 other 65 new 51
+  dose1of4 [36, 143, 62] 170 20 159 other 10 new 11
+  dose1of8 [40, 148, 53] 181 7 175 other 7 new 7
+  dose3of4 [169, 27, 45] 120 40 48 other 101 new 46
+     layer [241, 0, 0] 117 1 42 other 146 new 52
+    others [45, 95, 101] 126 69 75 other 45 new 19
+    random [40, 143, 58] 186 6 179 other 4 new 1
+     scale [36, 146, 59] 183 9 175 other 5 new 3
+     start [40, 142, 59] 185 10 174 other 5 new 4
+     stock [42, 146, 53] 185 0 189 other 0 new 0
+     whole [42, 146, 53] 185 0 189 other 0 new 0
+driver direct 0.9894179894179894 prop scale 0.9259259259259259 criteria True
+driver scale 0.047619047619047616 prop direct 0.010582010582010581 criteria False
+neutral 0.995850622406639 Wilson (0.9768747151162902, 0.9992671570616076) gain 77.59336099585062 threshold True
+step ratio [1.5072 1.6599 1.916 ] norm R/A 0.06467748563459408
+mnli 1024 AMD EPYC 9V74 80-Core Processor standard signed differences 0 vs manual 111745437
+whole vs cut 0 classes 0 max 0.0
+affected 684 curves of neutral decision, on changed examples fraction matching channel vs restoring exact:
+      base [340, 357, 327] 864 0 684 other 0 new 0
+   channel [13, 10, 1001] 328 684 0 other 0 new 0
+    direct [9, 9, 1006] 327 672 10 other 2 new 9
+ dose1of16 [332, 370, 322] 876 13 661 other 10 new 16
+  dose1of2 [322, 622, 80] 611 18 534 other 132 new 259
+  dose1of4 [334, 398, 292] 838 30 631 other 23 new 61
+  dose1of8 [331, 382, 311] 871 14 655 other 15 new 28
+  dose3of4 [440, 359, 225] 516 116 399 other 169 new 211
+     layer [1024, 0, 0] 340 5 332 other 347 new 332
+    others [145, 567, 312] 477 182 330 other 172 new 192
+    random [339, 357, 328] 870 9 668 other 7 new 6
+     scale [339, 356, 329] 871 13 660 other 11 new 9
+     start [345, 371, 308] 867 14 659 other 11 new 29
+     stock [340, 357, 327] 864 0 684 other 0 new 0
+     whole [340, 357, 327] 864 0 684 other 0 new 0
+driver direct 0.9824561403508771 prop scale 0.9649122807017544 criteria True
+driver scale 0.019005847953216373 prop direct 0.014619883040935672 criteria False
+neutral 0.9775390625 Wilson (0.9665214594321182, 0.9849871527249744) gain 65.8203125 threshold True
+step ratio [1.5311 1.7703 2.1994] norm R/A 0.063985400104639

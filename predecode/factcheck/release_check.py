@@ -21,6 +21,7 @@ FOLDERS = {
     "batch_results",
     "quant_results",
     "fixed_results",
+    "wiki_results",
     "history",
     "models",
 }
@@ -269,6 +270,26 @@ def inspect_fixed(path):
     assert all(set(g) == {"index", "category", "signature", "products"} for g in d["groups"])
 
 
+def inspect_wiki(path):
+    with gzip.open(path,"rt",encoding="utf-8") as f:
+        d=json.load(f)
+    assert set(d)=={"common","trials","modes"}
+    info=d["common"]
+    assert set(info)=={"groups","input_sha256","validation_sha256","overlap","host"}
+    assert len(info["groups"])==296 and sorted(i for group in info["groups"] for i in group)==list(range(2733))
+    assert set(info["host"])=={"cpu","flags","machine","python","versions","ort_build","execution","hashes","wiki_sha256"}
+    assert set(info["overlap"])=={"unique_questions","unique_answers","wiki","qnli"}
+    assert all(set(info["overlap"][t])=={"questions","answers"} for t in ("wiki","qnli"))
+    assert set(d["modes"])==set(d["trials"])<={"u8","pair","all","minilm"}
+    for mode,trial in d["trials"].items():
+        assert set(trial)=={"inputs","profile","source_sha256"}
+        assert set(trial["inputs"])=={"offsets_sha256","packets_sha256","truncated","n_batches"}
+        profile=trial["profile"]
+        assert set(profile)=={"mode","model_sha256","bytes","logits","create_cpu","run_cpu","wall","peak_MiB","repeat_delta"}
+        assert len(profile["logits"])==2733 and all(math.isfinite(x) for x in profile["logits"])
+        assert profile["mode"]==mode
+
+    
 def inspect(paths):
     names = set(paths)
     if any(not any(name.startswith(dir_name + "/") for name in paths) for dir_name in FOLDERS):
@@ -287,6 +308,8 @@ def inspect(paths):
             inspect_batch(p, activation=True)
         elif item == "fixed_results/raw.json.gz":
             inspect_fixed(p)
+        elif item == "wiki_results/raw.json.gz":
+            inspect_wiki(p)
         elif p.suffix == ".gz" and item != "models/term_df.bin.gz":
             raise ValueError(f"Unknown compressed payload {item}")
         elif p.suffix == ".md":
