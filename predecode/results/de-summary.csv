@@ -1,0 +1,5 @@
+file,model,host,threads,version,n,eligible,depth,median,max,at_least_4,at_least_8,mean_bits,mean_risk,passed,histogram,eos,prefix_eos,valid,checks,ties
+delocal/de-smol.json.gz,smol,AMD EPYC 9V74 80-Core Processor,1,1.24.4,32,30,1,1.0,2,0,0,0.11405653203094196,0.03505399517982944,0,1x24 2x6,0,0,908,90,0
+delocal/de-smol.json.gz,smol,AMD EPYC 9V74 80-Core Processor,1,1.24.4,32,30,2,2.0,5,1,0,0.3837776848377088,0.12460474460961113,0,1x14 2x12 3x3 5x1,0,0,908,90,0
+delocal/de-smol.json.gz,smol,AMD EPYC 9V74 80-Core Processor,1,1.24.4,32,30,4,2.0,7,6,0,0.7715735891783119,0.22511225507007857,0,1x7 2x9 3x8 4x4 7x2,0,0,908,90,0
+delocal/de-smol.json.gz,smol,AMD EPYC 9V74 80-Core Processor,1,1.24.4,32,30,8,4.0,13,18,5,1.4717485923846618,0.40482202346843615,1,1x1 2x7 3x4 4x5 5x4 6x3 7x1 8x1 10x2 12x1 13x1,31,0,908,90,0

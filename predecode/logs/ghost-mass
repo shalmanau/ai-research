@@ -1,0 +1,64 @@
+onnx-community/SmolLM2-135M-Instruct-ONNX 1.24.4 CPUExecutionProvider, one thread, greedily decoded
+Document 2569 prefix 32 tokens
+model SHA-256 verified 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37
+
+Original | full denominators | T = 1.0
+  Offered token / one-step probability / block probability
+  ' mine'  0.87918602  0.87489678
+  ' hers'  0.04145571  0.03855436
+  ' my'  0.03395227  0.04682900
+  ' yours'  0.02254925  0.03453086
+  ' me'  0.00688015  0.00472994
+  ' the'  0.00412895  0.01515928
+  ' his'  0.00170442  0.00362403
+  ' her'  0.00154718  0.00115063
+  ' theirs'  0.00085554  0.00139848
+  ' ours'  0.00085050  0.00084168
+  ' him'  0.00058344  0.00071296
+  ' that'  0.00048352  0.00055577
+  ' those'  0.00047689  0.00049245
+  ' them'  0.00037334  0.00037441
+  ' our'  0.00036783  0.00048784
+  ','  0.00026221  0.00068556
+distinct first logit vectors 16 out of 16 | vocab 49152
+one-step sum 0.995657217  block sum 1.025024046
+certified block sum >= 1024990571852 / 10^12
+CERTIFIED EXCESS
+Building aligned verifier, width 2
+preserved integer matmuls 210 attention blocks 30
+
+Aligned | full denominators | T = 1.0
+  Offered token / one-step probability / block probability
+  ' mine'  0.87918602  0.87918602
+  ' hers'  0.04145571  0.04145571
+  ' my'  0.03395227  0.03395227
+  ' yours'  0.02254925  0.02254925
+  ' me'  0.00688015  0.00688015
+  ' the'  0.00412895  0.00412895
+  ' his'  0.00170442  0.00170442
+  ' her'  0.00154718  0.00154718
+  ' theirs'  0.00085554  0.00085554
+  ' ours'  0.00085050  0.00085050
+  ' him'  0.00058344  0.00058344
+  ' that'  0.00048352  0.00048352
+  ' those'  0.00047689  0.00047689
+  ' them'  0.00037334  0.00037334
+  ' our'  0.00036783  0.00036783
+  ','  0.00026221  0.00026221
+distinct first logit vectors 1 out of 16 | vocab 49152
+one-step sum 0.995657217  block sum 0.995657217
+certified block sum >= 995630292249 / 10^12
+No excess certified by this subset.
+onnx-community/SmolLM2-135M-Instruct-ONNX 1.24.4 CPUExecutionProvider, one thread, greedily decoded
+Document 674 prefix 32 tokens
+model SHA-256 verified 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37
+
+Original | full denominators | T = 0.5
+  Offered token / one-step probability / block probability
+  'other'  0.47051011  0.42068404
+  "'"  0.39843878  0.66676229
+  'ough'  0.04217285  0.05207425
+distinct first logit vectors 3 out of 3 | vocab 49152
+one-step sum 0.911121743  block sum 1.139520571
+certified block sum >= 1139441075860 / 10^12
+CERTIFIED EXCESS

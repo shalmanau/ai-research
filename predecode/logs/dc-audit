@@ -5,3 +5,8 @@ local 96 reject+bonus-only 9 0 logits 36590606 / 37748736 KV 4480615 / 8847360 m
 dd data/ddlocal/dd-smol.json.gz
 aligned 384 serial_is 87 eligible 87 letter_diff 0 grading_diff 0 raw 0 raw_both_letters 87 raw_letter_diff 0 correct 19 19 19
 base 384 serial_is 87 eligible 62 letter_diff 7 grading_diff 1 raw 7 raw_both_letters 62 raw_letter_diff 7 correct 15 13 14
+de data/delocal/de-smol.json.gz
+depth 1 eligible 30 median 1.0 max 2 >=4 0 >=8 0 risk 0.0351 bits 0.1141 hist 1x24 2x6
+depth 2 eligible 30 median 2.0 max 5 >=4 1 >=8 0 risk 0.1246 bits 0.3838 hist 1x14 2x12 3x3 5x1
+depth 4 eligible 30 median 2.0 max 7 >=4 6 >=8 0 risk 0.2251 bits 0.7716 hist 1x7 2x9 3x8 4x4 7x2
+depth 8 eligible 30 median 4.0 max 13 >=4 18 >=8 5 risk 0.4048 bits 1.4717 hist 1x1 2x7 3x4 4x5 5x4 6x3 7x1 8x1 10x2 12x1 13x1

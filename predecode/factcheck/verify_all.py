@@ -52,9 +52,21 @@ def editor():
     run("audit.py")
     run("audit.py", "--decompose", compare_to="mechanism.csv")
     run("value.py", compare_to="value.csv")
-    for r in rows("tool_replay.csv"):
+    replay = rows("tool_replay.csv")
+    expected = {
+        ("ragtest", "QA"): 5699,
+        ("ragtest", "Summary"): 4979,
+        ("franktest", "CNNDM"): 2547,
+        ("franktest", "XSum"): 724,
+        ("listing_test", "Data2txt"): 8227,
+    }
+    assert len(replay) == len(expected)
+    assert {(r["split"], r["task"]): int(r["n"]) for r in replay} == expected
+    for r in replay:
         n = int(r["n"])
         numeric(r, ranks_match=n, offsets_match=n, six_decimal_scores_match=n)
+        assert 0.0 <= float(r["max_abs_difference"]) <= 5.00001e-7
+    print("Verified recorded user-tool agreement for", sum(expected.values()), "positions.")
 
 
 def listings():

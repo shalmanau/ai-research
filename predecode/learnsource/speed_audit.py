@@ -82,12 +82,21 @@ def choices(names,values):
             best[mode][tag]=[group[i] for i in means[:,cols].argmin(-1)]
     return best
 
+def add_calibrated_choices(out,names,values):
+    """Supplementary only. The original 21-arm dev lock and decisions remain unchanged."""
+    ids=[j for j,k in enumerate(names) if k.startswith(('full-','xc-'))]
+    assert len(ids)==24
+    for mode in MODES:
+        selected=values[mode][:,ids].mean(-1).argmin(1)
+        out[mode]['full+xc']=[names[ids[i]] for i in selected]
+
 def lock():
     names,_,values=read('dev')
     out=choices(names,values)
     dest=SPEED/'selections.json'
     if dest.exists():assert out==json.loads(dest.read_text())
     write_json(dest,out)
+    add_calibrated_choices(out,names,values)
     return out
 
 def earlier(part,mode):
@@ -102,6 +111,7 @@ def select(cube,names,keys):
 def evaluate(part,choice):
     names,topics,values=read(part)
     best=choices(names,values)
+    add_calibrated_choices(best,names,values)
     labels,inv=np.unique(topics,return_inverse=True)
     total=np.bincount(inv)
     table=[];titles=[];pairs=[]
@@ -166,18 +176,36 @@ def single_seed_rows(part,seed):
             data=pack[mode]
             options=[i for i,k in enumerate(labels) if k.startswith('full-')]
             best=options[int(np.argmin(data[options].mean(1)))]
+            extended=options+[i for i,k in enumerate(labels) if k.startswith('xc-')]
+            calibrated=extended[int(np.argmin(data[extended].mean(1)))]
             for j,label in enumerate(labels):
                 row=dict(part=part,seed=seed,mode=mode,target=label,n=len(ix),
-                         groups=len(groups),nll=data[j].mean(),best_full=labels[best],
+                         groups=len(groups),nll=data[j].mean(),best_full=labels[best],best_with_xc=labels[calibrated],
                          worst=float(maximum[j]))
                 refs=('raw','full-book-post','full-window-post','full-random-post',
-                     'xc-window','xc-random','oracle-book','oracle-window','oracle-random','best')
+                     'xc-window','xc-random','oracle-book','oracle-window','oracle-random','best','best_with_xc')
                 for ref in refs:
-                    gap=data[best if ref=='best' else labels.index(ref)]-data[j]
+                    idx=best if ref=='best' else (calibrated if ref=='best_with_xc' else labels.index(ref))
+                    gap=data[idx]-data[j]
                     row['gain_vs_'+ref]=gap.mean()
                     row['wins_vs_'+ref]=int((np.bincount(ix,weights=gap)>0.).sum())
                 records.append(row)
     return records
+
+def decisions(rows):
+    criteria=[]
+    for name,target,ref,operation,limit,stage in (
+        ('adaptation','fast-book-post','full-book-post','min_seed',-.01,'original'),
+        ('adaptation_best','fast-book-post','test/full','min_seed',-.01,'original'),
+        ('source_window','full-book-post','full-window-post','difference',.01,'original'),
+        ('source_random','full-book-post','full-random-post','difference',.01,'original'),
+        ('adaptation_best_with_xc','fast-book-post','test/full+xc','min_seed',-.01,'supplementary')):
+        matches=[r for r in rows if r['part'] in NEW and r['mode']=='plain' and r['target']==target and r['ref']==ref]
+        observed={r['part']:float(r[operation]) for r in matches}
+        result='incomplete' if set(observed)!=set(NEW) else ('pass' if min(observed.values())>=limit else 'fail')
+        criteria.append(dict(criterion=name,stage=stage,target=target,ref=ref,mode='plain',statistic=operation,
+                             lower_limit=limit,**{k:observed.get(k,'') for k in NEW},decision=result))
+    return criteria
 
 def audit():
     choice=lock()
@@ -189,6 +217,7 @@ def audit():
     writer(SPEED/'summary.csv',records)
     writer(SPEED/'by-title.csv',groups)
     writer(SPEED/'paired.csv',diff)
+    writer(SPEED/'criteria.csv',decisions(diff))
     individuals=[]
     for part in NEW:
         for seed in SEEDS:individuals.extend(single_seed_rows(part,seed))

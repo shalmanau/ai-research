@@ -1,0 +1,41 @@
+{
+  "grid": [
+    {
+      "checked_event_rows": 8000,
+      "denominator": 9,
+      "n": 2,
+      "points": 10
+    },
+    {
+      "checked_event_rows": 27000,
+      "denominator": 4,
+      "n": 3,
+      "points": 15
+    },
+    {
+      "checked_event_rows": 19200,
+      "denominator": 2,
+      "n": 4,
+      "points": 10
+    }
+  ],
+  "hull": {
+    "binary": 56,
+    "checked_full": 320,
+    "checked_sparse": 320,
+    "first_case": 311,
+    "no_index": 9
+  },
+  "local": {
+    "strict_witnesses": 87,
+    "trials": 90,
+    "zero": 3
+  },
+  "random": {
+    "large_gap": 2,
+    "records": 120,
+    "relaxed_loose": 10,
+    "strict_global": 105
+  },
+  "tradeoff_cases": 72
+}

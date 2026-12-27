@@ -81,6 +81,51 @@ with sync_playwright() as p:
             assert page.locator('#gAns0').inner_text()==page.locator('#gAns1').inner_text()
             page.click('[data-g="0"]')
             assert page.locator('#gAns0').inner_text()!=page.locator('#gAns1').inner_text()
+        go('mass')
+        assert page.locator('#mTotal').inner_text()=='113,952%'
+        snapshot('mass')
+        page.click('[data-m="1"]')
+        assert page.locator('#mTotal').inner_text()=='91,112%'
+        page.click('[data-m="0"]')
+        page.select_option('#mCase','1')
+        assert page.locator('#mTotal').inner_text()=='102,502%'
+        page.select_option('#mTerms','3')
+        assert page.locator('#mTotal').inner_text()=='96,028%'
+        page.click('[data-temp="3"]')
+        assert '0.2' in page.locator('#mTrace').text_content()
+        if page.evaluate('!!data.sampling'):
+            go('sampling');snapshot('sampling')
+            assert page.evaluate('data.sampling.length')==96
+            z=page.locator('#sTotal').inner_text()
+            page.locator('#sSeek').press('End')
+            assert page.locator('#sTotal').inner_text()!=z
+            page.click('[data-s="1"]')
+            z=page.locator('#sTotal').inner_text()
+            page.click('#sReset')
+            assert page.locator('#sTotal').inner_text()==z
+            total=page.evaluate('''() => {
+                let total=0;
+                for(const r of data.sampling)for(let j=0;j<=100;j++)for (const a of [0,1]){
+                    const x=stochasticEvent(r,j/100,a);
+                    if(!(x.R>=0&&x.R<=1.00000000001&&x.accepted>=0&&x.accepted<=1.00000000001))throw Error('out of range');
+                    total++
+                }return total
+            }''')
+            assert total==19392
+            print('sampler integrations',total)
+        if page.evaluate('!!data.replay'):
+            go('replay');snapshot('replay')
+            assert page.locator('#rTiles button').count()==32
+            assert page.locator('#rTiles .steady').count()<32
+            page.click('#rTiles button:first-child')
+            page.click('[data-r="2"]')
+            assert page.locator('#rTiles .steady').count()==32
+            assert page.locator('#rRatio').inner_text()=='1,0000×'
+            page.select_option('#rDoc','95')
+            assert page.locator('#rRatio').inner_text()=='1,0000×'
+            page.click('[data-r="1"]')
+            page.click('#rTiles button:last-child')
+            assert '32' in page.locator('#rWhich').inner_text()
         if width>1000:
             checks=page.evaluate('''() => {
               let counter=0;

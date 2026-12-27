@@ -42,7 +42,7 @@ function showObs(which){
   if(cpu)mode=$('source').value;else{set=$('source').value;mode=set==='hw'?'channel':'lead_zero';choices()}
   refresh()
  };
- txt('obsTag',cpu?'03  /  Измерение  ·  MiniLM  ·  GLUE RTE':'04  /  Вмешательство  ·  MiniLM  ·  MNLI');
+ txt('obsTag',cpu?'06  /  Измерение  ·  MiniLM  ·  GLUE RTE':'07  /  Вмешательство  ·  MiniLM  ·  MNLI');
  txt('obsTitle',cpu?'Одна модель. 277 одинаковых ответов.':'Один канал меняет сотни решений.');
  txt('obsLead',cpu?'Модель проверяет, следует ли утверждение из текста. Переключи режим CPU или переставь слагаемые. У модели те же численные веса, и все примеры идут в одном порядке.':'В изменённой модели допускаем ошибку только в одной координате одного слоя. Выбери «EPYC», чтобы заменить эту ошибку откликом на полный ноль или вычесть его.');
  html('obsNotes',cpu?
@@ -318,14 +318,123 @@ function ghost(){
  reset()
 }
 
+function probabilityRow(label,value,highlight=false,cap=1,precision=3){
+ const w=Math.min(100,Math.max(0,value*100/cap));
+ return '<div class="pRow'+(highlight?' mainRow':'')+'"><div class="pLabel">'+escapeText(label)+'</div><div class="pRail"><b style="width:'+w+'%"></b></div><strong>'+pct(value,precision)+'</strong></div>'
+}
+function mass(){
+ const options=data.mass;
+ list('mCase',options.map((q,i)=>[i,q.label+' / № '+q.id]));
+ let q=options[0],temp=2,mode=0;
+ const paint=()=>{
+  const n=+$('mTerms').value,alt=n>3,keys=mode?q.p:q.scores;
+  let values=keys.slice(0,n).map(t=>t[temp]),total=values.reduce((s,x)=>s+x,0),lower=(alt?q.lower:q.lower3)[temp];
+  press('mMode',document.querySelector('[data-m="'+mode+'"]'));
+  press('mTemps',document.querySelector('[data-temp="'+temp+'"]'));
+  let terms=q.names.slice(0,3).map((w,i)=>[w.replaceAll(' ','␣').replaceAll('\n','↵'),values[i]]);
+  if(alt)terms.push(['Ещё 13 начал',values.slice(3).reduce((s,x)=>s+x,0)]);
+  txt('mSize','В словаре '+nf(q.size)+' токенов');
+  html('mLines',terms.map(([w,x])=>probabilityRow(w,x)).join(''));
+  txt('mTotal',pct(total,3));$('mTotal').style.color=total>1.000001?'#ff9775':'var(--lime)';
+  $('mMeter').querySelector('b').style.width=Math.min(50,total*50)+'%';
+  $('mMeter').querySelector('i').style.width=Math.min(50,Math.max(0,(total-1)*50))+'%';
+  txt('mConclusion',total>1.000001?'Уже на '+nf(100*(total-1),3)+' п. п. больше, чем допускает сумма по всему словарю.':mode?'Все показанные доли взяты из одного распределения.':'По этим началам нарушения не видно. Остальные доли могут увеличить сумму.');
+  txt('mCert',mode?'Всего '+nf(q.size-n)+' начал вне выборки. Вместе с ними получится ровно 100%.':'Проверенная нижняя граница суммы по всему словарю ≥ '+nf(Math.floor(lower/10000)/1000000,6)+'%.');
+  txt('mStudy','Документ № '+q.id+'. Первые три кандидата выбраны по обычному прогнозу при том же контексте. В двадцати историях с наибольшей суммой при T = 1 проверены ещё 13 кандидатов.');
+  txt('mTrace','python ghost.py --model '+q.tag+' --document '+q.id+' --mass '+n+' --temperature '+q.T[temp]+' --only-mass\n\nТокены  '+q.ids.slice(0,n).join(' · ')+'\nSHA-256 пошагового прогноза  '+q.sha);
+ };
+ const selectCase=()=>{
+  q=options[+$('mCase').value];
+  list('mTerms',q.ids.length>3?[[16,'16 начал'],[3,'3 начала']]:[[3,'3 начала']]);
+  temp=q.id===674&&q.tag==='smol'?2:q.id===2961&&q.tag==='smol'?5:0;
+  $('mTemps').replaceChildren(...q.T.map((x,i)=>{
+   let b=document.createElement('button');b.dataset.temp=i;b.textContent=nf(x,x===1?0:x<.1?2:1);b.onclick=()=>{temp=i;paint()};return b
+  }));paint()
+ };
+ $('mTerms').onchange=paint;$('mCase').onchange=selectCase;
+ document.querySelectorAll('#mMode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.m;paint()});
+ selectCase()
+}
+function stochasticEvent(x,lambda,aligned){
+ // The event is frozen before moving the slider. Only the draft distribution changes.
+ const weights=x.q.map((z,j)=>z*(1-lambda)+(j?0:lambda)),mass=aligned?[x.pmass,x.pmass,x.pmass]:x.Kmass;
+ let R=0,accepted=0;
+ for(let j=0;j<3;j++){
+  const k=aligned?x.p:x.K[j],common=k.map((u,h)=>Math.min(u,weights[h]));
+  const hit=common[j],rejected=weights[j]-hit;
+  const total=1-common.reduce((a,b)=>a+b,0),part=mass[j]-common.reduce((a,b,h)=>a+b*x.mask[h],0);
+  accepted+=hit;R+=hit*x.mask[j];
+  if(rejected>0){
+   if(!(total>0&&part>=-1e-10&&part<=total+1e-10))throw Error('Residual mismatch');
+   R+=rejected*part/total
+  }
+ }
+ if(!lambda&&!aligned&&Math.abs(R-x.R)>1e-9)throw Error('Saved event did not replay');
+ if(aligned&&Math.abs(R-x.pmass)>1e-9)throw Error('An aligned row changed');
+ return {R,accepted,mass,weights}
+}
+function sampling(){
+ const rows=data.sampling;let mode=0;
+ list('sDoc',rows.map((r,j)=>[j,'Текст № '+r.id]));
+ function paint(){
+  const s=rows[+$('sDoc').value],blend=+$('sSeek').value/100;
+  const {R,accepted,mass,weights}=stochasticEvent(s,blend,mode);
+  const ceiling=Math.max(...mass,s.pmass),floor=Math.min(...mass,s.pmass);
+  const gap=Math.max(R-ceiling,floor-R,0);
+  const max=Math.min(1,Math.ceil(10*Math.max(.1,ceiling,R))/10);
+  press('sMode',document.querySelector('[data-s="'+mode+'"]'));
+  txt('sSize',nf(s.size)+' из '+nf(s.total));
+  const names=['Пошагово','Проверка 1','Проверка 2','Проверка 3','После замены'];
+  html('sLines',[s.pmass,...mass,R].map((p,i)=>probabilityRow(names[i],p,i===4,max)).join(''));
+  txt('sInfo','Предел шкалы '+pct(max,0)+'. Все пять строк суммируют вероятности одних и тех же токенов.');
+  txt('sMix',weights.map((m,i)=>(i+1)+' · '+pct(m,2)).join('     /     '));
+  txt('sTotal',pct(R,3));$('sTotal').style.color=gap>1e-7?'#ff9775':'var(--lime)';
+  txt('sCompare',gap>1e-7?'На '+nf(100*gap,3)+' п. п. '+(R>ceiling?'выше максимума':'ниже минимума')+' всех четырёх прогнозов.':mode?'Результат совпадает с пошаговым при любом положении ползунка.':'Для этой группы итог входит в диапазон. Совпадение на других событиях не гарантировано.');
+  txt('sDetail','Вероятность принять предложение '+pct(accepted,2)+'. Вероятность замены '+pct(1-accepted,2)+'.');
+  txt('sStudy','Для каждого из '+rows.length+' текстов подобрано своё подмножество словаря. В начале списка — наибольшее превышение. На '+rows.filter(t=>t.lower>.01).length+' текстах итог превысил все четыре прогноза более чем на один процентный пункт при исходных шансах малой модели.');
+ }
+ $('sDoc').onchange=()=>{$('sSeek').value=0;paint()};$('sSeek').oninput=paint;
+ $('sReset').onclick=()=>{$('sSeek').value=0;paint()};
+ document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.s;paint()});paint()
+}
+function replay(){
+ const rows=data.replay;let mode=0,pos=0;
+ list('rDoc',rows.map((r,j)=>[j,r.domain+' / № '+r.i]));
+ function paint(){
+  const x=rows[+$('rDoc').value];
+  const outside=v=>v<.8||v>1.2;
+  press('rMode',document.querySelector('[data-r="'+mode+'"]'));
+  txt('rSize',nf(x.n)+' токенов на входе');
+  $('rTiles').replaceChildren(...x.rows.map((v,k)=>{
+   const b=document.createElement('button'),r=v[2][mode];
+   b.className=r<.8?'low':r>1.2?'high':'steady';
+   b.setAttribute('aria-pressed',String(pos===k));
+   b.setAttribute('aria-label','Позиция '+(k+1)+', отношение '+nf(r,4));
+   b.textContent=nf(r,2);b.onclick=()=>{pos=k;paint();$('rTiles').children[pos].focus({preventScroll:true})};
+   return b
+  }));
+  const [id,score,ratio,flips]=x.rows[pos],r=ratio[mode];
+  txt('rWhich','Позиция '+(pos+1)+' · ID '+id);
+  txt('rRatio',nf(r,4)+'×');$('rRatio').style.color=outside(r)?'#ff9775':'var(--lime)';
+  txt('rInfo','Шаг за шагом '+pct(Math.exp(score),5)+'. В блоке '+pct(Math.exp(score)*r,5)+'.');
+  txt('rChange',(flips[mode]?'Лидер изменился. ':'Первое место сохранилось. ')+(pos>=x.live?'Позиция после окончания ответа. ':'')+'За пределами интервала в этом ответе '+x.rows.filter(z=>outside(z[2][mode])).length+' из 32.');
+  const bad=rows.flatMap(t=>t.rows).filter(z=>outside(z[2][mode])).length,affected=rows.filter(t=>t.rows.some(z=>outside(z[2][mode]))).length;
+  txt('rAll','Вне интервала '+nf(bad)+' из '+nf(rows.length*32)+' · в '+affected+' из '+rows.length+' ответов');
+  txt('rStudy','Сравнение включает по 24 запроса каждого из четырёх наборов. Все 32 позиции учтены для одинаковой длины, в том числе после маркера конца ответа. Список упорядочен по числу расхождений в исходном режиме.');
+ }
+ $('rDoc').onchange=()=>{const r=rows[+$('rDoc').value].rows;pos=r.map(v=>Math.abs(Math.log(v[2][0]))).reduce((a,c,i,t)=>t[a]>c?a:i,0);paint()};
+ document.querySelectorAll('#rMode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.r;paint()});
+ $('rDoc').onchange()
+}
 function route(){
+ for(const a of ["sampling","replay"])$(a+"Tab").hidden=!data[a];
  if(data.cz)$('futureTab').hidden=false;
  const hash=location.hash.slice(1);
- stage=['ghost','cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'ghost';
+ stage=['ghost','mass',...(data.sampling?['sampling']:[]),...(data.replay?['replay']:[]),'cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'ghost';
  const visible=['cpu','zero'].includes(stage)?'observations':stage+'View';
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==visible);
  document.querySelectorAll('nav a').forEach(a=>{let b=a.hash==='#'+stage;a.classList.toggle('active',b);if(b){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
- if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else if(stage==='ghost')ghost();else future();
+ if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else if(stage==='ghost')ghost();else if(stage==='mass')mass();else if(stage==='sampling')sampling();else if(stage==='replay')replay();else future();
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);window.addEventListener('resize',grid);route();

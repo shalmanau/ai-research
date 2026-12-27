@@ -134,6 +134,8 @@ def independent_books():
             assert arrays['worst'].max()<=.003+1.e-9
             groups,ix=np.unique(a['topic'],return_inverse=True)
         full=[n for n in names if n.startswith('full-')]
+        extended=full+[n for n in names if n.startswith('xc-')]
+        assert len(full)==21 and len(extended)==24
         for row in rows:
             if row['part']!=part or row['seed']!=seed:continue
             data=arrays[row['mode']]
@@ -141,12 +143,15 @@ def independent_books():
             value=data[j]
             assert int(row['n'])==len(value) and len(groups)==int(row['groups'])
             best=min(full,key=lambda key:float(data[names.index(key)].mean()))
+            calibrated=min(extended,key=lambda key:float(data[names.index(key)].mean()))
             assert row['best_full']==best
+            assert row['best_with_xc']==calibrated
             checks=dict(nll=value.mean(),worst=arrays['worst'][j].max())
             for tag in row:
                 if not tag.startswith('gain_vs_'):continue
                 ref=tag[len('gain_vs_'):]
-                d=data[names.index(best if ref=='best' else ref)]-value
+                chosen={'best':best,'best_with_xc':calibrated}.get(ref,ref)
+                d=data[names.index(chosen)]-value
                 checks[tag]=d.mean()
                 checks['wins_vs_'+ref]=(np.bincount(ix,weights=d)>0).sum()
             for tag,amount in checks.items():
@@ -155,6 +160,46 @@ def independent_books():
                 worst=max(worst,delta);count+=1
     print('speed/by-seed.csv',len(rows),'rows',count,'independent fields',flush=True)
     return dict(rows=len(rows),reconciled=count,max_error=worst,bound_checks=0,files=files,summary_sha=sha(path))
+
+def criteria():
+    """Reconstruct thresholds from raw NLL arrays, without reading the paired-effects table."""
+    root=ROOT/'speed';path=root/'criteria.csv'
+    with path.open() as f:rows=list(csv.DictReader(f))
+    assert len(rows)==5
+    expected={}
+    for part in ('speed-prose','speed-wiki'):
+        files=[root/f'{part}-{seed}.npz' for seed in SEEDS]
+        if not all(p.is_file() for p in files):continue
+        scores=[]
+        for file in files:
+            with np.load(file,allow_pickle=False) as pack:
+                scores.append(dict(zip(pack['names'].tolist(),pack['plain'].mean(-1))))
+        observed={key:np.asarray([r[key] for r in scores]) for key in scores[0]}
+        fast=observed['fast-book-post'];full=observed['full-book-post']
+        original=np.stack([v for k,v in observed.items() if k.startswith('full-')]).min(0)
+        plus=np.stack([v for k,v in observed.items() if k.startswith(('full-','xc-'))]).min(0)
+        expected[part]=dict(adaptation=(full-fast).min(),adaptation_best=(original-fast).min(),
+            source_window=(observed['full-window-post']-full).mean(),
+            source_random=(observed['full-random-post']-full).mean(),
+            adaptation_best_with_xc=(plus-fast).min())
+    errors=[]
+    for row in rows:
+        key=row['criterion']
+        limit=-.01 if key.startswith('adaptation') else .01
+        assert float(row['lower_limit'])==limit
+        values=[]
+        for part in ('speed-prose','speed-wiki'):
+            if part not in expected:
+                assert not row[part];continue
+            actual=expected[part][key]
+            values.append(actual)
+            errors.append(abs(actual-float(row[part])))
+        conclusion='incomplete' if len(values)<2 else ('pass' if min(values)>=limit else 'fail')
+        assert conclusion==row['decision']
+    assert max(errors,default=0.)<1.e-10
+    print('speed/criteria.csv',len(rows),'verified threshold decisions',flush=True)
+    return dict(rows=len(rows),reconciled=len(errors)+2*len(rows),max_error=max(errors,default=0.),
+                bound_checks=0,summary_sha=sha(path))
 
 def audit():
     records={}
@@ -187,6 +232,7 @@ def audit():
         if (ROOT/folder/'paired.csv').exists():
             records[folder+'-pairs']=compare_pairs(folder)
     if (ROOT/'speed/by-seed.csv').exists():records['individuals']=independent_books()
+    if (ROOT/'speed/criteria.csv').exists():records['decisions']=criteria()
     return records
 
 if __name__=='__main__':

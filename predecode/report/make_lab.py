@@ -50,6 +50,8 @@ def make():
     db,cz=gather()
     if not db or not cz:raise RuntimeError('Missing completed DB or CZ files')
     whole.update(db=db,cz=cz)
+    from report.additional_cards import add
+    add(whole)
     text=(r/'lab.template').read_text()
     for pat,content in [('@@CSS@@',(r/'lab.css').read_text()),('@@SCRIPT@@',(r/'lab.js').read_text()),
                         ('@@DATA@@',json.dumps(whole,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c'))]:
