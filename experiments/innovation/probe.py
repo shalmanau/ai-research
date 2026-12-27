@@ -40,7 +40,8 @@ def download(url,dst):
 def select(source, length=96,horizon=24, cap=320):
     filename = CACHE/(source+'.parquet')
     digest = download(f'https://huggingface.co/datasets/autogluon/chronos_datasets/resolve/{DREV}/{source}/train-00000-of-00001.parquet', filename)
-    t = pq.read_table(filename,columns=['target'])['target']
+    field = 'power_mw' if source == 'solar_1h' else 'target'
+    t = pq.read_table(filename,columns=[field])[field]
     obs = []; ids = []
     stats = dict(source=source,sha256=digest,series=len(t),short=0,constant=0,nonfinite=0)
     for i,arr in enumerate(t):
@@ -65,7 +66,7 @@ def select(source, length=96,horizon=24, cap=320):
     x,y=v[:,:length],v[:,length:]
     center=x.mean(1,keepdims=True)
     scale=x.std(1,keepdims=True)
-    return dict(x=((x-center)/scale).astype('float32'), y=(y-center)/scale,
+    return dict(x=((x-center)/scale).astype('float32'), x_eval=(x-center)/scale, y=(y-center)/scale,
                 center=center, scale=scale, idx=idx),stats
 
 def getmodel(device):
