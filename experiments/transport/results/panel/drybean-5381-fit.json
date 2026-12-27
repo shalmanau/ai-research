@@ -1,0 +1,111 @@
+{
+  "name": "drybean",
+  "seed": 5381,
+  "records": [
+    {
+      "step": 2000,
+      "loss": 1.9242373832529114,
+      "validation": {
+        "nll_d": 0.29615557231027817,
+        "gain_d": 1.1100252950705172,
+        "inverse_residual": 7.577526317976419e-15,
+        "maxiter": 21
+      },
+      "file": "drybean-5381-2000.npz",
+      "hashes": {
+        "a": "5f6784c6ebe6f6770d7417f811282e2b604f60ba0cdafbdc8c040e3ef7b7038a",
+        "time": "3b5e18f88fd2d58fe30c787799924cf44f65f698726d49ad7a151f8756e59225",
+        "b1": "3172ba5dcab8edff974be5c83e3d991960bf83dee3348891e04723cdc9f37127",
+        "b": "a3f443b106302f4211cd170d43d462aaa313b5b9ba4f1c825f5026579c6e92d8",
+        "b2": "9219af7ce2773f9394029f324eccacf3a4fbcc2039c45a5949413f8cac0b6483",
+        "c": "03ee60007a99e5de87ed7e614a78f022c8b664f92917731dd754005fa8cfb842",
+        "b3": "6e1b96d89a8e75f8899404fcd247e4ba74e54fc78649f989a3d4532f7a6bd7a0"
+      },
+      "contraction": 0.5760000000000004
+    },
+    {
+      "step": 5000,
+      "loss": 1.8404168445076567,
+      "validation": {
+        "nll_d": 0.19053612706455536,
+        "gain_d": 1.2156447403162398,
+        "inverse_residual": 8.36659572486738e-15,
+        "maxiter": 21
+      },
+      "file": "drybean-5381-5000.npz",
+      "hashes": {
+        "a": "a9ebf801f42dfe8341176020340141c85eb6873b6f0aaf89aa30dc48f0878f02",
+        "time": "ea431ccf0a4aa9d377f92593294635a6f4c46838e8a28f6ff89a1113271ef4e3",
+        "b1": "cdb90e993431648dd455e22d53a01f333b6f837f8ca6e466cc8d0d3d30b84736",
+        "b": "69d8226ec872e0dbda6c9d089f6c2da886ac43cdcba387d3fb3c8a722cbe0e47",
+        "b2": "d4d7f49077ceac4682e8eb9a57705efc38509c171196941f98fd5da158138acf",
+        "c": "663a12415714ee89cc185fde657c7185b4d98aa25776b1e60610ae826944caa1",
+        "b3": "4f0cdbe452051e15b682ed68beffcc345384344259b9ef924acad8db61b42be7"
+      },
+      "contraction": 0.5760000000000004
+    },
+    {
+      "step": 10000,
+      "loss": 1.805044216298093,
+      "validation": {
+        "nll_d": 0.13842445152008187,
+        "gain_d": 1.2677564158607133,
+        "inverse_residual": 8.571951475885919e-15,
+        "maxiter": 22
+      },
+      "file": "drybean-5381-10000.npz",
+      "hashes": {
+        "a": "d11f863a253245533188f6a5b30a2f9a22c6a271cf14536cd0e92073fe2d3316",
+        "time": "597c4cec79cda14426d71458dd947de59a8162820fb8840b1c51957f92bbc5b1",
+        "b1": "d9970d656b4a702a1a43f947277e9b637552e2862f2574e4941f722fd90b4622",
+        "b": "e78c82cdfc06b37ba3bca378c509740b30b449f7e307f5c9b31c83ac07a98ed3",
+        "b2": "7151e056767f44b74fdeb679454ee5fb4f387d0a30fa5743098677c82bdf701b",
+        "c": "f5e9c7eb3accab35c8a4e78801899b8932b8b5eb0e6082713427108f507aaa87",
+        "b3": "d1263539cf049b61978abe00c19a275cbc46be90fdeb91752daad38344a59eb3"
+      },
+      "contraction": 0.5760000000000012
+    },
+    {
+      "step": 16000,
+      "loss": 1.8057413843414192,
+      "validation": {
+        "nll_d": 0.10540767716557055,
+        "gain_d": 1.3007731902152246,
+        "inverse_residual": 8.658664201379879e-15,
+        "maxiter": 22
+      },
+      "file": "drybean-5381-16000.npz",
+      "hashes": {
+        "a": "0c9c8831bb8cca65a3004dd1a649e457d55c57eab22b45aafaec2cb7684055a9",
+        "time": "bf136763b7ed1ef287d4880c1e232682f6460feaad4bb287da710b956aaab071",
+        "b1": "ecf3095c15d06fcecdce20aa65545c2a427824632e7896aee0beee1e866d2eb6",
+        "b": "43b7e5525d84513ee368f525ffd7589f1e83ef35969d0fbf1fa490a06dc0ea12",
+        "b2": "4f8fa982ff29f6b846ac26ef5407d1a8e2975ba5bccd182250cb07f445ffb83f",
+        "c": "ac73e7e2d6f462d40149b2d9cf984667123007207436e8ccbce115df07ac4e85",
+        "b3": "55bf389cb171ae51817c9286015887b3da454a73a75bd57354bf3c6896219dc7"
+      },
+      "contraction": 0.5760000000000014
+    }
+  ],
+  "step": 16000,
+  "selected_digest": "309084df0695092ab230ef80fbc6bc9a0faa39cb2751dfcc8ca27f58e51f82c6",
+  "raw_sha": [
+    "47835ab0647d524091cf437c66170fa717868573c4a0e9ef2cf30ccebe0deecb",
+    "fd946ed66243085bcb2a1db472e6f206ce742071fd6b63f496cdd2a3a2da7521",
+    "6fa9959fbce4be0572d6d16a3e7c5c5dd512a6193517d76079b98d83b83cc8f7"
+  ],
+  "whitened_sha": [
+    "c5ac0a8c1de470b20421b83a615e06db13002aa320ae9887f0fc4341c6bdb30c",
+    "7216dea21de917fa8d4db6f1938ebdef3fcbd0d2097eb3d50571a65df4852b70",
+    "1e83f5a720a92ec36555a51cefaeb934ef3094fdd111f83e2d803ebdcf8aeffc"
+  ],
+  "test": {
+    "nll_d": 0.11495752407978402,
+    "gain_d": 1.3116914948638347,
+    "inverse_residual": 8.731402988703003e-15,
+    "maxiter": 22
+  },
+  "w8_step": 0.5809858359361354,
+  "seconds": 100.1278159400008,
+  "cpu": 78.83217004800008
+}
