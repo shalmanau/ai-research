@@ -1,0 +1,24 @@
+jd01	oa	25	relevance	randomized quantization Jacobian shaped dither distribution transport map residual nonlinear activation quantizer
+jd02	oa	25	relevance	density preserving quantization transport maps Jacobian dither distortion perception generative sampler stochastic rounding
+jd03	oa	25	relevance	unbiased dithering with noise shaping lattice two lattices tiling distributions shape dither convolution
+jd04	oa	25	relevance	quantization adaptive dither derivative correction linear system feedback randomized output preserving probability
+jd05	oa	25	relevance	dithered quantization choice dither pdf Jacobian signal dependent covariance non uniform companding vector quantization
+jd06	oa	25	relevance	activation quantization joint stochastic rounding correlated noise Jacobian matrix multiply nonlinear residual networks
+jd07	oa	25	relevance	dither correction input output matrix random shifts optimal transport neural tangent kernel quantization
+jd08	oa	25	relevance	compressed activation neural network quantization dithered matrix products nonlinear output error distribution
+jd09	oa	25	relevance	dither density variance TPDF multivariate nonuniform quantization nonlinear transform preservation total variation
+jd10	oa	25	relevance	dither random smoothing compressed normalizing flow Jacobian high-resolution noise quantization exact strong approximation
+jd11	oa	25	relevance	simultaneous tiling function two lattices compact support convolution indicators Fourier tiling
+jd12	oa	25	relevance	simultaneous tiling lattice different covolumes sinc product functions cubes probability density
+jd13	axpage	32	relevance	"Jacobian" AND "subtractive dither"
+jd14	axpage	32	relevance	"companding" AND "dithered quantization"
+jd15	axpage	32	relevance	"shaped dither" AND "quantization"
+jd16	axpage	32	relevance	"correlated rounding" AND "quantization"
+jd17	axpage	32	relevance	"adaptive dithering" AND "neural networks"
+jd18	axpage	32	relevance	"quantization" AND "Jacobian matching"
+jd19	axpage	32	relevance	"simultaneous tiling" AND "lattices"
+jd20	axpage	32	relevance	"tiling" AND "two lattices" AND "convolution"
+jd21	axpage	32	relevance	"simultaneous tiling" AND "functions"
+jd22	axpage	32	relevance	"quantization" AND "stochastic rounding" AND "activation" AND "diffusion"
+jd23	or	32	relevance	correlated stochastic rounding quantization neural networks
+jd24	or	32	relevance	Jacobian dithered quantization neural network inference
