@@ -1,0 +1,21 @@
+tail01	oa	25	relevance	time series foundation models rare samples extreme forecasts failure explosion tail risk inverse arcsinh transformation quantile
+tail02	oa	25	relevance	generative time series forecasting rare anomalous trajectories flow matching time series calibration extreme values
+tail03	oa	25	relevance	probabilistic forecasting inverses sinh exponential transform outliers latent Gaussian tails diffusion trajectory instability
+tail04	oa	25	relevance	path flow matching models tail calibration risk time series out of distribution extremes rare events
+tail05	oa	25	relevance	time series foundation models probabilistic forecasting tails hidden failure hallucinations forecast artifacts
+tail06	oa	25	relevance	flow matching generative models explosive outliers high probability rare paths extreme latent norm projection clipping
+tail07	oa	25	relevance	sampler tail truncation generative diffusion model outlier detection extreme latent variance guidance mitigation
+tail08	oa	25	relevance	tail risk time series path forecasting ensemble calibration stratified Gaussian sampling heavy tails inverse normalization
+tail09	axpage	32	relevance	"PathFM"
+tail10	axpage	32	relevance	"Chronos-2" AND "outlier"
+tail11	axpage	32	relevance	"time series foundation models" AND "extremes"
+tail12	axpage	32	relevance	"forecasting" AND "arcsinh" AND "tails"
+tail13	axpage	32	relevance	"flow matching" AND "tail" AND "extremes"
+tail14	axpage	32	relevance	"forecasting" AND "catastrophic" AND "foundation model"
+tail15	axpage	32	relevance	"diffusion" AND "outlier" AND "noise" AND "truncation"
+tail16	axpage	32	relevance	"exploding" AND "time series" AND "forecast" AND "flow"
+tail17	axpage	32	relevance	"rare" AND "path" AND "probabilistic forecasts" AND "generative"
+tail18	axpage	32	relevance	"heavy tails" AND "forecasting" AND "foundation models"
+tail19	or	32	relevance	PathFM
+tail20	or	32	relevance	time series foundation models hallucination
+tail21	or	32	relevance	flow matching forecasting rare extremes

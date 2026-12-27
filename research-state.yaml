@@ -12,7 +12,7 @@ compute:
   cpu_quota: 4
   ram_gib: 16
   gpu_local: false
-  gpu_remote: Kaggle private tasks submitted, allocation pending
+  gpu_remote: Kaggle T4 Chronos replay complete, judge readout running
   scheduling: lead controls distinct Kaggle sessions, single worker per device
 principles:
   - Protocol commit before metrics. Log failures and deviations.

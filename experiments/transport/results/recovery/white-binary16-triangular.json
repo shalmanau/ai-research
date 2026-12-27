@@ -1,0 +1,46 @@
+{
+  "name": "white",
+  "format": "binary16",
+  "n": 595,
+  "digest": "1228af8f9e8260422319aca393813aef48ece26052579a00fdbb2b59acabdd3c",
+  "heldout_sha256": "17f8396202c8abe1bf6ea0460d4188553b390699cbde239aaedf33d14b7807e5",
+  "center_sha256": "4f9c0fd12836fa291bd383d446193523e34dfb641bfdf778447d8e1c6abcc11d",
+  "valid": 595,
+  "max_inverse_residual": 8.440586260023392e-16,
+  "method": "triangular",
+  "summary": {
+    "total": 595,
+    "positive": 595,
+    "certified": {
+      "0.01": 592,
+      "0.05": 444,
+      "0.1": 162
+    },
+    "ties": 6,
+    "hist": [
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      14,
+      27,
+      38,
+      69,
+      82,
+      104,
+      96,
+      77,
+      55,
+      25,
+      5
+    ]
+  },
+  "hashes": {
+    "flags": "f00766a206894406371b413584e46b99f94907a1c44df27c76a9a131d0caa670",
+    "logw": "04ffea93f9ddc3040a3e1277bad896214409fa38cb39c0a9509f6b11d70497ab"
+  },
+  "seconds": 13.148848607001128,
+  "cpu": 13.144248882999989
+}

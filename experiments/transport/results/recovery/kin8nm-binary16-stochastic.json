@@ -1,0 +1,46 @@
+{
+  "name": "kin8nm",
+  "format": "binary16",
+  "n": 1229,
+  "digest": "bd24c1bb46ed1bf86714e6c62359f35b56d177896b026daf376a9b4b9dcdc6f3",
+  "heldout_sha256": "1aac35fc7a46a790e9288a6e6df7a1ccf4b938081f17ef4dcd66bb6d8312cff5",
+  "center_sha256": "8ed0ae716556b5ede4489f1c4350e3a5704f1e15487c0aa0c93747c48f609ad7",
+  "valid": 1229,
+  "max_inverse_residual": 4.577529715486066e-16,
+  "method": "stochastic",
+  "summary": {
+    "total": 1229,
+    "positive": 1229,
+    "certified": {
+      "0.01": 1215,
+      "0.05": 930,
+      "0.1": 294
+    },
+    "ties": 19,
+    "hist": [
+      0,
+      0,
+      0,
+      1,
+      2,
+      11,
+      10,
+      36,
+      92,
+      147,
+      214,
+      221,
+      201,
+      170,
+      94,
+      27,
+      3
+    ]
+  },
+  "hashes": {
+    "flags": "2838135932d38d47e6016f437d86e1d3294547341265813a8eb4bed7ec343cdc",
+    "logw": "b035b7a2ee561659cfd179e6b4419d5bbd8eecfd8ba9ef98fc4ad3c2f2e08100"
+  },
+  "seconds": 36.10853078999935,
+  "cpu": 22.92567344599999
+}

@@ -1,0 +1,46 @@
+{
+  "name": "power",
+  "format": "binary16",
+  "n": 1430,
+  "digest": "18120fb0c5381ccc5c962ce306bc4c715498ae5eef88f39d65607ede9b71a870",
+  "heldout_sha256": "8b8a3676ed4cc22c399f40193df01dfb27f77aaa340d5dec1809bded474d08ab",
+  "center_sha256": "df3d4102107627b23119f8369bc95621bf4688baf36529d532ad9cee99ad8980",
+  "valid": 1430,
+  "max_inverse_residual": 6.611552835524838e-16,
+  "method": "stochastic",
+  "summary": {
+    "total": 1430,
+    "positive": 1430,
+    "certified": {
+      "0.01": 1428,
+      "0.05": 1359,
+      "0.1": 1106
+    },
+    "ties": 8,
+    "hist": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      10,
+      19,
+      37,
+      50,
+      78,
+      125,
+      209,
+      277,
+      350,
+      270
+    ]
+  },
+  "hashes": {
+    "flags": "08788a6c3e552d92decb87894f7e15b7f5a58d90f873b687e1f3e5802e8b0d8b",
+    "logw": "a440417a60b6c28523faf49cbcdceb8a9b764cbdcad3c0e475494e8c94627eab"
+  },
+  "seconds": 36.737900898999214,
+  "cpu": 30.419334278000008
+}

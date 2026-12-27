@@ -17,3 +17,5 @@ kernels/
 *.npy
 .DS_Store
 *.raw
+
+tmp/pdfs/

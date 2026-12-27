@@ -22,3 +22,7 @@ python -m experiments.innovation.evaluate --input local/i1 --dest local/i1scores
 ```
 
 [Source effects](results/by_source.csv), [seed-level results](results/per_seed.csv), [aggregate effects](results/change_percent.csv), [lag diagnostics](results/diagnostics.csv), [model and software](results/model.json). The public panel may have been used during foundation model training. No confirmatory generalization claim follows.
+
+## Backend replay
+
+Kaggle Tesla T4 job lab-forecast-response-01 used an early data reader that expected the solar value field to be named target. Consequently solar is absent from the GPU replay. The full ten-source CPU result above remains primary. In all 2,880 common windows x, y and idx agree exactly. [Maximum absolute q discrepancy](results/t4/paired.csv) over all nine sources was 0.000336 in model coordinates. The sum CRPS contrast on that same subset was −0.163691% CPU and −0.163692% GPU, both far short of the −5% threshold. Removing solar changes the sign, highlighting source sensitivity. The compared executions also differ in package versions and archived context precision, so this is not attribution to the GPU alone.
