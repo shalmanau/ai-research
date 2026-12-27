@@ -1,0 +1,6 @@
+split,task,n,ranks_match,offsets_match,six_decimal_scores_match,max_abs_difference
+ragtest,QA,5699,5699,5699,5699,4.999818249001864e-07
+ragtest,Summary,4979,4979,4979,4979,4.999307774943007e-07
+franktest,CNNDM,2547,2547,2547,2547,4.996839799136649e-07
+franktest,XSum,724,724,724,724,4.992677251139388e-07
+listing_test,Data2txt,8227,8227,8227,8227,4.997959329559876e-07

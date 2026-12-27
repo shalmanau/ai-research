@@ -1,0 +1,66 @@
+{
+  "calibrated": {
+    "inv": 0.625,
+    "nll": 5.99771325704243,
+    "power": 2,
+    "rate": 0.0
+  },
+  "corpus": {
+    "discount": 0.75,
+    "inv": 0.75,
+    "n": 1280,
+    "nll": 3.705398398576138,
+    "order": 4,
+    "power": 3,
+    "rate": 0.75,
+    "table": "corpus"
+  },
+  "count_static": {
+    "kind": "cos",
+    "nll": 4.973935153194741,
+    "rate": 0.15,
+    "scale": 10.0
+  },
+  "local": {
+    "discount": 0.75,
+    "inv": 0.875,
+    "n": 128,
+    "nll": 4.3159245841895375,
+    "order": 4,
+    "power": 4,
+    "rate": 0.6,
+    "table": "local"
+  },
+  "static": {
+    "cos": {
+      "kind": "cos",
+      "nll": 5.300859024055985,
+      "rate": 0.25,
+      "scale": 10.0
+    },
+    "recency": {
+      "kind": "recency",
+      "nll": 5.5668005309717365,
+      "rate": 0.2,
+      "scale": 2.0
+    },
+    "suffix": {
+      "kind": "suffix",
+      "nll": 5.339753244940574,
+      "rate": 0.2,
+      "scale": 5.0
+    }
+  },
+  "unigram128": {
+    "inv": 0.875,
+    "nll": 5.1607269020101505,
+    "power": 4,
+    "rate": 0.45
+  },
+  "unigram1280": {
+    "inv": 0.875,
+    "nll": 5.134854764596408,
+    "power": 4,
+    "rate": 0.45
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "scidocs": {
+    "corpus": {
+      "url": "https://huggingface.co/datasets/BeIR/scidocs/resolve/acebceec772628c6679d76d6cff30ad517d17f4e/corpus/corpus-00000-of-00001.parquet",
+      "sha": "e1855cbf47a19e4ff1fc870674c3c441bc5a32a76ecc151851d4452a9aa43a28",
+      "name": "corpus-00000-of-00001.parquet"
+    },
+    "queries": {
+      "url": "https://huggingface.co/datasets/BeIR/scidocs/resolve/acebceec772628c6679d76d6cff30ad517d17f4e/queries/queries-00000-of-00001.parquet",
+      "sha": "f9ad7adff7d396e652789de371f69b5a3adfa8f39e1f37fff728c231e7db3202",
+      "name": "queries-00000-of-00001.parquet"
+    },
+    "qrels": {
+      "url": "https://huggingface.co/datasets/BeIR/scidocs-qrels/resolve/735ea1048e37b1ebce14c6dc3d33a5edaf66d3dc/test.tsv",
+      "sha": "dcd3d7f77417294bb6f338537f3c28d8a5ea72b30fe6633f407fa85528767e35",
+      "name": "test.tsv"
+    }
+  },
+  "doris": {
+    "corpus": {
+      "url": "https://huggingface.co/datasets/mteb/BIRCO-DorisMae-Test/resolve/71bd4abb260b3c0e38c51354179e41c16192522a/data/corpus/test-00000.parquet",
+      "sha": "d6ac4461a42b43c7237e70caf428af0b874a78c02364db82bd27a970b626c04b",
+      "name": "corpus.parquet"
+    },
+    "qrels": {
+      "url": "https://huggingface.co/datasets/mteb/BIRCO-DorisMae-Test/resolve/71bd4abb260b3c0e38c51354179e41c16192522a/data/default/test-00000.parquet",
+      "sha": "e3b04f51a097f74d1aa3dffa70eb9643d25a2ee2c104116a44e729efa121ac9e",
+      "name": "qrels.parquet"
+    },
+    "queries": {
+      "url": "https://huggingface.co/datasets/mteb/BIRCO-DorisMae-Test/resolve/71bd4abb260b3c0e38c51354179e41c16192522a/data/queries/test-00000.parquet",
+      "sha": "aca3680890b1c2ff15db90bc25ba99ceb661086b3a0269421c056c4a723c72e0",
+      "name": "queries.parquet"
+    }
+  }
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Влияние соседних запросов на ответы ELECTRA</title>
+<style>
+:root{color-scheme:light;--text:#142f34;--muted:#4b6065;--green:#006554;--red:#af3e18;--line:#d5e0dc;--bg:#f4f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.49 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:35px clamp(16px,4vw,48px)}
+p,h1,h2,h3{margin:0}
+header p,.intro{max-width:860px;color:#425962}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.13;letter-spacing:-.036em;margin:8px 0 12px}
+h2{font-size:22px;line-height:1.26;letter-spacing:-.015em;margin-bottom:10px}
+h3{font-size:16px;line-height:1.34}
+small,.note{font-size:13px;font-weight:450;line-height:1.4;color:var(--muted)}
+small{display:block}
+label,.kicker{color:var(--green);font-size:14px;font-weight:680}
+select,button{background:white;border:1px solid #8aaca4;color:var(--text);padding:10px;border-radius:10px;font:inherit;cursor:pointer}
+select{display:block;width:100%;margin-top:5px;font:16px system-ui}
+button{color:var(--green);font-weight:620;padding:9px 16px}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):hover{background:#e8f4ee}
+.select{display:grid;grid-template-columns:1fr 1.12fr;gap:12px 24px;align-items:end;margin:22px 0 12px}
+.select p{font-size:14px;color:var(--muted);max-width:575px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.frame,.stat{border:1px solid var(--line);border-radius:16px;background:white;padding:22px 24px}
+.stat{padding:15px 20px}
+.stat b{display:block;font-variant-numeric:tabular-nums;font-weight:720;letter-spacing:-.018em;font-size:clamp(24px,3vw,34px);line-height:1.3;margin:4px 0}
+.stat span{font-size:14px;font-weight:620}
+.switches{color:var(--red)}
+.controls{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);align-items:end;gap:15px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.buttons{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.buttons button{padding-inline:13px}
+.buttons small{min-width:76px;text-align:center}
+.light{color:var(--muted);font-size:15px}
+.meta{margin:14px 0}
+.packet{display:grid;grid-template-columns:90px minmax(0,1fr) 165px;align-items:center;gap:18px;margin:10px 0}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.token{font-variant-numeric:tabular-nums;display:flex;min-width:0;align-items:center;justify-content:center;text-align:center;color:#516561;background:#eef3f1;border-radius:7px;min-height:42px;font-size:14px}
+.selected{background:#006554;color:white;font-weight:740}
+.output{font-size:16px;font-variant-numeric:tabular-nums;font-weight:650}
+.output.wrong{color:var(--red)}
+.rate{font-variant-numeric:tabular-nums}
+aside{padding:13px 15px;background:#eff5f1;color:#264e43;margin-top:16px;border-radius:10px;font-size:15px}
+section{margin-top:26px}
+.panel{padding:0 20px;margin-top:12px}
+.row{display:grid;grid-template-columns:1.55fr .87fr .9fr .88fr .75fr .69fr;align-items:center;gap:8px 18px;font-size:15px;font-variant-numeric:tabular-nums;padding:11px 0;border-bottom:1px solid #e3ebe9}
+.row:last-child{border-bottom:0}
+.row.head{color:var(--muted);font-size:13px;font-weight:630;line-height:1.36}
+.row small{font-size:12px;margin:2px 0}
+.row .mini{display:none}
+.row strong{font-size:16px}
+.track{display:block;height:6px;border-radius:8px;background:#e8eeed;position:relative;margin:4px 0}
+.track i{display:block;height:100%;border-radius:8px;background:#147361}
+footer{margin-top:15px}
+@media(max-width:850px){
+ main{max-width:725px}
+ .select,.controls{grid-template-columns:1fr;gap:9px}
+ .packet{grid-template-columns:1fr 1fr;gap:5px;padding:8px 0}
+ .cells{grid-row:2;grid-column:1/-1}
+ .buttons{justify-content:flex-start}
+ .output{text-align:right}
+ .stat{padding:11px 15px}
+ .row{grid-template-columns:repeat(5,1fr);gap:10px 12px}
+ .row.head{display:none}
+ .row div:first-child{grid-column:1/-1}
+ .row div:first-child small{display:inline;margin-left:10px}
+ .row .mini{display:block;color:var(--muted);font-size:12px}
+}
+@media(max-width:550px){
+ main{padding-top:19px}
+ .summary{grid-template-columns:1fr 1fr;gap:7px}
+ .stat:last-child{grid-column:1/-1}
+ .stat span{font-size:13px}.stat b{font-size:22px}
+ .frame{padding:15px}.panel{padding:0 15px}
+ .token{font-size:clamp(9px,2.7vw,13px);min-height:32px;border-radius:4px}
+ .cells{gap:2px}
+ .buttons{justify-content:space-between;gap:4px}
+ button,.buttons button{padding:8px 9px;font-size:14px}
+ .buttons small{font-size:12px}
+ .row{grid-template-columns:repeat(3,1fr);gap:7px 12px}
+ .row div:first-child small{display:block;margin-left:0}
+ .row div:nth-child(2){grid-column:span 2}
+ .row .mini{font-size:13px}
+}
+</style></head>
+<body><main>
+<header>
+<div class="kicker" id="device"></div>
+<h1>Как соседние запросы влияют на ответ</h1>
+<p>Модель ELECTRA определяет, есть ли ответ на вопрос в предложении. Для каждой из 1 024 английских пар мы сохранили её место в пакете, токены, маску и длину входа. У семи других мест сменилось содержимое. Сравните результат при двух вариантах группировки.</p>
+</header>
+<div class="select">
+<label>Вариант модели
+<select id="mode">
+<option value="u8">U8 · исходный файл для AVX2</option>
+<option value="both">Две выбранные проекции вернули в FP32</option>
+<option value="fp32">FP32 · без квантования</option>
+</select></label>
+<p id="modeNote"></p>
+</div>
+<div class="summary" aria-live="polite">
+<div class="stat"><span>Решение изменилось</span><b id="rate" class="switches"></b><small id="count"></small></div>
+<div class="stat"><span>Средний модуль сдвига</span><b id="mae"></b><small id="extreme"></small></div>
+<div class="stat"><span>Верно по разметке</span><b id="correct"></b><small>Из 1 024 пар в группировках A и B</small></div>
+</div>
+<div class="frame">
+<h2>Что произошло с конкретной парой</h2>
+<div class="controls">
+<label>Номер в QNLI · сначала самые большие сдвиги со сменой решения<select id="example"></select></label>
+<div class="buttons"><button id="largest" type="button">К началу</button><button id="prev" type="button">Назад</button><small id="position"></small><button id="next" type="button">Дальше</button></div>
+</div>
+<div aria-live="polite">
+<p class="light meta" id="meta"></p>
+<div id="packets"></div>
+<aside id="explain"></aside>
+</div>
+</div>
+<section>
+<h2>Что меняется при возврате отдельных вычислений в FP32</h2>
+<p class="intro">В каждой из 74 проекций отдельно восстановили вход и веса исходной точности. Две проекции выбраны по близости выхода к FP32 на 64 других примерах без меток. Ниже приведены результаты на группировке A.</p>
+<div class="frame panel">
+<div class="row head"><div>Что восстановили</div><div>Верно из 1 024</div><div>Ложные «да» / «нет»</div><div>Расхождений с FP32</div><div>мс CPU на пару</div><div>Размер, МБ</div></div>
+<div id="table"></div>
+</div>
+</section>
+<footer class="note">Зелёный цвет отмечает выбранную пару в двух пакетах. Значения от 0,5 соответствуют ответу «Да». Оценка получена сигмоидой из логита, её калибровка не проверялась. Длины указаны с учётом служебных токенов. «Ложные да / нет» — число двух типов ошибок по разметке QNLI. Время CPU не включает загрузку, подготовку текста и прогрев. На другом оборудовании числа могут отличаться. Интервал рассчитан по 5 000 повторных выборок из 16 блоков по 64 примера.</footer>
+</main>
+<script>
+"use strict";
+const data=/* DATA */;
+const $=id=>document.getElementById(id);
+const fmt=(x,n=2)=>Number(x).toLocaleString("ru-RU",{maximumFractionDigits:n});
+const pct=(x,n=2)=>fmt(100*x,n)+"%";
+const sig=x=>1/(1+Math.exp(-x));
+const yes=x=>x?"Да":"Нет";
+const n=data.examples.length;
+let order=[],cursor=0;
+$("device").textContent=data.cpu+" · "+data.isa+" · ONNX Runtime "+data.version;
+function peers(i,kind){
+ const base=Math.floor(i/64)*64, row=Math.floor((i-base)/8), slot=i%8;
+ const packet=kind===0?row:(row+slot)%8;
+ return Array.from({length:8},(_,j)=>base+8*(kind===0?packet:(packet-j+8)%8)+j);
+}
+function formatScore(z){
+ const p=sig(z);
+ if(p<0.00005)return "<0,0001";
+ if(p>0.99995)return ">0,9999";
+ return fmt(p,4);
+}
+function inspect(){
+ const i=order[cursor].i, t=data.examples[i], mode=$("mode").value, values=t[mode];
+ $("example").value=String(cursor);
+ $("prev").disabled=cursor===0;
+ $("next").disabled=cursor===n-1;
+ $("position").textContent=(cursor+1)+" из "+n;
+ $("meta").textContent="№ "+t.idx+" · слот "+(i%8+1)+" из 8 · токенов "+t.tokens+" · ширина "+t.width+" · по разметке ответ есть? "+yes(t.gold)+".";
+ $("packets").innerHTML=values.map((z,k)=>{
+  const cells=peers(i,k).map(j=>'<span class="token'+(j===i?" selected":"")+'">'+data.examples[j].idx+'</span>').join("");
+  const ok=(z>=0)===Boolean(t.gold);
+  return '<div class="packet"><h3>Пакет '+(k?"B":"A")+'</h3><div class="cells">'+cells+'</div><div class="output'+(ok?"":" wrong")+'">'+yes(z>=0)+" · "+formatScore(z)+'<small>'+(ok?"Верно":"Ошибка")+'</small></div></div>';
+ }).join("");
+ const change=(values[0]>=0)!==(values[1]>=0);
+ const delta=Math.abs(sig(values[0])-sig(values[1]));
+ $("explain").textContent=(change?"Решение меняется. ":"Решение совпадает. ")+"Модуль сдвига оценки "+fmt(delta,6)+". Для этой пары исходный FP32 даёт "+yes(t.fp32[0]>=0)+" в A и "+yes(t.fp32[1]>=0)+" в B.";
+}
+function update(keep){
+ const focus=keep&&order.length?order[cursor].i:null;
+ const mode=$("mode").value, m=data.modes[mode];
+ $("modeNote").textContent=({
+  u8:"У беззнакового 8-битного экспорта масштаб активаций рассчитывается сразу по тензору. Числа могут зависеть от соседей.",
+  both:"Только в двух произведениях с постоянными весами использовали исходные вещественные входы и веса FP32. Номера проекций "+data.projections.join(" и ")+".",
+  fp32:"Сравнение двух группировок без целочисленного квантования. Контроль обычных численных расхождений."
+ })[mode];
+ $("rate").textContent=m.changed+" из "+n;
+ $("count").textContent=pct(m.changed/n)+" · ДИ 97,5% от "+pct(m.lo)+" до "+pct(m.hi);
+ $("mae").textContent=fmt(m.mae,6);
+ const extreme=data.examples.filter(t=>{const [a,b]=t[mode].map(sig);return Math.max(a,b)>=0.9&&Math.min(a,b)<=0.1;}).length;
+ $("extreme").textContent="Смен между оценками ≤0,10 и ≥0,90 — "+extreme;
+ $("correct").textContent=m.correct.join(" → ");
+ order=data.examples.map((t,i)=>{
+  const [a,b]=t[mode];
+  return {i,delta:Math.abs(sig(a)-sig(b)),changed:(a>=0)!==(b>=0)};
+ }).sort((a,b)=>Number(b.changed)-Number(a.changed)||b.delta-a.delta||a.i-b.i);
+ cursor=focus===null?0:order.findIndex(x=>x.i===focus);
+ $("example").innerHTML=order.map((x,j)=>'<option value="'+j+'">№ '+data.examples[x.i].idx+" · "+(x.changed?"смена":"совпадает")+" · "+fmt(x.delta,5)+'</option>').join("");
+ inspect();
+}
+function cell(label,v){
+ return '<div><span class="mini">'+label+'</span>'+v+'</div>';
+}
+$("table").innerHTML=data.results.map(t=>{
+ const fraction=(100*t.correct/n);
+ return '<div class="row"><div><strong>'+t.name+'</strong>'+(t.layers?'<small>Проекции '+t.layers+'</small>':'')+'</div>'+
+  cell("Верно из "+n,t.correct+" · "+pct(t.correct/n)+'<span class="track"><i style="width:'+fraction+'%"></i></span>')+
+  cell("Ложные да / нет",t.falsePositive+" / "+t.falseNegative)+cell("Расх. с FP32",t.flips)+cell("мс CPU",fmt(t.ms,2))+cell("МБ",fmt(t.mb,1))+'</div>';
+}).join("");
+$("mode").addEventListener("change",()=>update(true));
+$("largest").addEventListener("click",()=>{cursor=0;inspect();});
+$("example").addEventListener("change",()=>{cursor=Number($("example").value);inspect();});
+$("prev").addEventListener("click",()=>{if(cursor>0){cursor--;inspect();}});
+$("next").addEventListener("click",()=>{if(cursor<n-1){cursor++;inspect();}});
+update(false);
+</script>
+</body></html>

@@ -1,0 +1,6 @@
+study,mode,grouping,n,changed,unequal_logits,logit_mae,max_abs_diff
+G,u8,A,1024,0,0,0.0,0.0
+G,u8,B,1024,0,0,0.0,0.0
+G,pair,A,1024,0,0,0.0,0.0
+G,pair,B,1024,0,0,0.0,0.0
+K,narrow_keep,A,1024,10,913,0.16559575975406915,7.607995986938477

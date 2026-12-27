@@ -1,0 +1,56 @@
+{
+  "dataset": "doris",
+  "doc_hash": "c95ee3e8d1b2c98cd874ebf7ccb72e2cc8a0af2e8daa6fe6ad1fd58c0a7c5c98",
+  "documents": 5544,
+  "duplicate_docs": 0,
+  "duplicate_pairs": 0,
+  "duplicate_queries": 0,
+  "e5": {
+    "model": [
+      "intfloat/multilingual-e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      [
+        "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      ]
+    ],
+    "seconds": 576.8563199339997,
+    "tokens": 1305377,
+    "truncated": 3088
+  },
+  "e5_lexical_bytes": 355072,
+  "e5_pq_bytes": 367104,
+  "e5_principal_bytes": 355072,
+  "empty_docs": 0,
+  "max_candidates": 138,
+  "min_candidates": 100,
+  "mini": {
+    "model": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      [
+        "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+        "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      ]
+    ],
+    "seconds": 273.44539347299997,
+    "tokens": 1215370,
+    "truncated": 1949
+  },
+  "mini_lexical_bytes": 355072,
+  "mini_pq_bytes": 367104,
+  "mini_principal_bytes": 355072,
+  "positive": 6420,
+  "queries": 60,
+  "query_hash": "40cd25b5f3863960c6783fa8c1c19cb1a14f43312a04700c3917723b8b23e588",
+  "self_ids": 0,
+  "unknown_zero": 0,
+  "common_docs": 0,
+  "common_queries": 0,
+  "shared_relevant": 0,
+  "methods": 22,
+  "max_error": 2.9798419509674545e-08,
+  "checks": 1320
+}

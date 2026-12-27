@@ -1,0 +1,6 @@
+criterion,stage,target,ref,mode,statistic,lower_limit,speed-prose,speed-wiki,decision
+adaptation,original,fast-book-post,full-book-post,plain,min_seed,-0.01,-0.0028802191287935317,-0.007604595036669922,pass
+adaptation_best,original,fast-book-post,test/full,plain,min_seed,-0.01,-0.010047587068077743,-0.02341022567735415,fail
+source_window,original,full-book-post,full-window-post,plain,difference,0.01,0.03568736717092084,0.07743102885577728,pass
+source_random,original,full-book-post,full-random-post,plain,difference,0.01,0.02778124382389885,0.0621767821070878,pass
+adaptation_best_with_xc,supplementary,fast-book-post,test/full+xc,plain,min_seed,-0.01,-0.010047587068077743,-0.02341022567735415,fail

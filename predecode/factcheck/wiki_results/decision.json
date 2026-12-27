@@ -1,0 +1,26 @@
+{
+  "I_superior": false,
+  "I_transfer": false,
+  "boot": 5000,
+  "k": 74,
+  "modes": [
+    "u8",
+    "pair",
+    "minilm"
+  ],
+  "n": 296,
+  "overlap": {
+    "qnli": {
+      "answers": 0,
+      "questions": 0
+    },
+    "unique_answers": 2707,
+    "unique_questions": 296,
+    "wiki": {
+      "answers": 154,
+      "questions": 0
+    }
+  },
+  "rows": 2733,
+  "seed": 261229
+}

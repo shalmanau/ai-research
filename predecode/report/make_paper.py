@@ -36,11 +36,21 @@ def read(preview=False):
     if dj:
         dj={k:get(dj,arm=k,domain='all') for k in ('base','aligned','serial')}
         assert all(int(v['n'])==96 for v in dj.values())
+    dk={r['arm']:r for r in table('dk-summary')}
+    assert dk['base']['visible']=='11' and dk['aligned']['kv']==dk['aligned']['logits']=='0'
+    dl=table('dl-summary') if (ROOT/'results/dl-summary.csv').exists() else []
+    if not preview:assert len(dl)==14
+    batch=[]
+    for tag,label in [('smol','SmolLM2‑135M'),('qwen','Qwen2.5‑0.5B')]:
+        rows=[r for r in dl if r['tag']==tag]
+        if rows:
+            batch.append((label,get(rows,arm='base2',ref='base'),get(rows,arm='fixed2',ref='fixed'),
+               get(rows,arm='base',ref='serial'),get(rows,arm='fixed',ref='serial'),get(rows,arm='serial',ref='serial')))
     extra=ROOT/'results/di-certified.json'
     proof=json.loads(extra.read_text()) if extra.exists() else None
     if not preview:assert proof
     groups=[('arc','ARC Easy'),('gsm','GSM8K'),('human','HumanEval'),('mbpp','MBPP'),('all','Всего')]
-    return dict(pre=PRE,git=GIT,tree=PRE.replace('/blob/','/tree/'),di=di,dj=dj,proof=proof,
+    return dict(pre=PRE,git=GIT,tree=PRE.replace('/blob/','/tree/'),di=di,dj=dj,proof=proof,dk=dk,batch=batch,
         df=[(label,*(get(df,domain=g,arm=a) for a in ('base','local','aligned'))) for g,label in groups],
         main=df0,fast=dff,dc=dc,preview=preview)
 def render(preview=False):

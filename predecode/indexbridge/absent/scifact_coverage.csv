@@ -1,0 +1,3 @@
+task,split,condition,questions,empty,qualifying,positive,target,eligible_min
+scifact,train,stem,709,0,6,811,6,2654
+scifact,train,stem_char,709,0,0,811,0,0

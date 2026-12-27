@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Какие решения меняют два канала ELECTRA</title>
+<style>
+:root{color-scheme:light;--text:#142f34;--muted:#425962;--green:#006554;--red:#af3e18;--line:#d5e0dc;--bg:#f4f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.49 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:35px clamp(16px,4vw,48px)}
+p,h1,h2,h3{margin:0}
+header p,.intro{max-width:910px;color:var(--muted)}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.13;letter-spacing:-.036em;margin:8px 0 12px}
+h2{font-size:22px;line-height:1.26;letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:17px;line-height:1.34}
+small,.note{font-size:13px;font-weight:450;line-height:1.42;color:var(--muted)}
+small{display:block}
+label,.kicker{color:var(--green);font-size:14px;font-weight:680}
+select,button{background:white;border:1px solid #8aaca4;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;font:16px system-ui}
+select{display:block;width:100%;margin-top:5px}
+button{color:var(--green);font-weight:620;padding:9px 16px}
+button:disabled,select:disabled{opacity:.62;cursor:default}
+button:not(:disabled):hover{background:#e8f4ee}
+.controls,.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.controls{margin:22px 0 12px;align-items:end;column-gap:24px}
+.box,article{padding:18px 22px;background:white;border-radius:16px;border:1px solid var(--line);margin:14px 0 0}
+.message{font-weight:500;padding:12px 14px;background:#e6eeea;border-radius:12px;line-height:1.43}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article b{display:block;font-size:clamp(23px,3vw,34px);line-height:1.35;letter-spacing:-.016em;font-variant-numeric:tabular-nums;margin:4px 0}
+article span{font-size:15px;font-weight:600}
+.green{color:var(--green)}.red{color:var(--red)}
+.gap{margin-top:26px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;font-weight:520}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:block;width:13px;height:13px;border-radius:3px}
+#map{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:3px;padding:15px 0}
+#map i{aspect-ratio:1;border-radius:20%;display:block}
+#map .selected{outline:2px solid #0e2b30;outline-offset:1px}
+.both{background:#e3ebe9}
+.miss{background:#525e70}
+.fix{background:#007766}
+.new{background:#ce4e1f}
+.browse{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.buttons{display:flex;gap:12px;justify-content:flex-end;align-items:center}
+.buttons small{white-space:nowrap;min-width:80px;text-align:center}
+#detail{margin-top:16px}
+#detail .twin{gap:12px;margin-top:8px}
+#detail strong{font-variant-numeric:tabular-nums}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.bar{margin:7px 0;background:#ebf0ee;border-radius:6px;height:8px;overflow:hidden}
+.bar i{display:block;background:var(--green);height:100%;border-radius:6px}
+.bar .second{background:#8aa7a1}
+.entry{display:flex;gap:8px;justify-content:space-between;font-size:15px;align-items:baseline;margin-top:13px}
+footer{margin-top:16px}
+@media(max-width:800px){.summary{grid-template-columns:1fr 1fr}.summary article:last-child{grid-column:1/-1;margin-top:0}.browse{grid-template-columns:1fr}.buttons{justify-content:flex-start}.controls,.twin{gap:10px}#map{gap:2px}}
+@media(max-width:620px){main{padding-top:20px}.summary,.controls,.twin,.explain{gap:8px}.box,article{padding:13px 15px}.summary article:first-child{grid-column:1/-1}.summary article:last-child{grid-column:auto}.summary article:not(:first-child){margin-top:0}.controls,.twin,.explain{grid-template-columns:1fr}.legend{display:grid;grid-template-columns:1fr 1fr;font-size:13px;gap:8px}.message{font-size:15px}#map{grid-template-columns:repeat(32,minmax(0,1fr));gap:2px}.buttons{justify-content:space-between;gap:6px}button{padding:8px 11px;font-size:14px}.buttons small{min-width:64px}.explain .box:last-child{margin-top:0}article span{font-size:14px}article b{font-size:24px}.gap{margin-top:21px}}
+</style></head>
+<body><main>
+<header>
+<div class="kicker">ELECTRA · 1 024 пары QNLI · опыт K</div>
+<h1>Какие решения меняют два канала</h1>
+<p>Модель решает, есть ли в предложении ответ на вопрос. Для двух каналов с особенно большими значениями можно обойти округление входа. Сравните результат с исходным файлом U8. Верные ответы и ошибки показаны по разметке QNLI.</p>
+</header>
+<section class="controls">
+<div><label for="method">Что меняется в модели</label>
+<select id="method">
+<option value="one">Два крупнейших канала</option>
+<option value="control">Два контрольных канала</option>
+<option value="eight">Восемь каналов в каждом слое</option>
+<option value="pair">Две проекции целиком</option>
+</select></div>
+<div><label for="policy">Порог принятия решения</label>
+<select id="policy">
+<option value="default">Стандартный ноль</option>
+<option value="fpr">Ложных «да» до 2% на калибровке</option>
+<option value="accuracy">Максимум точности на калибровке</option>
+</select></div>
+</section>
+<p class="message" id="guide"></p>
+<div class="summary" id="summary" aria-live="polite"></div>
+<p class="intro" id="impact" style="margin-top:12px"></p>
+<section class="gap">
+<h2>Карта решений</h2>
+<p class="intro">Каждая ячейка соответствует одной паре из проверки. Пары расположены по длине входа, затем по номеру строки. С помощью фильтра можно найти, где изменение помогло, а где появилась новая ошибка.</p>
+<div class="box">
+<div class="legend" id="legend"></div>
+<div id="map" aria-hidden="true"></div>
+<div class="browse">
+<div><label for="filter">Какие пары показать</label>
+<select id="filter">
+<option value="newyes">Новые ложные «да»</option>
+<option value="newno">Новые пропуски</option>
+<option value="fix">Исправленные ошибки</option>
+<option value="miss">Ошибки обеих версий</option>
+<option value="both">Верные ответы обеих версий</option>
+<option value="all">Все пары</option>
+</select></div>
+<div class="buttons"><button type="button" id="prev">Назад</button><small id="count"></small><button type="button" id="next">Вперёд</button></div>
+</div>
+<div class="message" id="detail" aria-live="polite"></div>
+</div>
+</section>
+<section class="gap">
+<h2>Почему выбраны именно эти два канала</h2>
+<p class="intro">У каждой из двух проекций 3 072 входных канала. На 64 коротких парах без меток взят наибольший модуль активации каждого канала. Ширина полос сравнивает два ведущих канала внутри одной проекции.</p>
+<div id="peaks" class="explain"></div>
+</section>
+<footer class="note">Данные получены на AMD EPYC в ONNX Runtime 1.24.4. Порог ноль был задан до расчёта опыта K. Другие пороги для двух каналов исследованы дополнительно. Они перенесены с двух полных проекций без повторной настройки. Числа логитов округлены только для показа. Тексты и веса в страницу не включены, все вычисления выполняются локально.</footer>
+</main>
+<script>
+"use strict";
+const d=/* DATA */;
+const get=id=>document.getElementById(id);
+const fmt=(n,digits=2)=>n.toLocaleString("ru-RU",{maximumFractionDigits:digits});
+const pct=(a,b)=>fmt(100*a/b)+"%";
+const names={both:"Оба верны",fix:"Исправлено",new:"Новая ошибка",miss:"Оба ошиблись"};
+const methods={one:"Два канала",pair:"Две проекции",control:"Контрольные каналы",eight:"По восемь каналов"};
+let state,shown,pos;
+function evaluate(method,policy){
+ const k=d.methods.indexOf(method),t=d.cutoffs.u8[policy].threshold,v=d.cutoffs.pair[policy].threshold;
+ const stats={method,policy,k,t,v,n:d.rows.length,both:0,fix:0,new:0,miss:0,newyes:0,fp:0,basefp:0,fn:0,basefn:0};
+ stats.rows=d.rows.map((r,j)=>{
+  const [id,y,z]=r,w=r[k+2];
+  const a=Number(z>=t),b=Number(w>=v);
+  const kind=a===y?(b===y?"both":"new"):(b===y?"fix":"miss");
+  stats[kind]++;
+  if(kind==="new"&&b===1)stats.newyes++;
+  if(!y){stats.fp+=b;stats.basefp+=a}
+  if(y){stats.fn+=1-b;stats.basefn+=1-a}
+  return {id,j,z,w,y,a,b,kind};
+ });
+ stats.correct=stats.both+stats.fix;
+ stats.base=stats.both+stats.new;
+ return stats;
+}
+function show(){
+ get("prev").disabled=pos<=0;
+ get("next").disabled=pos>=shown.length-1;
+ const r=shown[pos];
+ get("count").textContent=shown.length?fmt(pos+1)+" из "+fmt(shown.length):"0 из 0";
+ get("map").innerHTML=state.rows.map(q=>'<i class="'+q.kind+(r&&q.j===r.j?' selected':'')+'"></i>').join("");
+ if(!r){get("detail").textContent="Таких пар нет. Выберите другой фильтр.";return}
+ const answer=i=>i?"да":"нет";
+ const detail=(name,response,score,t)=>'<p><strong class="'+(response===r.y?"green":"red")+'">'+name+' · «'+answer(response)+'»</strong><small>Логит '+fmt(score,5)+', порог '+fmt(t,5)+'</small></p>';
+ get("detail").innerHTML='<b>QNLI '+r.id+' · верно «'+answer(r.y)+'»</b> · '+names[r.kind]+'<div class="twin">'+detail("Исходный U8",r.a,r.z,state.t)+detail(methods[state.method],r.b,r.w,state.v)+'</div>';
+}
+function filter(){
+ const f=get("filter").value;
+ shown=state.rows.filter(r=>f==="all"||f===r.kind||(r.kind==="new"&&f===(r.b?"newyes":"newno")));
+ pos=0;
+ show();
+}
+function update(){
+ const m=get("method").value;
+ const locked=m==="control"||m==="eight";
+ get("policy").disabled=locked;
+ if(locked)get("policy").value="default";
+ const s=state=evaluate(m,get("policy").value);
+ const size=d.added[s.k];
+ const text=size>0?"Файл больше на "+fmt(size)+" байт.":"Файл меньше на "+fmt(-size)+" байта.";
+ let guide=locked?"Для этого контроля показан только стандартный порог.":"Обе версии отвечают «да» при логите не ниже нуля.";
+ if(s.policy!=="default")guide="Пороги взяты с других 1 024 пар для исходного U8 и двух полных проекций. "+(m==="one"?"Для двух каналов это дополнительное сравнение. ":"")+"Доля ложных подтверждений на проверке может быть выше.";
+ get("guide").textContent=text+" "+guide;
+ const box=(heading,note,foot,css)=>'<article><span>'+heading+'</span><b class="'+css+'">'+note+'</b><small>'+foot+'</small></article>';
+ get("summary").innerHTML=box("Правильные ответы",fmt(s.base)+" → "+fmt(s.correct),pct(s.base,s.n)+" → "+pct(s.correct,s.n)+" от 1 024 пар","green")+box("Ложные «да»",s.basefp+" → "+s.fp,pct(s.basefp,477)+" → "+pct(s.fp,477)+" от 477 отрицательных","red")+box("Пропуски",s.basefn+" → "+s.fn,pct(s.basefn,547)+" → "+pct(s.fn,547)+" от 547 положительных","");
+ get("legend").innerHTML=["both","fix","new","miss"].map(k=>'<span><i class="'+k+'"></i>'+names[k]+' · '+s[k]+'</span>').join("");
+ get("impact").textContent="Новых ошибок среди ранее верных решений — "+pct(s.new,s.base)+". Из них ложных «да» — "+s.newyes+", пропусков — "+(s.new-s.newyes)+".";
+ filter();
+}
+function peaks(){
+ get("peaks").innerHTML=Object.entries(d.maxima).map(([group,arr])=>{
+   const bars=arr.map(([index,val],j)=>'<div class="entry"><span>Канал '+index+'</span><b>'+fmt(val)+'</b></div><div class="bar"><i class="'+(j?"second":"")+'" style="width:'+100*val/arr[0][1]+'%"></i></div>').join("");
+   return '<div class="box"><h3>Проекция '+group+'</h3>'+bars+'<small>Отношение максимумов '+fmt(arr[0][1]/arr[1][1],1)+' к 1</small></div>';
+ }).join("");
+}
+get("method").addEventListener("change",update);
+get("policy").addEventListener("change",update);
+get("filter").addEventListener("change",filter);
+get("prev").addEventListener("click",()=>{if(pos>0){pos--;show()}});
+get("next").addEventListener("click",()=>{if(pos<shown.length-1){pos++;show()}});
+peaks();update();
+</script></body></html>

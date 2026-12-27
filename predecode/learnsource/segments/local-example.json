@@ -1,0 +1,127 @@
+{
+  "n": 13,
+  "head": "post-tiny-hybrid",
+  "nll": 4.1793750842651525,
+  "base_nll": 4.185959747888372,
+  "worst_positive_prefix": 0.0024704018152075236,
+  "correct": 4,
+  "details": [
+    {
+      "position": 1,
+      "token": 508,
+      "pred": 281,
+      "native_pred": 281,
+      "log_prob": -4.6953782895900815,
+      "native_log_prob": -4.694667752260878,
+      "extra": 0.0007105373292031203
+    },
+    {
+      "position": 2,
+      "token": 456,
+      "pred": 456,
+      "native_pred": 456,
+      "log_prob": -1.0468874132884376,
+      "native_log_prob": -1.043440834207349,
+      "extra": 0.0020785582051461304
+    },
+    {
+      "position": 3,
+      "token": 264,
+      "pred": 264,
+      "native_pred": 264,
+      "log_prob": -0.8829415669252727,
+      "native_log_prob": -0.8796874778899427,
+      "extra": 0.0024704018152075236
+    },
+    {
+      "position": 4,
+      "token": 3272,
+      "pred": 852,
+      "native_pred": 852,
+      "log_prob": -5.892246461775558,
+      "native_log_prob": -5.890673158387998,
+      "extra": 0.002246127208295867
+    },
+    {
+      "position": 5,
+      "token": 15,
+      "pred": 266,
+      "native_pred": 266,
+      "log_prob": -2.0563962394131443,
+      "native_log_prob": -2.0530854355752,
+      "extra": 0.0024590625342256088
+    },
+    {
+      "position": 6,
+      "token": 462,
+      "pred": 314,
+      "native_pred": 314,
+      "log_prob": -6.401298024196706,
+      "native_log_prob": -6.411679618769264,
+      "extra": 0.0003189530164284804
+    },
+    {
+      "position": 7,
+      "token": 1465,
+      "pred": 69,
+      "native_pred": 69,
+      "log_prob": -8.63879520552452,
+      "native_log_prob": -8.662689467880579,
+      "extra": -0.0031400777510697253
+    },
+    {
+      "position": 8,
+      "token": 2297,
+      "pred": 13,
+      "native_pred": 13,
+      "log_prob": -4.191892901023769,
+      "native_log_prob": -4.176130513902653,
+      "extra": -0.0007772696420467184
+    },
+    {
+      "position": 9,
+      "token": 1158,
+      "pred": 13,
+      "native_pred": 13,
+      "log_prob": -7.306598462071375,
+      "native_log_prob": -7.4066108420828956,
+      "extra": -0.01180339301643269
+    },
+    {
+      "position": 10,
+      "token": 2270,
+      "pred": 266,
+      "native_pred": 266,
+      "log_prob": -9.420237214193762,
+      "native_log_prob": -9.8568371222266,
+      "extra": -0.05428304451807335
+    },
+    {
+      "position": 11,
+      "token": 265,
+      "pred": 265,
+      "native_pred": 265,
+      "log_prob": -0.4731849791884353,
+      "native_log_prob": -0.19867948003665842,
+      "extra": -0.024393176911723137
+    },
+    {
+      "position": 12,
+      "token": 305,
+      "pred": 305,
+      "native_pred": 305,
+      "log_prob": -1.1787305731441828,
+      "native_log_prob": -0.98577922990965,
+      "extra": -0.006281133566201784
+    },
+    {
+      "position": 13,
+      "token": 15,
+      "pred": 343,
+      "native_pred": 343,
+      "log_prob": -2.147288765111723,
+      "native_log_prob": -2.1575157894191626,
+      "extra": -0.006584663623220111
+    }
+  ]
+}

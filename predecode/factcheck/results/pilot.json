@@ -1,0 +1,12 @@
+{
+  "best_simple": "one",
+  "first_error_vs_best": -0.007128933444722985,
+  "gain_pairs_vs_base": 0.006470969495494361,
+  "gate_A": false,
+  "n_dev": 5943,
+  "n_dev_positive": 470,
+  "n_dev_sources": 160,
+  "n_fit": 7745,
+  "n_fit_sources": 200,
+  "primary": "B"
+}

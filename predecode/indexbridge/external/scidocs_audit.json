@@ -1,0 +1,56 @@
+{
+  "dataset": "scidocs",
+  "doc_hash": "d1674cb2801e5f5d5b8c4ed4c79356ce34fb882d0a1c821fc9d2a547427b3171",
+  "documents": 25657,
+  "duplicate_docs": 1,
+  "duplicate_pairs": 0,
+  "duplicate_queries": 0,
+  "e5": {
+    "model": [
+      "intfloat/multilingual-e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+      [
+        "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+        "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959",
+        "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+      ]
+    ],
+    "seconds": 2498.224103155,
+    "tokens": 5607398,
+    "truncated": 11669
+  },
+  "e5_lexical_bytes": 1642304,
+  "e5_pq_bytes": 1654336,
+  "e5_principal_bytes": 1642304,
+  "empty_docs": 0,
+  "max_candidates": 25657,
+  "min_candidates": 25657,
+  "mini": {
+    "model": [
+      "sentence-transformers/all-MiniLM-L6-v2",
+      "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      [
+        "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+        "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41",
+        "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      ]
+    ],
+    "seconds": 1159.193548415,
+    "tokens": 5155670,
+    "truncated": 7827
+  },
+  "mini_lexical_bytes": 1642304,
+  "mini_pq_bytes": 1654336,
+  "mini_principal_bytes": 1642304,
+  "positive": 4928,
+  "queries": 1000,
+  "query_hash": "79e8b9da8e1acbadcb232ace4afee7fc057a80c85e91714ea9482086ff764527",
+  "self_ids": 0,
+  "unknown_zero": 0,
+  "common_docs": 11,
+  "common_queries": 0,
+  "shared_relevant": 1,
+  "methods": 23,
+  "max_error": 2.9779474441937737e-08,
+  "checks": 23000
+}

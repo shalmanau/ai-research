@@ -1,0 +1,136 @@
+{
+  "plain": {
+    "earlier": [
+      "earlier/corpus-full-residual-hybrid",
+      "earlier/corpus-full-residual-hybrid",
+      "earlier/corpus-full-residual-hybrid"
+    ],
+    "earlier-tiny": [
+      "earlier/local-tiny-post-hybrid",
+      "earlier/local-tiny-post-hybrid",
+      "earlier/local-tiny-post-hybrid"
+    ],
+    "full-any": [
+      "full-random-nonlinear",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-book-adam": [
+      "full-book-adam035",
+      "full-book-adam035",
+      "full-book-adam100"
+    ],
+    "full-combined": [
+      "full-random-nonlinear",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-other": [
+      "full-random-nonlinear",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-random-adam": [
+      "full-random-adam035",
+      "full-random-adam035",
+      "full-random-adam035"
+    ],
+    "full-window-adam": [
+      "full-window-adam035",
+      "full-window-adam035",
+      "full-window-adam035"
+    ],
+    "tiny-any": [
+      "tiny-window-post",
+      "tiny-window-post",
+      "tiny-window-post"
+    ],
+    "tiny-book-adam": [
+      "tiny-book-adam035",
+      "tiny-book-adam035",
+      "tiny-book-adam035"
+    ],
+    "tiny-other": [
+      "tiny-window-post",
+      "tiny-window-post",
+      "tiny-window-post"
+    ],
+    "tiny-random-adam": [
+      "tiny-random-adam035",
+      "tiny-random-adam035",
+      "tiny-random-adam035"
+    ],
+    "tiny-window-adam": [
+      "tiny-window-adam035",
+      "tiny-window-adam100",
+      "tiny-window-adam035"
+    ]
+  },
+  "safe": {
+    "earlier": [
+      "earlier/corpus-full-residual-hybrid",
+      "earlier/corpus-full-residual-hybrid",
+      "earlier/corpus-full-residual-hybrid"
+    ],
+    "earlier-tiny": [
+      "earlier/local-tiny-post-hybrid",
+      "earlier/local-tiny-post-hybrid",
+      "earlier/local-tiny-post-hybrid"
+    ],
+    "full-any": [
+      "full-window-post",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-book-adam": [
+      "full-book-adam035",
+      "full-book-adam035",
+      "full-book-adam100"
+    ],
+    "full-combined": [
+      "full-window-post",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-other": [
+      "full-window-post",
+      "full-window-post",
+      "full-random-nonlinear"
+    ],
+    "full-random-adam": [
+      "full-random-adam035",
+      "full-random-adam035",
+      "full-random-adam035"
+    ],
+    "full-window-adam": [
+      "full-window-adam035",
+      "full-window-adam035",
+      "full-window-adam035"
+    ],
+    "tiny-any": [
+      "tiny-window-post",
+      "tiny-window-post",
+      "tiny-window-post"
+    ],
+    "tiny-book-adam": [
+      "tiny-book-adam035",
+      "tiny-book-adam035",
+      "tiny-book-adam035"
+    ],
+    "tiny-other": [
+      "tiny-window-post",
+      "tiny-window-post",
+      "tiny-window-post"
+    ],
+    "tiny-random-adam": [
+      "tiny-random-adam035",
+      "tiny-random-adam100",
+      "tiny-random-adam035"
+    ],
+    "tiny-window-adam": [
+      "tiny-window-adam035",
+      "tiny-window-adam100",
+      "tiny-window-adam035"
+    ]
+  }
+}

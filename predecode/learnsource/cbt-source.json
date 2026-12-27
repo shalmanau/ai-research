@@ -1,0 +1,30 @@
+{
+  "cache": "79a89f269bb7e44a78cf1098dedd967e8d57b71b29d5b668a602b81414cdbbc0",
+  "counts": {
+    "changed": {
+      "0": 75,
+      "1": 110,
+      "2": 293,
+      "3": 183,
+      "4": 142
+    },
+    "original": {
+      "0": 772,
+      "1": 263,
+      "2": 721,
+      "3": 512,
+      "4": 232
+    }
+  },
+  "index": "d482cbcd839c41a2d95018e4423efefbb5cf673a75aff93a26ecf334302ae26d",
+  "ne_sha": "670346965a8886436d9321d69aac10b36610a042a9d124390f88a258f5757af6",
+  "raw_sha": "31e9ed730a7c2e224f4ac7839d423a2b6ec3307d80f68fedf0cdfad81d7a747e",
+  "titles": {
+    "0": "Andrew_Lang___The_Yellow_Fairy_Book.txt.out",
+    "1": "Lewis_Carroll___Alice's_Adventures_in_Wonderland.txt.out",
+    "2": "Lucy_Maud_Montgomery___Lucy_Maud_Montgomery_Short_Stories,_1902_to_1903.txt.out",
+    "3": "Rudyard_Kipling___The_Jungle_Book.txt.out",
+    "4": "Thornton_Waldo_Burgess___The_Adventures_of_Old_Mr._Toad.txt.out"
+  },
+  "used": "cam-cst/cbt@72b5c46b1248e3316360f0f2f0b2c39e773b68e4"
+}

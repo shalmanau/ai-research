@@ -1,0 +1,93 @@
+{
+  "lower_exact": 556,
+  "weights_exact": {
+    "subsets": 8841,
+    "balancing_equalities": 28602,
+    "integrated_reservations": 57204,
+    "all_zero": 1759
+  },
+  "lower_tapes": [
+    {
+      "V": 6,
+      "K": 1,
+      "a": 1,
+      "delta": 0.09,
+      "trials": 24000,
+      "target_replays": 137740,
+      "first": {
+        "found": 5267,
+        "expected_count": 5263.2125345386585,
+        "abs_z": 0.059085550044270005
+      },
+      "second": {
+        "found": 1620,
+        "expected_count": 1660.7023037351826,
+        "abs_z": 1.0352469503132973
+      }
+    },
+    {
+      "V": 9,
+      "K": 2,
+      "a": 1,
+      "delta": 0.095,
+      "trials": 24000,
+      "target_replays": 156520,
+      "first": {
+        "found": 2434,
+        "expected_count": 2425.8936176025672,
+        "abs_z": 0.17359228648924122
+      },
+      "second": {
+        "found": 361,
+        "expected_count": 365.72658755834686,
+        "abs_z": 0.24905997131554247
+      }
+    },
+    {
+      "V": 11,
+      "K": 3,
+      "a": 1.3,
+      "delta": 0.065,
+      "trials": 24000,
+      "target_replays": 70830,
+      "first": {
+        "found": 700,
+        "expected_count": 703.2600133341587,
+        "abs_z": 0.12477266715578081
+      },
+      "second": {
+        "found": 87,
+        "expected_count": 83.62556288404274,
+        "abs_z": 0.3696491918547875
+      }
+    },
+    {
+      "V": 13,
+      "K": 4,
+      "a": 1.25,
+      "delta": 0.05,
+      "trials": 24000,
+      "target_replays": 31416,
+      "first": {
+        "found": 203,
+        "expected_count": 198.8320355951057,
+        "abs_z": 0.29681600012936366
+      },
+      "second": {
+        "found": 35,
+        "expected_count": 38.21481486723569,
+        "abs_z": 0.520458521601513
+      }
+    }
+  ],
+  "upper_tapes": {
+    "trials": 150000,
+    "misses": 2691,
+    "late_reserved": 622,
+    "baseline_or_replaced": 635,
+    "overflow": 932,
+    "reservation": 465,
+    "late_unreserved": 37
+  },
+  "asymptotic_sandwiches": 20
+}

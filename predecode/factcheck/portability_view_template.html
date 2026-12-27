@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Решения MiniLM на двух процессорах</title>
+<style>
+:root{color-scheme:light;--ink:#172e31;--sub:#54646b;--green:#006552;--line:#d6e0dd;--hot:#b23e19;--wash:#f6f7f3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--wash);font:16px/1.49 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;padding:34px clamp(15px,4vw,47px);margin:auto}
+h1,h2,h3,p{margin:0}p+p{margin-top:7px}h1{font-size:clamp(28px,4.2vw,46px);line-height:1.13;letter-spacing:-.037em;margin:8px 0 12px}
+h2{font-size:20px;letter-spacing:-.018em;line-height:1.26}h3{font-size:15px;margin-top:8px}
+.kicker, label{font-weight:680;color:var(--green);font-size:14px}header p{max-width:860px;color:#425962}
+select{font:500 16px system-ui;color:var(--ink);background:white;display:block;margin:6px 0 0;width:100%;padding:10px;border:1px solid #90a9a3;border-radius:10px}
+:focus-visible{outline:3px solid #337c9c;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1.17fr;gap:14px 26px;align-items:end;margin:24px 0 14px}
+.controls p{color:var(--sub);font-size:14px}
+.frame{padding:21px 23px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.metrics .frame{padding:16px 18px;font-size:14px;color:#45605f}
+.value{display:block;color:var(--ink);font-weight:760;font-size:clamp(22px,2.4vw,29px);line-height:1.13;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:7px 0}
+#flips{color:var(--hot)}
+.note{color:var(--sub);font-size:13px;font-weight:450}
+.compare{display:grid;grid-template-columns:1.04fr 1fr;gap:12px;align-items:stretch}
+#plot svg{display:block;width:100%;max-width:480px;margin:auto;height:auto}
+#plot{margin:8px 0}
+.legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 19px;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;background:#418270}
+.dot.hot{background:var(--hot)}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.flow div{padding:11px 14px 9px;border-radius:10px;background:#f0f5f2;color:#306356;font-size:14px}
+.flow div.alt{background:#ffebe3;color:#8c2f10}.flow strong{display:block;font-size:23px}
+.hosts{margin:14px 0 16px;padding-top:12px;border-top:1px solid var(--line)}
+.hosts p{overflow-wrap:anywhere;font-size:14px}
+.details{margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.table{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin-top:12px}
+th,td{text-align:right;white-space:nowrap;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:#eff4f1;font-weight:680}
+td:first-child,th:first-child{text-align:left}
+.hotcell{color:var(--hot);font-weight:650}
+input{accent-color:var(--green)}
+footer{color:var(--sub);font-size:13px;margin:16px 2px 6px}
+@media(max-width:930px){main{max-width:776px}.metrics{grid-template-columns:repeat(2,1fr)}.compare{grid-template-columns:1fr}.controls{grid-template-columns:1fr;gap:8px}}
+@media(max-width:800px){
+ table,tbody{display:block;width:100%}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+ tbody tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px 3px;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
+ tbody td{padding:0;text-align:left;border:none}
+ tbody td::before{display:block;color:var(--sub);font-size:11px;font-weight:450}
+ tbody td:nth-child(1){grid-column:span 2}tbody td:nth-child(1)::before{content:"№ в RTE"}
+ tbody td:nth-child(2)::before{content:"Разметка"}
+ tbody td:nth-child(3)::before{content:"Оценка I"}tbody td:nth-child(4)::before{content:"Ответ I"}
+ tbody td:nth-child(5)::before{content:"Оценка II"}tbody td:nth-child(6)::before{content:"Ответ II"}
+ tbody td:nth-child(7){grid-area:1/4}tbody td:nth-child(7)::before{content:"Сдвиг"}
+}
+@media(max-width:520px){main{padding-top:21px}.frame{padding:16px}.metrics .frame{padding:12px;font-size:13px}.note{font-size:12px}.flow div{font-size:13px;padding:10px}.value{font-size:20px}.metrics{gap:7px}}
+</style></head>
+<body><main>
+<header>
+<div class="kicker">GLUE RTE · 277 английских пар · ONNX Runtime на CPU</div>
+<h1>Совпадут ли решения MiniLM на двух процессорах?</h1>
+<p>Модель решает, следует ли утверждение из исходного текста. Для каждого варианта на обеих машинах совпадают байты весов, порядок пар, токены и маски. Измените вариант исполнения и посмотрите, на каких парах решение меняется.</p>
+</header>
+<section class="controls">
+<label>Вариант исполнения
+<select id="variant">
+<option value="s8">S8 · знаковые веса, обычный режим</option>
+<option value="precision">S8 · x64quantprecision включён</option>
+<option value="u8">U8 · беззнаковые веса</option>
+<option value="fp32">FP32 · без квантования</option>
+</select></label>
+<p id="variant-note"></p>
+</section>
+<section class="metrics" aria-live="polite">
+<div class="frame">Смена решения<strong class="value" id="flips"></strong><p id="flips-ci" class="note"></p></div>
+<div class="frame">Средний модуль сдвига<strong class="value" id="mae"></strong><p id="mae-ci" class="note"></p></div>
+<div class="frame">Верных решений, I → II<strong class="value" id="correct"></strong><p class="note">Число совпадений с разметкой из 277</p></div>
+<div class="frame">Ложная поддержка, I → II<strong class="value" id="false"></strong><p id="negative-n" class="note"></p></div>
+</section>
+<section class="compare">
+<div class="frame"><h2>Оценка следования на каждой паре</h2>
+<div id="plot"></div>
+<div class="legend"><span><i class="dot"></i>Решение совпало</span><span><i class="dot hot"></i>Решение изменилось</span></div>
+<p class="note">На диагонали оценки равны. Близкие точки могут перекрываться. Решение принимается по максимальному из трёх выходов модели, поэтому порог 0,5 здесь не используется.</p>
+</div>
+<div class="frame"><h2>Как менялось решение</h2>
+<div class="flow">
+<div>Да на обеих машинах<strong id="both"></strong></div>
+<div class="alt">Да → нет<strong id="lost"></strong></div>
+<div class="alt">Нет → да<strong id="gained"></strong></div>
+<div>Нет на обеих машинах<strong id="neither"></strong></div>
+</div>
+<p class="note">«Да» означает, что модель считает утверждение следствием текста. Ложная поддержка возникает, когда модель отвечает «да», а в разметке указано «нет».</p>
+<div class="hosts">
+<h3>Окружение I</h3><p id="first"></p>
+<h3>Окружение II</h3><p id="second"></p>
+</div>
+<p class="note">Для каждого варианта использована одинаковая схема обработки, до шести пар за один проход. На каждой машине вычисления идут на одном потоке CPU. Показаны доступные инструкции, обнаруженные средой.</p>
+</div>
+</section>
+<section class="frame details">
+<div class="row"><h2>Пары с наибольшим расхождением</h2>
+<label><input type="checkbox" id="changed-only"> Только смена решения</label></div>
+<div class="table"><table>
+<thead><tr><th>№ в RTE</th><th>Разметка</th><th>Оценка I</th><th>Ответ I</th><th>Оценка II</th><th>Ответ II</th><th>Модуль сдвига</th></tr></thead>
+<tbody id="ranked"></tbody>
+</table></div>
+<p class="note" id="table-note"></p>
+</section>
+<footer>Оценка — выход softmax для класса следования. Её калибровка не проверялась. Интервалы 95% рассчитаны по формуле Уилсона для частоты смены решения и по 2 000 парным бутстреп-выборкам для среднего модуля сдвига. Показаны конкретная ревизия модели, две машины и одна выборка. Для других систем потребуется новая проверка.</footer>
+</main><script>
+"use strict";
+const data=/*RESULTS*/;
+const descriptions={
+ s8:"Динамическое квантование с беззнаковыми активациями и знаковыми весами. Обычная настройка сеанса, все оптимизации графа включены.",
+ precision:"Тот же файл со знаковыми весами. Включено session.x64quantprecision=1. При поддержке среды этот параметр разрешает преобразование отдельных операций в беззнаковые во время оптимизации.",
+ u8:"Экспорт той же модели с беззнаковыми весами. Это другой файл, использованный для проверки переносимости.",
+ fp32:"Официальный экспорт с 32-битными вещественными параметрами. Он служит контрольным вариантом. Правильность решения оценивает разметка RTE."
+};
+const get=id=>document.getElementById(id);
+const put=(id,v)=>{get(id).textContent=String(v)};
+const pct=v=>(v*100).toLocaleString("ru-RU",{maximumFractionDigits:2})+"%";
+const num=v=>(v>0&&v<0.0001)?v.toExponential(2).replace(".",","):v.toLocaleString("ru-RU",{maximumFractionDigits:4});
+const yn=v=>v?"Да":"Нет";
+const delta=r=>Math.abs(r[2]-r[4]);
+const altered=r=>r[3]!==r[5];
+const count=(rows,predicate)=>rows.filter(predicate).length;
+function plot(points){
+ const u=x=>58+348*x,v=y=>364-348*y;
+ let g='<svg viewBox="0 0 430 422" role="img" aria-label="Оценка следования в первом окружении по горизонтали, во втором по вертикали" font-family="system-ui,sans-serif" font-size="12" fill="#46605f">';
+ for(let k=0;k<=4;k++){
+  const t=k/4,x=u(t),y=v(t);
+  g+='<path d="M'+x+' 16V364 M58 '+y+'H406" stroke="#dbe4e0" fill="none"/>';
+  g+='<text x="'+x+'" y="383" text-anchor="middle">'+num(t)+'</text>';
+  g+='<text x="49" y="'+(y+4)+'" text-anchor="end">'+num(t)+'</text>';
+ }
+ g+='<path d="M58 364L406 16" stroke="#81908b" stroke-dasharray="4 4" fill="none"/>';
+ g+='<text x="230" y="406" text-anchor="middle">Окружение I</text>';
+ g+='<text x="-190" y="13" transform="rotate(-90)" text-anchor="middle">Окружение II</text>';
+ for(const p of [...points].sort((a,b)=>Number(altered(a))-Number(altered(b)))){
+  const diff=altered(p);
+  g+='<circle cx="'+u(p[2]).toFixed(3)+'" cy="'+v(p[4]).toFixed(3)+'" r="'+(diff?3.5:2.9)+'" fill="'+(diff?"#b23e19":"#197665")+'" fill-opacity="'+(diff?0.76:0.43)+'"><title>RTE '+p[0]+' · '+num(p[2])+' → '+num(p[4])+'</title></circle>';
+ }
+ get("plot").innerHTML=g+"</svg>";
+}
+function draw(){
+ const key=get("variant").value,d=data.variants[key],r=d.pairs,n=r.length;
+ const shift=r.reduce((acc,p)=>acc+delta(p),0)/n;
+ const flips=count(r,altered);
+ const falses=(k)=>count(r,p=>p[k]&&!p[1]);
+ put("variant-note",descriptions[key]);
+ put("flips",flips+" / "+n);
+ put("flips-ci",pct(flips/n)+" · ДИ "+d.flip_ci.map(pct).join("–"));
+ put("mae",num(shift));
+ put("mae-ci","ДИ "+d.mae_ci.map(num).join("–"));
+ put("correct",count(r,p=>p[1]===p[3])+" → "+count(r,p=>p[1]===p[5]));
+ put("false",falses(3)+" → "+falses(5));
+ put("negative-n","Из "+count(r,p=>!p[1])+" пар без следования");
+ put("both",count(r,p=>p[3]&&p[5]));
+ put("lost",count(r,p=>p[3]&&!p[5]));
+ put("gained",count(r,p=>!p[3]&&p[5]));
+ put("neither",count(r,p=>!p[3]&&!p[5]));
+ put("first",data.hosts[0]);
+ put("second",data.hosts[1]);
+ plot(r);
+ const visible=r.filter(p=>!get("changed-only").checked||altered(p)).sort((a,b)=>delta(b)-delta(a)||a[0]-b[0]);
+ const rows=visible.slice(0,8);
+ get("ranked").innerHTML=rows.map(p=>'<tr'+(altered(p)?' class="hotcell"':'')+'>'+[p[0],yn(p[1]),num(p[2]),yn(p[3]),num(p[4]),yn(p[5]),num(delta(p))].map(x=>"<td>"+x+"</td>").join("")+"</tr>").join("");
+ put("table-note",visible.length?"Показано "+rows.length+" из "+visible.length+". Номер соответствует полю idx в validation RTE.":"На этих 277 парах двоичные решения совпали.");
+}
+for(const id of ["variant","changed-only"])get(id).addEventListener("change",draw);
+draw();
+</script></body></html>

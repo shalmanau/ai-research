@@ -1,0 +1,41 @@
+[
+  {
+    "c": 0.5,
+    "liminf_at_least": 0.5263157894736843,
+    "limsup_at_most": 0.9998609029183005,
+    "V_for_positive_finite_gap_over_delta": 122218
+  },
+  {
+    "c": 1.0,
+    "liminf_at_least": 0.8,
+    "limsup_at_most": 0.9999381790748002,
+    "V_for_positive_finite_gap_over_delta": 744086
+  },
+  {
+    "c": 1.5,
+    "liminf_at_least": 0.9473684210526316,
+    "limsup_at_most": 0.9999845447687,
+    "V_for_positive_finite_gap_over_delta": 7958472
+  },
+  {
+    "c": 1.9,
+    "liminf_at_least": 0.9976133651551312,
+    "limsup_at_most": 0.999999381790748,
+    "V_for_positive_finite_gap_over_delta": 1137155419
+  },
+  {
+    "c": 2.0,
+    "liminf_at_least": 1.0,
+    "limsup_at_most": 1.0
+  },
+  {
+    "c": 5.0,
+    "liminf_at_least": 1.0,
+    "limsup_at_most": 1.0
+  },
+  {
+    "c": 100.0,
+    "liminf_at_least": 1.0,
+    "limsup_at_most": 1.0
+  }
+]

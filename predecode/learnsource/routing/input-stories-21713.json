@@ -1,0 +1,20 @@
+{
+  "adjustments": {
+    "cos": 10.0,
+    "suffix": 5.0
+  },
+  "keys": [
+    "entropy",
+    "pmax",
+    "maxcos",
+    "p_history",
+    "p_continuation",
+    "p_upper"
+  ],
+  "part": "stories",
+  "power": 2,
+  "rows": 512,
+  "seed": 21713,
+  "sha": "c8522d4ef78fc8e7a76327d616abc68049cd22c74e9d3249e01762583d1e81b4",
+  "source": "afa432cb5be702cb9a3610dbf6e0a7d94e7573be4f4f380d8b2c50e744eb8296"
+}

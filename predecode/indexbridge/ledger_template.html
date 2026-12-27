@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск с отключёнными энкодерами</title>
+<style>
+:root{color-scheme:light;--ink:#172e36;--muted:#4b6067;--line:#cbd8d5;--teal:#086956;--bg:#f4f4ef;--warm:#a64d1e;--pale:#e5f3ed}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.48 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1070px;margin:0 auto;padding:30px 24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:650}header svg{vertical-align:middle;margin-right:8px}header span:last-child{font-size:12px;font-weight:500;letter-spacing:.02em;color:var(--muted)}h1{font-size:clamp(28px,4.2vw,48px);letter-spacing:-.043em;line-height:1.05;margin:26px 0 11px}h2{font-size:22px;letter-spacing:-.02em;margin:0 0 8px}p{margin:6px 0}p.intro{max-width:900px;color:var(--muted);font-size:17px}p.note,small{font-size:13px;color:var(--muted)}.inputs{display:grid;grid-template-columns:1.12fr .85fr 1.15fr;gap:12px;margin:22px 0 14px}label,.eyebrow{font-size:13px;color:var(--muted);font-weight:550;display:block;min-width:0}select,button,input{font:inherit;color:var(--ink);border:1px solid #aebfbc;background:white;border-radius:8px;padding:8px 11px;min-height:44px}select,button{cursor:pointer}select{font-size:15px;width:100%;margin-top:5px}button:hover,select:hover{border-color:var(--teal);background:#f9fffc}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #008b75;outline-offset:3px}section{border:1px solid var(--line);border-radius:16px;padding:23px;background:#fff;margin:14px 0}.summary{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:20px;padding:22px 24px;border:0;background:#142f38;color:white}.summary .eyebrow,.summary small{color:#c3d6d5}.big{font-size:clamp(26px,3vw,34px);line-height:1.22;letter-spacing:-.025em;font-weight:680;display:block;margin:6px 0 4px}#status{color:#9eebc7;font-size:23px;line-height:1.3}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px;margin:14px 0 10px}th,td{text-align:right;border-bottom:1px solid #dfe7e4;padding:10px 12px}th{font-size:13px;color:var(--muted);font-weight:500}th:first-child,td:first-child{text-align:left}tbody tr:last-child{color:#075945;background:var(--pale);font-weight:700}em{font-style:normal;color:var(--teal)}.chart{margin:15px 0 4px}.chart svg{width:100%;height:auto;max-height:142px;overflow:visible}.chart svg text{font:14px system-ui,sans-serif;fill:var(--muted)}.tools{display:flex;align-items:flex-end;flex-wrap:wrap;gap:9px;margin:14px 0 18px}.tools label{flex:1;min-width:130px}.tools label input{display:block;width:100%;margin-top:5px;font-size:15px}.tools button{font-size:14px;min-height:44px}.ranklist{min-width:570px;display:grid;grid-template-columns:132px repeat(10,minmax(23px,1fr)) 69px;gap:6px;align-items:center;margin-bottom:8px}.box{display:grid;place-items:center;aspect-ratio:1.35;max-height:42px;width:100%;border:1px solid #d9e3df;background:#f4f7f5;border-radius:7px;color:#758581;font-size:14px;font-weight:550}.one{color:#155840;background:#d9f1e4;border-color:#accdbf}.two{color:white;background:#066251;border-color:#066251}span.index{font-size:12px;color:var(--muted);text-align:center}.tag{font-size:14px;font-weight:600}.nd{text-align:right;font-size:14px;font-weight:650}.hint{background:#f3f7f5;padding:12px 14px;border-radius:9px;font-size:14px;margin:10px 0}.block{display:grid;grid-template-columns:1fr 1fr;gap:25px}details{font-size:14px;margin-top:12px}summary{cursor:pointer;font-weight:650}footer{font-size:12px;color:var(--muted);padding:8px 0 25px}noscript{color:#822}b{font-weight:650}
+@media(max-width:740px){main{padding:18px 12px}.summary,.inputs,.block{grid-template-columns:1fr;gap:13px}section{padding:16px}.summary{padding:17px 19px}.summary>div+div{padding-top:10px;border-top:1px solid #425f65}.big{font-size:27px}.inputs{margin:15px 0}.tools button{padding:8px}.chart{overflow-x:auto}.chart svg{min-width:580px}header{align-items:flex-start}header span:last-child{max-width:120px;text-align:right}th,td{padding:8px}p.intro{font-size:16px}}
+</style></head>
+<body><main>
+<header><span><svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true"><rect x="1" y="1" width="23" height="5" rx="2" fill="#075945"/><rect x="1" y="9" width="17" height="5" rx="2" fill="#087965"/><rect x="1" y="17" width="10" height="5" rx="2" fill="#74ad90"/></svg> Проверка на 3 500 вопросах</span><span>Автономный просмотр результатов</span></header>
+<h1>Поиск с отключёнными энкодерами</h1>
+<p class="intro">Векторная модель недоступна. Остались тексты и прежние векторы. Сколько информации нужно сохранить, чтобы выдача оставалась полезной?</p>
+<noscript>Для вычислений нужен JavaScript. Файл работает без сети.</noscript>
+<div class="inputs">
+<label>Материал<select id="dataset"></select></label>
+<label>Старый индекс<select id="old"><option value="mini">MiniLM</option><option value="e5">E5</option></select></label>
+<label>Данные для поиска без моделей<select id="method"><option value="principal_4">4 бита · по спектру</option><option value="lexical_4">4 бита · по термам</option><option value="projection">Полный фактор FP32</option></select></label>
+</div>
+<section class="summary" aria-live="polite">
+<div><span class="eyebrow">Дополнительный файл</span><span class="big" id="memory"></span><small id="footprint"></small></div>
+<div><span class="eyebrow">nDCG@10 относительно замены</span><span class="big" id="difference"></span><small id="interval"></small></div>
+<div><span class="eyebrow">Допустимая потеря в 1 пункт</span><span class="big" id="status"></span><small id="explain"></small></div>
+</section>
+<section>
+<h2>Какая выдача получилась</h2>
+<p id="source"></p>
+<div class="scroll"><table><thead><tr><th>Метод</th><th>nDCG@10, %</th><th>Полнота@100, %</th><th>MRR@10, %</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="note" id="unmatched"></p>
+<div class="chart" id="chart"></div>
+<p id="sensitivity" class="note"></p>
+<details><summary>Как это работает и что сравнивается</summary>
+<p>Во всех вариантах один полнотекстовый индекс BM25 со стеммингом. Работающий сервис прибавляет оценку близости, рассчитанную кодировщиком вопроса и документов. Замена требует обработки всех документов и новых вопросов другой моделью.</p>
+<p>В выключенном режиме алгоритм подбирает линейную функцию прежних векторов, повторяющую сигналы полнотекстового поиска с квадратичным штрафом на размер коэффициентов. К исходным баллам добавляется сглаженная оценка. Все слагаемые стандартизованы по документам. Матрицу сглаживания можно представить через общий фактор. В сжатом варианте для каждого документа передаётся по 128 четырёхбитных значений и небольшая общая таблица масштабов.</p>
+<p>Тексты и полнотекстовый индекс сохраняются. При открытии компактная таблица разворачивается в FP32. Здесь учтён только размер передаваемого файла. В проверке использованы all-MiniLM-L6-v2 и multilingual-e5-small с максимумом 256 токенов на вход.</p>
+</details>
+</section>
+<section>
+<h2>Проверить отдельный вопрос</h2>
+<p class="note">Номера вопросов локальные. Числа в ячейках — оценки релевантности десяти найденных документов. При прочих равных более высокая позиция даёт больший вклад.</p>
+<div class="tools"><label>Номер вопроса<input id="which" type="number" min="1" value="1"></label>
+<button id="next">Следующий</button><button id="won">Найти выигрыш</button><button id="lost">Найти проигрыш</button></div>
+<div class="scroll" id="sample"></div>
+<div class="hint" id="why"></div>
+<p class="note" id="counts"></p>
+</section>
+<section class="block">
+<div><h2>Что считается сейчас</h2><p>Браузер заново вычисляет показатели по каждой сохранённой выдаче и средние по выбранной группе. Модели не загружаются. Для контроля использованы ранги с оценками и счётчики релевантных документов.</p></div>
+<div><h2>Что подготовлено заранее</h2><p>Порядок документов и доверительные интервалы получены в эксперименте. Новые запросы этот файл не обрабатывает. Программа для поиска по произвольной строке описана в RUN.md.</p></div>
+</section>
+<footer>Источники — открытая разметка BeIR/NFCorpus и BeIR/SciFact, Boteva и соавторы, Wadden и соавторы, Thakur и соавторы. Запросы для выбора коэффициентов и вопросы основной проверки исключены. Это дополнительные вопросы к тем же коллекциям. Другие корпуса и модели могут дать другой результат.</footer>
+</main><script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>
+"use strict";
+const el=k=>document.getElementById(k);
+const data=JSON.parse(el("payload").textContent);
+const dec=(x,n=2)=>Number(x).toLocaleString("ru-RU",{minimumFractionDigits:n,maximumFractionDigits:n});
+const pct=(x,n=2)=>dec(100*x,n);
+const signed=x=>(x>=0?"+":"−")+pct(Math.abs(x));
+const number=x=>dec(x,0);
+const model={mini:"MiniLM",e5:"E5"};
+const unpack=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const band=(lo,hi)=>"["+signed(lo)+" … "+signed(hi)+"]";
+function compute(point){
+ const n=point.questions, grades=unpack(point.grades), counts=unpack(point.counts), active=unpack(point.active);
+ const results={};
+ for(let j=0;j<data.methods.length;j++){
+  const key=data.methods[j], value={mean:0,recall:0,mrr:0,rows:[]};
+  for(let i=0;i<n;i++){
+   const off=(j*n+i)*10, relevant=grades.slice(off,off+10);
+   let dcg=0,reciprocal=0;
+   for(let p=0;p<10;p++){
+    dcg+=relevant[p]/Math.log2(p+2);
+    if(relevant[p]>0&&!reciprocal)reciprocal=1/(p+1);
+   }
+   const ndcg=dcg/point.ideal[i],hit=counts[j*n+i];
+   value.rows.push({relevant,dcg,ndcg,hit});
+   value.mean+=ndcg/n;
+   value.recall+=hit/point.totals[i]/n;
+   value.mrr+=reciprocal/n;
+  }
+  results[key]=value;
+ }
+ for(const [key,interval] of Object.entries(point.limits)){
+  const other=key.startsWith("mini_")?"e5_hybrid":"mini_hybrid";
+  if(Math.abs(results[key].mean-results[other].mean-interval[0])>1e-6)throw Error("Несогласованность исходных оценок");
+ }
+ point.results=results;point.mask=active;point.noTerms=n-active.reduce((a,b)=>a+b,0);
+}
+function plot(space){
+ const [x,l,r]=space, a=Math.min(-4,Math.floor(l*100)),b=Math.max(1,Math.ceil(r*100));
+ const axis=y=>44+(y-a)/(b-a)*730;
+ const hue=l>-.01?"#086956":"#a64d1e";
+ let svg='<svg viewBox="0 0 820 92" role="img" aria-label="Интервал разности nDCG в процентных пунктах">';
+ svg+='<rect x="'+axis(-1)+'" y="13" width="'+(axis(b)-axis(-1))+'" height="40" fill="#e5f3ed"/>';
+ for(let k=a;k<=b;k++){
+  const xk=axis(k);
+  svg+='<line x1="'+xk+'" y1="13" x2="'+xk+'" y2="56" stroke="'+(k===0?"#3e5b61":k===-1?"#a64d1e":"#d2dfda")+'" stroke-dasharray="'+(k===-1?"5 3":"0")+'"/>';
+  svg+='<text x="'+xk+'" y="77" text-anchor="middle">'+(k>0?"+":"")+k+'</text>';
+ }
+ const start=axis(100*l),end=axis(100*r);
+ svg+='<path d="M'+start+',23 V43 M'+start+',33 H'+end+' M'+end+',23 V43" stroke="'+hue+'" fill="none" stroke-width="3"/>';
+ svg+='<circle cx="'+axis(100*x)+'" cy="33" r="7" stroke="white" stroke-width="2" fill="'+hue+'"/></svg>';
+ el("chart").innerHTML=svg;
+}
+let now,systems,key,opponent;
+function contrast(i){return now.results[key].rows[i].ndcg-now.results[opponent].rows[i].ndcg}
+function show(index){
+ const n=now.questions, i=Math.max(0,Math.min(n-1,Number.isFinite(index)?Math.round(index):0));
+ el("which").value=String(i+1);
+ let html='<div class="ranklist"><span class="tag">Позиция</span>'+Array.from({length:10},(_,i)=>'<span class="index">'+(i+1)+'</span>').join("")+'<span class="index">nDCG, %</span></div>';
+ for(const item of systems){
+  const [name,title,small]=item, rec=now.results[name].rows[i],empty=!now.mask[i]&&!name.endsWith("_hybrid");
+  let cells="";
+  for(const a of rec.relevant)cells+='<span class="box '+(a>=2?"two":a===1?"one":"")+'">'+(empty?"–":a)+'</span>';
+  html+='<div class="ranklist"><span class="tag">'+small+'</span>'+cells+'<span class="nd">'+pct(rec.ndcg,1)+'</span></div>';
+ }
+ el("sample").innerHTML=html;
+ const row=now.results[key].rows[i];
+ let summary=now.mask[i]?
+ "Без моделей набрано "+dec(row.dcg,3)+" из "+dec(now.ideal[i],3)+" идеальных баллов. Доля составляет "+pct(row.ndcg,1)+"%. В первой сотне найдено "+row.hit+" из "+now.totals[i]+" релевантных документов.":
+ "Нет ни одного известного слова. Программа без энкодеров возвращает пустую выдачу. В таблице она отмечена прочерками.";
+ el("why").textContent=summary+" Разница с полной заменой по nDCG@10 составляет "+signed(contrast(i))+" пункта.";
+}
+function next(sign){
+ const id=Number(el("which").value)||1;
+ for(let j=0;j<now.questions;j++){
+  const index=(id+j)%now.questions;
+  if(!sign||sign*contrast(index)>1e-7){show(index);return}
+ }
+}
+function refresh(){
+ now=data.sets[Number(el("dataset").value)];
+ if(!now.results)compute(now);
+ const old=el("old").value,newer=old==="mini"?"e5":"mini",method=el("method").value;
+ key=old+"_"+method;opponent=newer+"_hybrid";
+ systems=[["bm","Только BM25","BM25"],[old+"_hybrid","Старый сервис "+model[old],"Старый"],[opponent,"Замена на "+model[newer],"Замена"],[key,"Оба сервиса выключены","Выключены"]];
+ el("results").innerHTML=systems.map(([k,label])=>{
+  const v=now.results[k];return "<tr><td>"+label+"</td><td>"+pct(v.mean)+"</td><td>"+pct(v.recall)+"</td><td>"+pct(v.mrr)+"</td></tr>";
+ }).join("");
+ const [d,l,r,ll,rr]=now.limits[key], passed=l>-.01;
+ const full=now.size*384*4,file=(method==="projection"?full:now.size*64+256)+39;
+ el("memory").textContent=number(file)+" Б";
+ el("footprint").textContent=method==="projection"?"Сохраняются все 384 координаты":"В "+dec(full/file)+" раза меньше прежней матрицы FP32";
+ el("difference").textContent=signed(now.results[key].mean-now.results[opponent].mean)+" п.п.";
+ el("interval").textContent="95% интервал "+band(l,r);
+ el("status").textContent=passed?"Порог пройден":"Порог не пройден";
+ el("status").style.color=passed?"#9eebc7":"#ffc491";
+ el("explain").textContent=passed?"Нижняя граница выше −1,00":"Нижняя граница не выше −1,00";
+ el("source").textContent=number(now.questions)+" вопросов, "+number(now.size)+" документов. Прежняя модель — "+model[old]+", ориентир замены — "+model[newer]+".";
+ el("unmatched").textContent="Вопросы без знакомых слов в этом индексе — "+number(now.noTerms)+". Для BM25 и варианта без моделей они учитываются с нулевыми оценками.";
+ el("sensitivity").textContent="Граница допустимой потери отмечена пунктиром. Показаны 2 000 парных повторов по вопросам. При группировке по первой статье максимальной релевантности ("+number(now.groups)+" групп) интервал равен "+band(ll,rr)+".";
+ plot([d,l,r]);
+ let win=0,loss=0;
+ for(let i=0;i<now.questions;i++){
+  const delta=contrast(i);
+  if(delta>1e-7)win++;else if(delta< -1e-7)loss++;
+ }
+ el("counts").textContent="Против полной замены вариант без моделей выиграл на "+number(win)+" вопросах, проиграл на "+number(loss)+". Ничьи — "+number(now.questions-win-loss)+".";
+ el("which").max=String(now.questions);show(0);
+}
+data.sets.forEach((s,i)=>el("dataset").add(new Option(s.name+" · "+number(s.questions),String(i))));
+for(const id of ["dataset","old","method"])el(id).addEventListener("change",refresh);
+el("which").addEventListener("change",ev=>show(Number(ev.target.value)-1));
+el("won").addEventListener("click",()=>next(1));el("lost").addEventListener("click",()=>next(-1));el("next").addEventListener("click",()=>next(0));
+refresh();
+</script></body></html>

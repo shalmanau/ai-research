@@ -1,0 +1,41 @@
+{
+  "mrpc_roberta": {
+    "accuracy_gain_95": false,
+    "accuracy_gain_9875": false,
+    "halved": false,
+    "recovered": false,
+    "strict_bounds": true,
+    "substantial": false
+  },
+  "panel": {
+    "models_meeting_condition": [
+      "qnli_electra",
+      "rte_deberta"
+    ],
+    "replicated": false
+  },
+  "qnli_electra": {
+    "accuracy_gain_95": true,
+    "accuracy_gain_9875": true,
+    "halved": true,
+    "recovered": true,
+    "strict_bounds": false,
+    "substantial": true
+  },
+  "rte_deberta": {
+    "accuracy_gain_95": true,
+    "accuracy_gain_9875": true,
+    "halved": true,
+    "recovered": true,
+    "strict_bounds": false,
+    "substantial": true
+  },
+  "sst_distilbert": {
+    "accuracy_gain_95": false,
+    "accuracy_gain_9875": false,
+    "halved": false,
+    "recovered": false,
+    "strict_bounds": true,
+    "substantial": false
+  }
+}

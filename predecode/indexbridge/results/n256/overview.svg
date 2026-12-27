@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="824" viewBox="0 0 1180 824" role="img" aria-labelledby="top desc">
+<title id="top">Перенос поиска после замены кодировщика</title>
+<desc id="desc">Числа показывают качество по размеченным запросам. Интервалы показывают неопределённость разности.</desc>
+<rect width="1180" height="824" fill="#f8f6f0"/>
+<text x="40" y="54" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#172c3c">Замена кодировщика при сохранённом индексе</text>
+<text x="40" y="91" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4e6573">Новая модель обрабатывает 10% документов. До 256 токенов на вход. У всех вариантов одинаковый BM25.</text>
+<text x="40" y="122" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4e6573">Показано среднее по трём случайным выборкам. Каждую пару оцениваем на одних и тех же запросах.</text>
+<text x="40" y="163" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172c3c">Старый → новый</text>
+<text x="262" y="163" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172c3c">С чем сравниваем</text>
+<text x="555" y="163" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172c3c">nDCG × 100</text>
+<text x="827" y="163" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172c3c">Перенос минус контроль, 95% интервал</text>
+<text x="1130" y="163" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#172c3c">Разность</text>
+<text x="633.0" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">−6</text>
+<line x1="633.00" x2="633.00" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<text x="697.6666666666666" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">−4</text>
+<line x1="697.67" x2="697.67" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<text x="762.3333333333334" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">−2</text>
+<line x1="762.33" x2="762.33" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<text x="827.0" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">0</text>
+<line x1="827.00" x2="827.00" y1="199.00" y2="687.00" stroke="#4e6573" stroke-width="1.3"/>
+<text x="891.6666666666666" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">2</text>
+<line x1="891.67" x2="891.67" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<text x="956.3333333333334" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">4</text>
+<line x1="956.33" x2="956.33" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<text x="1021.0" y="191" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#4e6573">6</text>
+<line x1="1021.00" x2="1021.00" y1="199.00" y2="687.00" stroke="#d6d9d4" stroke-width="0.8"/>
+<line x1="40.00" x2="1130.00" y1="207.00" y2="207.00" stroke="#d6d9d4" stroke-width="1"/>
+<text x="40" y="236" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#172c3c">SciFact  ·  300</text>
+<text x="40" y="265" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4e6573">MiniLM → E5</text>
+<text x="40" y="298" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#176461">Перенос  68,57</text>
+<line x1="744.92" x2="809.98" y1="234.00" y2="234.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="744.92" x2="744.92" y1="229.00" y2="239.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="809.98" x2="809.98" y1="229.00" y2="239.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="776.96" cy="234" r="5" fill="#a84a1c"/>
+<text x="262" y="239" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Полное обновление</text>
+<text x="555" y="239" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">70,12</text>
+<text x="1130" y="239" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,55</text>
+<line x1="841.22" x2="919.30" y1="267.00" y2="267.00" stroke="#176461" stroke-width="2.4"/>
+<line x1="841.22" x2="841.22" y1="262.00" y2="272.00" stroke="#176461" stroke-width="1.8"/>
+<line x1="919.30" x2="919.30" y1="262.00" y2="272.00" stroke="#176461" stroke-width="1.8"/>
+<circle cx="879.89" cy="267" r="5" fill="#176461"/>
+<text x="262" y="272" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Без новых документов</text>
+<text x="555" y="272" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">66,93</text>
+<text x="1130" y="272" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176461">+1,64</text>
+<line x1="829.13" x2="861.69" y1="300.00" y2="300.00" stroke="#176461" stroke-width="2.4"/>
+<line x1="829.13" x2="829.13" y1="295.00" y2="305.00" stroke="#176461" stroke-width="1.8"/>
+<line x1="861.69" x2="861.69" y1="295.00" y2="305.00" stroke="#176461" stroke-width="1.8"/>
+<circle cx="844.71" cy="300" r="5" fill="#176461"/>
+<text x="262" y="305" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Прямая сумма</text>
+<text x="555" y="305" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">68,02</text>
+<text x="1130" y="305" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176461">+0,55</text>
+<line x1="40.00" x2="1130.00" y1="329.00" y2="329.00" stroke="#d6d9d4" stroke-width="1"/>
+<text x="40" y="358" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#172c3c">SciFact  ·  300</text>
+<text x="40" y="387" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4e6573">E5 → MiniLM</text>
+<text x="40" y="420" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#176461">Перенос  68,74</text>
+<line x1="710.98" x2="787.12" y1="356.00" y2="356.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="710.98" x2="710.98" y1="351.00" y2="361.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="787.12" x2="787.12" y1="351.00" y2="361.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="749.73" cy="356" r="5" fill="#a84a1c"/>
+<text x="262" y="361" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Полное обновление</text>
+<text x="555" y="361" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">71,13</text>
+<text x="1130" y="361" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−2,39</text>
+<line x1="888.42" x2="972.25" y1="389.00" y2="389.00" stroke="#176461" stroke-width="2.4"/>
+<line x1="888.42" x2="888.42" y1="384.00" y2="394.00" stroke="#176461" stroke-width="1.8"/>
+<line x1="972.25" x2="972.25" y1="384.00" y2="394.00" stroke="#176461" stroke-width="1.8"/>
+<circle cx="929.11" cy="389" r="5" fill="#176461"/>
+<text x="262" y="394" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Без новых документов</text>
+<text x="555" y="394" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">65,58</text>
+<text x="1130" y="394" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176461">+3,16</text>
+<line x1="849.12" x2="880.70" y1="422.00" y2="422.00" stroke="#176461" stroke-width="2.4"/>
+<line x1="849.12" x2="849.12" y1="417.00" y2="427.00" stroke="#176461" stroke-width="1.8"/>
+<line x1="880.70" x2="880.70" y1="417.00" y2="427.00" stroke="#176461" stroke-width="1.8"/>
+<circle cx="864.06" cy="422" r="5" fill="#176461"/>
+<text x="262" y="427" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Прямая сумма</text>
+<text x="555" y="427" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">67,59</text>
+<text x="1130" y="427" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#176461">+1,15</text>
+<line x1="40.00" x2="1130.00" y1="451.00" y2="451.00" stroke="#d6d9d4" stroke-width="1"/>
+<text x="40" y="480" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#172c3c">NFCorpus  ·  323</text>
+<text x="40" y="509" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4e6573">MiniLM → E5</text>
+<text x="40" y="542" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#176461">Перенос  33,15</text>
+<line x1="794.63" x2="838.04" y1="478.00" y2="478.00" stroke="#4e6573" stroke-width="2.4"/>
+<line x1="794.63" x2="794.63" y1="473.00" y2="483.00" stroke="#4e6573" stroke-width="1.8"/>
+<line x1="838.04" x2="838.04" y1="473.00" y2="483.00" stroke="#4e6573" stroke-width="1.8"/>
+<circle cx="815.75" cy="478" r="5" fill="#4e6573"/>
+<text x="262" y="483" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Полное обновление</text>
+<text x="555" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">33,50</text>
+<text x="1130" y="483" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#4e6573">−0,35</text>
+<line x1="762.70" x2="822.65" y1="511.00" y2="511.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="762.70" x2="762.70" y1="506.00" y2="516.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="822.65" x2="822.65" y1="506.00" y2="516.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="793.95" cy="511" r="5" fill="#a84a1c"/>
+<text x="262" y="516" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Без новых документов</text>
+<text x="555" y="516" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">34,18</text>
+<text x="1130" y="516" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,02</text>
+<line x1="765.68" x2="814.51" y1="544.00" y2="544.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="765.68" x2="765.68" y1="539.00" y2="549.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="814.51" x2="814.51" y1="539.00" y2="549.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="791.35" cy="544" r="5" fill="#a84a1c"/>
+<text x="262" y="549" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Прямая сумма</text>
+<text x="555" y="549" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">34,26</text>
+<text x="1130" y="549" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,10</text>
+<line x1="40.00" x2="1130.00" y1="573.00" y2="573.00" stroke="#d6d9d4" stroke-width="1"/>
+<text x="40" y="602" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#172c3c">NFCorpus  ·  323</text>
+<text x="40" y="631" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#4e6573">E5 → MiniLM</text>
+<text x="40" y="664" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#176461">Перенос  33,02</text>
+<line x1="766.23" x2="806.82" y1="600.00" y2="600.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="766.23" x2="766.23" y1="595.00" y2="605.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="806.82" x2="806.82" y1="595.00" y2="605.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="786.94" cy="600" r="5" fill="#a84a1c"/>
+<text x="262" y="605" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Полное обновление</text>
+<text x="555" y="605" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">34,26</text>
+<text x="1130" y="605" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,24</text>
+<line x1="765.48" x2="821.16" y1="633.00" y2="633.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="765.48" x2="765.48" y1="628.00" y2="638.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="821.16" x2="821.16" y1="628.00" y2="638.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="794.03" cy="633" r="5" fill="#a84a1c"/>
+<text x="262" y="638" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Без новых документов</text>
+<text x="555" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">34,04</text>
+<text x="1130" y="638" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,02</text>
+<line x1="773.10" x2="810.54" y1="666.00" y2="666.00" stroke="#a84a1c" stroke-width="2.4"/>
+<line x1="773.10" x2="773.10" y1="661.00" y2="671.00" stroke="#a84a1c" stroke-width="1.8"/>
+<line x1="810.54" x2="810.54" y1="661.00" y2="671.00" stroke="#a84a1c" stroke-width="1.8"/>
+<circle cx="793.05" cy="666" r="5" fill="#a84a1c"/>
+<text x="262" y="671" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#172c3c">Прямая сумма</text>
+<text x="555" y="671" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172c3c">34,07</text>
+<text x="1130" y="671" text-anchor="end" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#a84a1c">−1,05</text>
+<line x1="40.00" x2="1130.00" y1="696.00" y2="696.00" stroke="#d6d9d4" stroke-width="1"/>
+<text x="40" y="731" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#4e6573">Правее нуля — у переноса выше nDCG@10. Интервалы получены парным бутстрепом запросов.</text>
+<text x="40" y="762" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4e6573">«Без новых документов» использует прогноз из исходного индекса и BM25. «Прямая сумма» также знает</text>
+<text x="40" y="786" text-anchor="start" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#4e6573">новые векторы выбранных документов, но применяет одинаковые веса для всех направлений.</text>
+</svg>

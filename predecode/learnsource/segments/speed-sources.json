@@ -1,0 +1,453 @@
+{
+  "index_sha": "286794b3bba537d52393bb8c21684136647121ace70a68b2a4d1ae8eaecde706",
+  "speed-prose": {
+    "candidates": 15834,
+    "documents": [
+      {
+        "author": "Darwin",
+        "available": 2798,
+        "book_tokens": 301653,
+        "group": 0,
+        "id": 1228,
+        "source_sha": "362142cb7c6f90850477520cfe2a62fe423ae92ea8eb6d9cd8b30ddb39de60b9",
+        "title": "On the Origin of Species By Means of Natural Selection",
+        "url": "https://www.gutenberg.org/cache/epub/1228/pg1228.txt"
+      },
+      {
+        "author": "Plato",
+        "available": 3464,
+        "book_tokens": 373384,
+        "group": 1,
+        "id": 1497,
+        "source_sha": "3d2e397122881d7737a48fb80e71cddf4c78cda54ceac7e0905fe945dfab48fd",
+        "title": "The Republic",
+        "url": "https://www.gutenberg.org/cache/epub/1497/pg1497.txt"
+      },
+      {
+        "author": "Machiavelli",
+        "available": 850,
+        "book_tokens": 91641,
+        "group": 2,
+        "id": 1232,
+        "source_sha": "33496a305f7a4b933784fb5aec95f920fbc3d4687794817e4cc444aa6578d2e4",
+        "title": "The Prince",
+        "url": "https://www.gutenberg.org/cache/epub/1232/pg1232.txt"
+      },
+      {
+        "author": "Aurelius",
+        "available": 1175,
+        "book_tokens": 126678,
+        "group": 3,
+        "id": 2680,
+        "source_sha": "6977474f82a39dd88a4af31a59504821658174d33c177732c54357e4d680b96c",
+        "title": "Meditations",
+        "url": "https://www.gutenberg.org/cache/epub/2680/pg2680.txt"
+      },
+      {
+        "author": "Smith",
+        "available": 6507,
+        "book_tokens": 701365,
+        "group": 4,
+        "id": 3300,
+        "source_sha": "e91d52dca43fd0fd69baf7776b00a5d8e74b69675b6b608ca8a0378aaf3ae58d",
+        "title": "An Inquiry into the Nature and Causes of the Wealth of Nations",
+        "url": "https://www.gutenberg.org/cache/epub/3300/pg3300.txt"
+      },
+      {
+        "author": "Sunzi",
+        "available": 1040,
+        "book_tokens": 112132,
+        "group": 5,
+        "id": 132,
+        "source_sha": "2301ae1ce20875381a316b2fd0ac5ada00f71bacdc732458a11b3674b358e360",
+        "title": "The Art of War",
+        "url": "https://www.gutenberg.org/cache/epub/132/pg132.txt"
+      }
+    ],
+    "duplicates": 0,
+    "n": 768,
+    "sha": "b182bb719d3df50e3aa4553c4c0cf311fea2c8c034efb28a6ad701e142b90f70",
+    "skipped_24": 0,
+    "source": {
+      "missing": []
+    },
+    "titles": 6
+  },
+  "speed-wiki": {
+    "candidates": 4452,
+    "documents": [
+      {
+        "available": 35,
+        "book_tokens": 3426,
+        "group": 0,
+        "title": "Homarus gammarus"
+      },
+      {
+        "available": 63,
+        "book_tokens": 6141,
+        "group": 1,
+        "title": "Frank Headlam"
+      },
+      {
+        "available": 19,
+        "book_tokens": 1905,
+        "group": 2,
+        "title": "M @-@ 82 ( Michigan highway )"
+      },
+      {
+        "available": 35,
+        "book_tokens": 3447,
+        "group": 3,
+        "title": "Shikamaru Nara"
+      },
+      {
+        "available": 247,
+        "book_tokens": 24011,
+        "group": 4,
+        "title": "Meridian , Mississippi"
+      },
+      {
+        "available": 67,
+        "book_tokens": 6523,
+        "group": 5,
+        "title": "Papa Stour"
+      },
+      {
+        "available": 36,
+        "book_tokens": 3531,
+        "group": 6,
+        "title": "Angel of Death ( Slayer song )"
+      },
+      {
+        "available": 52,
+        "book_tokens": 5126,
+        "group": 7,
+        "title": "Calvin McCarty"
+      },
+      {
+        "available": 28,
+        "book_tokens": 2743,
+        "group": 8,
+        "title": "Hurricane Beatriz ( 2011 )"
+      },
+      {
+        "available": 27,
+        "book_tokens": 2688,
+        "group": 9,
+        "title": "The Bourgeois Blues"
+      },
+      {
+        "available": 50,
+        "book_tokens": 4917,
+        "group": 10,
+        "title": "Sorry ( Madonna song )"
+      },
+      {
+        "available": 29,
+        "book_tokens": 2881,
+        "group": 11,
+        "title": "High Five Interchange"
+      },
+      {
+        "available": 73,
+        "book_tokens": 7094,
+        "group": 12,
+        "title": "Tim Richmond"
+      },
+      {
+        "available": 72,
+        "book_tokens": 6993,
+        "group": 13,
+        "title": "Trout Creek Mountains"
+      },
+      {
+        "available": 28,
+        "book_tokens": 2801,
+        "group": 14,
+        "title": "Mycena inclinata"
+      },
+      {
+        "available": 24,
+        "book_tokens": 2362,
+        "group": 15,
+        "title": "Capel Lligwy"
+      },
+      {
+        "available": 48,
+        "book_tokens": 4673,
+        "group": 16,
+        "title": "2011 – 12 Michigan Wolverines men 's basketball team"
+      },
+      {
+        "available": 17,
+        "book_tokens": 1745,
+        "group": 17,
+        "title": "Upsilon Andromedae b"
+      },
+      {
+        "available": 77,
+        "book_tokens": 7492,
+        "group": 18,
+        "title": "Daniel Radcliffe"
+      },
+      {
+        "available": 26,
+        "book_tokens": 2580,
+        "group": 19,
+        "title": "... Thirteen Years Later"
+      },
+      {
+        "available": 56,
+        "book_tokens": 5467,
+        "group": 20,
+        "title": "New Jersey Route 29"
+      },
+      {
+        "available": 108,
+        "book_tokens": 10538,
+        "group": 21,
+        "title": "First Mongol invasion of Burma"
+      },
+      {
+        "available": 137,
+        "book_tokens": 13358,
+        "group": 22,
+        "title": "Battle of Edson 's Ridge"
+      },
+      {
+        "available": 29,
+        "book_tokens": 2883,
+        "group": 23,
+        "title": "New Jersey Route 50"
+      },
+      {
+        "available": 116,
+        "book_tokens": 11267,
+        "group": 24,
+        "title": "Air Rhodesia Flight 825"
+      },
+      {
+        "available": 219,
+        "book_tokens": 21337,
+        "group": 25,
+        "title": "Tikal"
+      },
+      {
+        "available": 24,
+        "book_tokens": 2408,
+        "group": 26,
+        "title": "Tropical Storm Josephine ( 2008 )"
+      },
+      {
+        "available": 34,
+        "book_tokens": 3330,
+        "group": 27,
+        "title": "Mount Elbert"
+      },
+      {
+        "available": 170,
+        "book_tokens": 16538,
+        "group": 28,
+        "title": "Scientology in Germany"
+      },
+      {
+        "available": 76,
+        "book_tokens": 7426,
+        "group": 29,
+        "title": "Japanese battleship Asahi"
+      },
+      {
+        "available": 32,
+        "book_tokens": 3179,
+        "group": 30,
+        "title": "Training Day ( The Office )"
+      },
+      {
+        "available": 74,
+        "book_tokens": 7196,
+        "group": 31,
+        "title": "J. C. W. Beckham"
+      },
+      {
+        "available": 133,
+        "book_tokens": 12964,
+        "group": 32,
+        "title": "1888 – 89 New Zealand Native football team"
+      },
+      {
+        "available": 41,
+        "book_tokens": 4032,
+        "group": 33,
+        "title": "Éva Gauthier"
+      },
+      {
+        "available": 77,
+        "book_tokens": 7570,
+        "group": 34,
+        "title": "Battle of Sullivan 's Island"
+      },
+      {
+        "available": 61,
+        "book_tokens": 5947,
+        "group": 35,
+        "title": "Hu Zhengyan"
+      },
+      {
+        "available": 62,
+        "book_tokens": 6057,
+        "group": 36,
+        "title": "Raid on Manila ( 1798 )"
+      },
+      {
+        "available": 29,
+        "book_tokens": 2900,
+        "group": 37,
+        "title": "B of the Bang"
+      },
+      {
+        "available": 87,
+        "book_tokens": 8459,
+        "group": 38,
+        "title": "Battle of the Hongorai River"
+      },
+      {
+        "available": 86,
+        "book_tokens": 8431,
+        "group": 39,
+        "title": "Sonic the Hedgehog ( 1991 video game )"
+      },
+      {
+        "available": 39,
+        "book_tokens": 3851,
+        "group": 40,
+        "title": "The Same Old Story"
+      },
+      {
+        "available": 97,
+        "book_tokens": 9559,
+        "group": 41,
+        "title": "Randy Blythe manslaughter case"
+      },
+      {
+        "available": 126,
+        "book_tokens": 12256,
+        "group": 42,
+        "title": "U.S. Route 2 in Michigan"
+      },
+      {
+        "available": 37,
+        "book_tokens": 3827,
+        "group": 43,
+        "title": "Butterfly World Tour"
+      },
+      {
+        "available": 89,
+        "book_tokens": 8662,
+        "group": 44,
+        "title": "Thelnetham Windmill"
+      },
+      {
+        "available": 31,
+        "book_tokens": 3041,
+        "group": 45,
+        "title": "Sailor Mouth"
+      },
+      {
+        "available": 421,
+        "book_tokens": 40913,
+        "group": 46,
+        "title": "Military history of Australia"
+      },
+      {
+        "available": 169,
+        "book_tokens": 16431,
+        "group": 47,
+        "title": "Ward Churchill"
+      },
+      {
+        "available": 36,
+        "book_tokens": 3507,
+        "group": 48,
+        "title": "Exit Through the Kwik @-@ E @-@ Mart"
+      },
+      {
+        "available": 15,
+        "book_tokens": 1511,
+        "group": 49,
+        "title": "The Boat Race 2008"
+      },
+      {
+        "available": 35,
+        "book_tokens": 3575,
+        "group": 50,
+        "title": "Fort Scott National Historic Site"
+      },
+      {
+        "available": 86,
+        "book_tokens": 8380,
+        "group": 51,
+        "title": "Slammiversary ( 2008 )"
+      },
+      {
+        "available": 23,
+        "book_tokens": 2241,
+        "group": 52,
+        "title": "Home Made Mince Pie"
+      },
+      {
+        "available": 61,
+        "book_tokens": 5951,
+        "group": 53,
+        "title": "Back Off Boogaloo"
+      },
+      {
+        "available": 95,
+        "book_tokens": 9310,
+        "group": 54,
+        "title": "Where the Streets Have No Name"
+      },
+      {
+        "available": 54,
+        "book_tokens": 5326,
+        "group": 55,
+        "title": "Nazarov cyclization reaction"
+      },
+      {
+        "available": 115,
+        "book_tokens": 11197,
+        "group": 56,
+        "title": "Horrible Bosses"
+      },
+      {
+        "available": 96,
+        "book_tokens": 9335,
+        "group": 57,
+        "title": "1985 Rajneeshee assassination plot"
+      },
+      {
+        "available": 72,
+        "book_tokens": 7056,
+        "group": 58,
+        "title": "Die Another Day"
+      },
+      {
+        "available": 51,
+        "book_tokens": 5006,
+        "group": 59,
+        "title": "Rakie Ayola"
+      }
+    ],
+    "duplicates": 0,
+    "n": 768,
+    "sha": "b1e9b4b73d6c686dae374cc39cc8a60355ccce22fb46740134869b92381924c2",
+    "skipped_24": 5,
+    "source": {
+      "duplicates": [],
+      "ignored": [],
+      "source_sha": "204929b7ff9d6184953f867dedb860e40aa69c078fc1e54b3baaa8fb28511c4c",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/validation-00000-of-00001.parquet"
+    },
+    "titles": 60
+  },
+  "unique_previous_24": 274535
+}

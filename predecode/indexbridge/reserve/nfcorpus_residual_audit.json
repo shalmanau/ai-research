@@ -1,0 +1,70 @@
+[
+  {
+    "task": "nfcorpus",
+    "source": "residual",
+    "methods": 19,
+    "scores": 53029,
+    "max_error": 2.97695316175961e-08,
+    "metadata": {
+      "discarded": {
+        "dev": 2,
+        "train": 121
+      },
+      "doc_hash": "abf1045d1c1f2704cf94c129883c915db4f36138e6629ad7163d8a38f624c7a3",
+      "n": 2791,
+      "query_hash": "a06230480ac227ba4fe64a6a5a22e9ba4e69555a972f51c70475739dd4c42eac",
+      "task": "nfcorpus"
+    }
+  },
+  {
+    "task": "nfcorpus",
+    "source": "reference",
+    "methods": 4,
+    "scores": 11164,
+    "max_error": 2.97695316175961e-08,
+    "metadata": {
+      "discarded": {
+        "dev": 2,
+        "train": 121
+      },
+      "doc_hash": "abf1045d1c1f2704cf94c129883c915db4f36138e6629ad7163d8a38f624c7a3",
+      "e5": {
+        "compare_n": 12,
+        "cpu": 97.96725367900001,
+        "max_l2": 7.159360393416137e-07,
+        "tokens": 30587,
+        "truncated": 0
+      },
+      "mini": {
+        "compare_n": 12,
+        "cpu": 37.467809954,
+        "max_l2": 7.301170512619137e-07,
+        "tokens": 19514,
+        "truncated": 0
+      },
+      "n": 2791,
+      "query_hash": "a06230480ac227ba4fe64a6a5a22e9ba4e69555a972f51c70475739dd4c42eac",
+      "task": "nfcorpus"
+    }
+  },
+  {
+    "task": "nfcorpus",
+    "source": "systems",
+    "methods": 23,
+    "scores": 64193,
+    "max_error": 2.97695316175961e-08,
+    "metadata": {
+      "discarded": {
+        "dev": 2,
+        "train": 121
+      },
+      "doc_hash": "abf1045d1c1f2704cf94c129883c915db4f36138e6629ad7163d8a38f624c7a3",
+      "e5_cpu": 30.644161370000006,
+      "lexical_cpu": 25.71648076999999,
+      "mini_cpu": 26.867372804000013,
+      "n": 2791,
+      "query_hash": "a06230480ac227ba4fe64a6a5a22e9ba4e69555a972f51c70475739dd4c42eac",
+      "task": "nfcorpus"
+    }
+  }
+]

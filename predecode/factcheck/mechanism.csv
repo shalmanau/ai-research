@@ -1,0 +1,15 @@
+split,task,signal,n_sentences,budget,n_bad_answers,base_distinct,newly_reviewed,newly_caught,missed_from_base,change,words_base,words_one
+pilot,QA,base,3289,328,135,163,165,29,7,22,6892,7146
+pilot,Summary,base,2654,265,133,192,73,6,13,-7,5734,5619
+ragtest,QA,base,5699,569,134,287,282,23,16,7,12027,11902
+ragtest,QA,tiny,5699,569,134,260,309,10,9,1,10966,12473
+ragtest,QA,lexical_full,5699,569,134,258,311,16,13,3,11215,11733
+ragtest,Summary,base,4979,497,196,349,148,15,11,4,11057,10941
+ragtest,Summary,tiny,4979,497,196,344,153,14,14,0,10290,10590
+ragtest,Summary,lexical_full,4979,497,196,346,151,19,8,11,10671,10630
+franktest,CNNDM,base,2547,254,354,171,83,33,7,26,4185,4568
+franktest,CNNDM,tiny,2547,254,354,187,67,24,7,17,5145,5196
+franktest,CNNDM,lexical_full,2547,254,354,178,76,37,6,31,4268,4712
+franktest,XSum,base,724,72,664,72,0,0,0,0,1478,1478
+franktest,XSum,tiny,724,72,664,72,0,0,0,0,1401,1401
+franktest,XSum,lexical_full,724,72,664,72,0,0,0,0,1513,1513

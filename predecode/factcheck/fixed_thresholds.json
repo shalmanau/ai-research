@@ -1,0 +1,66 @@
+{
+  "calibration_sha256": "2dbdddc4d3ad397719ccbd4c56ff7e7c8b423c5b534f7a0817539c05dbcef42b",
+  "columns": {
+    "pair": "activation_only",
+    "u8": "u8_A"
+  },
+  "cutoffs": {
+    "pair": {
+      "accuracy": {
+        "correct": 939,
+        "false_negative": 41,
+        "false_positive": 44,
+        "n": 1024,
+        "positive": 529,
+        "threshold": -3.092540740966797
+      },
+      "default": {
+        "correct": 931,
+        "false_negative": 54,
+        "false_positive": 39,
+        "n": 1024,
+        "positive": 529,
+        "threshold": 0.0
+      },
+      "fpr": {
+        "correct": 867,
+        "false_negative": 148,
+        "false_positive": 9,
+        "n": 1024,
+        "positive": 529,
+        "threshold": 5.513583183288574
+      }
+    },
+    "u8": {
+      "accuracy": {
+        "correct": 855,
+        "false_negative": 120,
+        "false_positive": 49,
+        "n": 1024,
+        "positive": 529,
+        "threshold": -1.4788496494293213
+      },
+      "default": {
+        "correct": 818,
+        "false_negative": 198,
+        "false_positive": 8,
+        "n": 1024,
+        "positive": 529,
+        "threshold": 0.0
+      },
+      "fpr": {
+        "correct": 826,
+        "false_negative": 189,
+        "false_positive": 9,
+        "n": 1024,
+        "positive": 529,
+        "threshold": -0.20541124045848846
+      }
+    }
+  },
+  "groups": [
+    53,
+    59
+  ],
+  "plan_sha256": "3ba7b7f1109f0f9ca81949226aded72605389e630b25e6032b55f92879be422a"
+}

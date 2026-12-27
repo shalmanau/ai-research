@@ -1,0 +1,4 @@
+phase,split,count,wall_seconds
+nli,ragtest+franktest,26,2165.39
+tiny,franktest,1,43.81
+tiny,ragtest,3,31.59

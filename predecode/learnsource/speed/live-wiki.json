@@ -1,0 +1,245 @@
+[
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "full-book-post",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.216415908031799,
+    "safe": 5.273220893935835,
+    "max_cost": -0.003938701209998878
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "full-window-post",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.263811626038356,
+    "safe": 5.3185274747039575,
+    "max_cost": -0.001292766637529752
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "full-random-post",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.255032783924365,
+    "safe": 5.310222152801993,
+    "max_cost": -0.0017735146231624792
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.2674983464050085,
+    "safe": 5.323746844848834,
+    "max_cost": -0.0028222013932269383
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "swap-book-post",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.254169689436186,
+    "safe": 5.311305661392008,
+    "max_cost": -0.004679094748632669
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "fast-book-post",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.201683140415816,
+    "safe": 5.2584172026018905,
+    "max_cost": -0.0036476375901024483
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "xc-book",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.217650269767627,
+    "safe": 5.274479971281151,
+    "max_cost": -0.003972085623602813
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "xc-random",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.22267737438997,
+    "safe": 5.278598009832855,
+    "max_cost": -0.002440573722912139
+  },
+  {
+    "seed": 21713,
+    "part": "speed-wiki",
+    "name": "xc-window",
+    "max_rebatch_error": 3.690829775138127e-08,
+    "plain": 5.226104269204394,
+    "safe": 5.281749876395616,
+    "max_cost": -0.002007705827033135
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "full-book-post",
+    "max_rebatch_error": 7.827102876944991e-08,
+    "plain": 5.251625206345728,
+    "safe": 5.310210020827385,
+    "max_cost": -0.01590539259020929
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "full-window-post",
+    "max_rebatch_error": 1.0105688996731033e-07,
+    "plain": 5.304166434740952,
+    "safe": 5.362554443949563,
+    "max_cost": -0.010573864840688785
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "full-random-post",
+    "max_rebatch_error": 6.961454079856821e-08,
+    "plain": 5.291045530873777,
+    "safe": 5.349458327741537,
+    "max_cost": -0.01111691600844722
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 9.488396379708774e-08,
+    "plain": 5.299401208432391,
+    "safe": 5.357390718299673,
+    "max_cost": -0.010271784805766515
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "swap-book-post",
+    "max_rebatch_error": 1.478640081487015e-07,
+    "plain": 5.289725346335516,
+    "safe": 5.348108062364564,
+    "max_cost": -0.014735247320246003
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "fast-book-post",
+    "max_rebatch_error": 8.569906384536807e-08,
+    "plain": 5.238600470969067,
+    "safe": 5.297092532194776,
+    "max_cost": -0.01462122468474547
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "xc-book",
+    "max_rebatch_error": 7.505771115745574e-08,
+    "plain": 5.251297052570377,
+    "safe": 5.309916894999449,
+    "max_cost": -0.016277907504099076
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "xc-random",
+    "max_rebatch_error": 1.1221135043371078e-07,
+    "plain": 5.265305732464493,
+    "safe": 5.3237526077475845,
+    "max_cost": -0.01202578012078348
+  },
+  {
+    "seed": 5711,
+    "part": "speed-wiki",
+    "name": "xc-window",
+    "max_rebatch_error": 1.5761804661451606e-07,
+    "plain": 5.2713411936302,
+    "safe": 5.32976545116276,
+    "max_cost": -0.011378739219830791
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "full-book-post",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.156335598713778,
+    "safe": 5.209195284058787,
+    "max_cost": -0.0015725732775528911
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "full-window-post",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.217362256723144,
+    "safe": 5.264724950188075,
+    "max_cost": 0.00042380853786738726
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "full-random-post",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.206620452135415,
+    "safe": 5.255536699209836,
+    "max_cost": 7.562272501360212e-05
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.180282855810695,
+    "safe": 5.232294575742436,
+    "max_cost": -0.0006696747757798013
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "swap-book-post",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.187392294977054,
+    "safe": 5.240774851191879,
+    "max_cost": -0.0018427527820866392
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "fast-book-post",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.156336588827708,
+    "safe": 5.208576801834293,
+    "max_cost": -0.0013957638359312814
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "xc-book",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.142283793072855,
+    "safe": 5.195681948256435,
+    "max_cost": -0.001732413472073091
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "xc-random",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.155392730719978,
+    "safe": 5.2070245206722445,
+    "max_cost": -0.00044798236541036357
+  },
+  {
+    "seed": 8849,
+    "part": "speed-wiki",
+    "name": "xc-window",
+    "max_rebatch_error": 1.671324252328077e-07,
+    "plain": 5.158541888325105,
+    "safe": 5.209416769143569,
+    "max_cost": -0.00013852093433423343
+  }
+]

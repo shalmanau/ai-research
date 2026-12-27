@@ -1,0 +1,64 @@
+white dev 160
+white-src evaluated 320 22.71 s
+white-src src-r1-s0.5-p0.1 0.01875 4.35851 0.725 0.61035
+white-src src-r1-s1-p0.1 0.10625 4.38094 0.6875 0.63501
+white-src src-r1-s1.5-p0.1 0.14375 4.552 0.6375 0.67544
+white-src src-r1.5-s0.5-p0.1 0.01875 4.56585 0.70625 0.58645
+white-src src-r1.5-s1-p0.1 0.075 4.58256 0.625 0.61173
+white-src src-r1.5-s1.5-p0.1 0.1375 4.74795 0.59375 0.65665
+white-all evaluated 320 26.82 s
+white-all all-r1-s0.5-p0.1 0.03125 4.27416 0.71875 0.60598
+white-all all-r1-s1-p0.1 0.09375 4.16349 0.6625 0.62603
+white-all all-r1-s1.5-p0.1 0.11875 4.35289 0.6 0.64529
+white-all all-r1.5-s0.5-p0.1 0.01875 4.46481 0.6625 0.58415
+white-all all-r1.5-s1-p0.1 0.075 4.35537 0.64375 0.60381
+white-all all-r1.5-s1.5-p0.1 0.11875 4.54616 0.575 0.62556
+white-diff evaluated 320 24.65 s
+white-diff diff-r1-s0.5-p0.1 0.0 4.45283 0.75 0.59083
+white-diff diff-r1-s1-p0.1 0.01875 4.61065 0.70625 0.60009
+white-diff diff-r1-s1.5-p0.1 0.04375 4.82561 0.6625 0.62326
+white-diff diff-r1.5-s0.5-p0.1 0.00625 4.63581 0.725 0.55841
+white-diff diff-r1.5-s1-p0.1 0.03125 4.80009 0.66875 0.56945
+white-diff diff-r1.5-s1.5-p0.1 0.05 5.02707 0.6375 0.59631
+white-wrong evaluated 320 42.35 s
+white-wrong wrong-r1-s0.5-p0.1 0.0125 4.35387 0.7125 0.59537
+white-wrong wrong-r1-s1-p0.1 0.05625 4.39568 0.675 0.61032
+white-wrong wrong-r1-s1.5-p0.1 0.0875 4.52237 0.63125 0.63939
+white-wrong wrong-r1.5-s0.5-p0.1 0.0125 4.57365 0.68125 0.5635
+white-wrong wrong-r1.5-s1-p0.1 0.0375 4.64007 0.64375 0.57754
+white-wrong wrong-r1.5-s1.5-p0.1 0.08125 4.78881 0.6 0.60732
+white-shuffle evaluated 320 45.93 s
+white-shuffle shuffle-r1-s0.5-p0.1 0.00625 4.22383 0.71875 0.59531
+white-shuffle shuffle-r1-s1-p0.1 0.03125 4.13537 0.7 0.60598
+white-shuffle shuffle-r1-s1.5-p0.1 0.04375 4.49841 0.70625 0.61023
+white-shuffle shuffle-r1.5-s0.5-p0.1 0.0 4.47507 0.70625 0.56823
+white-shuffle shuffle-r1.5-s1-p0.1 0.0125 4.4378 0.66875 0.58025
+white-shuffle shuffle-r1.5-s1.5-p0.1 0.04375 4.83924 0.64375 0.58863
+white-pca evaluated 320 55.65 s
+white-pca pca-r1-s0.5-p0.1 0.0 4.43967 0.725 0.58012
+white-pca pca-r1-s1-p0.1 0.0 4.64096 0.70625 0.57681
+white-pca pca-r1-s1.5-p0.1 0.0 5.07404 0.66875 0.57254
+white-pca pca-r1.5-s0.5-p0.1 0.0 4.69799 0.7 0.54352
+white-pca pca-r1.5-s1-p0.1 0.0 4.93157 0.6875 0.54013
+white-pca pca-r1.5-s1.5-p0.1 0.0 5.38648 0.65 0.53603
+white-random evaluated 320 52.77 s
+white-random random-r1-s0.5-p0.1 0.0 4.56122 0.75625 0.59363
+white-random random-r1-s1-p0.1 0.00625 4.9997 0.69375 0.58932
+white-random random-r1-s1.5-p0.1 0.0125 5.46222 0.65 0.5905
+white-random random-r1.5-s0.5-p0.1 0.0 4.79282 0.725 0.5685
+white-random random-r1.5-s1-p0.1 0.00625 5.21743 0.6375 0.56474
+white-random random-r1.5-s1.5-p0.1 0.00625 5.66326 0.60625 0.56607
+white-source_svd evaluated 320 41.37 s
+white-source_svd source_svd-r1-s0.5-p0.1 0.0 4.55727 0.6875 0.5929
+white-source_svd source_svd-r1-s1-p0.1 0.00625 4.90878 0.65625 0.58947
+white-source_svd source_svd-r1-s1.5-p0.1 0.01875 5.7191 0.625 0.58182
+white-source_svd source_svd-r1.5-s0.5-p0.1 0.0 4.77036 0.6875 0.56839
+white-source_svd source_svd-r1.5-s1-p0.1 0.0 5.11376 0.66875 0.56576
+white-source_svd source_svd-r1.5-s1.5-p0.1 0.0125 5.89077 0.6125 0.55977
+white-source_eig evaluated 320 26.4 s
+white-source_eig source_eig-r1-s0.5-p0.1 0.0 4.44194 0.7125 0.58605
+white-source_eig source_eig-r1-s1-p0.1 0.00625 4.35438 0.6375 0.59183
+white-source_eig source_eig-r1-s1.5-p0.1 0.0625 4.70766 0.58125 0.59386
+white-source_eig source_eig-r1.5-s0.5-p0.1 0.0 4.71181 0.66875 0.55965
+white-source_eig source_eig-r1.5-s1-p0.1 0.0125 4.6286 0.6125 0.56555
+white-source_eig source_eig-r1.5-s1.5-p0.1 0.0625 4.96213 0.575 0.57019

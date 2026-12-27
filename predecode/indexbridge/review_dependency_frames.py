@@ -45,7 +45,6 @@ def log(path,tag,window,partial):
 
 
 def vocabularies():
-    from pathlib import Path
     result={}
     for tag in ('medium','qwen','smol'):
         raw=Path('../cache/cq',tag+'-tokenizer.json').read_bytes()

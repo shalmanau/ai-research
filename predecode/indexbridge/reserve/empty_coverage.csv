@@ -1,0 +1,6 @@
+task,split,n,empty,matched,recovered_char4
+scifact,test,300,0,300,0
+scifact,train,709,0,709,0
+nfcorpus,test,323,15,308,10
+nfcorpus,train,2469,111,2358,97
+nfcorpus,dev,322,20,302,18

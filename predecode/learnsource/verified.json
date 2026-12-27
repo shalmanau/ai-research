@@ -1,0 +1,15 @@
+{
+  "ad_last_raw": 74083,
+  "overlap": [],
+  "split_min_doc": {
+    "dev": 74817,
+    "guard": 135935,
+    "guard_dev": 135871,
+    "many": 75089,
+    "test": 74323,
+    "train": 74259
+  },
+  "unique_prefixes": 4608,
+  "unique_stories": 4608,
+  "val_unique": 21990
+}

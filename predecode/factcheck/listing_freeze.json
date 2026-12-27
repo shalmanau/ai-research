@@ -1,0 +1,13 @@
+{
+  "budget.py": "f15d89b6dc777ee6c0ea2824c546c3777e7cfc03b970b99d9a443ba835084561",
+  "corpus.py": "1bd9f805118483dde1568844f422997ad68153216a5f4ae14424a93112f5d9a4",
+  "fixtures.json": "b52bc51979a719fbee03da4ce534ee198bebda036172571f7989d2e2e2b7dcce",
+  "listing_input.py": "c3213991b29b6ffd3b3706e5d6dcc0867d151daf8fd7676562e3cf11f8240b17",
+  "listing_plan.sha256": "37cd74e3a037596bd15ac0c399bc8767e7e09c3c60630cd4836a2929ec14eccc",
+  "listing_results/validation_metrics.csv": "0f9a244c946121dbf3f530f0c7ebcbe8874dc9ebdf2aaab19698d0ddf563e903",
+  "listing_signals.py": "c0dc6c4eea1436a8d8480a2f0fccff01fd88dcc6147a90b40347a00017a0fe2b",
+  "listing_study.py": "4587fca1b92174e948c17116c00cae4591b1986d97e3ec66ceed745e7e79eb01",
+  "listings_plan.md": "9e6fee0d0860315c59267355675906b9558e6b8b256a6d842917514732f4d049",
+  "methods.py": "37fc4bc870b10a908aa2144f29afd78e0a237b6110c6644402d21ed8fc6f5ea7",
+  "tiny.py": "a45e164d21eb4a0a99ca8a154e75976971cfbbe187f99215c9d14c5be4df3eac"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "event_steps": 12000,
+    "price_error": 1.7763568394002505e-15,
+    "seed": 21713
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 1.0886496241147015e-06,
+    "part": "books",
+    "seed": 21713,
+    "stale_cost_misses": 12,
+    "steps": 265
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 9.351527733847398e-07,
+    "part": "wikipedia",
+    "seed": 21713,
+    "stale_cost_misses": 4,
+    "steps": 278
+  },
+  {
+    "event_steps": 12000,
+    "price_error": 1.7763568394002505e-15,
+    "seed": 5711
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 9.277811689467619e-07,
+    "part": "books",
+    "seed": 5711,
+    "stale_cost_misses": 8,
+    "steps": 261
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 5.514522907756891e-07,
+    "part": "wikipedia",
+    "seed": 5711,
+    "stale_cost_misses": 6,
+    "steps": 281
+  },
+  {
+    "event_steps": 12000,
+    "price_error": 1.7763568394002505e-15,
+    "seed": 8849
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 1.1167940676126697e-06,
+    "part": "books",
+    "seed": 8849,
+    "stale_cost_misses": 4,
+    "steps": 274
+  },
+  {
+    "branches": 64,
+    "max_rebatch_drift": 1.2448488210248243e-06,
+    "part": "wikipedia",
+    "seed": 8849,
+    "stale_cost_misses": 3,
+    "steps": 286
+  }
+]

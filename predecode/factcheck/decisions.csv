@@ -1,0 +1,31 @@
+test,scope,criterion,met,plan,evidence
+A,pilot,Порог прироста полноты для пар опорных слов,0,preregistration.md,results/pilot.json
+B,pilot,Обученная очередь опередила лучший простой вариант,0,queue_plan.md,results/pilot.json
+B,test,"Обученная очередь, RAGTruth и направление по FRANK",0,queue_plan.md,results/ragtest_differences.csv
+C1,test,Отдельное неизвестное состояние поля против двоичного правила,0,listings_plan.md,listing_results/test_differences.csv
+C2,test,Сопоставление утверждений с полями против поверхностных признаков,1,listings_plan.md,listing_results/test_differences.csv
+C3,secondary,"Ошибки о пропусках, прирост и сохранение общей полноты",1,listings_plan.md,listing_results/test_differences.csv
+D1,test,Расхождения одного S8 на двух CPU,1,portability_plan.md,portability/decision.json
+D2,test,Сближение с FP32 при включении параметра точности,1,precision_plan.md,portability/precision_decision.json
+E,test,Перенос между разными типами задач в панели,0,multi_plan.md,multi_results/decision.json
+F1,test,Практический размер эффекта соседних пар в U8,0,batch_plan.md,batch_results/decision.json
+F2,test,Восстановление двух проекций в U8 при выборе с FP32,1,batch_plan.md,batch_results/decision.json
+F2a,test,Сравнение с выбором по размеру и ошибкам весов,1,batch_plan.md,batch_results/decision.json
+F3,secondary,Отбор на проверку по расхождениям против обоих контролей,0,batch_review_plan.md,batch_results/review_decision.json
+G1,test,"Две группы, выбранные без FP32 по устойчивости",1,quant_plan.md,quant_results/decision.json
+G1a,test,Выбор без FP32 против двух альтернатив,0,quant_plan.md,quant_results/decision.json
+G2,test,Восстановление всех вещественных входов умножений,1,quant_plan.md,quant_results/decision.json
+H1,test,Польза двух проекций после отдельной настройки порогов точности,1,fixed_plan.md,fixed_results/decision.json
+H2,test,Чувствительность и частота ложных подтверждений при переносе порогов,1,fixed_plan.md,fixed_results/decision.json
+I,test,Точность выдачи 74 ответов в WikiQA против исходной U8,0,wiki_plan.md,wiki_results/decision.json
+Ia,secondary,Преимущество также над двумя альтернативами на WikiQA,0,wiki_plan.md,wiki_results/decision.json
+I2,exploratory,Учёт всех соперников вместо максимального логита,0,question_transfer_plan.md,question_transfer.json
+I2a,exploratory,Также превосходство над разностью с ближайшим соперником,0,question_transfer_plan.md,question_transfer.json
+J1,diagnostic,Совпадение первых двух групп по искажению с известным выбором F,0,activation_plan.md,activation_results/decision.json
+J2,diagnostic,Корреляция с влиянием на логиты для остальных групп,0,activation_plan.md,activation_results/decision.json
+K1,secondary,Один канал на каждую из двух проекций,1,channel_plan.md,channel_results/decision.json
+K1_selection,secondary,Преимущество выбора по максимуму против контрольного канала,1,channel_plan.md,channel_results/decision.json
+K8,secondary,Восемь каналов на каждую из двух проекций,1,channel_plan.md,channel_results/decision.json
+L,diagnostic,Поиск двух проекций и каналов на вымышленных и новых входах,1,locate_plan.md,locate_results/decision.json
+M1,diagnostic,Сужение сетки при сохранённом вкладе канала,1,factor_plan.md,factor_results/decision.json
+M2,diagnostic,Сохранение вклада канала при узкой сетке,0,factor_plan.md,factor_results/decision.json

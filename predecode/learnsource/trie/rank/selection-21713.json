@@ -1,0 +1,224 @@
+{
+  "configs": {
+    "anchor": {
+      "constant": 0.5,
+      "key": "forced0",
+      "mode": "forced",
+      "scale": 1.0,
+      "weight": 1.0
+    },
+    "class": {
+      "constant": 0.5,
+      "key": "class0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "flat": {
+      "constant": 0.5,
+      "key": "forced0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 1.0
+    },
+    "forced": {
+      "constant": null,
+      "key": "forced0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "forced-fixed": {
+      "constant": 0.5,
+      "key": "forced-fixed0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "forced/forced": {
+      "constant": null,
+      "key": "forced0",
+      "mode": "forced",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "forced/unforced": {
+      "constant": null,
+      "key": "forced0",
+      "mode": "unforced",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "free": {
+      "constant": null,
+      "key": "free0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "free-fixed": {
+      "constant": 0.5,
+      "key": "free-fixed0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "free/forced": {
+      "constant": null,
+      "key": "free0",
+      "mode": "forced",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "free/unforced": {
+      "constant": null,
+      "key": "free0",
+      "mode": "unforced",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "tuned-class": {
+      "constant": 0.5,
+      "key": "class2",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.5
+    },
+    "tuned-forced": {
+      "constant": 0.5,
+      "key": "forced0",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.0
+    },
+    "tuned-forced-fixed": {
+      "constant": 0.5,
+      "key": "forced-fixed0",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.5
+    },
+    "tuned-free": {
+      "constant": null,
+      "key": "free2",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.5
+    },
+    "tuned-free-fixed": {
+      "constant": 0.5,
+      "key": "free-fixed2",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.5
+    },
+    "tuned-unforced": {
+      "constant": null,
+      "key": "unforced2",
+      "mode": "free",
+      "scale": 4.0,
+      "weight": 0.5
+    },
+    "unforced": {
+      "constant": null,
+      "key": "unforced0",
+      "mode": "free",
+      "scale": 1.0,
+      "weight": 0.0
+    },
+    "unforced/unforced": {
+      "constant": null,
+      "key": "unforced0",
+      "mode": "unforced",
+      "scale": 1.0,
+      "weight": 0.0
+    }
+  },
+  "control": "tuned-free-fixed",
+  "eligible": [
+    "tuned-free",
+    "tuned-unforced",
+    "tuned-free-fixed",
+    "tuned-class",
+    "anchor",
+    "flat"
+  ],
+  "metrics": {
+    "anchor": {
+      "hit": 0.3072916666666667,
+      "nll": 11.760870876680244
+    },
+    "class": {
+      "hit": 0.3307291666666667,
+      "nll": 11.711180076895467
+    },
+    "flat": {
+      "hit": 0.3020833333333333,
+      "nll": 11.756760635158086
+    },
+    "forced": {
+      "hit": 0.3333333333333333,
+      "nll": 11.679774538878062
+    },
+    "forced-fixed": {
+      "hit": 0.328125,
+      "nll": 11.718147048359265
+    },
+    "forced/forced": {
+      "hit": 0.3072916666666667,
+      "nll": 11.797618844180098
+    },
+    "forced/unforced": {
+      "hit": 0.3359375,
+      "nll": 11.680290381597404
+    },
+    "free": {
+      "hit": 0.2864583333333333,
+      "nll": 11.683510597045954
+    },
+    "free-fixed": {
+      "hit": 0.328125,
+      "nll": 11.716594398002487
+    },
+    "free/forced": {
+      "hit": 0.3072916666666667,
+      "nll": 11.995064420688978
+    },
+    "free/unforced": {
+      "hit": 0.3072916666666667,
+      "nll": 11.678869053696067
+    },
+    "tuned-class": {
+      "hit": 0.34375,
+      "nll": 11.871148314925003
+    },
+    "tuned-forced": {
+      "hit": 0.3463541666666667,
+      "nll": 11.987258859935546
+    },
+    "tuned-forced-fixed": {
+      "hit": 0.3411458333333333,
+      "nll": 11.883260507983818
+    },
+    "tuned-free": {
+      "hit": 0.34375,
+      "nll": 11.868675046740073
+    },
+    "tuned-free-fixed": {
+      "hit": 0.3463541666666667,
+      "nll": 11.868589742126394
+    },
+    "tuned-unforced": {
+      "hit": 0.34375,
+      "nll": 11.868434924618848
+    },
+    "unforced": {
+      "hit": 0.2864583333333333,
+      "nll": 11.68481267677212
+    },
+    "unforced/unforced": {
+      "hit": 0.3072916666666667,
+      "nll": 11.679588800230745
+    }
+  }
+}

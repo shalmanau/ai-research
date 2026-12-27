@@ -1,0 +1,88 @@
+{
+  "cache_sha": "00f4b1542977a50c0ac86494219169a2d347106947ecc9e18bf65a52d411696a",
+  "n": 1005,
+  "past_chains": 601645,
+  "sha": "fe1498df3729a14864d14d6d941b3f1bbaeb247566c9a5dd41cd1c51ad6a39a7",
+  "works": [
+    {
+      "book_pieces": 234367,
+      "id": 1342,
+      "n": 128,
+      "present": 24,
+      "skipped_common24": 0,
+      "source_sha": "db9ada266958b1876bb95abedc2e9531813daafcb2ff9c6cf1218d1bfe856883",
+      "title": "Pride and Prejudice",
+      "url": "https://www.gutenberg.org/cache/epub/1342/pg1342.txt"
+    },
+    {
+      "book_pieces": 189465,
+      "id": 1661,
+      "n": 128,
+      "present": 17,
+      "skipped_common24": 0,
+      "source_sha": "922e2a12ccb43a4c9544c260b2166c6ad2097aeb5957faeee113f173bb857cd0",
+      "title": "The Adventures of Sherlock Holmes",
+      "url": "https://www.gutenberg.org/cache/epub/1661/pg1661.txt"
+    },
+    {
+      "book_pieces": 267462,
+      "id": 345,
+      "n": 128,
+      "present": 17,
+      "skipped_common24": 0,
+      "source_sha": "96cd16eacdbfebae8fdda5591f66e0cc8ee76be18e0cd1aca02bc00615782d28",
+      "title": "Dracula",
+      "url": "https://www.gutenberg.org/cache/epub/345/pg345.txt"
+    },
+    {
+      "book_pieces": 65862,
+      "id": 55,
+      "n": 128,
+      "present": 40,
+      "skipped_common24": 0,
+      "source_sha": "969bffab7740d4d8a0bac332d78bd0152ad4a40a2efc52f06c74a9bb6120be75",
+      "title": "The Wonderful Wizard of Oz",
+      "url": "https://www.gutenberg.org/cache/epub/55/pg55.txt"
+    },
+    {
+      "book_pieces": 56222,
+      "id": 35,
+      "n": 109,
+      "present": 23,
+      "skipped_common24": 0,
+      "source_sha": "2892e919000e17c83e1dac51b30f4675db50536b644d7579fe8a89bb399a9bdc",
+      "title": "The Time Machine",
+      "url": "https://www.gutenberg.org/cache/epub/35/pg35.txt"
+    },
+    {
+      "book_pieces": 202029,
+      "id": 76,
+      "n": 128,
+      "present": 28,
+      "skipped_common24": 0,
+      "source_sha": "d617a37aa7ae1e1a93dcde2634db2bccb86824e31e29a55230bdbf77d6872d59",
+      "title": "Adventures of Huckleberry Finn",
+      "url": "https://www.gutenberg.org/cache/epub/76/pg76.txt"
+    },
+    {
+      "book_pieces": 130475,
+      "id": 84,
+      "n": 128,
+      "present": 21,
+      "skipped_common24": 0,
+      "source_sha": "2b97b7f8aad508649481d8dd4f6b54f9b965ddb3ba634e9151c815f537b49e42",
+      "title": "Frankenstein",
+      "url": "https://www.gutenberg.org/cache/epub/84/pg84.txt"
+    },
+    {
+      "book_pieces": 335102,
+      "id": 1400,
+      "n": 128,
+      "present": 46,
+      "skipped_common24": 0,
+      "source_sha": "9a637118af8e953e9764ec603d9b0a032883384d465acac2e27966a80cf1c6f8",
+      "title": "Great Expectations",
+      "url": "https://www.gutenberg.org/cache/epub/1400/pg1400.txt"
+    }
+  ]
+}

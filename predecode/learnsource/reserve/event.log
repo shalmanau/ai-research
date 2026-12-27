@@ -1,0 +1,71 @@
+event bound dense check passed 4096
+prefix invariance and dense check passed 0.0
+replay 21713 dev-alias 384 3 42.99 peak MiB 372.0
+replay 21713 dev-clean 384 3 34.04 peak MiB 377.6
+replay 21713 guard_dev 64 3 4.22 peak MiB 388.5
+joint-best soft Event(arm='direct', delta=0.003, cohort='unread', law='uniform', budget='bayes', goal=1.0, trigger=0.005, signal='signal', cut=0.08, action='soft', earn=True, fair_route=False) 0.1771 -0.0541
+joint-best hard Event(arm='direct', delta=0.003, cohort='unread', law='uniform', budget='bayes', goal=1.0, trigger=0.005, signal='signal', cut=0.08, action='hard', earn=True, fair_route=False) 0.1745 -0.0504
+joint-best bayes Event(arm='direct', delta=0.003, cohort='unread', law='uniform', budget='bayes', goal=1.0, trigger=0.005, signal='name', cut=0.08, action='bayes', earn=True, fair_route=False) 0.3828 -0.0844
+joint-best hardbayes Event(arm='direct', delta=0.003, cohort='unread', law='uniform', budget='bayes', goal=1.0, trigger=0.005, signal='name', cut=0.08, action='hardbayes', earn=True, fair_route=False) 0.3932 -0.0783
+best title conditional Event(arm='direct', delta=0.003, cohort='title', law='conditional', budget='strict', goal=0.6931471805599453, trigger=0.05, signal='name', cut=0.08, action='exact', earn=True, fair_route=True) 0.1901 -0.017 0.0298 -0.0086 0.2812
+best title uniform Event(arm='direct', delta=0.003, cohort='title', law='uniform', budget='target', goal=0.3, trigger=0.05, signal='signal', cut=0.02, action='exact', earn=True, fair_route=True) 0.5156 1.6803 1.7667 -0.0638 0.7083
+best other conditional Event(arm='direct', delta=0.003, cohort='other', law='conditional', budget='bayes', goal=0.2, trigger=0.05, signal='signal', cut=0.02, action='exact', earn=True, fair_route=True) 0.4609 1.002 1.1944 -0.0529 0.6484
+best other uniform Event(arm='direct', delta=0.003, cohort='other', law='uniform', budget='target', goal=0.6931471805599453, trigger=0.05, signal='signal', cut=0.02, action='exact', earn=True, fair_route=True) 0.5365 1.6762 1.7973 -0.0677 0.737
+best unread conditional Event(arm='direct', delta=0.003, cohort='unread', law='conditional', budget='fraction', goal=0.75, trigger=0.05, signal='name', cut=0.08, action='exact', earn=True, fair_route=True) 0.5052 1.7312 1.8843 -0.0636 0.7422
+best unread uniform Event(arm='direct', delta=0.003, cohort='unread', law='uniform', budget='fraction', goal=0.75, trigger=0.05, signal='signal', cut=0.02, action='exact', earn=True, fair_route=True) 0.5365 2.2121 2.3698 -0.0766 0.7448
+best reserved conditional Event(arm='direct', delta=0.003, cohort='reserved', law='conditional', budget='fraction', goal=0.25, trigger=0.05, signal='name', cut=0.08, action='exact', earn=True, fair_route=True) 0.3776 0.3657 0.4717 -0.0347 0.5443
+best reserved uniform Event(arm='direct', delta=0.003, cohort='reserved', law='uniform', budget='target', goal=0.6931471805599453, trigger=0.005, signal='name', cut=0.08, action='exact', earn=True, fair_route=True) 0.5391 1.8189 1.9255 -0.0656 0.7682
+main direct 0.53906 0.5625 0.00131 0.003 0.76823
+uniform direct 0.53906 0.5625 0.00131 0.003 0.76823
+relative direct 0.33333 0.57031 0.00074 0.003 0.47396
+none direct 0.21875 0.61198 0.00023 0.00293 0.32552
+no_gain direct 0.02604 0.55729 0.00121 0.003 0.02083
+random direct 0.05208 0.54427 0.00261 0.003 0.04948
+hard direct 0.25521 0.5599 0.00202 0.003 0.34896
+open-hard direct 0.0651 0.53385 0.00214 0.003 0.11719
+soft direct 0.25521 0.5651 0.002 0.003 0.34896
+open-soft direct 0.06771 0.53646 0.00209 0.003 0.1224
+bayes direct 0.40885 0.53906 0.00108 0.003 0.74479
+open-bayes direct 0.36458 0.54427 -0.00067 0.003 0.63021
+hardbayes direct 0.42708 0.54688 0.00101 0.003 0.73958
+open-hardbayes direct 0.38021 0.54948 4e-05 0.003 0.63021
+clip direct 0.39844 0.5651 0.00137 0.003 0.57552
+open-clip direct 0.3151 0.53906 -6e-05 0.003 0.44271
+hardclip direct 0.40365 0.5599 0.00132 0.003 0.57812
+open-hardclip direct 0.31771 0.53385 0.00076 0.003 0.44271
+main largeDirect 0.53646 0.5651 0.00132 0.003 0.77083
+uniform largeDirect 0.53646 0.5651 0.00132 0.003 0.77083
+relative largeDirect 0.34375 0.57031 0.00093 0.003 0.47656
+none largeDirect 0.23438 0.60677 0.00026 0.00293 0.32812
+no_gain largeDirect 0.02604 0.55729 0.0012 0.003 0.02083
+random largeDirect 0.04948 0.53906 0.0026 0.003 0.04688
+hard largeDirect 0.25 0.5625 0.00203 0.003 0.34375
+open-hard largeDirect 0.08854 0.53385 0.002 0.003 0.13802
+soft largeDirect 0.25 0.55729 0.002 0.003 0.34635
+open-soft largeDirect 0.09115 0.53385 0.00197 0.003 0.14323
+bayes largeDirect 0.42188 0.53906 0.00067 0.003 0.75781
+open-bayes largeDirect 0.36458 0.53906 -0.00132 0.003 0.63021
+hardbayes largeDirect 0.42708 0.53906 0.00107 0.003 0.76042
+open-hardbayes largeDirect 0.3724 0.54427 3e-05 0.003 0.6276
+clip largeDirect 0.42188 0.55729 0.00133 0.003 0.59375
+open-clip largeDirect 0.31771 0.53646 -0.00083 0.003 0.45312
+hardclip largeDirect 0.42448 0.5625 0.00133 0.003 0.59115
+open-hardclip largeDirect 0.32292 0.53646 0.00075 0.003 0.45052
+main short-direct 0.48698 0.5599 0.00145 0.003 0.77083
+uniform short-direct 0.48698 0.5599 0.00145 0.003 0.77083
+relative short-direct 0.3125 0.5599 0.00135 0.003 0.48438
+none short-direct 0.1875 0.57292 8e-05 0.00293 0.33854
+no_gain short-direct 0.02344 0.55469 0.00123 0.003 0.02083
+random short-direct 0.05208 0.53906 0.0026 0.003 0.04948
+hard short-direct 0.22917 0.55729 0.00202 0.003 0.375
+open-hard short-direct 0.05729 0.53385 0.00227 0.003 0.13281
+soft short-direct 0.22917 0.54948 0.00202 0.003 0.3776
+open-soft short-direct 0.05729 0.53125 0.00228 0.003 0.13802
+bayes short-direct 0.07552 0.52344 0.00118 0.003 0.88281
+open-bayes short-direct 0.06771 0.52865 0.00036 0.003 0.75781
+hardbayes short-direct 0.10156 0.52604 0.00118 0.003 0.88281
+open-hardbayes short-direct 0.08854 0.52604 0.00035 0.003 0.75521
+clip short-direct 0.10417 0.54167 0.00136 0.003 0.8125
+open-clip short-direct 0.08073 0.53125 0.00106 0.003 0.63281
+hardclip short-direct 0.13802 0.55208 0.00136 0.003 0.80208
+open-hardclip short-direct 0.11198 0.53125 0.00102 0.003 0.625

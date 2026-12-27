@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Квантование и решения моделей на одном CPU</title>
+<style>
+:root{color-scheme:light;--text:#142f34;--muted:#4b6065;--green:#006554;--red:#af3e18;--line:#d5e0dc;--bg:#f4f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.49 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:35px clamp(16px,4vw,48px)}
+p,h1,h2,h3{margin:0}
+header p{max-width:850px;color:#425962}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.12;letter-spacing:-.036em;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.26;letter-spacing:-.015em}
+h3{font-size:16px;line-height:1.34}
+small,.note{font-size:13px;font-weight:450;line-height:1.4;color:var(--muted)}
+small{display:block}
+label,.kicker{color:var(--green);font-size:14px;font-weight:680}
+select{display:block;background:white;width:100%;margin-top:5px;border:1px solid #8aaca4;color:var(--text);padding:10px 12px;border-radius:10px;font:500 16px system-ui}
+:focus-visible{outline:3px solid #418297;outline-offset:3px}
+.select{display:grid;grid-template-columns:1fr 1.12fr;gap:12px 24px;align-items:end;margin:22px 0 13px}
+.select p{color:var(--muted);font-size:14px}
+.frame{padding:20px 24px;background:white;border-radius:16px;border:1px solid var(--line)}
+.rte{margin-bottom:13px}
+.rteGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 18px;margin:12px 0}
+.rteGrid b{font-size:clamp(20px,2.4vw,27px);line-height:1.28;display:block;font-variant-numeric:tabular-nums}
+.rteGrid small{margin-bottom:4px}
+.row{display:grid;grid-template-columns:minmax(220px,1.15fr) minmax(195px,1fr) minmax(130px,.74fr) minmax(122px,.57fr);gap:10px clamp(12px,2vw,22px);align-items:center;padding:13px 0;border-bottom:1px solid #e3ebe9;font-variant-numeric:tabular-nums}
+.row.head{padding:0 0 10px;color:var(--muted);font-size:13px;font-weight:650}
+.row b{font-size:18px;line-height:1.25;display:block}
+.row .name{font-size:16px;line-height:1.3}
+.row small{margin-top:3px}
+.track{height:8px;border-radius:8px;background:#e8eeed;display:block;position:relative;margin:7px 0 1px}
+.track i{display:block;height:100%;border-radius:8px;background:var(--red)}
+.track::after{position:absolute;content:"";height:14px;left:10%;top:-3px;border-left:1px solid #475e61}
+.row .mini{display:none}
+.hot{color:var(--red)}
+#base{margin-top:14px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.value{font-size:clamp(25px,3vw,34px);line-height:1.14;font-weight:740;letter-spacing:-.02em;display:block;margin:10px 0 5px;font-variant-numeric:tabular-nums}
+.details{margin:8px 0 0;font-size:15px}
+.rule{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+section{margin-top:25px}footer{margin-top:15px}
+code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:850px){
+ main{max-width:700px}
+ .select,.cards{grid-template-columns:1fr;gap:9px}
+ .rteGrid{grid-template-columns:1fr 1fr}
+ .row{grid-template-columns:1.15fr .95fr .8fr;gap:11px 15px}
+ .row.head{display:none}.row:first-child{padding-top:0}
+ .row .mini{display:block;font-size:12px;color:var(--muted);margin:0 0 3px}
+ .row div:first-child{grid-column:1/-1}
+ .row div:first-child small{display:inline;margin-left:10px}
+ .row .name{display:inline}
+}
+@media(max-width:530px){
+ main{padding-top:20px}.frame{padding:16px}
+ .row{grid-template-columns:1fr 1fr;gap:10px 14px}
+ .row div:nth-child(2){grid-column:1/-1}
+ .row div:first-child small{display:block;margin:2px 0 0}
+ .row .mini{font-size:13px}.row b{font-size:17px}
+ .row .name{font-size:18px}.select{margin-top:15px}
+}
+</style></head>
+<body><main>
+<header>
+<div class="kicker" id="device"></div>
+<h1>Как режим вычислений меняет ответы</h1>
+<p>Каждая модель получила одни и те же примеры в четырёх режимах на одном процессоре. Сравните результат с моделью обычной точности FP32, затем проверьте по эталонной разметке, сколько ответов оказалось верными.</p>
+</header>
+<div class="select">
+<label>Режим для обеих таблиц
+<select id="mode">
+<option value="s8">S8 · исходный режим</option>
+<option value="precision">S8 · с настройкой точности</option>
+<option value="u8">U8 · беззнаковые веса</option>
+<option value="fp32">FP32 · без квантования</option>
+</select></label>
+<p id="modeNote"></p>
+</div>
+<div class="frame rte" aria-live="polite">
+<h3>Следует ли утверждение из текста? Две модели на 277 общих парах RTE</h3>
+<div class="rteGrid">
+<div><small>«Да» у MiniLM</small><b id="miniYes"></b></div>
+<div><small>«Да» у DeBERTa</small><b id="debYes"></b></div>
+<div><small>Разные решения</small><b id="opposite" class="hot"></b></div>
+<div><small>Обе ошиблись</small><b id="bothWrong"></b></div>
+</div>
+<p class="note" id="rteNote"></p>
+</div>
+<div class="frame">
+<div class="row head"><div>Модель и задача</div><div>Смена решения против FP32</div><div>Верных по разметке</div><div>мс CPU на пару<br>или текст</div></div>
+<div id="table" aria-live="polite"></div>
+<p class="note" id="base">Метка на шкале показывает 10%. Для классификаторов учитывается смена двоичного решения, для WikiQA — смена первого ответа среди кандидатов. В WikiQA оценка качества учитывает только вопросы с хотя бы одним верным ответом, а смену решения измеряем на всех вопросах. Время дано на одну входную строку.</p>
+</div>
+<section>
+<h2>Что изменилось на тех же весах S8</h2>
+<div class="select">
+<label>Модель для разбора
+<select id="subject"></select></label>
+<p>Здесь всегда сравниваются исходный S8 и тот же файл с <code>session.x64quantprecision=1</code>. Верхние таблицы переключаются отдельно.</p>
+</div>
+<div class="cards" aria-live="polite">
+<article class="frame">
+<h3>По эталонной разметке</h3>
+<span class="value" id="gain"></span>
+<p class="note" id="ci"></p>
+<p class="details" id="quality"></p>
+<p class="note rule" id="resolution"></p>
+</article>
+<article class="frame">
+<h3>Быстрая проверка без меток</h3>
+<span class="value" id="alarm"></span>
+<p class="note" id="probe"></p>
+<p class="details" id="other"></p>
+<p class="note rule" id="cost"></p>
+</article>
+</div>
+</section>
+<footer class="note">Для короткой проверки заново сформированы пакеты из 32 заранее выбранных примеров или вопросов. Сигнал возникает при четырёх сменах решения и более. Для классификатора также нужен средний модуль сдвига оценки от 0,10. Отсутствие сигнала не гарантирует совпадения. Зависимость от процессора и оптимизаций графа нужно проверять отдельно для каждой модели. Парные интервалы получены из 2 000 повторных выборок примеров или вопросов, без поправки на множество сравнений.</footer>
+</main>
+<script>
+const data={"cpu":"Intel(R) Xeon(R) CPU @ 2.20GHz","isa":"avx2","version":"1.24.4","models":[{"key":"qnli_electra","name":"ELECTRA Base","desc":"QNLI · отвечает ли фраза на вопрос","ranking":false,"modes":{"s8":{"changed":504,"correct":519,"mae":0.4912812403879897,"cpu_ms":147.60662312011712},"precision":{"changed":203,"correct":820,"mae":0.22558155816279316,"cpu_ms":156.7271894052734},"u8":{"changed":207,"correct":816,"mae":0.22432836510268012,"cpu_ms":164.96130995312507},"fp32":{"changed":0,"correct":961,"mae":0.0,"cpu_ms":173.13935552929703}},"n":1024,"probe":{"flips":7,"alert":true,"mae":0.28682269809871747,"other_flips":426,"other_n":992,"other_alert":true,"probe_cpu":19.878625844000197,"create_cpu":2.9921517100000234,"rows":32},"gain":{"delta":0.2939453125,"gained":370,"lost":69,"n":1024,"lo":0.259765625,"hi":0.33107910156249987}},{"key":"rte_deberta","name":"DeBERTa V3 Small","desc":"RTE · следует ли утверждение из текста","ranking":false,"modes":{"s8":{"changed":158,"correct":131,"mae":0.5442751346299937,"cpu_ms":134.9801522563177},"precision":{"changed":27,"correct":200,"mae":0.0999522250856344,"cpu_ms":152.28039946570397},"u8":{"changed":28,"correct":193,"mae":0.10289261167362368,"cpu_ms":173.06552049458472},"fp32":{"changed":0,"correct":207,"mae":0.0,"cpu_ms":190.4718855054151}},"n":277,"probe":{"flips":17,"alert":true,"mae":0.503077904463826,"other_flips":145,"other_n":245,"other_alert":true,"probe_cpu":17.476889940999982,"create_cpu":3.340901779000003,"rows":32},"gain":{"delta":0.2490974729241877,"gained":115,"lost":46,"n":277,"lo":0.1588447653429603,"hi":0.33212996389891697}},{"key":"mrpc_roberta","name":"RoBERTa Base","desc":"MRPC · эквивалентны ли сообщения","ranking":false,"modes":{"s8":{"changed":8,"correct":290,"mae":0.020037409870617556,"cpu_ms":174.763768764706},"precision":{"changed":8,"correct":290,"mae":0.018056364505818073,"cpu_ms":200.89918683578443},"u8":{"changed":6,"correct":292,"mae":0.020363136955616756,"cpu_ms":194.8118347426476},"fp32":{"changed":0,"correct":288,"mae":0.0,"cpu_ms":183.11022570098015}},"n":408,"probe":{"flips":1,"alert":false,"mae":0.024767104736067476,"other_flips":4,"other_n":376,"other_alert":false,"probe_cpu":12.333231508000054,"create_cpu":3.1877254350000044,"rows":32},"gain":{"delta":0.0,"gained":3,"lost":3,"n":408,"lo":-0.012254901960784314,"hi":0.012254901960784314}},{"key":"sst_distilbert","name":"DistilBERT","desc":"SST-2 · положительна ли тональность","ranking":false,"modes":{"s8":{"changed":19,"correct":789,"mae":0.01788588289142046,"cpu_ms":38.167893495412834},"precision":{"changed":19,"correct":789,"mae":0.01788588289142046,"cpu_ms":26.736010424311914},"u8":{"changed":17,"correct":789,"mae":0.017962670533506864,"cpu_ms":47.00264933142213},"fp32":{"changed":0,"correct":794,"mae":0.0,"cpu_ms":38.43161549655988}},"n":872,"probe":{"flips":0,"alert":false,"mae":0.0,"other_flips":0,"other_n":840,"other_alert":false,"probe_cpu":2.2714270789999986,"create_cpu":1.2814795720000012,"rows":32},"gain":{"delta":0.0,"gained":0,"lost":0,"n":872,"lo":0.0,"hi":0.0}},{"key":"wiki_minilm","name":"MiniLM L6","desc":"WikiQA · выбор ответа на вопрос","ranking":true,"modes":{"s8":{"changed":13,"correct":176,"mae":null,"cpu_ms":15.368879992862924},"precision":{"changed":16,"correct":178,"mae":null,"cpu_ms":18.664220236171925},"u8":{"changed":20,"correct":178,"mae":null,"cpu_ms":18.838167343552357},"fp32":{"changed":0,"correct":176,"mae":null,"cpu_ms":21.600266814111865}},"n":633,"probe":{"flips":0,"alert":false,"mae":null,"other_flips":10,"other_n":601,"other_alert":false,"probe_cpu":8.211556330999883,"create_cpu":0.4294952259999998,"rows":306},"gain":{"delta":0.00823045267489712,"gained":3,"lost":1,"n":243,"lo":-0.00823045267489712,"hi":0.024691358024691357}},{"key":"wiki_tinybert","name":"TinyBERT L2","desc":"WikiQA · выбор ответа на вопрос","ranking":true,"modes":{"s8":{"changed":41,"correct":150,"mae":null,"cpu_ms":1.0832517931873498},"precision":{"changed":21,"correct":152,"mae":null,"cpu_ms":0.8728223858880815},"u8":{"changed":26,"correct":152,"mae":null,"cpu_ms":0.7611797832927842},"fp32":{"changed":0,"correct":153,"mae":null,"cpu_ms":0.7512021148418437}},"n":633,"probe":{"flips":1,"alert":false,"mae":null,"other_flips":44,"other_n":601,"other_alert":false,"probe_cpu":0.5906140069999974,"create_cpu":0.17911910899999928,"rows":306},"gain":{"delta":0.00823045267489712,"gained":4,"lost":2,"n":243,"lo":-0.012345679012345678,"hi":0.02880658436213992}}],"rte":{"s8":{"mode":"s8","pairs":277,"minilm_yes":277,"deberta_yes":0,"both_yes":0,"both_no":0,"disagree":277,"both_correct":0,"both_wrong":0,"joint_false_positives":0,"joint_false_negatives":0,"minilm_above_090_deberta_below_010":260,"deberta_above_090_minilm_below_010":0,"opposed_extremes":260,"opposed_extremes_gold_yes":142,"mean_score_gap":0.9143333180520592},"precision":{"mode":"precision","pairs":277,"minilm_yes":171,"deberta_yes":161,"both_yes":143,"both_no":88,"disagree":46,"both_correct":182,"both_wrong":49,"joint_false_positives":35,"joint_false_negatives":14,"minilm_above_090_deberta_below_010":7,"deberta_above_090_minilm_below_010":3,"opposed_extremes":10,"opposed_extremes_gold_yes":7,"mean_score_gap":0.14963090018735078},"u8":{"mode":"u8","pairs":277,"minilm_yes":168,"deberta_yes":160,"both_yes":140,"both_no":89,"disagree":48,"both_correct":175,"both_wrong":54,"joint_false_positives":36,"joint_false_negatives":18,"minilm_above_090_deberta_below_010":8,"deberta_above_090_minilm_below_010":3,"opposed_extremes":11,"opposed_extremes_gold_yes":9,"mean_score_gap":0.1714241121918352},"fp32":{"mode":"fp32","pairs":277,"minilm_yes":164,"deberta_yes":158,"both_yes":144,"both_no":99,"disagree":34,"both_correct":192,"both_wrong":51,"joint_false_positives":33,"joint_false_negatives":18,"minilm_above_090_deberta_below_010":4,"deberta_above_090_minilm_below_010":4,"opposed_extremes":8,"opposed_extremes_gold_yes":6,"mean_score_gap":0.14148074029624838}}};
+const get=id=>document.getElementById(id);
+const put=(id,t)=>{get(id).textContent=t};
+const fmt=(x,n=2)=>Number(x).toLocaleString("ru-RU",{maximumFractionDigits:n});
+const pct=(x)=>fmt(x*100,2)+"%";
+const pp=x=>(x>0?"+":"")+fmt(x*100,2);
+const notes={
+ s8:"Знаковые веса INT8. Часть файлов с пометкой AVX512 проверяется и на процессоре без такой инструкции. Это проверка переноса готовых весов.",
+ precision:"Те же файлы S8 с включённым параметром точности x64quantprecision. Оптимизации графа включены, как и для остальных режимов.",
+ u8:"Экспорт с беззнаковыми весами. У пяти моделей cross-encoder это отдельный файл для AVX2.",
+ fp32:"Обычная точность служит вычислительной точкой сравнения. Даже в этом режиме модель может ошибаться по эталонной разметке."
+};
+function render(){
+ const mode=get("mode").value;
+ put("modeNote",notes[mode]);
+ const r=data.rte[mode];
+ for(const [id,v] of [["miniYes",r.minilm_yes],["debYes",r.deberta_yes],["opposite",r.disagree],["bothWrong",r.both_wrong]])put(id,v+" из "+r.pairs);
+ put("rteNote","В "+r.opposed_extremes+" случаях оценка следования у одной модели выше 0,90, у другой ниже 0,10. В разметке 146 «да» и 131 «нет». Сопоставление двух отдельных прогонов добавили после основного опыта. Калибровка оценок не проверялась.");
+ get("table").innerHTML=data.models.map(m=>{
+  const r=m.modes[mode],rate=r.changed/m.n;
+  return '<div class="row"><div><b class="name">'+m.name+'</b><small>'+m.desc+'</small></div>'+
+  '<div><span class="mini">Смена решения против FP32</span><b>'+pct(rate)+'</b><span class="track"><i style="width:'+(rate*100)+'%"></i></span><small>'+fmt(r.changed)+' из '+fmt(m.n)+'</small></div>'+
+  '<div><span class="mini">Верных по разметке</span><b>'+pct(r.correct/m.gain.n)+'</b><small>'+fmt(r.correct)+' из '+fmt(m.gain.n)+'</small></div>'+
+  '<div><span class="mini">мс CPU на строку</span><b>'+fmt(r.cpu_ms,3)+'</b><small>'+(m.ranking?"на пару":"на пример")+'</small></div></div>';
+ }).join("");
+}
+function details(){
+ const m=data.models.find(x=>x.key===get("subject").value),p=m.probe,d=m.gain;
+ put("gain",pp(d.delta)+" п.п.");
+ put("ci","Парный 95% интервал от "+pp(d.lo)+" до "+pp(d.hi)+" п.п.");
+ put("quality","Верных ответов "+m.modes.s8.correct+" → "+m.modes.precision.correct+" из "+d.n+". Исправлено ошибок "+d.gained+", появилось новых "+d.lost+".");
+ put("resolution",m.ranking?"Доля вопросов с верным ответом на первом месте. Несколько разных кандидатов на один вопрос могут оказаться правильными.":"Доля верных двоичных решений. Для сравнения с FP32 средний модуль сдвига оценки составил "+fmt(m.modes.s8.mae,4)+" → "+fmt(m.modes.precision.mae,4)+".");
+ get("alarm").className="value"+(p.alert?" hot":"");
+ put("alarm",p.alert?"Есть сигнал":"Сигнала нет");
+ put("probe","Смен решений "+p.flips+" из 32"+(m.ranking?".":" при среднем модуле сдвига оценки "+fmt(p.mae,4)+"."));
+ put("other","На остальных примерах этих же двух режимов сменилось "+p.other_flips+" решений из "+p.other_n+" ("+pct(p.other_flips/p.other_n)+").");
+ put("cost","На "+p.rows+" строк в двух прогретых сеансах потребовалось "+fmt(p.probe_cpu,3)+" с CPU. Создание сеансов заняло ещё "+fmt(p.create_cpu,3)+" с CPU. Загрузка файлов и подготовка текста не учтены.");
+}
+put("device",data.cpu+" · "+data.isa+" · ONNX Runtime "+data.version);
+get("subject").innerHTML=data.models.map(m=>'<option value="'+m.key+'">'+m.name+' · '+m.desc.split(" · ")[0]+'</option>').join("");
+get("subject").value=data.models[0].key;
+get("mode").addEventListener("change",render);
+get("subject").addEventListener("change",details);
+render();details();
+</script></body></html>

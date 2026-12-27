@@ -1,0 +1,20 @@
+{
+  "adjustments": {
+    "cos": 10.0,
+    "suffix": 5.0
+  },
+  "keys": [
+    "entropy",
+    "pmax",
+    "maxcos",
+    "p_history",
+    "p_continuation",
+    "p_upper"
+  ],
+  "part": "train",
+  "power": 3,
+  "rows": 1280,
+  "seed": 8849,
+  "sha": "bb8fb6565636b4b2fd72d19e4f254e5c8136e2ecb0909c636a923460637570c7",
+  "source": "97a237a6b85cb6d00668dbd87306d233048182fe6f8af43b5799feb3004e5390"
+}

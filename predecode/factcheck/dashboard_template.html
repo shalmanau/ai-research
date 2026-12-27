@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Редакторская проверка · результаты эксперимента</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#142f36;--muted:#476166;--green:#066750;--line:#cbd9d1;--warm:#9f4228}
+body{margin:0;background:#f4f6f1;color:var(--text);font:16px/1.53 system-ui,sans-serif}
+main{max-width:976px;padding:50px 30px 60px;margin:auto}
+h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.045em;line-height:1.04;margin:14px 0 18px;font-weight:720}
+h2{font-size:24px;line-height:1.2;letter-spacing:-.025em;margin:0 0 14px}
+p{margin:8px 0 12px}
+header p,.measure{max-width:750px}
+.kicker{font-size:14px;font-weight:720;color:var(--green);letter-spacing:.025em}
+.panel{padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:18px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:24px}
+label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14px;font-weight:650}
+select{font:500 16px system-ui;color:var(--text);border-radius:8px;background:#fff;border:1px solid #99aea7;padding:12px;max-width:100%;width:100%}
+select:focus-visible,summary:focus-visible{outline:3px solid #3287b1;outline-offset:3px}
+#counts,footer,.small{font-size:14px;color:var(--muted)}
+.row{display:grid;grid-template-columns:204px minmax(100px,1fr) 100px 100px;gap:15px;align-items:center;margin-top:15px}
+.count,.percent{font-weight:680;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.track{height:16px;background:#e6eeea;border-radius:4px;overflow:hidden}
+.fill{height:100%;background:#697f87;border-radius:4px}
+.emph .fill{background:var(--green)}
+.emph{font-weight:650;color:var(--green)}
+.footnote{background:#edf4ef;border-radius:10px;padding:14px 18px;margin:20px 0 12px}
+.delta{font-weight:750;color:var(--green)} .loss{color:var(--warm)}
+details{margin-top:24px}summary{cursor:pointer;color:var(--green);font-weight:680}
+#other .row{font-size:14px;grid-template-columns:204px minmax(80px,1fr) 100px 100px}
+small{display:block;color:var(--muted);font-weight:400}
+footer{padding-top:10px}
+@media(max-width:720px){
+main{padding:28px 14px}.grid{grid-template-columns:1fr;gap:12px}.panel{padding:20px 16px}
+.row,#other .row{grid-template-columns:1fr auto auto;gap:7px 12px}
+.track{grid-area:2/1/3/4}.row{font-size:15px;margin-top:18px}
+.count,.percent{font-size:14px}small{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">ПРОВЕРКА ОТВЕТОВ ИИ · ДВА КОРПУСА С РУЧНОЙ РАЗМЕТКОЙ</div>
+<h1>Что успеет заметить редактор?</h1>
+<p>Один ответ может содержать несколько ошибок. Сравните проверку самых подозрительных предложений с очередью, которая сначала показывает разные ответы. Результат зависит от того, что считать находкой.</p>
+</header>
+<section class="grid" aria-label="Условия сравнения">
+<label>Материал
+<select id="task"><option value="QA">RAGTruth · вопросы и ответы</option><option value="Summary">RAGTruth · пересказы</option><option value="CNNDM">FRANK · CNN/DailyMail</option><option value="XSum">FRANK · XSum</option></select></label>
+<label>Сигнал риска
+<select id="model"><option value="lexical_full">Лексическая модель</option><option value="base">Модель с проверкой следования</option><option value="tiny">TinyLettuce 17M</option></select></label>
+<label>Цель редактора
+<select id="goal"><option value="answers">Заметить разные ответы с ошибкой</option><option value="sentences">Найти все ошибочные предложения</option></select></label>
+<label>Объём чтения
+<select id="limit"><option value="s5">5% предложений</option><option value="s10" selected>10% предложений</option><option value="s20">20% предложений</option><option value="w5">5% слов ответа</option><option value="w10">10% слов ответа</option><option value="w20">20% слов ответа</option></select></label>
+</section>
+<section class="panel" aria-live="polite">
+<h2 id="heading"></h2>
+<p id="counts"></p>
+<div id="bars"></div>
+<div class="footnote" id="difference"></div>
+<p class="small" id="explain"></p>
+<details><summary>Посмотреть другие методы на тех же данных</summary><div id="other"></div></details>
+</section>
+<section class="measure">
+<h2>Как читать результат</h2>
+<p>Чтобы засчитать ответ, редактор должен прочитать хотя бы одно предложение, где разметчики нашли ошибку. Прочитанный верный фрагмент ошибочного ответа не засчитывается. В очереди с приоритетом разных ответов повторные проверки начинаются после первого прохода.</p>
+<p>При бюджете в словах берётся начало очереди до первого предложения, которое уже не помещается. Не учитывается время сверки с источником. Читатели в эксперименте не участвовали.</p>
+<p>TinyLettuce обучали на RAGTruth. Для переноса особенно важен отдельный тест FRANK. Задачи и определения ошибок в двух корпусах различаются.</p>
+</section>
+<footer>Все значения вычислены по сохранённой человеческой разметке. Проценты отражают долю обнаруженных ошибок. Небольшие различия могут быть случайными. Интервалы неопределённости для основного сравнения приведены в отчёте.</footer>
+</main>
+<script>
+"use strict";
+const data=/*DATA*/;
+const num=n=>n.toLocaleString("ru-RU");
+const pct=x=>(x*100).toLocaleString("ru-RU",{minimumFractionDigits:1,maximumFractionDigits:1})+"%";
+const get=id=>document.getElementById(id);
+const labels={length:"Длина предложения",novelty:"Новые слова",nli:"Следование, максимум",nli_margin:"Следование с поправкой",lexical:"Лексика, 200 источников",lexical_full:"Лексика, полная выборка",base:"Лексика и следование",pairs:"С учётом пар терминов",shuffled:"Перемешанные позиции",tiny:"TinyLettuce 17M",tiny_top3:"TinyLettuce, три токена",first_error:"Модель первой ошибки",independent:"Независимые риски",cascade_25:"Два этапа, отбор 25%"};
+function analyze(task,model,goal,limit){
+ const words=limit[0]==="w", frac=Number(limit.slice(1)), answers=goal==="answers";
+ const table=data[task+"-"+frac];
+ const base=table[model], prefix=model==="base"?"":model+"_";
+ const denominator=answers?base.n_bad_answers:base.n_bad;
+ const records=(m,title)=>{
+  const d=table[m];
+  const found=answers?(words?d.word_caught_answers:d.caught_answers):(words?d.word_n_found:d.n_found);
+  return {method:m,title,found,ratio:found/denominator,read:words?d.word_n:d.budget,cost:words?d.words_in_prefix:d.words_read};
+ };
+ const main=[records(model,"По риску"),records(prefix+"one","Разные ответы"),records(prefix+"discount","Меньше повторов")];
+ if(model==="base")main.push(records("independent","Независимые риски"),records("first_error","Модель первой ошибки"));
+ const more=Object.entries(labels).map(([m,title])=>records(m,title));
+ return {main,more,denominator,words,answers,base};
+}
+function writeBars(list,denom,highlight){
+ return list.map((r,i)=>'<div class="row '+(highlight&&i===1?"emph":"")+'"><span>'+r.title+'<small>'+num(r.read)+' предл. · '+num(r.cost)+' слов</small></span><div class="track" aria-hidden="true"><div class="fill" style="width:'+r.ratio*100+'%"></div></div><span class="count">'+num(r.found)+' из '+num(denom)+'</span><span class="percent">'+pct(r.ratio)+'</span></div>').join("");
+}
+function refresh(){
+ const d=analyze(get("task").value,get("model").value,get("goal").value,get("limit").value);
+ const [a,b]=d.main, change=b.found-a.found;
+ get("heading").textContent=d.answers?"Ответы, в которых замечена ошибка":"Ошибочные предложения, которые прочитаны";
+ get("counts").textContent="Всего ответов — "+num(d.base.n_answers)+", предложений — "+num(d.base.n)+". "+(d.words?"Лимит слов — "+num(d.base.word_budget)+".":"Лимит предложений — "+num(d.base.budget)+".");
+ get("bars").innerHTML=writeBars(d.main,d.denominator,true);
+ const desc=change===0?"Число находок одинаково.":"Разница в числе находок — <span class='delta "+(change<0?"loss":"")+"'>"+(change>0?"+":"−")+num(Math.abs(change))+"</span>.";
+ get("difference").innerHTML="Сначала разные ответы вместо порядка только по риску. "+desc;
+ get("other").innerHTML=writeBars(d.more,d.denominator,false);
+ get("explain").textContent="В очереди «Меньше повторов» приоритет каждого следующего предложения того же ответа уменьшается вдвое. Показаны результаты на выбранной группе без усреднения по другим заданиям.";
+}
+for(const key of ["task","model","goal","limit"])get(key).addEventListener("change",refresh);
+refresh();
+</script>
+</body>
+</html>

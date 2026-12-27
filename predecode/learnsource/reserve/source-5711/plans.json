@@ -1,0 +1,1864 @@
+{
+  "hard-fixed-150gap-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 1.5,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-fixed-25-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": -0.25,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-fixed-300gap-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 3.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-fixed-50-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": -0.5,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-fixed-75-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": -0.75,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-large-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "largeDirect",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-large-005": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "largeDirect",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-large-010": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "largeDirect",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-tuned-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-tuned-005": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "hard-tuned-010": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "joint-conditional-bayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.2,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "joint-conditional-hardbayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.2,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "joint-uniform-bayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.2,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "joint-uniform-hardbayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.2,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "large-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "large-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "large-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "large-no-gain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": false,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "large-plain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "none",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "largeOrdinary-bayes-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-bayes-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.0,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-bayes-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": 0.0,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-clip-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "clip",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-free-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-free-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.0,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-free-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": 0.0,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-lean-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-lean-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.0,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-lean-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": 0.0,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-point-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "point",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-rich-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "rich",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "largeOrdinary-static-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "largeCenter",
+      "bias": -0.5,
+      "cap": 1.0,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "static",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "learned-003": {
+    "family": "Controller",
+    "plan": {
+      "arm": "direct",
+      "batch": 32,
+      "delta": 0.003,
+      "group": "near",
+      "lr": 0.025,
+      "margin": 0.0,
+      "steps": 80,
+      "train": "path"
+    }
+  },
+  "main-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "main-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "main-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "no-gain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": false,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "no-gain-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": false,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "no-gain-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": false,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "ordinary-bayes-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-bayes-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-bayes-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -0.5,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "bayes",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-clip-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "clip",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-free-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-free-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-free-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -0.5,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-lean-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-lean-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-lean-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -0.5,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "lean",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-point-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "point",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-rich-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "rich",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "ordinary-static-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "static",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "plain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "none",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "plain-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "none",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "plain-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "none",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "random-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "placebounread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "root-all-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": 0.0,
+      "cap": 1.0,
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "root",
+      "kind": "exact",
+      "portion": 0.75,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.0,
+      "trigger": 0.01,
+      "variable": "name"
+    }
+  },
+  "shared-bayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-bayes-005": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-bayes-010": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-clip-003": {
+    "family": "Event",
+    "plan": {
+      "action": "clip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-clip-005": {
+    "family": "Event",
+    "plan": {
+      "action": "clip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-clip-010": {
+    "family": "Event",
+    "plan": {
+      "action": "clip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-hard-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hard",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-hard-005": {
+    "family": "Event",
+    "plan": {
+      "action": "hard",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-hard-010": {
+    "family": "Event",
+    "plan": {
+      "action": "hard",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-hardbayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-hardclip-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardclip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-bayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-clip-003": {
+    "family": "Event",
+    "plan": {
+      "action": "clip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-hard-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hard",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-hardbayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-hardclip-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardclip",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-open-soft-003": {
+    "family": "Event",
+    "plan": {
+      "action": "soft",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-soft-003": {
+    "family": "Event",
+    "plan": {
+      "action": "soft",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-soft-005": {
+    "family": "Event",
+    "plan": {
+      "action": "soft",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "shared-soft-010": {
+    "family": "Event",
+    "plan": {
+      "action": "soft",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "short-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "short-direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "short-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "short-direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "short-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "short-direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "single-gate-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.06,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "single-gate-005": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -1.0,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.005,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "single-gate-010": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": -0.5,
+      "cap": 0.85,
+      "cut": 0.0,
+      "delta": 0.01,
+      "earn": true,
+      "finder": "",
+      "kind": "free",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.03,
+      "trigger": 0.01,
+      "variable": "g"
+    }
+  },
+  "soft-tuned-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "soft-tuned-005": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "soft-tuned-010": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-all-003": {
+    "family": "Rule",
+    "plan": {
+      "arm": "direct",
+      "bias": 0.0,
+      "cap": 1.0,
+      "cut": 0.02,
+      "delta": 0.003,
+      "earn": true,
+      "finder": "all",
+      "kind": "exact",
+      "portion": 0.25,
+      "power": 1,
+      "share": 1.0,
+      "threshold": 0.0,
+      "trigger": 0.01,
+      "variable": "signal"
+    }
+  },
+  "uniform-bayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "bayes",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-best-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-best-005": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.005,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-best-010": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.01,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-full-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hard",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-hardbayes-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-identical-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "fraction",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.75,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.05
+    }
+  },
+  "uniform-large-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "largeDirect",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-law-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "conditional",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-no-gain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": false,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-plain-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "none",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-random-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "direct",
+      "budget": "target",
+      "cohort": "placeboreserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-short-003": {
+    "family": "Event",
+    "plan": {
+      "action": "exact",
+      "arm": "short-direct",
+      "budget": "target",
+      "cohort": "reserved",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": true,
+      "goal": 0.6931471805599453,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  },
+  "uniform-tuned-short-003": {
+    "family": "Event",
+    "plan": {
+      "action": "hardbayes",
+      "arm": "short-direct",
+      "budget": "bayes",
+      "cohort": "unread",
+      "cut": 0.08,
+      "delta": 0.003,
+      "earn": true,
+      "fair_route": false,
+      "goal": 1.0,
+      "law": "uniform",
+      "requested_share": 0.0,
+      "signal": "name",
+      "trigger": 0.005
+    }
+  }
+}

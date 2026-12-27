@@ -1,0 +1,19 @@
+{
+  "before": {
+    "documents": 2906,
+    "factor_bytes": 186279,
+    "manifest_bytes": 34684
+  },
+  "after": {
+    "original": 2906,
+    "added": 727,
+    "documents": 3633,
+    "appended_bytes": 46528,
+    "factor_bytes": 232807
+  },
+  "query_row": 18,
+  "first_is_new": true,
+  "checked": 10,
+  "old_sha": "2584d6bd82cf5df046b25b1f861e8c7ddab0e38d838955111222a06a0434795d",
+  "grown_sha": "0706f40cca051d6e86c55b50f165293785508c1d0e898612c94ba1ba17acb6be"
+}

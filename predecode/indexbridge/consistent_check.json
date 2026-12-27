@@ -1,0 +1,59 @@
+{
+  "stars": [
+    {
+      "v": 3,
+      "m": 6,
+      "selectors": 8,
+      "stars": 448,
+      "identities": 80
+    },
+    {
+      "v": 4,
+      "m": 7,
+      "selectors": 8,
+      "stars": 1680,
+      "identities": 144
+    },
+    {
+      "v": 5,
+      "m": 9,
+      "selectors": 8,
+      "stars": 10296,
+      "identities": 256
+    },
+    {
+      "v": 6,
+      "m": 9,
+      "selectors": 8,
+      "stars": 24024,
+      "identities": 320
+    },
+    {
+      "v": 9,
+      "m": 5,
+      "selectors": 8,
+      "stars": 5720,
+      "identities": 256
+    },
+    {
+      "v": 12,
+      "m": 4,
+      "selectors": 8,
+      "stars": 3640,
+      "identities": 264
+    }
+  ],
+  "direct": {
+    "v": 5,
+    "m": 6,
+    "clocks": 40,
+    "pairs": 25200,
+    "misses_per_clock": [
+      84,
+      28,
+      7,
+      1
+    ]
+  },
+  "formulas": 2268
+}

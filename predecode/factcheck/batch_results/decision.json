@@ -1,0 +1,22 @@
+{
+  "F1_peers": false,
+  "F2_pair": true,
+  "block_size": 64,
+  "bootstrap": 5000,
+  "calibration_cpu": 1070.9874729369994,
+  "calibration_rows": 64,
+  "norm_control": [
+    11,
+    5
+  ],
+  "selected": [
+    53,
+    59
+  ],
+  "selection_advantage": true,
+  "shape_control": [
+    47,
+    35
+  ],
+  "test_rows": 1024
+}

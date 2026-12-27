@@ -1,0 +1,32 @@
+[
+  {
+    "block": "score",
+    "max_gradient_error": 7.169820293029261e-13,
+    "minimum_eigenvalue": -3.8395786104557363e-13,
+    "mode": "token"
+  },
+  {
+    "block": "gate",
+    "max_gradient_error": 9.130474154517287e-13,
+    "minimum_eigenvalue": 0.2769366318091127,
+    "mode": "token"
+  },
+  {
+    "block": "score",
+    "max_gradient_error": 2.000177801164682e-12,
+    "minimum_eigenvalue": -3.686132970862388e-13,
+    "mode": "hybrid"
+  },
+  {
+    "block": "gate",
+    "max_gradient_error": 2.0747847884194925e-12,
+    "minimum_eigenvalue": 0.22435764244609574,
+    "mode": "hybrid"
+  },
+  {
+    "block": "choice",
+    "max_gradient_error": 1.2145839889399213e-13,
+    "minimum_eigenvalue": -2.764047797973672e-17,
+    "mode": "hybrid"
+  }
+]

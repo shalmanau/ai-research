@@ -1,0 +1,278 @@
+{
+  "base": {
+    "delta": 0.003,
+    "ledger": "wait",
+    "policy": "lookahead",
+    "source": "base"
+  },
+  "large": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "largeDirect-start"
+  },
+  "large-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "largeDirect-start"
+  },
+  "large-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "largeDirect-start"
+  },
+  "learned": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "direct-mean"
+  },
+  "learned-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "direct-mean"
+  },
+  "learned-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "direct-mean"
+  },
+  "ledger-event": {
+    "delta": 0.003,
+    "ledger": "event",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-half": {
+    "delta": 0.003,
+    "ledger": "half",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-other": {
+    "delta": 0.003,
+    "ledger": "other",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-placebo": {
+    "delta": 0.003,
+    "ledger": "placebo",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-temper": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-uniform": {
+    "delta": 0.003,
+    "ledger": "uniform",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-wait": {
+    "delta": 0.003,
+    "ledger": "wait",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-wait-005": {
+    "delta": 0.005,
+    "ledger": "wait",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "ledger-wait-010": {
+    "delta": 0.01,
+    "ledger": "wait",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "main": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "main-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "main-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "oracle": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "oracle"
+  },
+  "oracle-wait": {
+    "delta": 0.003,
+    "ledger": "wait",
+    "policy": "lookahead",
+    "source": "oracle"
+  },
+  "policy-full": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "full",
+    "source": "cache"
+  },
+  "policy-greedy": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "greedy",
+    "source": "cache"
+  },
+  "policy-guarantee": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "guarantee",
+    "source": "cache"
+  },
+  "policy-half": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "half",
+    "source": "cache"
+  },
+  "policy-half-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "half",
+    "source": "cache"
+  },
+  "policy-half-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "half",
+    "source": "cache"
+  },
+  "short": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "short-direct-mean"
+  },
+  "short-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "short-direct-mean"
+  },
+  "short-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "short-direct-mean"
+  },
+  "simple": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "simple-005": {
+    "delta": 0.005,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "simple-010": {
+    "delta": 0.01,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "source-cache": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "cache"
+  },
+  "source-direct-mean": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "direct-mean"
+  },
+  "source-direct-start": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "direct-start"
+  },
+  "source-first": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "first"
+  },
+  "source-largeDirect-mean": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "largeDirect-mean"
+  },
+  "source-largeDirect-start": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "largeDirect-start"
+  },
+  "source-mode": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "mode"
+  },
+  "source-recent": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "recent"
+  },
+  "source-short-direct-mean": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "short-direct-mean"
+  },
+  "source-short-direct-start": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "short-direct-start"
+  },
+  "source-suffix": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "suffix"
+  },
+  "source-suffix-count": {
+    "delta": 0.003,
+    "ledger": "temper",
+    "policy": "lookahead",
+    "source": "suffix-count"
+  },
+  "static": {
+    "delta": 0.003,
+    "ledger": "wait",
+    "policy": "static",
+    "source": "cache"
+  }
+}

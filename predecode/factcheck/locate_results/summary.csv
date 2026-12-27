@@ -1,0 +1,3 @@
+sample,passed,n,truncated,flagged,matched,first_step_group,second_step_group,changed,max_logit_delta,control_cpu,measure_cpu,total_cpu
+fiction,1,32,0,2,2,53,59,0,0.0,2.503590183,1.7374220730000012,14.327192207999998
+qnli,1,32,0,2,2,53,59,0,0.0,4.6934428950000004,5.217358802,14.628793485

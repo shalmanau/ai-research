@@ -1,0 +1,4 @@
+mode,n,changed,blocks_with_changes,fixed_error_a,fixed_error_b,uniform_error_lower_bound,observed_mean_error,agreement_errors,both_confident,confident_switches
+u8,1024,46,15,206,208,0.0224609375,0.2021484375,184,617,0
+both,1024,30,14,90,90,0.0146484375,0.087890625,75,987,9
+fp32,1024,0,0,81,81,0.0,0.0791015625,81,1010,0

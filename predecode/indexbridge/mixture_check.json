@@ -1,0 +1,7 @@
+{
+  "tested": 9975,
+  "single": 3150,
+  "individual_target_bounds": 44450,
+  "attained": 2086,
+  "deletion_counterexample": 50
+}

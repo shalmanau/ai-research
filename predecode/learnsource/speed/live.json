@@ -1,0 +1,245 @@
+[
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "full-book-post",
+    "max_rebatch_error": 1.9617636404234418e-07,
+    "plain": 5.173357511766549,
+    "safe": 5.218468053905758,
+    "max_cost": 0.0018528051613286856
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "full-window-post",
+    "max_rebatch_error": 1.9020208519293647e-07,
+    "plain": 5.2025241258616015,
+    "safe": 5.244846894339524,
+    "max_cost": 0.0021878776392223465
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "full-random-post",
+    "max_rebatch_error": 2.0212538132113878e-07,
+    "plain": 5.194343886041733,
+    "safe": 5.237300649295,
+    "max_cost": 0.0021215241223440096
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 3.187863750753195e-07,
+    "plain": 5.1733329256641465,
+    "safe": 5.218096518654818,
+    "max_cost": 0.0018934053151848929
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "swap-book-post",
+    "max_rebatch_error": 2.8442911848003405e-07,
+    "plain": 5.22951135270901,
+    "safe": 5.275756628866547,
+    "max_cost": 0.0016590588743721213
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "fast-book-post",
+    "max_rebatch_error": 2.38597896107251e-07,
+    "plain": 5.173860937223731,
+    "safe": 5.219370147577392,
+    "max_cost": 0.001774756717485726
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "xc-book",
+    "max_rebatch_error": 1.954280453020374e-07,
+    "plain": 5.176132316473333,
+    "safe": 5.221159434797307,
+    "max_cost": 0.0018666090947778713
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "xc-random",
+    "max_rebatch_error": 1.826264739435146e-07,
+    "plain": 5.176121267379094,
+    "safe": 5.220307505839139,
+    "max_cost": 0.0019629276506734072
+  },
+  {
+    "seed": 21713,
+    "part": "speed-prose",
+    "name": "xc-window",
+    "max_rebatch_error": 1.6826116322476992e-07,
+    "plain": 5.1811105929229315,
+    "safe": 5.22513484032389,
+    "max_cost": 0.001986338692205436
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "full-book-post",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.014647843066931,
+    "safe": 5.059293434253925,
+    "max_cost": 0.0015058756558006259
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "full-window-post",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.0604458100785745,
+    "safe": 5.103739433003946,
+    "max_cost": 0.001772838593274706
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "full-random-post",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.0480905131641345,
+    "safe": 5.091683148537446,
+    "max_cost": 0.0017181245898050257
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.011645563986492,
+    "safe": 5.056639489861184,
+    "max_cost": 0.001311119479591838
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "swap-book-post",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.060445928282845,
+    "safe": 5.10565620817902,
+    "max_cost": 0.0012834718852801075
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "fast-book-post",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.017179807790469,
+    "safe": 5.062033704341039,
+    "max_cost": 0.0014403900124069224
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "xc-book",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.016034539720311,
+    "safe": 5.060614116938818,
+    "max_cost": 0.0015224727340918953
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "xc-random",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.0207690979602,
+    "safe": 5.06491238724906,
+    "max_cost": 0.001579749703902067
+  },
+  {
+    "seed": 5711,
+    "part": "speed-prose",
+    "name": "xc-window",
+    "max_rebatch_error": 2.3511526947572747e-07,
+    "plain": 5.026491711000305,
+    "safe": 5.070542962413924,
+    "max_cost": 0.0016015102392130665
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "full-book-post",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.161382935092637,
+    "safe": 5.208801353904639,
+    "max_cost": 0.0015165865199220363
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "full-window-post",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.1940694757302595,
+    "safe": 5.239535413170962,
+    "max_cost": 0.0018584775954368915
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "full-random-post",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.184457018977716,
+    "safe": 5.230389423345927,
+    "max_cost": 0.0017845150638264862
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "full-book-nonlinear",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.150278316345786,
+    "safe": 5.197244802789312,
+    "max_cost": 0.0015758362041258245
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "swap-book-post",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.205282915558172,
+    "safe": 5.2537010771041475,
+    "max_cost": 0.0012532674720397985
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "fast-book-post",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.16595340043148,
+    "safe": 5.213717244613835,
+    "max_cost": 0.0014279446883560531
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "xc-book",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.158069203992102,
+    "safe": 5.205206768101715,
+    "max_cost": 0.0015734470302604109
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "xc-random",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.154137280046918,
+    "safe": 5.200934979436377,
+    "max_cost": 0.001616491455757707
+  },
+  {
+    "seed": 8849,
+    "part": "speed-prose",
+    "name": "xc-window",
+    "max_rebatch_error": 3.217552535517143e-08,
+    "plain": 5.159612995897299,
+    "safe": 5.206248904306283,
+    "max_cost": 0.0016489166987847526
+  }
+]

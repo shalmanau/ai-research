@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Три прогноза и ни одной возможной смеси</title>
+<style>
+:root{color-scheme:light;--text:#142f38;--muted:#425861;--green:#066252;--red:#ad3217;--stroke:#cfddd9;--paper:#fbf9f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+main{width:min(1120px,94%);margin:2.6rem auto}
+h1,h2,p{margin:0 0 .85rem}
+h1{font:600 clamp(2rem,4.7vw,3.55rem)/1.07 Georgia,serif;letter-spacing:-.03em;max-width:980px}
+h2{font:600 1.65rem/1.15 Georgia,serif}
+p{max-width:84ch}
+a{color:var(--green)}
+.top{font-weight:690;text-transform:uppercase;letter-spacing:.13em;font-size:.81rem;color:var(--green)}
+.small,small{font-size:.9rem;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.3rem 0}
+section{padding:1.22rem;background:#fff;border:1px solid var(--stroke);border-radius:1rem}
+.control{display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center;margin-bottom:1.25rem}
+.control output{font-weight:700;color:var(--green)}
+input{width:100%;margin:.5rem 0 0;grid-column:span 2;accent-color:var(--green)}
+button{border:1px solid var(--green);font:inherit;font-size:.88rem;color:var(--green);padding:.45rem .8rem;background:#fff;border-radius:1.5rem;cursor:pointer;margin:.3rem .1rem .5rem 0}
+button:hover{background:#e8f4ed}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.79rem,1.7vw,.97rem)}
+th,td{text-align:right;border-bottom:1px solid var(--stroke);padding:.46rem .2rem}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child{border-top:2px solid currentColor;color:var(--red);font-weight:700}
+.noend tr:last-child{border-top:0;font-weight:400;color:inherit}
+svg{display:block;width:100%;max-height:405px;margin:auto}
+svg text{font:bold 20px system-ui;fill:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;font-size:.88rem;justify-content:center}
+.red{color:var(--red)}
+.green{color:var(--green)}
+.bignum{display:block;color:var(--red);font:bold clamp(2.4rem,4.8vw,3.7rem)/1.2 Georgia,serif}
+.good{color:var(--green);font:600 1.5rem/1.35 Georgia,serif}
+.badge{font-size:.84rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+details{border-block:1px solid var(--stroke);padding:1rem 0;margin:1rem 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:.85rem 0}
+@media(max-width:760px){.row{grid-template-columns:1fr}main{margin:1rem auto 1.6rem}section{padding:1rem}}
+</style>
+</head>
+<body>
+<main>
+<p class="top">Проверка языковой модели · Опыт DH</p>
+<h1>Все восемь проверок пройдены. Получить такой ответ смешением прогнозов невозможно.</h1>
+<p>Представьте модель со словарём из трёх слов. Перед принятием каждого слова проверяющая сеть слегка меняет свой прогноз в зависимости от того, какое слово ей предложили. Можно ли объяснить результат случайным выбором одного из трёх прогнозов?</p>
+<p class="small">Искусственный пример. При каждом изменении параметров браузер заново считает вероятности принятия, замены и выхода. Интернет и веса нейросетей не нужны.</p>
+<div class="row">
+<section>
+<h2>1. Задайте прогнозы</h2>
+<div class="control"><label for="d">Наибольшее расстояние между строками</label><output id="dv" for="d"></output><input type="range" min="1" max="99" step="1" value="65" id="d"></div>
+<div class="control"><label for="a">Вероятность каждого из двух последних слов у черновика</label><output id="av" for="a"></output><input type="range" min="5" max="45" step="1" value="25" id="a"></div>
+<button id="near" type="button">Почти одинаковые</button>
+<button id="wide" type="button">Большой разрыв</button>
+<button id="start" type="button">Сбросить</button>
+<p class="small">Сначала черновик предлагает слово. Его проверяют по строке с тем же именем. При отказе выбирают другое слово по избытку проверяющего прогноза над черновиком.</p>
+<table aria-label="Три прогноза и итог">
+<thead><tr><th>Источник</th><th>А</th><th>Б</th><th>В</th></tr></thead>
+<tbody id="probs"></tbody></table>
+</section>
+<section>
+<h2>2. Сравните с любой смесью</h2>
+<p class="small">В зелёной области лежат все случайные смеси трёх проверяющих прогнозов. <span id="scale"></span></p>
+<svg viewBox="0 0 540 440" role="img" aria-labelledby="graph-cap">
+<title id="graph-cap">Три вероятностные строки, ближайшая смесь и выход процедуры</title>
+<path d="M56 380 L484 380 L270 10 Z" fill="#f2f6f5" stroke="#9eafae" stroke-width="1.5"/>
+<path d="M163 195 H377 L270 380 Z" fill="none" stroke="#bccbc6" stroke-dasharray="4 5"/>
+<g id="drawing"></g>
+<text x="32" y="406">А</text><text x="493" y="406">Б</text><text x="291" y="27">В</text>
+</svg>
+<div class="legend"><span class="green">● Проверка</span><span>◆ Ближайшая смесь</span><strong class="red">● Выход процедуры</strong></div>
+</section>
+</div>
+<div class="row">
+<section>
+<h2>3. Проверьте любую группу слов</h2>
+<p>Для каждой группы берём минимальную и максимальную вероятности среди трёх строк. В каждом случае итог укладывается в этот интервал.</p>
+<div class="good" id="events-count"></div>
+<table aria-label="События на трёх словах">
+<thead><tr><th>Группа</th><th>Мин.</th><th>Итог</th><th>Макс.</th></tr></thead>
+<tbody id="group" class="noend"></tbody></table>
+</section>
+<section aria-live="polite">
+<h2>4. Назначьте словам очки</h2>
+<p id="points"></p>
+<p>Любая смесь получает в среднем не больше очков, чем лучшая из трёх проверок. Выход процедуры превышает даже эту границу.</p>
+<table aria-label="Средняя оценка"><tbody id="rewards"></tbody></table>
+<p class="badge" style="margin-top:1.2rem">Расстояние до ближайшей смеси</p>
+<strong class="bignum" id="gap"></strong>
+<p class="small" id="how-close"></p>
+</section>
+</div>
+<details>
+<summary>Проверить формулу и увидеть долю отказов</summary>
+<p>Черновик имеет вероятности q=(1−2a, a, a). Начальные строки проверки — (0,1,0), (1−2a,0,2a) и q. Ползунок расстояния δ заменяет каждую строку K на (1−δ)q+δK. Поэтому все варианты имеют положительную вероятность.</p>
+<p>При предложении i принимается доля min(1, Kᵢ(i)/qᵢ). Другие слова получают оставшуюся массу пропорционально положительной части Kᵢ−q. Так получаются три условных закона. Усредняем их с весами q.</p>
+<table aria-label="Принимаемые и отвергнутые доли"><thead><tr><th>Предложение</th><th>Принято</th><th>Отказ</th></tr></thead><tbody class="noend" id="accept"></tbody></table>
+<p>Расстояние TV — половина суммы модулей разностей вероятностей. Любой средний выигрыш при оценках в диапазоне от нуля до единицы ограничен сверху этим расстоянием. Смесь с весами 1−2a, 2a и 0 достигает границы 2a(1−2a)δ. Следовательно, ближе никакая смесь не подойдёт.</p>
+</details>
+<p class="small">Это проверка логики принятия при зависящих от предложения прогнозах. На реальных данных величина расхождения и наличие более простого свидетельства иные. <a href="review_dh_events.md">Доказательство</a> · <a href="review_dh_data.md">Измерения на 96 текстах</a></p>
+</main>
+<script id="math">
+'use strict';
+const add=v=>v.reduce((a,b)=>a+b,0);
+const dot=(x,y)=>add(x.map((v,i)=>v*y[i]));
+const tv=(x,y)=>add(x.map((v,i)=>Math.abs(v-y[i])))/2;
+const mix=(rows,w)=>rows[0].map((_,j)=>add(rows.map((v,i)=>v[j]*w[i])));
+function check(b){if(!b)throw Error('Проверка арифметики не пройдена')}
+function calculate(a,d){
+  const q=[1-2*a,a,a],K=[[0,1,0],[1-2*a,0,2*a],q].map(row=>mix([q,row],[1-d,d]));
+  const R=[0,0,0],accepted=[];
+  K.forEach((v,i)=>{
+    const m=Math.min(v[i],q[i]), delta=q[i]-m;
+    const h=v.map((x,j)=>Math.max(0,x-q[j])),D=add(h);
+    R[i]+=m;
+    if(delta>1e-14){check(D>0);for(let j=0;j<3;j++)R[j]+=delta*h[j]/D}
+    accepted.push(m/q[i]);
+  });
+  const Z=mix(K,[1-2*a,2*a,0]);
+  for(const z of [R,q,Z,...K])check(Math.abs(add(z)-1)<1e-11&&Math.min(...z)>0);
+  const events=[];
+  for(let i=0;i<8;i++){
+    const f=[i&1,(i>>1)&1,(i>>2)&1],scores=K.map(u=>dot(u,f));
+    const lo=Math.min(...scores),hi=Math.max(...scores),value=dot(R,f);
+    check(lo-1e-11<=value&&value<=hi+1e-11);
+    events.push({f,lo,hi,value});
+  }
+  const f=[0,2*a,1],best=Math.max(...K.map(u=>dot(u,f))),score=dot(R,f);
+  const gap=score-best;
+  check(gap>0&&Math.abs(gap-tv(Z,R))<1e-11&&Math.abs(gap-2*a*(1-2*a)*d)<1e-11);
+  check(Math.abs(gap-dot(f,R)+dot(f,Z))<1e-11);
+  return {q,K,R,Z,events,best,score,gap,f,accepted};
+}
+</script>
+<script id="display">
+'use strict';
+const el=id=>document.getElementById(id);
+const letters=['А','Б','В'];
+const dec=(x,n=2)=>x.toFixed(n).replace('.',',');
+const pct=x=>dec(100*x)+'%';
+const tr=(a,v)=>'<tr><th>'+a+'</th>'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+const pos=v=>[56*v[0]+484*v[1]+270*v[2],380*(v[0]+v[1])+10*v[2]];
+function render(){
+  const a=Number(el('a').value)/100,d=Number(el('d').value)/100;
+  const {q,K,R,Z,events,best,score,gap,f,accepted}=calculate(a,d);
+  el('av').textContent=pct(a);el('dv').textContent=pct(d);
+  el('probs').innerHTML=tr('Черновик',q.map(pct))+K.map((v,i)=>tr('После '+letters[i],v.map(pct))).join('')+tr('Итог',R.map(pct));
+  const zoom=d<.35,project=v=>zoom?pos(v.map((x,i)=>(x-(1-d)*q[i])/d)):pos(v);
+  el('scale').textContent=zoom?
+    'Увеличение ×'+dec(1/d,1)+'. Внешние вершины показывают сдвиг на '+pct(d)+' от черновика к одному слову.':
+    'Вершины внешнего треугольника означают полную уверенность в одном слове.';
+  const points=K.map(v=>project(v).join(',')).join(' '),p=project(R),z=project(Z);
+  el('drawing').innerHTML='<polygon points="'+points+'" fill="#9ad7c3" stroke="#066252" stroke-width="3"/>'+
+    K.map(v=>'<circle cx="'+project(v)[0]+'" cy="'+project(v)[1]+'" r="7" stroke="#fff" stroke-width="2" fill="#066252"/>').join('')+
+    '<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+z[0]+'" y2="'+z[1]+'" stroke="#ad3217" stroke-dasharray="5 5" stroke-width="3"/>'+
+    '<path transform="translate('+z.join(' ')+')" d="M0 -10 L10 0 L0 10 L-10 0 Z" fill="#142f38" stroke="white" stroke-width="2"/>'+
+    '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="9" stroke="#fff" stroke-width="2" fill="#ad3217"/>';
+  el('group').innerHTML=events.map(v=>tr(letters.filter((_,i)=>v.f[i]).join('')||'∅',[v.lo,v.value,v.hi].map(pct))).join('');
+  el('events-count').textContent=events.length+' из 8 проверок пройдены';
+  el('points').textContent='Слову А дадим 0, слову Б дадим '+dec(f[1])+', слову В дадим 1.';
+  el('rewards').innerHTML=tr('Лучшая проверка',[dec(best,5)])+tr('Выход процедуры',[dec(score,5)]);
+  el('gap').textContent=dec(gap*100,3)+' п. п.';
+  el('how-close').textContent='Указанная на рисунке смесь получает это расстояние по прямому расчёту. При округлении значений в таблице возможны небольшие различия.';
+  el('accept').innerHTML=accepted.map((x,i)=>tr(letters[i],[pct(x),pct(1-x)])).join('');
+}
+function preset(a,d){el('a').value=a;el('d').value=d;render()}
+el('a').oninput=el('d').oninput=render;
+el('near').onclick=()=>preset(25,2);el('wide').onclick=()=>preset(25,98);el('start').onclick=()=>preset(25,65);
+render();
+</script>
+</body>
+</html>

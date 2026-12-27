@@ -1,0 +1,9 @@
+model,method,reference,questions,different_candidates,different_text,unchanged_text,duplicate_rows,questions_with_duplicates,duplicate_label_disagreements
+wiki_minilm,s8,fp32,633,13,13,0,5,3,0
+wiki_minilm,precision,fp32,633,16,16,0,5,3,0
+wiki_minilm,u8,fp32,633,20,20,0,5,3,0
+wiki_minilm,s8,precision,633,11,11,0,5,3,0
+wiki_tinybert,s8,fp32,633,41,41,0,5,3,0
+wiki_tinybert,precision,fp32,633,21,21,0,5,3,0
+wiki_tinybert,u8,fp32,633,26,26,0,5,3,0
+wiki_tinybert,s8,precision,633,45,45,0,5,3,0

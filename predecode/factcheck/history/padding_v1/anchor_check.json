@@ -1,0 +1,42 @@
+{
+  "anchors": {
+    "r12421": {
+      "input_sha256": "26f582818b019c7c9ea4cb551c5e8713acad65ab178fc1fb1456c93af4ee13d8",
+      "task": "QA"
+    },
+    "r13807": {
+      "input_sha256": "c84c4b2d5e55f112ad51a6423affe0048973183af09b32c80a770d0b8d0bd38f",
+      "task": "Summary"
+    }
+  },
+  "invalid_nli_local_vs_packaged_local": {
+    "above_002": 0,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "n": 518
+  },
+  "invalid_nli_local_vs_packaged_remote": {
+    "above_002": 419,
+    "max_abs": 1.4897856712341309,
+    "mean_abs": 0.38797140446478956,
+    "n": 518
+  },
+  "invalid_vs_corrected_preprocessing_local": {
+    "above_002": 312,
+    "max_abs": 0.9827450457960367,
+    "mean_abs": 0.09993085362325947,
+    "n": 518
+  },
+  "tiny_local_vs_packaged_local": {
+    "above_002": 0,
+    "max_abs": 0.0,
+    "mean_abs": 0.0,
+    "n": 222
+  },
+  "tiny_local_vs_packaged_remote": {
+    "above_002": 0,
+    "max_abs": 3.904104232788086e-06,
+    "mean_abs": 2.1993323038636312e-07,
+    "n": 222
+  }
+}

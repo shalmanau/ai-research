@@ -1,0 +1,5 @@
+task,split,condition,questions,empty,qualifying,positive,target,eligible_min
+nfcorpus,train,stem,2469,111,1729,103963,59746,2
+nfcorpus,train,stem_char,2469,111,1486,103963,40936,7
+nfcorpus,dev,stem,322,20,224,11368,6195,8
+nfcorpus,dev,stem_char,322,20,188,11368,3821,18

@@ -1,0 +1,29 @@
+{
+  "J_remaining": false,
+  "J_top_two": false,
+  "changed": 0,
+  "cpu_inference": 7.027588923999989,
+  "cpu_replay": 46.12415835,
+  "instrument_stable": true,
+  "largest_replay_error": 4.4561028796135827e-07,
+  "max_logit_delta": 0.0,
+  "max_units": 0.5000030994415283,
+  "packets_input": 0,
+  "packets_output": 0,
+  "peak_MiB": 777.90625,
+  "probe_consistent": true,
+  "relative_step_error": 1.0812799390238487e-07,
+  "spearman_48": {
+    "relative_input": 0.336734693877551,
+    "relative_output": 0.2919018671298307
+  },
+  "top_input": [
+    47,
+    65
+  ],
+  "top_output": [
+    34,
+    40
+  ],
+  "wall": 82.94485747200088
+}

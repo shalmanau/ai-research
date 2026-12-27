@@ -1,0 +1,7 @@
+model,units,rows,repeated_candidates,truncated,pad,settings,matching_feed_sha256
+wiki_minilm,32,306,1,0,0,4,515a8a13935b3ae4a482bb5c6223881995a55007023763648e30b77cfadacbee
+qnli_electra,32,32,0,0,0,4,aaf28fea51bd690fbc1fe41a714c3ec2c2ada888d68d646101dce8d387752f64
+rte_deberta,32,32,0,0,0,4,db9d2ff2e8a351c212b49787b5e2f8b8767146ac67ee9d02bdbd313f8bbf00bd
+mrpc_roberta,32,32,0,0,1,4,6d03b0165e27f14eacd3730e248573835d621cec3a2cc4d345dddc38249f210a
+sst_distilbert,32,32,0,0,0,4,86e498344d88781bf24bf3f4bd54eb42a57c8d17207407c3bc3edd2e1e736d4c
+wiki_tinybert,32,306,1,0,0,4,515a8a13935b3ae4a482bb5c6223881995a55007023763648e30b77cfadacbee

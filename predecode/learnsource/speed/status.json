@@ -1,0 +1,14 @@
+{
+  "frozen_starts": [21713, 5711, 8849],
+  "prior_full_panels": ["dev", "books", "wiki", "stories"],
+  "speed-prose": {"windows": 768, "titles": 6, "completed": [21713, 5711, 8849]},
+  "speed-wiki": {"windows": 768, "titles": 60, "completed": [21713, 5711, 8849]},
+  "translations_scored": false,
+  "extra_length_interventions_scored": false,
+  "initial_stopping_time_utc": "2026-12-27T03:44:13Z",
+  "resumed_utc": "2026-12-27T04:01:28Z",
+  "new_test_panels_complete_utc": "2026-12-27T04:11:53Z",
+  "joint_primary_status": "complete",
+  "prior_results_unchanged": "resumption.json",
+  "reason": "The original unfinished third run was discarded and restarted from the first window. All English panels subsequently completed without changing inputs, model weights, training or thresholds."
+}

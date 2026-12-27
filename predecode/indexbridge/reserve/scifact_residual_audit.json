@@ -1,0 +1,67 @@
+[
+  {
+    "task": "scifact",
+    "source": "residual",
+    "methods": 19,
+    "scores": 13471,
+    "max_error": 2.977227453460074e-08,
+    "metadata": {
+      "discarded": {
+        "train": 100
+      },
+      "doc_hash": "01003c58416b1433a4468feb7b1b337d71e6929772ba8cca8f470770fa4852b5",
+      "n": 709,
+      "query_hash": "f6c890fa10494898524143ad16a9d040f1e9251ae2e6d27a890beb58b1764595",
+      "task": "scifact"
+    }
+  },
+  {
+    "task": "scifact",
+    "source": "reference",
+    "methods": 4,
+    "scores": 2836,
+    "max_error": 2.926959752347358e-08,
+    "metadata": {
+      "discarded": {
+        "train": 100
+      },
+      "doc_hash": "01003c58416b1433a4468feb7b1b337d71e6929772ba8cca8f470770fa4852b5",
+      "e5": {
+        "compare_n": 12,
+        "cpu": 32.405216684,
+        "max_l2": 6.853379659332859e-07,
+        "tokens": 19939,
+        "truncated": 0
+      },
+      "mini": {
+        "compare_n": 12,
+        "cpu": 15.122202149,
+        "max_l2": 9.332962349617446e-07,
+        "tokens": 15958,
+        "truncated": 0
+      },
+      "n": 709,
+      "query_hash": "f6c890fa10494898524143ad16a9d040f1e9251ae2e6d27a890beb58b1764595",
+      "task": "scifact"
+    }
+  },
+  {
+    "task": "scifact",
+    "source": "systems",
+    "methods": 23,
+    "scores": 16307,
+    "max_error": 2.977227453460074e-08,
+    "metadata": {
+      "discarded": {
+        "train": 100
+      },
+      "doc_hash": "01003c58416b1433a4468feb7b1b337d71e6929772ba8cca8f470770fa4852b5",
+      "e5_cpu": 27.66639321599999,
+      "lexical_cpu": 26.026975335,
+      "mini_cpu": 30.526241907,
+      "n": 709,
+      "query_hash": "f6c890fa10494898524143ad16a9d040f1e9251ae2e6d27a890beb58b1764595",
+      "task": "scifact"
+    }
+  }
+]

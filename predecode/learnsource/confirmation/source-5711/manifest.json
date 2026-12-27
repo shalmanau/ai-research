@@ -1,0 +1,714 @@
+{
+  "arms": {
+    "cp-adapt": {
+      "batch": 16,
+      "exposures": 1280,
+      "kind": "pointmix",
+      "lr": 0.0025,
+      "n": 128,
+      "retain": 8,
+      "strength": 0.5,
+      "trial": ""
+    },
+    "large-CE": {
+      "batch": 16,
+      "exposures": 1280,
+      "kind": "rename",
+      "lr": 0.0025,
+      "n": 1280,
+      "retain": 8,
+      "strength": 0.5,
+      "trial": ""
+    },
+    "large-CP": {
+      "batch": 16,
+      "exposures": 1280,
+      "kind": "pointmix",
+      "lr": 0.0025,
+      "n": 1280,
+      "retain": 8,
+      "strength": 0.5,
+      "trial": ""
+    },
+    "pairedCE": {
+      "batch": 16,
+      "exposures": 1280,
+      "kind": "rename",
+      "lr": 0.0025,
+      "n": 128,
+      "retain": 8,
+      "strength": 0.5,
+      "trial": ""
+    },
+    "response": {
+      "batch": 16,
+      "exposures": 1280,
+      "kind": "contrast",
+      "lr": 0.0025,
+      "n": 128,
+      "retain": 8,
+      "strength": 0.1,
+      "trial": ""
+    }
+  },
+  "heads": {
+    "attenuate": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "uniform",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "center": {
+      "batch": 16,
+      "cap": 1.0,
+      "exposures": 1280,
+      "kind": "center",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "direct": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "global",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.1
+    },
+    "directD": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.1
+    },
+    "donate": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "global": {
+      "batch": 16,
+      "cap": 1.0,
+      "exposures": 1280,
+      "kind": "global",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "global85": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "global",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "large": {
+      "batch": 16,
+      "cap": 1.0,
+      "exposures": 1280,
+      "kind": "global",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.0
+    },
+    "large-target-cal": {
+      "batch": 16,
+      "cap": 0.95,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.0
+    },
+    "large-uniform-cal": {
+      "batch": 16,
+      "cap": 0.95,
+      "exposures": 1280,
+      "kind": "uniform",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.0
+    },
+    "largeCenter": {
+      "batch": 16,
+      "cap": 1.0,
+      "exposures": 1280,
+      "kind": "center",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.0
+    },
+    "largeD": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.0
+    },
+    "largeDirect": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "global",
+      "lr": 0.0025,
+      "n": 1280,
+      "source": 0.1
+    },
+    "raw": {
+      "batch": 16,
+      "cap": 1.0,
+      "exposures": 1280,
+      "kind": "raw",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "small-target-cal": {
+      "batch": 16,
+      "cap": 0.95,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "small-uniform-cal": {
+      "batch": 16,
+      "cap": 0.95,
+      "exposures": 1280,
+      "kind": "uniform",
+      "lr": 0.0025,
+      "n": 128,
+      "source": 0.0
+    },
+    "wrongD": {
+      "batch": 16,
+      "cap": 0.85,
+      "exposures": 1280,
+      "kind": "target",
+      "lr": 0.0025,
+      "n": 128,
+      "source": -0.1
+    }
+  },
+  "names": [
+    "base",
+    "pairedCE",
+    "response",
+    "cp-adapt",
+    "large-CE",
+    "large-CP",
+    "raw",
+    "center",
+    "shiftAtTest",
+    "removeAtTest",
+    "untrainedShift",
+    "global",
+    "global85",
+    "direct",
+    "restricted",
+    "restrictedDirect",
+    "restrictedWrong",
+    "massMatched",
+    "moveRule",
+    "removeRule",
+    "addRule",
+    "constantRule",
+    "large",
+    "largeDirect",
+    "largeRestricted",
+    "largeCenter",
+    "minimum",
+    "minimumDirect",
+    "minimumGlobal",
+    "fixedTransfer",
+    "small-center-cal",
+    "large-center-cal",
+    "small-global-cal",
+    "large-global-cal",
+    "small-target-cal",
+    "large-target-cal",
+    "small-uniform-cal",
+    "large-uniform-cal",
+    "largeOrdinary-003",
+    "largeOrdinary-005",
+    "largeOrdinary-010",
+    "largeOrdinary-equalAcc",
+    "largeOrdinary-equalCost",
+    "ordinary-003",
+    "ordinary-005",
+    "ordinary-010",
+    "ordinary-equalAcc",
+    "ordinary-equalCost",
+    "protected-003",
+    "protected-005",
+    "protected-010",
+    "protected-equalAcc",
+    "protected-equalCost",
+    "randomMean",
+    "randomEqual",
+    "donorEqual",
+    "short-center",
+    "short-direct",
+    "short-global",
+    "short-raw",
+    "short-shift"
+  ],
+  "policies": [
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "raw",
+      "power": 1,
+      "tag": "raw",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "center",
+      "power": 1,
+      "tag": "center",
+      "threshold": 0.0
+    },
+    {
+      "bias": "center",
+      "kind": "global",
+      "model": "raw",
+      "power": 1,
+      "tag": "shiftAtTest",
+      "threshold": 0.0
+    },
+    {
+      "bias": "raw",
+      "kind": "global",
+      "model": "center",
+      "power": 1,
+      "tag": "removeAtTest",
+      "threshold": 0.0
+    },
+    {
+      "bias": "center",
+      "kind": "global",
+      "model": "untrained",
+      "power": 1,
+      "tag": "untrainedShift",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "global",
+      "power": 1,
+      "tag": "global",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "global85",
+      "power": 1,
+      "tag": "global85",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "direct",
+      "power": 1,
+      "tag": "direct",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "donate",
+      "power": 1,
+      "tag": "restricted",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "directD",
+      "power": 1,
+      "tag": "restrictedDirect",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "wrongD",
+      "power": 1,
+      "tag": "restrictedWrong",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "uniform",
+      "model": "attenuate",
+      "power": 1,
+      "tag": "massMatched",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "uniform",
+      "model": "donate",
+      "power": 1,
+      "tag": "moveRule",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "donate",
+      "power": 1,
+      "tag": "removeRule",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "addRule",
+      "threshold": 0.0
+    },
+    {
+      "bias": "max",
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "constantRule",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "large",
+      "power": 1,
+      "tag": "large",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "largeDirect",
+      "power": 1,
+      "tag": "largeDirect",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "largeD",
+      "power": 1,
+      "tag": "largeRestricted",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeCenter",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "project",
+      "model": "donate",
+      "power": 1,
+      "tag": "minimum",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "project",
+      "model": "direct",
+      "power": 1,
+      "tag": "minimumDirect",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "project",
+      "model": "global",
+      "power": 1,
+      "tag": "minimumGlobal",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "maxshare",
+      "model": "donate",
+      "power": 1,
+      "tag": "fixedTransfer",
+      "threshold": 0.0
+    },
+    {
+      "bias": "1.5",
+      "kind": "global",
+      "model": "center",
+      "power": 1,
+      "tag": "small-center-cal",
+      "threshold": 0.1
+    },
+    {
+      "bias": "1.5",
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "large-center-cal",
+      "threshold": 0.1
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "direct",
+      "power": 1,
+      "tag": "small-global-cal",
+      "threshold": 0.03
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "largeDirect",
+      "power": 1,
+      "tag": "large-global-cal",
+      "threshold": 0.03
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "small-target-cal",
+      "power": 1,
+      "tag": "small-target-cal",
+      "threshold": 0.3
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "large-target-cal",
+      "power": 1,
+      "tag": "large-target-cal",
+      "threshold": 0.3
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "small-uniform-cal",
+      "power": 1,
+      "tag": "small-uniform-cal",
+      "threshold": 0.6
+    },
+    {
+      "bias": "0.0",
+      "kind": "global",
+      "model": "large-uniform-cal",
+      "power": 1,
+      "tag": "large-uniform-cal",
+      "threshold": 0.6
+    },
+    {
+      "bias": -0.5,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeOrdinary-003",
+      "threshold": 0.03
+    },
+    {
+      "bias": -0.5,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeOrdinary-005",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeOrdinary-010",
+      "threshold": 0.03
+    },
+    {
+      "bias": -2.0,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeOrdinary-equalAcc",
+      "threshold": 0.0
+    },
+    {
+      "bias": -0.5,
+      "kind": "global",
+      "model": "largeCenter",
+      "power": 1,
+      "tag": "largeOrdinary-equalCost",
+      "threshold": 0.06
+    },
+    {
+      "bias": -1.0,
+      "kind": "global",
+      "model": "direct",
+      "power": 1,
+      "tag": "ordinary-003",
+      "threshold": 0.06
+    },
+    {
+      "bias": -1.0,
+      "kind": "global",
+      "model": "direct",
+      "power": 1,
+      "tag": "ordinary-005",
+      "threshold": 0.03
+    },
+    {
+      "bias": -0.5,
+      "kind": "global",
+      "model": "direct",
+      "power": 1,
+      "tag": "ordinary-010",
+      "threshold": 0.03
+    },
+    {
+      "bias": -3.0,
+      "kind": "global",
+      "model": "center",
+      "power": 1,
+      "tag": "ordinary-equalAcc",
+      "threshold": 0.0
+    },
+    {
+      "bias": -1.5,
+      "kind": "global",
+      "model": "center",
+      "power": 1,
+      "tag": "ordinary-equalCost",
+      "threshold": 0.03
+    },
+    {
+      "bias": 1.5,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "protected-003",
+      "threshold": 0.0
+    },
+    {
+      "bias": 2.0,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "protected-005",
+      "threshold": 0.0
+    },
+    {
+      "bias": 3.0,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "protected-010",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "protected-equalAcc",
+      "threshold": 0.0
+    },
+    {
+      "bias": 1.0,
+      "kind": "target",
+      "model": "global85",
+      "power": 1,
+      "tag": "protected-equalCost",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "randomMean",
+      "model": "donate",
+      "power": 1,
+      "tag": "randomMean",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "randomEqual",
+      "model": "donate",
+      "power": 1,
+      "tag": "randomEqual",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "donorEqual",
+      "model": "donate",
+      "power": 1,
+      "tag": "donorEqual",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "short-center",
+      "power": 1,
+      "tag": "short-center",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "short-direct",
+      "power": 1,
+      "tag": "short-direct",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "short-global",
+      "power": 1,
+      "tag": "short-global",
+      "threshold": 0.0
+    },
+    {
+      "bias": 0.0,
+      "kind": "global",
+      "model": "short-raw",
+      "power": 1,
+      "tag": "short-raw",
+      "threshold": 0.0
+    },
+    {
+      "bias": "center",
+      "kind": "global",
+      "model": "short-raw",
+      "power": 1,
+      "tag": "short-shift",
+      "threshold": 0.0
+    }
+  ]
+}

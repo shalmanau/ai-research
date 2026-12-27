@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Два выброса и шаг округления · ELECTRA</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#19343a;background:#f4f6f1;font:16px/1.53 system-ui,sans-serif;--accent:#005f53;--muted:#465f65;--line:#c8d8d0}
+body{max-width:970px;margin:0 auto;padding:42px 25px 64px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,5vw,53px);letter-spacing:-.04em;line-height:1.04;margin:10px 0 16px}
+h2{font-size:22px;line-height:1.22;margin:0 0 10px}
+h3{font-size:15px;line-height:1.3}
+p{max-width:78ch;margin-bottom:12px}
+.kicker,.sub,small,strong{display:block}
+.kicker{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.065em;text-transform:uppercase}
+.tools{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px;margin:20px auto}
+label,small,.sub{color:var(--muted);font-size:14px}
+label{font-weight:650}
+select{display:block;width:100%;margin-top:5px;border:1px solid #91aba7;border-radius:8px;background:#fff;color:inherit;padding:12px 9px;font:normal 16px system-ui}
+select:disabled{opacity:.7}
+section{margin-top:18px}
+.panel{padding:24px;border:1px solid var(--line);border-radius:18px;background:white}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.card{padding:16px;border:1px solid var(--line);border-radius:10px;background:#f8faf8}
+.card.focus{border-color:var(--accent);background:#edf6f1;color:var(--accent)}
+.big{font-size:clamp(27px,4vw,36px);line-height:1.22;font-weight:690;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:5px 0}
+.rail{background:#dce7e3;height:7px;border-radius:8px;margin:10px 0 7px;overflow:hidden}
+.rail i{display:block;background:#59777d;height:100%}
+.focus i{background:var(--accent)}
+.effect{padding:13px 15px;border-left:4px solid var(--accent);background:#eff6f2}
+.effect+ .effect{border-color:#8b9b9d;background:#f3f5f4;margin-top:8px}
+.effect span{color:var(--accent);font-weight:720}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;color:var(--accent);font-weight:650}
+.note{margin-top:10px;font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.split p{margin:0}
+#scope{display:block;margin:10px 0}
+footer{color:var(--muted);font-size:14px;max-width:96ch;margin-top:22px}
+@media(max-width:680px){
+body{padding:25px 14px 35px}
+.tools,.split{grid-template-columns:1fr;gap:9px}
+.panel{padding:14px}.grid{gap:7px;margin:12px 0}.card{padding:10px 8px}
+h3{font-size:14px}.big{font-size:24px}small,.sub{font-size:13px}.effect{font-size:15px}
+}
+@media(max-width:345px){.grid{grid-template-columns:1fr}}
+</style>
+<body>
+<header>
+<div class="kicker">ELECTRA · QNLI · один файл U8 · опыт M</div>
+<h1>Что вернуло модели точность?</h1>
+<p>Значения с большим модулем в двух каналах увеличивают шаг округления для остальных чисел. В двух слоях ELECTRA мы отдельно проверили, что меняется при выборе меньшего шага и при сохранении вклада самих выбросов.</p>
+</header>
+<div class="tools">
+<label>Что сравнить<select id="metric">
+<option value="acc">Верные ответы</option>
+<option value="fp">Ложные «да»</option>
+<option value="fn">Пропуски</option>
+<option value="flip">Зависимость от соседей</option>
+</select></label>
+<label>Состав пакетов<select id="pack">
+<option value="both">Среднее A и B</option>
+<option value="a">Группировка A</option>
+<option value="b">Группировка B</option>
+</select></label>
+<label>Набор примеров<select id="subset"><option value="-1">Все 1 024 пары</option></select></label>
+</div>
+<section class="panel" aria-live="polite">
+<h2 id="title"></h2>
+<p id="scope" class="sub"></p>
+<div class="grid" id="matrix"></div>
+<div class="effect" id="scale"></div>
+<div class="effect" id="signal"></div>
+<p class="note" id="interval"></p>
+<details open><summary>Два контрольных расчёта</summary>
+<div class="split note" id="controls"></div>
+</details>
+</section>
+<section>
+<h2>Как читать сравнение</h2>
+<p>В каждом слое у одного канала очень большие значения. При узкой сетке этот канал исключён из расчёта шага округления. При широкой он участвует наравне с остальными. В режиме «вклад сохранён» выбранный канал посчитан отдельно в вещественной арифметике. В другом режиме он убран целиком.</p>
+<p>В группировках A и B для каждой пары меняются семь соседей в пакете. У самой пары сохраняются токены и позиция. При выборе среднего по A и B дробные числа означают среднее двух подсчётов по одним примерам.</p>
+<p id="timing"></p>
+<p>Зелёным отмечен вариант преобразователя с двумя каналами. Перед применением полезно проверить, сколько ложных подтверждений появилось при том же пороге.</p>
+</section>
+<footer>Все сравнения сделаны на одном Intel Xeon в ONNX Runtime 1.24.4 при пороге логита ноль. Проверяются ответы на англоязычные вопросы. Используются те же 1 024 пары, что в опытах G, H и K. Графики построены по сохранённым выходам. Тексты и веса отсутствуют. Все доли показаны от нуля до 100%.</footer>
+<script>
+"use strict";
+const d=/* DATA */;
+const el=id=>document.getElementById(id);
+const show=(n,p=2)=>n.toFixed(p).replace(".",",");
+const num=x=>show(x,Number(!Number.isInteger(x)));
+const change=x=>x===0?"0,00":(x>0?"+":"−")+show(Math.abs(x));
+const names=["Узкая сетка · вклад сохранён","Узкая сетка · вклад убран","Широкая сетка · вклад сохранён","Широкая сетка · вклад убран","Исходная модель U8","Две проекции целиком"];
+const interval=pair=>"от "+change(100*pair[0])+" до "+change(100*pair[1])+" п.п.";
+const targets={acc:["Доля верных ответов","верно","Все пары"],fp:["Доля ложных подтверждений","ложных «да»","Пары без ответа"],fn:["Доля пропущенных ответов","пропущено","Пары с ответом"],flip:["Как часто меняется ответ при смене соседей","смен решений","Все пары"]};
+el("subset").innerHTML+=d.blocks.map((_,i)=>'<option value="'+i+'">Блок '+(i+1)+' · 64 пары</option>').join("");
+el("timing").textContent="Для всех 256 пакетов медиана отношения времени CPU после выделения двух каналов к исходной модели составила "+show(d.speed.narrow_keep,4)+". Оба графа выполнялись на каждом пакете по очереди в меняющемся порядке. Перенос скорости на иные машины не проверялся.";
+let result;
+function calc(metric,pack,block){
+ const rows=block<0?d.blocks:[d.blocks[block]];
+ const sum=f=>rows.reduce((t,b)=>t+f(b),0);
+ const neg=sum(b=>b.n),pos=sum(b=>b.p),all=neg+pos;
+ const n=metric==="fp"?neg:metric==="fn"?pos:all;
+ const vals=d.modes.map(m=>{
+  const [flip,fa,ma,fb,mb]=[0,1,2,3,4].map(j=>sum(b=>b[m][j]));
+  const fp=pack==="a"?fa:pack==="b"?fb:(fa+fb)/2;
+  const fn=pack==="a"?ma:pack==="b"?mb:(ma+mb)/2;
+  const count=metric==="acc"?all-fp-fn:metric==="fp"?fp:metric==="fn"?fn:flip;
+  return {count,rate:100*count/n};
+ });
+ return {n,vals,all,neg,pos,step:vals[0].rate-vals[2].rate,keep:vals[0].rate-vals[1].rate};
+}
+function render(){
+ const m=el("metric").value,b=+el("subset").value;
+ el("pack").disabled=m==="flip";
+ if(m==="flip")el("pack").value="both";
+ const g=m==="flip"?"both":el("pack").value;
+ const s=calc(m,g,b);result=s;
+ el("title").textContent=targets[m][0];
+ el("scope").textContent=targets[m][2]+" в знаменателе ("+s.n+"). "+(m==="acc"?"Выше — лучше.":"Ниже — лучше.")+(m==="flip"?" Сравниваются обе группировки.":"");
+ el("matrix").innerHTML=s.vals.slice(0,4).map((v,i)=>
+ '<div class="card'+(i===0?" focus":"")+'"><h3>'+names[i]+'</h3><div class="big">'+show(v.rate)+'%</div><div class="rail"><i style="width:'+v.rate+'%"></i></div><small>'+num(v.count)+' из '+s.n+'</small></div>').join("");
+ el("scale").innerHTML="Меньший шаг при сохранённом вкладе меняет долю на <span>"+change(s.step)+" п.п.</span>";
+ el("signal").innerHTML="Сохранение вклада при меньшем шаге меняет долю на <span>"+change(s.keep)+" п.п.</span>";
+ el("interval").textContent=b===-1&&g==="both"&&m==="acc"?"Парные интервалы 97,5% для этих разностей составили "+interval(d.ci[0])+" и "+interval(d.ci[1])+" Условие пользы требует прибавки хотя бы в 5 п.п. с положительной нижней границей интервала.":"Дополнительный срез. Статистические выводы относятся к доле верных ответов на всех парах в среднем по двум группировкам.";
+ el("controls").innerHTML=s.vals.slice(4).map((v,i)=>"<p><strong>"+names[i+4]+"</strong>"+show(v.rate)+"% · "+num(v.count)+" из "+s.n+"</p>").join("");
+}
+for(const id of ["metric","pack","subset"])el(id).addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "decision.json": "011ff0dd7b804c9da080d368ff6b63a973d2abe675a2eee5b76e18f0627851a9",
+  "differences.csv": "d39dbd5fd8353319aecd3915d6ad59dc1833944f0027cd71e13d94a9fdbf9d9f",
+  "errors_by_type.csv": "2d9bba5d366e55cdcf3d33e9cbcc7fd5dabf489bdb7c54bc559b509ed9cfe1b2",
+  "maxima.csv": "e8ea9105b544e608a8b1c9053d0f1fa84d8d35b4bfce5831936f4abb1d04a29c",
+  "metrics.csv": "7d51de4dad96da43056b8048357ea148e37e5f97013633ecfe38ab36122ce60e",
+  "raw.json.gz": "c2afae52b0fc1ba97560d1d66fa26110534fd82e51442768deb89d27e710f2b6",
+  "scores.tsv.gz": "19bb8e6d3344fe2bbe23a3032fe415893e9dfaff6c308bb71453ab5295c78853",
+  "selection.json": "7204d80f5e9f62ef4da31dafce21b2b9ccd9aa65b2c08029ee3aa52607bdf715"
+}

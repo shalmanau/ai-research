@@ -1,0 +1,31 @@
+{
+  "G1_pair": true,
+  "G1_selection_advantage": false,
+  "G2_all": true,
+  "block": 64,
+  "bootstrap": 5000,
+  "calibration_cpu": 3961.4195878729993,
+  "calibration_rows": 128,
+  "evaluation_cpu": 5396.163771790993,
+  "matched": [
+    23,
+    17
+  ],
+  "oracle": [
+    53,
+    59
+  ],
+  "peak_worker_MiB": 1724.98828125,
+  "screen_cpu_without_fp32": 3905.2000451949993,
+  "seed": 261229,
+  "selected": [
+    53,
+    59
+  ],
+  "shift": [
+    53,
+    59
+  ],
+  "test_rows": 1024,
+  "wall_seconds": 3468.4552321799997
+}

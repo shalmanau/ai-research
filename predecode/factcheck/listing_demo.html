@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Проверка обещаний в карточке кафе</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16333a;background:#f4f6f1;font:17px/1.53 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:42px 24px}h1{font-size:clamp(34px,6vw,51px);line-height:1.04;letter-spacing:-.04em;margin:8px 0 18px}
+h2{font-size:24px;line-height:1.3;margin:10px 0 5px}p{margin:6px 0 14px}
+label,small,.label{color:#405f62;font-size:14px;font-weight:650}label{display:block}
+select{font:500 16px system-ui;color:#162f32;width:100%;margin:5px 0 18px;padding:13px;border:1px solid #90a7a4;background:white;border-radius:9px}
+select:focus-visible{outline:3px solid #327b98}
+section{margin:22px 0 20px;background:white;border:1px solid #d5e0dc;border-radius:18px;padding:25px}
+.pair{display:flex;gap:14px}.pair div{flex:1;background:#edf3f0;padding:16px;border-radius:12px}
+code{font:15px ui-monospace,monospace}#answer{font-size:19px;color:#0c4143;font-weight:640}
+#outcome{padding:10px 17px;border-radius:12px;min-height:130px}
+.no_data{background:#fff1cf;color:#63490d}.conflict{background:#fbe2d9;color:#7b2b1d}.match{background:#d9f1e7;color:#125541}
+aside{display:flex;align-items:center;gap:18px;margin:17px 0 10px}#risk{font-size:27px;font-weight:740;font-variant-numeric:tabular-nums}aside p,footer{font-size:14px;color:#496467;margin:0}
+@media(max-width:570px){main{padding:23px 15px}section{padding:18px}.pair{flex-direction:column;gap:6px}aside{align-items:flex-start}}
+</style></head>
+<body><main>
+<div class="label">Демонстрация · вымышленное заведение</div>
+<h1>Можно ли написать, что в кафе нет Wi-Fi?</h1>
+<p>Измените одно поле в карточке и сравните его с предложением в описании. Пустое поле оставляет вопрос открытым.</p>
+<section>
+<label>Что указано в карточке
+<select id="field"><option value="absent">Сведений нет</option><option value="no">Wi-Fi нет</option><option value="free">Есть бесплатный Wi-Fi</option></select></label>
+<label>Что написал автор описания
+<select id="claim"><option value="deny">В кафе нет Wi-Fi</option><option value="affirm">В кафе есть Wi-Fi</option></select></label>
+<div class="pair"><div><small>Исходное поле</small><p><code id="source"></code></p></div><div><small>Проверяемое предложение</small><p id="answer" lang="en"></p></div></div>
+<div aria-live="polite">
+<div id="outcome"><h2 id="heading"></h2><p id="reason"></p></div>
+<aside><div id="risk"></div><p>Балл для очереди редактора. Большее значение повышает приоритет ручной проверки. Балл не измеряет вероятность ошибки.</p></aside>
+</div>
+</section>
+<footer>Все шесть вариантов рассчитаны локально на одних и тех же вымышленных данных. Сопоставление слов и поля определяет тип предупреждения. Отдельная модель ранжирует предложения по риску. Она обучалась на более длинных английских описаниях. Перед публикацией проверьте актуальные сведения у заведения.</footer>
+</main><script>
+"use strict";
+const records={"no_affirm": {"text": "The cafe offers Wi-Fi.", "source": "no", "risk": 0.582738, "state": "conflict"}, "absent_affirm": {"text": "The cafe offers Wi-Fi.", "source": null, "risk": 0.354335, "state": "no_data"}, "absent_deny": {"text": "The cafe does not offer Wi-Fi.", "source": null, "risk": 0.344721, "state": "no_data"}, "free_deny": {"text": "The cafe does not offer Wi-Fi.", "source": "free", "risk": 0.198011, "state": "conflict"}, "free_affirm": {"text": "The cafe offers Wi-Fi.", "source": "free", "risk": 0.032099, "state": "match"}, "no_deny": {"text": "The cafe does not offer Wi-Fi.", "source": "no", "risk": 0.032099, "state": "match"}};
+const descriptions={
+ no_data:["Не хватает данных","Уточните информацию у заведения или уберите неподтверждённое утверждение. Из пустого поля нельзя сделать вывод ни о наличии Wi-Fi, ни о его отсутствии."],
+ conflict:["Описание противоречит карточке","Сверьте поле с актуальными сведениями. Если карточка верна, исправьте предложение."],
+ match:["Описание согласуется с полем","Указанное наличие или отсутствие услуги совпадает с карточкой. Остальные детали модель здесь не проверяет."]
+};
+const pick=id=>document.getElementById(id);
+function update(){
+ const r=records[pick("field").value+"_"+pick("claim").value];
+ pick("source").textContent=JSON.stringify({WiFi:r.source});
+ pick("answer").textContent=r.text;
+ pick("outcome").className=r.state;
+ pick("heading").textContent=descriptions[r.state][0];
+ pick("reason").textContent=descriptions[r.state][1];
+ pick("risk").textContent=r.risk.toLocaleString("ru-RU",{minimumFractionDigits:3,maximumFractionDigits:3});
+}
+for(const k of ["field","claim"])pick(k).addEventListener("change",update);
+update();
+</script></body></html>

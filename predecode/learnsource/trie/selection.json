@@ -1,0 +1,44 @@
+{
+  "forced": {
+    "alpha": 0.5,
+    "hit": 0.3072916666666667,
+    "method": "forced",
+    "nll": 11.760870876680244,
+    "prior": "flat"
+  },
+  "free": {
+    "alpha": 0.5,
+    "hit": 0.3020833333333333,
+    "method": "free",
+    "nll": 11.756760635158086,
+    "prior": "flat"
+  },
+  "middle": {
+    "alpha": 0.5,
+    "hit": 0.3072916666666667,
+    "method": "middle",
+    "nll": 11.797413880877523,
+    "prior": "flat"
+  },
+  "single": {
+    "alpha": 0.35,
+    "hit": 0.3072916666666667,
+    "method": "single",
+    "nll": 14.48725917450038,
+    "prior": "cache"
+  },
+  "smallest": {
+    "alpha": 0.15,
+    "hit": 0.3072916666666667,
+    "method": "smallest",
+    "nll": 14.61727745376001,
+    "prior": "cache"
+  },
+  "unforced": {
+    "alpha": 0.5,
+    "hit": 0.3020833333333333,
+    "method": "unforced",
+    "nll": 11.756760635158086,
+    "prior": "flat"
+  }
+}

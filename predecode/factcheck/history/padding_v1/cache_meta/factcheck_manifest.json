@@ -1,0 +1,49 @@
+{
+  "backend": "cpu",
+  "bytes": 1514437,
+  "elapsed": 2867.876902266,
+  "idf_hash": "7c44f7797d9e5f1bc3f51ad4f5e596803bcd2db18e0a049d85eaf7478223c282",
+  "mode": "full",
+  "phases": [
+    {
+      "phase": "nli",
+      "wall_seconds": 2428.687393557,
+      "workers": 4
+    },
+    {
+      "phase": "tiny",
+      "wall_seconds": 395.4177199620003,
+      "workers": 4
+    }
+  ],
+  "python": "3.13.18",
+  "score_hash": "f521c1716d29b0a6fd9b17b1933e7d8ed4b60bcbac3ac08cb4556d65574fc7b6",
+  "sentences": {
+    "nli_dev": 74,
+    "nli_franktest": 3271,
+    "nli_ragtest": 10678,
+    "tiny_dev": 74,
+    "tiny_franktest": 3271,
+    "tiny_ragtest": 10678
+  },
+  "source_hashes": {
+    "blind_worker.py": "a8a69dab9d3c97345a29654606e909e3ceffd79fbefa176db579f840fc98bfed",
+    "corpus.py": "1bd9f805118483dde1568844f422997ad68153216a5f4ae14424a93112f5d9a4",
+    "features.py": "dd209489b8dfb3b146462913daa0b649b4b8035ab145e45e39df65b56c08ce47",
+    "fixtures.json": "b52bc51979a719fbee03da4ce534ee198bebda036172571f7989d2e2e2b7dcce",
+    "get_data.py": "719b74f6872a1e6203b9e0f9324a4fd6fb4d7b36f19a1b6fe8cb6336205f5efb",
+    "nli.py": "9245957776dc4d86d90eb1249c9296d2befc5f39e80ba7ea9eced62ce0b22e25",
+    "tiny.py": "a45e164d21eb4a0a99ca8a154e75976971cfbbe187f99215c9d14c5be4df3eac"
+  },
+  "versions": {
+    "flatbuffers": "25.12.19",
+    "huggingface-hub": "0.36.2",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.24.4",
+    "pysbd": "0.3.4",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.11.0+cpu",
+    "transformers": "4.57.6"
+  }
+}

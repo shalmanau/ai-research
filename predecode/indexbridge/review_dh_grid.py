@@ -3,9 +3,8 @@
 The bound applies to all row rules with a given acceptance guarantee. This
 test samples only a few such rules, including two useful equalities.
 """
-from review_dh import Q,piece,dot
+from review_dh import Q,piece
 from review_dh_tests import comps
-from itertools import product
 from random import Random
 from pathlib import Path
 import json

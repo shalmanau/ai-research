@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Цена ложного подтверждения в ELECTRA</title>
+<style>
+:root{color-scheme:light;--text:#142f34;--muted:#456067;--green:#006554;--red:#af3e18;--line:#d5e0dc;--bg:#f4f6f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.49 system-ui,-apple-system,sans-serif}
+main{max-width:1180px;margin:auto;padding:35px clamp(16px,4vw,48px)}
+p,h1,h2,h3{margin:0}
+header p,.intro{max-width:880px;color:#425962}
+h1{font-size:clamp(29px,4vw,44px);line-height:1.13;letter-spacing:-.036em;margin:8px 0 12px}
+h2{font-size:22px;line-height:1.26;letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:17px;line-height:1.34}
+small,.note{font-size:13px;font-weight:450;line-height:1.4;color:var(--muted)}
+small{display:block}
+label,.kicker{color:var(--green);font-size:14px;font-weight:680}
+select{background:white;border:1px solid #8aaca4;color:var(--text);padding:10px;border-radius:10px;cursor:pointer;display:block;width:100%;margin-top:5px;font:16px system-ui}
+input[type="range"]{accent-color:var(--green);width:100%;margin:12px 0 4px;cursor:pointer}
+input[disabled]{opacity:.42;cursor:default}
+output{color:var(--text);font-variant-numeric:tabular-nums}
+.controls,.twin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.controls{margin:23px 0 14px;align-items:end;column-gap:28px}
+.controls p{grid-column:1/-1}
+.box{padding:18px 22px;background:white;border-radius:16px;border:1px solid var(--line);margin:14px 0}
+.chip{display:inline-block;padding:3px 7px;background:#edf5f1;color:var(--green);font-size:13px;font-weight:630;line-height:1.45;border-radius:6px}
+.row{margin-top:14px}
+.lead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.lead strong,.value{font-size:23px;letter-spacing:-.02em;line-height:1.32;font-variant-numeric:tabular-nums}
+.value{font-size:31px}
+.lead span{font-weight:550;font-size:15px}
+.bar{margin:7px 0 4px;background:#ebf0ee;border-radius:6px;height:7px;overflow:hidden}
+.bar i{display:block;background:var(--green);height:100%;border-radius:6px}
+.bad,.bad strong{color:var(--red)}
+.bad .bar i{background:var(--red)}
+.twin article{min-width:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 0 0;margin-top:18px;border-top:1px solid var(--line)}
+.green{color:var(--green)}
+.message{font-weight:540;padding:12px 14px;background:#e6eeea;border-radius:12px;line-height:1.43}
+.cost{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;margin-top:20px}
+.cost label{display:block}
+.gap{margin-top:30px}
+#thresholds{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+#thresholds p{font-size:14px;line-height:1.42}
+#thresholds b{display:block;color:var(--green)}
+footer{margin-top:16px}
+@media(max-width:710px){.controls,.twin,.cost,#thresholds{grid-template-columns:minmax(0,1fr);gap:14px}.box{padding:15px 16px}.twin{gap:0}.twin article{margin:10px 0 4px}.message{margin-top:8px;font-size:15px}.lead strong{font-size:20px}.lead span{font-size:14px}.value{font-size:27px}.gap{margin-top:24px}main{padding-top:22px}h2{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">ELECTRA · проверка порогов на новых данных</div>
+<h1>Сколько стоит ложное «да»</h1>
+<p>Модель решает, содержит ли предложение ответ на вопрос. В одном варианте она использует исходный граф U8. В другом две проекции получают активации до округления. Для каждой версии порог выбирается на одних и тех же 1 024 парах QNLI. Ниже видно, что происходит при переносе порога.</p>
+</header>
+<section class="controls">
+<div>
+<label for="mode">Как выбирать порог для каждой версии</label>
+<select id="mode">
+<option value="default">Стандартный порог 0</option>
+<option value="accuracy">Максимум точности</option>
+<option value="fpr" selected>Ограничить ложные «да»</option>
+</select>
+</div>
+<div>
+<label for="target">Ложные «да» на калибровке · <output id="chosen" for="target">до 2%</output></label>
+<input type="range" min="0" max="15" step="0.5" value="2" id="target">
+<small>Доля среди 495 пар, где правильный ответ «нет»</small>
+</div>
+<p class="note" id="guide"></p>
+</section>
+<div class="box" id="thresholds"></div>
+<section class="gap">
+<h2>Ещё 1 024 пары QNLI</h2>
+<p class="intro">Каждая строка — отдельный вопрос и одно проверяемое предложение. Порог получен на другой выборке. Доля ложных подтверждений может выйти за выбранную границу.</p>
+<div class="twin" id="answers"></div>
+<p class="message" aria-live="polite" id="changes"></p>
+<div class="cost">
+<div>
+<label for="price">Цена одного ложного «да» · <output id="ratio" for="price">5 пропусков</output></label>
+<input type="range" id="price" value="5" min="1" max="25" step="1">
+<small>Потери равны числу пропусков плюс цена ложных подтверждений. Цена условная, настройка не влияет на порог.</small>
+</div>
+<div class="message" aria-live="polite" id="loss"></div>
+</div>
+</section>
+<section class="gap">
+<h2>Те же пороги на 296 вопросах WikiQA</h2>
+<p class="intro">Здесь у вопроса несколько кандидатов. Модель выдаёт предложение с максимальной оценкой, если она достигает порога. Иногда правильного ответа среди кандидатов нет. Тогда любая выдача ошибочна.</p>
+<div class="twin" id="wiki"></div>
+<p class="message" id="explain"></p>
+</section>
+<footer class="note">В опыте H заранее выбраны нулевой порог, максимум точности и граница 2% на калибровочных данных. Другие положения ползунка показывают дополнительный анализ. Для проверки новых правил нужны новые данные. В WikiQA автоматическая выдача по общему порогу отличается от выбора 74 ответов в основной проверке I. Все числа рассчитаны локально по сохранённым выходам.</footer>
+</main>
+<script>
+"use strict";
+const d=/* DATA */;
+const get=id=>document.getElementById(id);
+const modes=["u8","pair"];
+function fmt(n,p=2){
+ return n.toLocaleString("ru-RU",{minimumFractionDigits:0,maximumFractionDigits:p});
+}
+function pct(a,b){return b?fmt(100*a/b)+"%":"нет выдач"}
+function fallbacks(c,i){
+ const z=d.f.map(r=>r[i+1]);
+ const levels=[...new Set(z)].sort((a,b)=>a-b);
+ const negatives=d.f.filter(r=>!r[0]).map(r=>r[i+1]).sort((a,b)=>b-a);
+ const allowed=Math.floor(negatives.length*c/100);
+ const t=levels.find(v=>v>negatives[allowed]);
+ // Source logits are float32. Any threshold strictly above max rejects every example from this split.
+ return t===undefined?Math.max(...z)+1e-12:t;
+}
+function cut(policy,target,i){
+ if(policy==="fpr")return fallbacks(target,i);
+ return d.rules[modes[i]][policy].threshold;
+}
+function assess(values,i,t){
+ let fp=0,fn=0,pos=0;
+ const verdicts=[];
+ for(const r of values){
+  const yes=Number(r[i+1]>=t);
+  pos+=r[0];
+  fp+=yes*(1-r[0]);
+  fn+=(1-yes)*r[0];
+  verdicts.push(yes);
+ }
+ const neg=values.length-pos;
+ return {fp,fn,pos,neg,n:values.length,tp:pos-fn,correct:values.length-fp-fn,verdicts};
+}
+function external(i,t){
+ let absent=0,issued=0,correct=0,bad=0;
+ for(const r of d.i){
+  const answer=Number(r[1+2*i]>=t);
+  issued+=answer;
+  correct+=answer*r[2+2*i];
+  absent+=1-r[0];
+  bad+=answer*(1-r[0]);
+ }
+ return {absent,issued,correct,bad,wrong:issued-correct-bad};
+}
+function bar(label,a,b,bad=false){
+ return '<div class="row'+(bad?' bad':'')+'"><div class="lead"><span>'+label+'</span><strong>'+pct(a,b)+'</strong></div><div class="bar"><i style="width:'+(b?100*a/b:0)+'%"></i></div><small>'+fmt(a,0)+' из '+fmt(b,0)+'</small></div>';
+}
+function counts(a,b,labelA,labelB){
+ return '<div class="split"><div><div class="value">'+fmt(a,0)+'</div><small>'+labelA+'</small></div><div><div class="value">'+fmt(b,0)+'</div><small>'+labelB+'</small></div></div>';
+}
+function panel(i,body){
+ return '<article class="box"><h3>'+d.labels[i]+'</h3>'+body+'</article>';
+}
+function calculate(policy,target){
+ return modes.map((_,i)=>{
+  const t=cut(policy,target,i);
+  return {t,f:assess(d.f,i,t),h:assess(d.h,i,t),w:external(i,t)};
+ });
+}
+function display(){
+ const policy=get("mode").value;
+ const target=Number(get("target").value);
+ const price=Number(get("price").value);
+ const stats=calculate(policy,target);
+ get("chosen").textContent=policy==="fpr"?"до "+fmt(target,1)+"%":"не задано";
+ get("target").disabled=policy!=="fpr";
+ get("ratio").textContent=price+" "+((price===1||price===21)?"пропуск":(price>=2&&price<=4||price>=22&&price<=24)?"пропуска":"пропусков");
+ get("guide").textContent=policy==="fpr"?"В каждой модели выбирается наименьший наблюдавшийся логит, при котором число ложных «да» не больше "+Math.floor(495*target/100)+". Если такого значения нет, берётся порог за пределами калибровочного диапазона.":policy==="accuracy"?"Берём порог с максимальным числом верных решений при одинаковой цене двух видов ошибок. При равенстве выбираем меньше ложных подтверждений.":"Ответ «да» выдаётся при любом неотрицательном логите. Для этой настройки не нужны метки.";
+ get("thresholds").innerHTML=stats.map(({t,f},i)=>'<p><b>'+d.labels[i]+' · порог '+fmt(t,5)+'</b>Ложные «да» на калибровке — '+f.fp+' из '+f.neg+' ('+pct(f.fp,f.neg)+').</p>').join("");
+ get("answers").innerHTML=stats.map(({h},i)=>panel(i,bar("Доля верных решений",h.correct,h.n)+bar("Найдены верные ответы",h.tp,h.pos)+bar("Ложные «да» среди отрицательных",h.fp,h.neg,true)+counts(h.fn,h.fp,"Пропущено ответов","Ложных «да»"))).join("");
+ const [a,b]=stats.map(s=>s.h);
+ let fixed=0,added=0,introduced=0;
+ d.h.forEach((v,j)=>{
+  const first=v[0]===a.verdicts[j],second=v[0]===b.verdicts[j];
+  if(!first&&second)fixed++;
+  if(first&&!second){added++;if(!v[0])introduced++;}
+ });
+ get("changes").textContent="После замены двух проекций исправлено ошибок — "+fixed+". Новых ошибок — "+added+", из них ложных «да» — "+introduced+". Доля новых ошибок среди ранее верных решений — "+pct(added,a.correct)+".";
+ const left=a.fn+price*a.fp,right=b.fn+price*b.fp;
+ get("loss").textContent="Потери исходной модели — "+left+", после замены — "+right+". "+(left===right?"Затраты совпали.":left>right?"После замены потери меньше на "+(left-right)+".":"У исходного варианта потери меньше на "+(right-left)+".");
+ get("wiki").innerHTML=stats.map(({w},i)=>panel(i,bar("Вопросы с выдачей",w.issued,d.i.length)+bar("Верные среди выданных",w.correct,w.issued)+bar("Выдача при отсутствии ответа",w.bad,w.absent,true)+counts(w.correct,w.wrong,"Верно выбрано","Неверно выбрано при наличии ответа"))).join("");
+ get("explain").textContent="Вопросов без верного кандидата — "+stats[0].w.absent+". Красная полоса показывает, как часто модель всё же выдала по ним предложение. Порог по одной паре не обеспечивает ту же долю ошибок при выборе лучшего из нескольких кандидатов.";
+}
+get("mode").addEventListener("change",display);
+get("target").addEventListener("input",display);
+get("price").addEventListener("input",display);
+display();
+</script>
+</body></html>

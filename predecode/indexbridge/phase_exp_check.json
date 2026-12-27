@@ -1,0 +1,61 @@
+{
+  "finite": 140,
+  "thresholds": 297,
+  "lower_tapes": [
+    {
+      "m": 4,
+      "a": 0.4,
+      "tapes": 10000,
+      "direct_choices": 160000,
+      "pointwise": 9879,
+      "miss_count": 7839,
+      "empirical_ratio": 0.4899375,
+      "lost_event_z": 1.4822897820841956
+    },
+    {
+      "m": 6,
+      "a": 0.75,
+      "tapes": 10000,
+      "direct_choices": 360000,
+      "pointwise": 9967,
+      "miss_count": 33233,
+      "empirical_ratio": 0.7385111111111111,
+      "lost_event_z": 0.009207533861492189
+    },
+    {
+      "m": 7,
+      "a": 0.975,
+      "tapes": 10000,
+      "direct_choices": 490000,
+      "pointwise": 9982,
+      "miss_count": 55104,
+      "empirical_ratio": 0.8073846153846154,
+      "lost_event_z": 0.33315343952133214
+    },
+    {
+      "m": 10,
+      "a": 1.0,
+      "tapes": 10000,
+      "direct_choices": 1000000,
+      "pointwise": 9999,
+      "miss_count": 85336,
+      "empirical_ratio": 0.85336,
+      "lost_event_z": 0.0
+    }
+  ],
+  "switch_tapes": {
+    "counts": {
+      "tapes": 180000,
+      "dummy": 83909,
+      "candidate_A": 6927,
+      "candidate_B": 3645,
+      "moderate_late_loss_case": 1620
+    },
+    "simulation_moments": [
+      2.002800688546901,
+      6.020149410731049,
+      0.5010214666430405,
+      0.3345226299389131
+    ]
+  }
+}

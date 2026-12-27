@@ -1,0 +1,86 @@
+{
+  "plain": {
+    "adam_tiny": [
+      "adam20-tiny-hybrid",
+      "adam20-tiny-hybrid",
+      "adam20-tiny-hybrid"
+    ],
+    "all": [
+      "corpus-full-residual-dual",
+      "corpus-full-residual-dual",
+      "corpus-full-residual-dual"
+    ],
+    "off_the_shelf": [
+      "static-cos",
+      "static-cos",
+      "static-cos"
+    ],
+    "original": [
+      "counts-residual-dual",
+      "counts-residual-dual",
+      "counts-residual-dual"
+    ],
+    "plain": [
+      "full-residual-dual",
+      "full-residual-dual",
+      "full-residual-dual"
+    ],
+    "short": [
+      "local-tiny-post-token",
+      "local-tiny-post-token",
+      "local-tiny-post-token"
+    ],
+    "small_local": [
+      "local-tiny-diag-hybrid",
+      "local-tiny-diag-hybrid",
+      "local-tiny-diag-hybrid"
+    ],
+    "spans": [
+      "counts-span",
+      "counts-span",
+      "counts-span"
+    ]
+  },
+  "safe": {
+    "adam_tiny": [
+      "adam20-tiny-hybrid",
+      "adam20-tiny-hybrid",
+      "adam20-tiny-hybrid"
+    ],
+    "all": [
+      "corpus-full-residual-dual",
+      "corpus-full-residual-dual",
+      "corpus-full-residual-dual"
+    ],
+    "off_the_shelf": [
+      "static-cos",
+      "static-cos",
+      "static-cos"
+    ],
+    "original": [
+      "counts-residual-dual",
+      "counts-residual-dual",
+      "counts-residual-dual"
+    ],
+    "plain": [
+      "full-residual-dual",
+      "full-residual-dual",
+      "full-residual-dual"
+    ],
+    "short": [
+      "local-tiny-post-token",
+      "local-tiny-post-token",
+      "local-tiny-post-token"
+    ],
+    "small_local": [
+      "local-tiny-diag-hybrid",
+      "local-tiny-diag-hybrid",
+      "local-tiny-diag-hybrid"
+    ],
+    "spans": [
+      "counts-span",
+      "counts-span",
+      "counts-span"
+    ]
+  }
+}

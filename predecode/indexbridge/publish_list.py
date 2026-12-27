@@ -10,7 +10,7 @@ def run():
   out=remove_ids(json.loads(Path('review_ghost.json').read_text()))
   Path('review_ghost_summary.json').write_text(json.dumps(out,indent=2,sort_keys=True,allow_nan=False)+'\n')
  files={Path('corpus/hashes.json')}
- for pat in ('*.py','review_*.cpp','review_rank_*.csv','block_gap.html','block_gap_check.js','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','boost_check.js','boost.html','phase_exp_check.js','phase_exp.html','papers/search.py','papers/lexical_search.py','archive/*.py'):
+ for pat in ('*.py','review_*.cpp','review_rank_*.csv','block_gap.html','block_gap_check.js','events.html','events_check.js','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','boost_check.js','boost.html','phase_exp_check.js','phase_exp.html','papers/search.py','papers/lexical_search.py','archive/*.py'):
   files.update(Path('.').glob(pat))
  exclude={'queue_post.py','review_ghost_search.json'}
  files={f for f in files if f.name not in exclude and f.is_file()}

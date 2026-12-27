@@ -1,0 +1,15 @@
+{
+  "M_contribution": false,
+  "M_scale": true,
+  "block": 64,
+  "bootstrap": 5000,
+  "cpu": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+  "n": 1024,
+  "packets": 256,
+  "peak_worker_MiB": 2389.90625,
+  "positive": 547,
+  "same_host_properties_as_G": true,
+  "seed": 261232,
+  "wall_seconds": 1274.266901417,
+  "workers": 3
+}

@@ -1,0 +1,10 @@
+{
+  "costs.csv": "cb4acd077ebb215baa6cc2f49d673f3e9a8cef89a87d1784e2bf02e95ee99e5f",
+  "decision.json": "b2f7febe6def934f0137382b5bf5eefe01c707bcb973de30f89cf1a765fca133",
+  "differences.csv": "93760e07d3f7ae01b06db521071b750ca784ee6f5002a75184d584a47006d979",
+  "errors_by_type.csv": "8c2411f7e58ec653f8092b5c7bd4a5af8edd1ab3f99d043cb0dc5d71c8648c80",
+  "metrics.csv": "10405069909801272d0fb40963e7cffba415f7c2e76cc34102815ecec6533cb0",
+  "raw.json.gz": "5448a243c7a94da87f68e3d0170d4bde1cc9c13bdf09c43fa5f93941afc5a251",
+  "repeated.csv": "941ad98b727b8d4566f67f745820c622ab7f9560168aa38c047baefe76c0e6f6",
+  "scores.tsv.gz": "ede5741252394aa31b220afd9e08ff0f5666f515c2c4a21a6d9305886fe979d5"
+}

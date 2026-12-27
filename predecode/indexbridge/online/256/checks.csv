@@ -1,0 +1,5 @@
+task,old,queries,documents,checked,max_error,changed_if_diagonal,dynamic_purchases
+scifact,mini,300,5183,35,0.0,61,415
+scifact,e5,300,5183,35,0.0,51,415
+nfcorpus,mini,323,3633,35,0.0,80,291
+nfcorpus,e5,323,3633,35,0.0,72,291

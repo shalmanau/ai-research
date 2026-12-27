@@ -1,0 +1,103 @@
+{
+  "metadata": {
+    "task": "nfcorpus",
+    "n": 2791,
+    "discarded": {
+      "dev": 2,
+      "train": 121
+    },
+    "query_hash": "a06230480ac227ba4fe64a6a5a22e9ba4e69555a972f51c70475739dd4c42eac",
+    "doc_hash": "abf1045d1c1f2704cf94c129883c915db4f36138e6629ad7163d8a38f624c7a3",
+    "mini_identity_error": 1.0658141036401503e-14,
+    "e5_identity_error": 8.881784197001252e-15
+  },
+  "methods": 34,
+  "questions": 1953,
+  "shared": [
+    {
+      "method": "mini_hybrid",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "mini_dense",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "e5_hybrid",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "e5_dense",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "bm",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "raw",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "title",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "rm3",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "lex_projection",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "lex_L",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "lex_mean",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "mini_projection",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "mini_L",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "mini_rocchio",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "e5_projection",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "e5_L",
+      "n": 1953,
+      "changed": 0
+    },
+    {
+      "method": "e5_rocchio",
+      "n": 1953,
+      "changed": 0
+    }
+  ]
+}

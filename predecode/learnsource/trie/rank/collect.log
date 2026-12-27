@@ -1,0 +1,9 @@
+future perturbation checked 21713
+inputs independent 21713 600 68.77
+trie collection independent {'seed': 21713, 'n': 1005, 'proposals': 1005, 'time': 151.03400630999386, 'sha': 'b94b36732412845b5561d1baa0c7b857bdd57afa4ee6b8bf4c0bb21ceb86426c'}
+future perturbation checked 5711
+inputs independent 5711 600 58.7
+trie collection independent {'seed': 5711, 'n': 1005, 'proposals': 1005, 'time': 133.37678814699757, 'sha': '209b43c334a0683cf01a970acb9b6dc81bb652e05ee94af3d3c555a4947c6f36'}
+future perturbation checked 8849
+inputs independent 8849 600 77.96
+trie collection independent {'seed': 8849, 'n': 1005, 'proposals': 1005, 'time': 228.94528519199957, 'sha': 'd81809b976bb6288058ff2427ef901335262776b2d920b893772cb24d809f031'}

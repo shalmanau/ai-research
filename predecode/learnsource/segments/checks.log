@@ -1,0 +1,8 @@
+exhaustive token None 729 sum 1.0
+exhaustive token 0.003 729 sum 1.0
+exhaustive span None 729 sum 0.9999999999999998
+exhaustive span 0.003 729 sum 1.0
+exhaustive hybrid None 729 sum 0.9999999999999999
+exhaustive hybrid 0.003 729 sum 1.0
+checked posterior derivatives for five parameter blocks 2.0747847884194925e-12
+causality, visible lengths, gradients and independent endpoint calculation passed

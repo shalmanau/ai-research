@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Перед публикацией · Проверка карточки заведения</title>
+<style>
+:root{color-scheme:light;--ink:#172e2b;--green:#00604f;--sub:#4c645f;--line:#d6e0db;--cream:#f6f7f2}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.53 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream)}
+main{max-width:1180px;margin:0 auto;padding:32px clamp(16px,4vw,48px)}
+p,h1,h2,h3{margin:0}p{margin-top:6px}
+header{margin-bottom:20px}header p{max-width:840px;color:var(--sub)}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:720;letter-spacing:.025em;color:var(--green)}
+.brand svg{height:21px;width:21px}
+h1{font-size:clamp(28px,4vw,45px);line-height:1.13;letter-spacing:-.04em;margin:12px 0}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.02em}h3{font-size:16px;margin:6px 0}
+.work{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;align-items:start}
+.panel{padding:clamp(16px,2.1vw,26px);background:white;border:1px solid var(--line);border-radius:18px}
+.item{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+button,select,textarea{font:inherit;border:1px solid #9db2aa;border-radius:9px;color:var(--ink);background:white}
+button{color:var(--green);font-size:14px;font-weight:650;padding:7px 11px;cursor:pointer}
+button:hover{background:#e8f4ec}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #3c82a0;outline-offset:3px}
+label,summary{display:block;color:#264e46;font-size:14px;font-weight:660}
+summary{display:list-item;cursor:pointer;margin-top:12px}
+select{font-size:15px;display:block;width:100%;margin-top:4px;padding:8px;font-weight:490;cursor:pointer}
+select[disabled]{opacity:.64;cursor:default}
+textarea{margin-top:7px;display:block;width:100%;resize:vertical;min-height:84px;font:16px/1.5 system-ui,sans-serif;padding:10px}
+#description{min-height:126px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin:9px 0}
+.hint,footer{font-size:13px;color:var(--sub)}
+#example-note{color:#705117;font-size:13px;margin-top:10px}
+.out{background:#fefefd}.out h2{color:var(--green)}.out label{margin:14px 0 0}
+.number{font-size:clamp(25px,3vw,34px);font-weight:770;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#004e41}
+#list{display:grid;gap:14px;margin-top:16px}
+article{border-radius:12px;padding:15px;background:#f3f6f2;overflow-wrap:anywhere}
+article blockquote{margin:5px 0 8px;font-weight:640;font-size:17px}
+.flag{padding:7px 0 3px;border-top:1px solid #ced9d2;font-size:14px;line-height:1.44}
+.flag+.flag{margin-top:6px}
+.tag{display:inline-block;font-size:12px;font-weight:720;line-height:1.35;padding:4px 8px;border-radius:6px;background:#f9e8b5;color:#654201}
+.mismatch{background:#ffdfd3;color:#7e3017}.topic{background:#e2e8fc;color:#324d83}
+footer{padding:19px 2px 6px;max-width:946px}
+.jump{display:none;color:var(--green);font-weight:680;font-size:14px;margin-top:8px;text-underline-offset:3px}
+@media(max-width:820px){.jump{display:inline-block}main{max-width:690px;padding-top:20px}.work{grid-template-columns:1fr}.row{align-items:flex-start}}
+@media(max-width:405px){.fields{gap:10px 8px}select{font-size:14px;padding:7px 3px}label{font-size:13px}}
+</style></head>
+<body><main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 9h8M8 14l2 2 5-5"/></svg>Перед публикацией · Текст остаётся в браузере</div>
+<h1>Проверка описания заведения</h1>
+<p>Сверьте английский текст с карточкой кафе или ресторана. Проверка отмечает расхождения и заявления об услугах, по которым у вас нет сведений.</p>
+</header>
+<div class="work">
+<section class="panel">
+<div class="row"><h2>Описание и карточка</h2>
+<div class="controls"><button type="button" id="example">Пример</button><button type="button" id="clear">Очистить</button></div>
+</div>
+<p id="example-note">Сейчас показаны вымышленные данные. Попробуйте поменять поле Wi-Fi.</p>
+<div class="item"><label for="description">По одному английскому предложению на строку</label>
+<textarea id="description" rows="4" maxlength="8000" spellcheck="false" lang="en" autocomplete="off"></textarea><a class="jump" id="jump" href="#warnings">К результатам ↓</a></div>
+<div class="item"><h3>Что указано в карточке</h3>
+<div class="fields"><!--MAIN--></div>
+<details><summary>Виды парковки</summary>
+<div class="fields"><!--PARKING--></div>
+<p class="hint">Если заполнена хотя бы одна разновидность парковки, общее значение определяется разновидностями. Услуга считается отсутствующей, когда это указано для всех пяти вариантов.</p></details>
+<details><summary>Атмосфера заведения</summary><div class="fields"><!--AMBIENCE--></div></details>
+</div>
+<div class="item"><label for="reviews">Отзывы на английском, если они есть</label>
+<textarea id="reviews" rows="2" maxlength="12000" spellcheck="false" lang="en" autocomplete="off"></textarea>
+<p class="hint">Проверяется только упоминание темы. Отзыв может не подтверждать заявление автора.</p></div>
+</section>
+<section class="panel out" id="warnings"><div class="row"><h2>Что уточнить</h2><a class="jump" href="#description">К описанию ↑</a></div>
+<label>Показывать
+<select id="mode">
+<option value="all">Все предупреждения</option>
+<option value="missing">Только неизвестные поля</option>
+<option value="unmentioned">Пустые поля без упоминания в отзывах</option>
+</select></label>
+<div aria-live="polite" aria-atomic="true" class="item"><p class="number" id="count"></p>
+<p id="advice" class="hint"></p></div>
+<div id="list"></div>
+<p class="hint item">Словарь может ошибаться в отрицаниях, пропускать перефразировки и не понимает контекст других предложений. Отсутствие предупреждений не подтверждает достоверность описания. Цены, часы работы и качество услуг здесь не проверяются.</p>
+</section>
+</div>
+<footer>Все операции выполняются локально. Эта страница не отправляет и не сохраняет текст. Проверяем только перечисленные поля. Чтобы избежать неверных обещаний, уточняйте спорные сведения у заведения перед публикацией.</footer>
+</main>
+<script id="core">
+"use strict";
+const rules=/*LOGIC*/;
+const sensitive=pat=>new RegExp(pat,"i");
+const patterns=Object.entries(rules.patterns).map(([k,p])=>[k,sensitive(p)]);
+const split=sensitive(rules.boundary), hedge=sensitive(rules.hedge), before=sensitive(rules.before), after=sensitive(rules.after);
+function mentions(text){
+ const found=Object.create(null);
+ for(const clause of text.split(split)){
+  const hits=Object.fromEntries(patterns.map(([k,re])=>[k,re.exec(clause)]));
+  if(!hits.parking){ for(const k of ["street","lot","validated","garage"])hits[k]=null; }
+  else if(rules.parking.some(k=>hits[k]))hits.parking=null;
+  const uncertain=hedge.test(clause);
+  for(const [k,m] of Object.entries(hits)){
+   if(!m)continue;
+   const neg=before.test(clause.slice(0,m.index))||after.test(clause.slice(m.index+m[0].length));
+   const claim=uncertain?0:neg?-1:1;
+   if(!(k in found)||claim!==0)found[k]=claim;
+  }
+ }
+ return found;
+}
+function statuses(a){
+ const state=v=>v===true?1:v===false?-1:0;
+ const x=Object.fromEntries(Object.entries(rules.direct).map(([k,key])=>[k,state(a[key])]));
+ x.wifi=["free","paid",true].includes(a.WiFi)?1:["no",false].includes(a.WiFi)?-1:0;
+ const parking=a.BusinessParking;
+ for(const k of rules.parking)x[k]=state(parking?.[k]);
+ x.parking=rules.parking.some(k=>x[k]===1)?1:rules.parking.every(k=>x[k]===-1)?-1:state(parking);
+ for(const k of rules.ambience)x[k]=state(a.Ambience?.[k]);
+ return x;
+}
+function reviewLine(text,state,topics,mode){
+ const issues=[];
+ for(const [kind,claim] of Object.entries(mentions(text))){
+  const field=state[kind], covered=kind in topics;
+  if(claim===0||claim===field)continue;
+  if(mode!=="all"&&field!==0)continue;
+  if(mode==="unmentioned"&&covered)continue;
+  issues.push({kind, claim, field, covered});
+ }
+ return issues;
+}
+globalThis.ListingCheck={rules,mentions,statuses,reviewLine};
+</script>
+<script id="ui">
+"use strict";
+const pick=id=>document.getElementById(id);
+const keys=Object.keys(rules.titles);
+function readCard(){
+ const value=k=>{const s=pick("attr-"+k).value;return s==="0"?null:s==="1"};
+ const a=Object.fromEntries(Object.entries(rules.direct).map(([k,key])=>[key,value(k)]));
+ a.WiFi=value("wifi");
+ const parking=Object.fromEntries(rules.parking.map(k=>[k,value(k)]));
+ const specific=Object.values(parking).some(v=>v!==null);
+ pick("attr-parking").disabled=specific;
+ a.BusinessParking=specific?parking:value("parking");
+ const state=statuses({...a,Ambience:Object.fromEntries(rules.ambience.map(k=>[k,value(k)]))});
+ if(specific)pick("attr-parking").value=String(state.parking);
+ return state;
+}
+function add(parent,name,text,cls){
+ const node=document.createElement(name);
+ if(cls)node.className=cls;
+ if(text!==undefined)node.textContent=text;
+ parent.appendChild(node);
+ return node;
+}
+function draw(){
+ const states=readCard(),mode=pick("mode").value;
+ const topics=mentions(pick("reviews").value.replace(/\s+/g," "));
+ const lines=pick("description").value.split(/\r?\n/);
+ const root=pick("list");root.replaceChildren();
+ let total=0, shown=0, alerts=0;
+ lines.forEach((s,i)=>{
+  const text=s.trim();
+  if(!text)return;
+  total++;
+  const flags=reviewLine(text,states,topics,mode);
+  if(!flags.length)return;
+  shown++;
+  const article=add(root,"article");
+  add(article,"div","Строка "+(i+1),"hint");
+  add(article,"blockquote",text).lang="en";
+  for(const issue of flags){
+   alerts++;
+   const area=add(article,"div",undefined,"flag");
+   const tag=issue.field?"Противоречие":issue.covered?"Тема есть в отзывах":"Нужны сведения";
+   add(area,"span",tag,issue.field?"tag mismatch":issue.covered?"tag topic":"tag");
+   const desc=issue.claim>0?"в тексте «да»":"в тексте «нет»";
+   const status=issue.field===0?"в карточке нет данных":issue.field>0?"в карточке «да»":"в карточке «нет»";
+   add(area,"p",rules.titles[issue.kind]+" — "+desc+", "+status+".");
+  }
+ });
+ pick("jump").textContent=total?"К результатам · "+shown+" из "+total+" ↓":"К результатам ↓";
+ pick("count").textContent=total?"Проверить "+shown+" из "+total:"Добавьте описание";
+ pick("advice").textContent=!total?"Каждое предложение анализируется отдельно.":(
+  shown?(alerts>shown?"Всего предупреждений — "+alerts+". ":"")+"Сверьте отмеченные места с источником или уточните сведения у заведения.":"Для выбранного режима срабатываний нет. Проверьте остальные детали вручную.");
+}
+function reset(example){
+ const values=example?{outdoor:1,reservations:-1}:{};
+ for(const k of keys)pick("attr-"+k).value=String(values[k]||0);
+ pick("description").value=example?
+  "The cafe does not offer Wi-Fi.\nOutdoor seating is available.\nThe cafe accepts reservations.\nThe cafe offers live music.":"";
+ pick("reviews").value=example?"We heard live music during our visit.":"";
+ pick("mode").value="all";
+ pick("example-note").hidden=!example;
+ draw();
+}
+for(const id of ["description","reviews",...keys.map(k=>"attr-"+k)]){
+ const entry=pick(id);
+ entry.addEventListener(id.startsWith("attr-")?"change":"input",()=>{
+  pick("example-note").hidden=true;
+  if(rules.parking.some(k=>id==="attr-"+k))pick("attr-parking").value="0";
+  draw();
+ });
+}
+pick("mode").addEventListener("change",draw);
+pick("example").addEventListener("click",()=>reset(true));
+pick("clear").addEventListener("click",()=>reset(false));
+reset(true);
+</script></body></html>

@@ -1,0 +1,17 @@
+{
+  "K1": true,
+  "K1_selection": true,
+  "K8": true,
+  "block": 64,
+  "bootstrap": 5000,
+  "calibration": 64,
+  "calibration_cpu": 5.659647928,
+  "completed": [
+    "one",
+    "control",
+    "eight"
+  ],
+  "n": 1024,
+  "positive": 547,
+  "seed": 261231
+}

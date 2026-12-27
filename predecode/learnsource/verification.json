@@ -1,0 +1,238 @@
+{
+  "bound_checks": 3314208,
+  "maximum_error": 1.7763568394002505e-15,
+  "reconciled": 76998,
+  "records": {
+    "confirmation": {
+      "bound_checks": 0,
+      "files": {
+        "confirmation/source-21713/cbt-common.npz": "53d36df7892e3bd81312ec6021bfdca88abde00a730502d77c76833d7d646416",
+        "confirmation/source-21713/cbt-common_random.npz": "c0fb285e86dec85c403a02140bfc7e37f3412c88262c26ff1659ceba9429c7bc",
+        "confirmation/source-21713/cbt-original.npz": "4ef2e3229be790cc734e8a51f8ae2a0644090f199d1a4e74f10e636812a1613a",
+        "confirmation/source-21713/cbt-rare.npz": "c8a754991ceba41352916adc471e2f3680f6555e660f30620b9d2cf0030475b5",
+        "confirmation/source-21713/guard.npz": "9762eee528d86e8769f6051674f590b4c3546cb1582e5dda4b28fdc8b37a2c5d",
+        "confirmation/source-21713/many-alias.npz": "d3f501841aba705cf19d69b0b9ccb1d0c72631640e913d74e7a0df3788b7e144",
+        "confirmation/source-21713/many-clean.npz": "761f29b18d0fb67da011a3678b27b5791afee2cd62148e38289e22ab12231191",
+        "confirmation/source-21713/test-alias.npz": "8df6fd3a62c55fe1d76164e0eae5fa00d450d0f4b4c33c2931e9b88183f38658",
+        "confirmation/source-21713/test-clean.npz": "e1b4dbbf960fb3a74499c084e113e0015775c51599efe61407b8e39c2658f21c",
+        "confirmation/source-5711/cbt-common.npz": "e6d51fea7e1632cdad379c47dd1e10305df6538d1b95a2d3fb04a3cbf0896084",
+        "confirmation/source-5711/cbt-common_random.npz": "76e6bd32ca37a86dd5d7b738e656da22cd8cf13bf198d84124fc374341b0e7f6",
+        "confirmation/source-5711/cbt-original.npz": "3868f282556a5a7b16df84d44e182ff87c3a14e917373f73526c8fbd59e4fe7b",
+        "confirmation/source-5711/cbt-rare.npz": "d8e6f189c41adea591e4c1136984ec46461f16d1011f46b63ec7c7c296300c06",
+        "confirmation/source-5711/guard.npz": "8455d6633032acb77ac0bcd2f6f54f49a4ea9ac347d88e0329ab0262495c2c8f",
+        "confirmation/source-5711/many-alias.npz": "3f8bcbdd362f0dc64baa08bb870476724ed91387016f8906687d04e4d0ac9468",
+        "confirmation/source-5711/many-clean.npz": "3b7d8645c6b70be42ca6450ba5d0635b308354a87cfd4a6cfab882aaa932d69a",
+        "confirmation/source-5711/test-alias.npz": "9606e93d4ef003d7ba6144f6f2e212d97c9baf4384b19d2a81e0545dc3ce4592",
+        "confirmation/source-5711/test-clean.npz": "3fb8bccfae43f3ea2fd0051a3ce0c5093a1419d85d3c031f3e002613c4b6f1bd",
+        "confirmation/source-8849/cbt-common.npz": "526db07269feeb59c82ce43fc833b375261b63bf31832d676c38b9aafa4b0bcd",
+        "confirmation/source-8849/cbt-common_random.npz": "16222f4a95bf8025f0b44f0e61dfda8007753403ec26920d5fc60f6cea00f7dd",
+        "confirmation/source-8849/cbt-original.npz": "46dcf25394dd26a0fbcec54999b10d14feec82b9bf06e1dcb1925183ea7d7bc1",
+        "confirmation/source-8849/cbt-rare.npz": "82dd85addec1965fe9b6e34db338928bdd4fe044c84c45774575067b8ea2b345",
+        "confirmation/source-8849/guard.npz": "711a9cfe54482a4fc396a6b5c3efd4061dc07d5f16256d850c014406743daf93",
+        "confirmation/source-8849/many-alias.npz": "2dda9b0c8ed14ca08b0d1e7e1e80a44e109c3ba5d378be45f351c65b027107a5",
+        "confirmation/source-8849/many-clean.npz": "c8681578e45f902456d2c5296fed34f5a52036d172daeef767d4f17f9198cb02",
+        "confirmation/source-8849/test-alias.npz": "1c7c11709d0dfa085ab5b99b2d1985ff7450357c5eccc33612bd61ea3645ca88",
+        "confirmation/source-8849/test-clean.npz": "fbefa01863e8fbb9a07ae486943ebb156146ff2c771dcffc97981ee811b2756e"
+      },
+      "max_error": 0.0,
+      "reconciled": 938,
+      "rows": 469,
+      "summary_sha": "93299ea3f9be2249ab81db470f9a6d1b385b471763f59b3d055e172177206a40"
+    },
+    "decisions": {
+      "bound_checks": 0,
+      "max_error": 5.377642775528102e-16,
+      "reconciled": 20,
+      "rows": 5,
+      "summary_sha": "ccd680a4a7cbde28636f9cd342d7869e764c008e7f3830fc18d87758b7fd878f"
+    },
+    "extra": {
+      "bound_checks": 0,
+      "files": {
+        "trie/extra-books-21713.npz": "295788609324fe05fe2a57b9f6efd80dd27a9f8c13809618c84494331483f489",
+        "trie/extra-books-5711.npz": "31e236dc0185de8832926cc3740831f4dba2dd59ad053d3e521102c313d1879e",
+        "trie/extra-books-8849.npz": "fa030648f6925d0518a3af1a5ff0c02c1e1d8a65c9e32a7e2c2e84a30ff727af",
+        "trie/extra-wikipedia-21713.npz": "ca67e2f864fa629d42f5cb8101edffc5e1f4fc744f03bc2996c9d0b3ce32eefd",
+        "trie/extra-wikipedia-5711.npz": "951b9af1b9eb6e4d01d4db56cd631218557fe620b2e6db92319ec0364ecb3ee1",
+        "trie/extra-wikipedia-8849.npz": "1394fc7b2a779f6d8b228a83bda7e407d9674e1ad55988a80225c64b0815430c"
+      },
+      "max_error": 0.0,
+      "reconciled": 48,
+      "rows": 16,
+      "summary_sha": "3d529f381caea785c4feb9f393f12d3080a54d6eef70dcc35c9518f579cc6aa7"
+    },
+    "individuals": {
+      "bound_checks": 0,
+      "files": {
+        "speed/speed-prose-21713.npz": "eb7e2a0f152bdf236aadad85212bf8bd66b750cc53d24fb82c2561e6560d893a",
+        "speed/speed-prose-5711.npz": "e3c1b933ad648cf5e48f46d4bdc8b693ba4b3bb34873bd2436491568418095f3",
+        "speed/speed-prose-8849.npz": "064740997fc7e11587710596bbd30b8fb247f23485cd16f78f8941751d64ac1b",
+        "speed/speed-wiki-21713.npz": "b23c93003957e05031f7dd1954038175f6c0ddfe75288ff1c153360b7f9d8515",
+        "speed/speed-wiki-5711.npz": "3b392135b5f4f187eef0b27c7820d64e00b1600b662b4f1f201c6597564e1d85",
+        "speed/speed-wiki-8849.npz": "ff827219e5ec220f9a1cb392efe758fac085bb5b71f55a36a072f4a3a1f40d43"
+      },
+      "max_error": 0.0,
+      "reconciled": 20160,
+      "rows": 840,
+      "summary_sha": "165be5f1ad46f758e134166148c5ca140bd531e7d365fc04ef01d962ff6edca6"
+    },
+    "phrase": {
+      "bound_checks": 0,
+      "files": {
+        "phrase/books-21713.npz": "531f4b8f39752b674da3eebdf5dbd0dc2368347b1717da27e99a59a4321e08d6",
+        "phrase/books-5711.npz": "1fd6a4e3f2566b030c9af0d46682c36add3cc7ef4623b295b461ceb766665d10",
+        "phrase/books-8849.npz": "90309e751bf4e910627e412d3093f476a4c1a758d6a0694a2947afc9c237b0a3",
+        "phrase/wikipedia-21713.npz": "2b17238959fd662aa2ad580113a6603141bde48aec143659c38f3ebe1c4b4e47",
+        "phrase/wikipedia-5711.npz": "715e08d94afd5359c538da3ae9cc29bb3647be73ebf9e9e6c8978c1a2700a65e",
+        "phrase/wikipedia-8849.npz": "720b1fd769692ad01284bbd9c673afa2340114ca298d3dcc39db1932edbba676"
+      },
+      "max_error": 0.0,
+      "reconciled": 276,
+      "rows": 92,
+      "summary_sha": "9a73e901c388b848026b9066d7aaa7ba1f741b659b1264d8c6bd4565c10340d6"
+    },
+    "rank": {
+      "bound_checks": 0,
+      "files": {
+        "trie/rank/books-21713.npz": "93a58015ebce8784f308658aab55f7228f1840d433546ce2abfa8ab69d4fd265",
+        "trie/rank/books-5711.npz": "43fab289a2886a1faf48285b614a55b06df09cf9f16686065e655abc0412a0d8",
+        "trie/rank/books-8849.npz": "cb6590ab1acceef292d87bc218c0584fb9496570097eca2dff854f1496b7def8",
+        "trie/rank/develop-21713.npz": "20762443d95e1a3644218cb804ce0f2f4b22d28ff4132714ca06a41a7b0b2a99",
+        "trie/rank/develop-5711.npz": "67ebbdb81484cda948b46ea75fe11519c5d2c46f97fdbc01ee84ad22a521536b",
+        "trie/rank/develop-8849.npz": "ab2f1d68b2b7baa1a88957e556c71d5f63ab0b84199d16104f90ff69ee0b7a7a",
+        "trie/rank/independent-21713.npz": "32a180bc717b3965d5b25f72f29992133e83901033aa1d0e66abfbc7cb740932",
+        "trie/rank/independent-5711.npz": "329efd4e0993ea50a783196e709153be71fca3bfaddac598f2f9155774e84d44",
+        "trie/rank/independent-8849.npz": "47350e87948a21f74d73014c63b9216942feaf9c4933912b32f8fa523fa9b1a5",
+        "trie/rank/wikipedia-21713.npz": "0aecca1f55de58458d4226f04e5938acf2c622eb9ca75be539b7481a2e1e3a74",
+        "trie/rank/wikipedia-5711.npz": "f312dd6c02b359e7b1ddec30deedc2b5e92b8dbe2f3d6d17164819be5dbdbb25",
+        "trie/rank/wikipedia-8849.npz": "3b2327ed76f6e5d409e6c4a7068923eb0b0318b8743ccb7aeffa3d012db7b5b8"
+      },
+      "max_error": 0.0,
+      "reconciled": 252,
+      "rows": 84,
+      "summary_sha": "ac35e95855ac0112bef4dee81279ddc231e6052e433b9735faeb55a657b57f94"
+    },
+    "reserve": {
+      "bound_checks": 999936,
+      "files": {
+        "reserve/source-21713/fresh-alias.npz": "65a4ec6bf368e3d6ea2d380c80b877838abc747f94f0b0a295f822eb9cb05e59",
+        "reserve/source-21713/fresh-clean.npz": "df922d50a4257789edeccaaa5088ea75c2244e7ca0a95049fe8d1088aaaa7321",
+        "reserve/source-21713/freshguard.npz": "56e120194d923918381003f171ac7937cdd44c41eafc4ec4b9bffc41fb24348f",
+        "reserve/source-21713/wikipedia.npz": "b1439e9e2c89004ec03cd2148d22b37bee2e9480be6b14736dfa1139ce0b72cd",
+        "reserve/source-5711/fresh-alias.npz": "eb57805e4f20409e501d9489409b4c56341a93c3273bf67365ae1bc7021e1268",
+        "reserve/source-5711/fresh-clean.npz": "2c205f2c9644ed2e5d7ae86dcf75b8cfc3380a32648ab3e0cdf34e745480692b",
+        "reserve/source-5711/freshguard.npz": "a76252339d48ea0a72a44ea0f2e69cc2f5e0896d7c6f0c2998acda714e55beb4",
+        "reserve/source-5711/wikipedia.npz": "50a46b0d7559698916973451bbd2ad3d530061312c87e0e8644c43f3177ff973",
+        "reserve/source-8849/fresh-alias.npz": "6a0cebd485f1508a1f2b5957be009b7fb065120e35f20307e6db59a4de0a4398",
+        "reserve/source-8849/fresh-clean.npz": "9de60329e2717862b061ac83608ac3d0fd8c4a3a8862ce27c885fee0a0cad13c",
+        "reserve/source-8849/freshguard.npz": "cb6637b7d1c3d150302af2c4bc802cd5b1ca1f1a2dc0df2a8243033b56124385",
+        "reserve/source-8849/wikipedia.npz": "a1c5ec469ede059f317c653802068f868bf84a36a43c466974f097e948e3062c"
+      },
+      "max_error": 0.0,
+      "reconciled": 1224,
+      "rows": 408,
+      "summary_sha": "a9c1f149801f18e16c7cd9c11c96c618cd7bb4f9e5b70ab49bcfe1844b371e31"
+    },
+    "routing": {
+      "bound_checks": 370944,
+      "files": {
+        "routing/books-21713.npz": "cda5b920b14a31275f7d6f6f86460cc72f0e07b3d61d7a1f22b3ae946cc8840d",
+        "routing/books-5711.npz": "88e627311b8bad7b52bfe9376fc4e7b0f5a88d44f6267162fd82582e8560141a",
+        "routing/books-8849.npz": "c778a058530b8cfd3af513224c62d8aae13083ff0f3db5269253102251ba6687",
+        "routing/dev-21713.npz": "9f72626fa35c960a2c00bc4b3f4d8ada281ec53fffc554c71fff48e594a67b9e",
+        "routing/dev-5711.npz": "a344effb89dee8b4bb1f089cac6b79d663ffa67a2e305f64312491543c514da7",
+        "routing/dev-8849.npz": "6d6c3608045736baec293d2fe977b2f178635cb3e436d941f48fa2caf5f0b9c3",
+        "routing/stories-21713.npz": "13ce301273e73ecef307a0dfba6afb2f99d40ba1f132c215f159c5b6244308d2",
+        "routing/stories-5711.npz": "95a0a31cd5fcd6432fbb24c44314315e4249621205e6e598d5084d6494a74549",
+        "routing/stories-8849.npz": "b1590252af32616968b803909ccf5217b907f7835c997a81771211e2807a128f",
+        "routing/wiki-21713.npz": "256e5a33d8aa7e204335a58d08a274fd42d5c1dcc168ace8ac759fc80d70f32a",
+        "routing/wiki-5711.npz": "33f0e468be77d411b932be3a13a34397498646717f124ed8b023b19206fc6414",
+        "routing/wiki-8849.npz": "720999f07b5655fc8e007f44982065b3b351aaa91dc24d80215fe88c7fa36050"
+      },
+      "max_error": 1.7763568394002505e-15,
+      "reconciled": 672,
+      "rows": 336,
+      "summary_sha": "8091228b62d75acfea14381865b210c0bca0471530a22fef87807e71a9f6c19b"
+    },
+    "routing-pairs": {
+      "bound_checks": 0,
+      "max_error": 1.1102230246251565e-16,
+      "reconciled": 9408,
+      "rows": 1344,
+      "summary_sha": "bb3e605b25dcd85b504ba4b2dda35990ff707cf4829a7b38c2d30f041addef90"
+    },
+    "segments": {
+      "bound_checks": 600576,
+      "files": {
+        "segments/books-21713.npz": "60a866d50f5d779f9b0038b433fec08804f727fa7d995c8e99473e866cde807b",
+        "segments/books-5711.npz": "685dbe4e9144d53894b7706dc0825ab76320b992d3fbf08b9d080c683c1de7a6",
+        "segments/books-8849.npz": "ab4adc8e84c7fa4d8d0656f1ff8183104e2b88b3ccd2b3ad00776bf3bb97e5b8",
+        "segments/dev-21713.npz": "b00606fea5be3e1143ea8ef7dc7583ae00f3acc21c388af4fdef5068e04a2c68",
+        "segments/dev-5711.npz": "935191ab040635bf365f214aa0492b274a1b6d3fb7d0fa8b09586af6c651dd95",
+        "segments/dev-8849.npz": "e4c7a9c6668f012f7ba43e94abc1ddcb1c8477fcfa5d1ff5609a70ef41f59525",
+        "segments/stories-21713.npz": "17e7c904dac7d3406a8bda05f76d1ac9fabce929fbac8b7e6d2976352362d835",
+        "segments/stories-5711.npz": "46933dfb08de1dae7314442a1bd00a0b97578a1abc7159e0f061f0d1c74e6097",
+        "segments/stories-8849.npz": "698a6b34e79f2eb5768cac45374b400d419487222df60f61cbd651ed54aa5caf",
+        "segments/wiki-21713.npz": "5f18d007c8995ff0790c2e53c06ec4a145b8f03cb7db582f115f549cad83139e",
+        "segments/wiki-5711.npz": "99900e47327f3dcce3942dcb56b2bf19c19843e96a75bbf84b2122f94d961d2a",
+        "segments/wiki-8849.npz": "16656988c5bd4f8c6e0504bc8ac1a858ae80ba51ab1611f2464798d8506a365a"
+      },
+      "max_error": 0.0,
+      "reconciled": 816,
+      "rows": 272,
+      "summary_sha": "a10987ae8a4b944245003b4fe4071e7be56dcc3d28727633febb930b98368bea"
+    },
+    "speed": {
+      "bound_checks": 940800,
+      "files": {
+        "speed/books-21713.npz": "cbc1904c96cf740960d644965ad93a0b1856c86390b7daeef746ecd95d39a4ef",
+        "speed/books-5711.npz": "84a4b17ac26819bbc2f667243b757afc5439e6febfc55a3231a6f6fffe5c50f8",
+        "speed/books-8849.npz": "677bf391cfc272b9d015c9eb8f4639e121f5eb9fdbd5f7c1025d99b11a62af7d",
+        "speed/dev-21713.npz": "0cc1446cb36965f5899d4c9fce7da84cfd84d27e7435f80f8252e12a8bd6e4b7",
+        "speed/dev-5711.npz": "1931e831c9b26a74cc0aee1af4bf0f0f94918ac88c88ba656ad7467d5333c064",
+        "speed/dev-8849.npz": "36bc842343c075d8c12accfa971b4fca59d55721c05fbf0c308170ef2a198434",
+        "speed/speed-prose-21713.npz": "eb7e2a0f152bdf236aadad85212bf8bd66b750cc53d24fb82c2561e6560d893a",
+        "speed/speed-prose-5711.npz": "e3c1b933ad648cf5e48f46d4bdc8b693ba4b3bb34873bd2436491568418095f3",
+        "speed/speed-prose-8849.npz": "064740997fc7e11587710596bbd30b8fb247f23485cd16f78f8941751d64ac1b",
+        "speed/speed-wiki-21713.npz": "b23c93003957e05031f7dd1954038175f6c0ddfe75288ff1c153360b7f9d8515",
+        "speed/speed-wiki-5711.npz": "3b392135b5f4f187eef0b27c7820d64e00b1600b662b4f1f201c6597564e1d85",
+        "speed/speed-wiki-8849.npz": "ff827219e5ec220f9a1cb392efe758fac085bb5b71f55a36a072f4a3a1f40d43",
+        "speed/stories-21713.npz": "c58baa78aa8d6fb6712c4f536d5de5584f1799ad3b961a2a89c1b6c3c48b97af",
+        "speed/stories-5711.npz": "ed5d6ebfb566acdb2ce58bd5e35aa6f3b197fa5db00c3f9a79e4794bdcc66272",
+        "speed/stories-8849.npz": "3d2e3b55db785c062acc8bc9a95729b77bbcecf0490029e51be21ace16592d38",
+        "speed/wiki-21713.npz": "c52af55c8ba5570606d2afe045955030b1343c6019f8d92250ec33b538084699",
+        "speed/wiki-5711.npz": "b3e0e9e6bbaac902ef38f32d5487394a6f3a7bf35c4441ae6bc2d1bf52be3e0a",
+        "speed/wiki-8849.npz": "5acbe4d58abcd4da770c3204da34f167545342c755d727b6a645cf21e3318cf7"
+      },
+      "max_error": 1.7763568394002505e-15,
+      "reconciled": 1680,
+      "rows": 840,
+      "summary_sha": "f851e1e89f298c052d4a4008f1409e57d5c8471f854e72a66655910f3d96c0a2"
+    },
+    "speed-pairs": {
+      "bound_checks": 0,
+      "max_error": 4.440892098500626e-16,
+      "reconciled": 41120,
+      "rows": 5140,
+      "summary_sha": "42bd8db3e08d9cc895a9ea96144fb88c086ab4ef91837174153c5a3f4ec34e19"
+    },
+    "trie": {
+      "bound_checks": 401952,
+      "files": {
+        "trie/books-21713.npz": "b3361c43ab4b17d6aface8fa0d3603c3ad1aa7bebb146954cdab319a66e41774",
+        "trie/books-5711.npz": "685416f9c3cd224edabef46f97bfe194c0b35824f0676cf3462bbed6fcdbbc19",
+        "trie/books-8849.npz": "f156a900295090e839ad370aa78aa6efb5d8433ed3fd1a2d853ba647a8bc4950",
+        "trie/develop-21713.npz": "65d79f135708577873ad65922e6d57e422fd35cb715052e2227dd8631b07ac04",
+        "trie/develop-5711.npz": "d545362bede5ac9284790d1eaa5a7ab440a36533885f0741bacd1e6078427efe",
+        "trie/develop-8849.npz": "81d5c7b47c51f518346e4fa1b2d9c2583fb5c14388e9e09827aa7fad922e38ca",
+        "trie/wikipedia-21713.npz": "f92a87fb63f95bba5df3d0e3511ba7ce625d79188834545a6dac010e1deda5a8",
+        "trie/wikipedia-5711.npz": "db3588d8f8ff9bc53e6ade7fb0d702c7237dd587f752058f334365722721bc24",
+        "trie/wikipedia-8849.npz": "22e1b8517a8d72e810771abe2e34b9b067ef47d903bc2a390ccc21b2a2d1bcc4"
+      },
+      "max_error": 0.0,
+      "reconciled": 384,
+      "rows": 96,
+      "summary_sha": "4de0f3709caafd8fb1073425fcd02b3a77a7fc8a74356e92119706c8a85a2f3e"
+    }
+  }
+}

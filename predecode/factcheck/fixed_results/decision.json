@@ -1,0 +1,14 @@
+{
+  "H1_accuracy": true,
+  "H2_sensitivity": true,
+  "block_count": 16,
+  "bootstrap": 5000,
+  "elapsed": 206.0648475900016,
+  "input_hash": "7e075be0266a63bd64b184017d8b746e101c5c820804434049395c888d132da4",
+  "n": 1024,
+  "peak_MiB": 923.22265625,
+  "positive": 547,
+  "restricted": false,
+  "seed": 261230,
+  "tested_packet_count": 128
+}

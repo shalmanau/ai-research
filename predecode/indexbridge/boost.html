@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Добавка одному токену</title>
+<style>
+:root{color-scheme:light;--ink:#172933;--muted:#47616c;--rule:#d8e2e4;--pass:#00684e;--passwash:#dff5e8;--fail:#98341f;--failwash:#feeae3;--white:#fff;--paper:#f0f3f4;--navy:#132e3a;--tag:#a4f5c5}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 system-ui,-apple-system,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1070px;margin:auto;padding:0 24px}
+header{background:var(--navy);color:var(--white);padding:33px 0}
+h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;line-height:1.04;max-width:820px;margin:9px 0 15px}
+h2{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:0 0 9px}
+header p{max-width:720px;color:#d9e8ee;margin:0}
+.tag{color:var(--tag);letter-spacing:.13em;font-weight:650;font-size:12px}
+section{margin:18px 0;border-radius:14px;background:var(--white);border:1px solid var(--rule);padding:20px}
+.controls{display:grid;grid-template-columns:1.12fr 1.15fr 1.1fr auto;align-items:end;gap:22px}
+label{display:block;font-weight:620;font-size:14px}
+input[type=range]{width:100%;margin:12px 0 6px;accent-color:var(--pass)}
+select,button{font:inherit;border:1px solid #afc1c6;border-radius:8px;padding:8px 11px;width:100%;background:#fff;color:inherit;margin-top:8px;cursor:pointer}
+button{color:#fff;background:var(--pass);border-color:transparent;font-weight:650;white-space:nowrap}
+button:focus,select:focus,input:focus{outline:3px solid #ca9503;outline-offset:3px}
+output{float:right;color:var(--pass)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.box{padding:16px 19px;background:white;border-radius:12px;border:1px solid var(--rule)}
+.best{background:#e2f5eb;border-color:#94ccb2}
+.big{font-size:36px;font-weight:690;letter-spacing:-.04em;line-height:1.25}
+.small{font-size:13px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;margin:7px 0;flex-wrap:wrap}
+.chip{display:inline-block;min-width:28px;padding:4px 8px;border-radius:5px;text-align:center;background:#e6edf0;font-weight:620}
+.best .chip,.hit{background:var(--passwash);color:var(--pass)}
+.best .chip{background:#b4e5cf}
+.miss{background:var(--failwash);color:var(--fail)}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}
+th,td{text-align:right;border-top:1px solid var(--rule);padding:10px}
+th{font-weight:550;color:var(--muted);font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font-weight:670}
+.freq{display:inline-block;background:#5d8aa0;height:7px;margin:0 8px 1px 0;border-radius:4px}
+.badge{font-size:13px;display:inline-block;padding:3px 7px;border-radius:5px}
+p{margin:8px 0 12px;max-width:900px}
+p:last-child{margin-bottom:0}
+.note{padding:9px 14px;border-left:3px solid #5b8b9b;background:#f2f7f8;font-size:14px}
+summary{font-weight:650;cursor:pointer}
+details{border-top:1px solid var(--rule);padding-top:12px}
+@media(max-width:850px){.controls{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:span 2}.big{font-size:30px}}
+@media(max-width:520px){main,header>div{padding:0 12px}section{padding:14px}.controls{gap:10px}.stats{grid-template-columns:1fr}.stats>div:last-child{grid-column:auto}.box{padding:12px 14px}.big{font-size:26px}select,button{font-size:14px}.tag{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="tag">ОФЛАЙН · ОБЩАЯ СЛУЧАЙНОСТЬ · 8 ТОКЕНОВ</div>
+<h1>Как предсказать ответ после правки одного веса</h1>
+<p>Было восемь возможных токенов. Один из них получил прибавку к вероятности. Подсказчик знает старый прогноз и случайные числа модели. Какой токен изменили, он не знает.</p>
+</div></header>
+<main>
+<section>
+<div class="controls">
+<div><label for="profile">Старый прогноз q</label><select id="profile"><option value="skew">Неравномерный</option><option value="flat">Равномерный</option><option value="spike">Точечный</option></select></div>
+<div><label for="alpha">Вес смеси α <output id="alphaValue"></output></label><input id="alpha" type="range" min="0" max="100" step="1" value="35"></div>
+<div><label for="budget">Подсказок K <output id="budgetValue"></output></label><input id="budget" type="range" min="1" max="7" step="1" value="3"></div>
+<div><button id="another">Новые часы</button></div>
+</div>
+<p class="small" id="seed"></p>
+</section>
+<div class="stats" aria-live="polite">
+<div class="box"><div>Порядок по старому q</div><div class="big" id="regular"></div><div class="chips" id="usual"></div></div>
+<div class="box best"><div>Порядок по остаткам</div><div class="big" id="residual"></div><div class="chips" id="smart"></div></div>
+<div class="box"><div>Лучший возможный список</div><div class="big" id="maximum"></div><div class="small" id="exhaustive"></div></div>
+</div>
+<section>
+<div class="row"><h2>Все восемь вариантов правки</h2><span id="winner" class="small"></span></div>
+<p class="small">В строке i новый закон p равен (1−α)q + αeᵢ. Например, при α=35% прежние вероятности умножаются на 0,65, затем к выбранной прибавляется 0,35. Для всех строк и обоих методов часы одинаковы.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Правка</th><th>Старое q</th><th>Часы E</th><th>Остаток</th><th>Ответ</th><th>Обычный</th><th>По остаткам</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="note" id="interpretation"></p>
+</section>
+<section>
+<h2>Почему порядок работает сразу для всех α</h2>
+<p>У токенов есть независимые экспоненциальные часы E. Побеждает наименьшее отношение Eᵢ/qᵢ. Обозначим первое время через T. После добавки к одному весу выиграть может прежний победитель или изменённый токен. Для каждого соперника вычтем qᵢT из Eᵢ. Чем меньше этот остаток, тем меньшей добавки хватит, чтобы он вышел вперёд.</p>
+<p>В список входит прежний победитель и ближайшие по остаткам конкуренты. Для любой силы правки и этих же часов такой список охватывает максимум из восьми вариантов. Сдвигайте α. Оба списка останутся на месте, а ответы модели изменятся.</p>
+<details><summary>Что произойдёт при повторении на новых часах</summary>
+<p id="average"></p>
+<p class="small">Для равновероятного выбора исправленного токена минимальная средняя вероятность промаха равна (7α/8) × ∏ от j=2 до K из [(8−j)α / (1+(8−j)α)]. Это значение не зависит от q. Оно относится к одной добавке и фиксированному Gumbel-max. Ошибки произвольного расхождения двух языковых моделей так не оцениваются.</p>
+</details>
+</section>
+<section>
+<h2>Что здесь проверено</h2>
+<p class="small">Показаны модельные распределения. Нейросеть и сеть передачи данных не используются. При каждом изменении параметров страница заново вычисляет восемь ответов, обе выдачи и все подмножества из K токенов. Оба порядка детерминированы при данных q и часах. При нулевой оценке токена обычный порядок ставит его после всех положительных и разрешает ничьи по номеру. Цель сравнения — показать точное условие попадания, а не измерить скорость модели.</p>
+<p class="small">Начальные часы выбраны для наглядной разницы между порядками. Кнопка меняет их независимо от результата. Доли у верхних карточек относятся к показанным восьми вариантам.</p>
+</section>
+</main>
+<script>
+'use strict';
+const labels='ABCDEFGH'.split('');
+const qs={skew:[.41,.2,.13,.08,.07,.05,.04,.02],flat:Array(8).fill(.125),spike:[1,0,0,0,0,0,0,0]};
+const ids=Array.from(labels,(_,i)=>i);
+function clocks(seed){
+ let x=seed|0;
+ return ids.map(()=>{x=x+0x6D2B79F5|0;let z=x;z=Math.imul(z^z>>>15,z|1);z^=z+Math.imul(z^z>>>7,z|61);return -Math.log(((z^z>>>14)>>>0)+.5)+Math.log(4294967296)});
+}
+function sorted(score){return ids.slice().sort((i,j)=>score(i)-score(j)||i-j)}
+function calculate(q,a,k,e){
+ const ordinary=sorted(i=>e[i]/q[i]);
+ const j=ordinary[0],t=e[j]/q[j];
+ const residual=ids.map(i=>i===j?0:e[i]-q[i]*t);
+ const ranked=sorted(i=>residual[i]);
+ const answers=ids.map(i=>sorted(l=>e[l]/((1-a)*q[l]+(l===i?a:0)))[0]);
+ const hits=L=>answers.reduce((v,i)=>v+Number(L.includes(i)),0);
+ const usual=ordinary.slice(0,k),smart=ranked.slice(0,k);
+ let top=-1,checked=0;
+ for(let bits=1;bits<256;bits++){
+  const L=ids.filter(i=>bits&(1<<i));
+  if(L.length===k){checked++;top=Math.max(top,hits(L))}
+ }
+ const active=answers.filter(i=>i!==j).length;
+ if(hits(smart)!==top || top!==8-Math.max(0,active+1-k))throw Error('Несовпадение перебора и формулы');
+ let average=7*a/8;
+ for(let i=2;i<=k;i++)average*=(8-i)*a/(1+(8-i)*a);
+ return {j,t,residual,answers,usual,smart,x:hits(usual),y:hits(smart),top,checked,active,average};
+}
+const item=id=>document.getElementById(id);
+const show=(id,x)=>{item(id).textContent=x};
+const format=x=>x.toFixed(3).replace('.',',');
+const percent=x=>(100*x).toFixed(2).replace('.',',')+'%';
+const chips=x=>x.map(i=>'<span class="chip">'+labels[i]+'</span>').join('');
+const badge=ok=>ok?'<span class="badge hit">Есть</span>':'<span class="badge miss">Промах</span>';
+let seed=20;
+function refresh(){
+ const q=qs[item('profile').value],a=Number(item('alpha').value)/100,k=Number(item('budget').value);
+ const e=clocks(seed);
+ const r=calculate(q,a,k,e);
+ show('alphaValue',String(Math.round(a*100))+'%');
+ show('budgetValue',String(k));
+ show('seed','Номер случайной ленты '+seed+'. Меняйте прогноз и размер списка на одной и той же ленте.');
+ show('regular',r.x+' из 8');
+ show('residual',r.y+' из 8');
+ show('maximum',r.top+' из 8');
+ show('exhaustive','Подмножеств размера '+k+' проверено '+r.checked+'.');
+ item('usual').innerHTML=chips(r.usual);
+ item('smart').innerHTML=chips(r.smart);
+ show('winner','Прежний победитель '+labels[r.j]+' · первое время '+format(r.t));
+ item('rows').innerHTML=ids.map(i=>'<tr><td>'+labels[i]+'</td><td><span class="freq" style="width:'+Math.round(q[i]*70)+'px"></span>'+String(Math.round(1000*q[i])/10).replace('.',',')+'%</td><td>'+format(e[i])+'</td><td>'+format(r.residual[i])+'</td><td><strong>'+labels[r.answers[i]]+'</strong></td><td>'+badge(r.usual.includes(r.answers[i]))+'</td><td>'+badge(r.smart.includes(r.answers[i]))+'</td></tr>').join('');
+ show('interpretation','Прежний ответ '+labels[r.j]+' сохраняется в '+(8-r.active)+' из восьми случаев. Других возможных ответов '+r.active+'. При таком K минимальное число промахов равно '+(8-r.top)+'. Перебор и расчёт по остаткам совпали.');
+ show('average','Если все восемь направлений правки равновероятны, средняя точность по бесконечному числу новых лент составит '+percent(1-r.average)+'. На данной ленте получилось '+percent(r.y/8)+'.');
+}
+['profile','alpha','budget'].forEach(id=>item(id).addEventListener('input',refresh));
+item('another').addEventListener('click',()=>{seed++;refresh()});
+refresh();
+</script>
+</body></html>

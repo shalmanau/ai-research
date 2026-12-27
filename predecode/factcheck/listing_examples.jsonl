@@ -1,0 +1,4 @@
+{"id":"missing","record":{"name":"Glassleaf Cafe","attributes":{"WiFi":null,"OutdoorSeating":true,"RestaurantsReservations":false}},"answer":"The cafe does not offer Wi-Fi. Outdoor seating is available."}
+{"id":"negative","record":{"name":"Glassleaf Cafe","attributes":{"WiFi":"no","OutdoorSeating":true,"RestaurantsReservations":false}},"answer":"The cafe does not offer Wi-Fi. Outdoor seating is available."}
+{"id":"contradicted","record":{"name":"Glassleaf Cafe","attributes":{"WiFi":"free","OutdoorSeating":true,"RestaurantsReservations":false}},"answer":"The cafe does not offer Wi-Fi. Outdoor seating is available."}
+{"id":"uncertain","record":{"name":"Glassleaf Cafe","attributes":{"WiFi":null,"OutdoorSeating":true,"RestaurantsReservations":false}},"answer":"Wi-Fi availability is not specified. The cafe takes reservations."}

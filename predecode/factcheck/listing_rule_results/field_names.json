@@ -1,0 +1,23 @@
+{
+  "casual": "Ambience.casual",
+  "classy": "Ambience.classy",
+  "divey": "Ambience.divey",
+  "garage": "BusinessParking.garage",
+  "groups": "RestaurantsGoodForGroups",
+  "hipster": "Ambience.hipster",
+  "intimate": "Ambience.intimate",
+  "lot": "BusinessParking.lot",
+  "music": "Music",
+  "outdoor": "OutdoorSeating",
+  "parking": "BusinessParking",
+  "reservations": "RestaurantsReservations",
+  "romantic": "Ambience.romantic",
+  "street": "BusinessParking.street",
+  "takeout": "RestaurantsTakeOut",
+  "touristy": "Ambience.touristy",
+  "trendy": "Ambience.trendy",
+  "upscale": "Ambience.upscale",
+  "valet": "BusinessParking.valet",
+  "validated": "BusinessParking.validated",
+  "wifi": "WiFi"
+}

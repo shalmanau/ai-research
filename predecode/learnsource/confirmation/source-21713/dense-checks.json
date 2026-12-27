@@ -1,0 +1,410 @@
+[
+  {
+    "max_error": 6.938893903907228e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "raw"
+  },
+  {
+    "max_error": 2.710505431213761e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "center"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "shiftAtTest"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "global"
+  },
+  {
+    "max_error": 1.3877787807814457e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "direct"
+  },
+  {
+    "max_error": 1.3877787807814457e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "restricted"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "restrictedDirect"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "addRule"
+  },
+  {
+    "max_error": 1.3877787807814457e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "constantRule"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeDirect"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeRestricted"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-center-cal"
+  },
+  {
+    "max_error": 5.421010862427522e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-center-cal"
+  },
+  {
+    "max_error": 1.734723475976807e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-global-cal"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-global-cal"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-target-cal"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-target-cal"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-uniform-cal"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-uniform-cal"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-003"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-005"
+  },
+  {
+    "max_error": 2.710505431213761e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-010"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-equalAcc"
+  },
+  {
+    "max_error": 1.734723475976807e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-equalCost"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-003"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-005"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-010"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-equalAcc"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-equalCost"
+  },
+  {
+    "max_error": 1.3877787807814457e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-003"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-005"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-010"
+  },
+  {
+    "max_error": 6.938893903907228e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-equalAcc"
+  },
+  {
+    "max_error": 5.421010862427522e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-equalCost"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "raw"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "center"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "shiftAtTest"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "global"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "direct"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "restricted"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "restrictedDirect"
+  },
+  {
+    "max_error": 2.168404344971009e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "addRule"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "constantRule"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeDirect"
+  },
+  {
+    "max_error": 5.421010862427522e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeRestricted"
+  },
+  {
+    "max_error": 1.1102230246251565e-16,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-center-cal"
+  },
+  {
+    "max_error": 1.1102230246251565e-16,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-center-cal"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-global-cal"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-global-cal"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-target-cal"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-target-cal"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "small-uniform-cal"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "large-uniform-cal"
+  },
+  {
+    "max_error": 3.469446951953614e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-003"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-005"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-010"
+  },
+  {
+    "max_error": 1.734723475976807e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-equalAcc"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "largeOrdinary-equalCost"
+  },
+  {
+    "max_error": 5.421010862427522e-20,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-003"
+  },
+  {
+    "max_error": 0.0,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-005"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-010"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-equalAcc"
+  },
+  {
+    "max_error": 5.551115123125783e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "ordinary-equalCost"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-003"
+  },
+  {
+    "max_error": 2.7755575615628914e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-005"
+  },
+  {
+    "max_error": 1.0842021724855044e-19,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-010"
+  },
+  {
+    "max_error": 6.938893903907228e-18,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-equalAcc"
+  },
+  {
+    "max_error": 1.3877787807814457e-17,
+    "prefix": 12,
+    "queries": 24,
+    "rule": "protected-equalCost"
+  }
+]

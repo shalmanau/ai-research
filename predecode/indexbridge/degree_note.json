@@ -1,0 +1,23 @@
+{
+  "checked": 65536,
+  "surjective_star_face_pass": 3696,
+  "nonzero": 144,
+  "example": [
+    3,
+    2,
+    3,
+    2,
+    1,
+    1,
+    0,
+    0
+  ],
+  "terms": [
+    0,
+    -1,
+    0,
+    0,
+    0,
+    0
+  ]
+}

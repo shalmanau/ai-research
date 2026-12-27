@@ -1,0 +1,6 @@
+Technical checks on calibration inputs, no reported logits.
+Calibration lengths 23 62 [43, 43, 43, 43, 43, 43, 43, 43, 62, 62, 62, 62, 62, 62, 62, 62]
+U8 groups 74
+Verified 8 groups 110770585 21714302cbf468c07ca4af4e40d283cee7397f7efff9c6c38a595bc0239dcd2d
+Verified 74 groups 110672043 3f69dba2aefc7d23d7aed7e344d2780e76a9ee2d183b685a6b86b455613ff5c0
+No logits retained. Peak MiB 1735.48046875

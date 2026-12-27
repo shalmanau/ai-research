@@ -1,0 +1,52 @@
+[
+  {
+    "seed": 21713,
+    "max_rebatch_error": 2.116034140797751e-06,
+    "n": 31,
+    "head": "post-tiny-hybrid",
+    "nll": 4.272236901261697,
+    "base_nll": 4.269408745763195,
+    "worst_positive_prefix": 0.0028588308802255822,
+    "correct": 9
+  },
+  {
+    "seed": 21713,
+    "max_rebatch_error": 2.5918320822881924e-06,
+    "n": 31,
+    "head": "counts-hybrid",
+    "nll": 4.2722581177951575,
+    "base_nll": 4.269408745763195,
+    "worst_positive_prefix": 0.002873131844973642,
+    "correct": 9
+  },
+  {
+    "seed": 21713,
+    "max_rebatch_error": 2.0739060824226385e-06,
+    "n": 31,
+    "head": "full-residual-dual",
+    "nll": 4.272228571271538,
+    "base_nll": 4.269408745763195,
+    "worst_positive_prefix": 0.0028508872729493834,
+    "correct": 9
+  },
+  {
+    "seed": 21713,
+    "max_rebatch_error": 2.6004366198151274e-06,
+    "n": 31,
+    "head": "local-tiny-post-hybrid",
+    "nll": 4.27233444924057,
+    "base_nll": 4.269408745763195,
+    "worst_positive_prefix": 0.0029354606026458898,
+    "correct": 9
+  },
+  {
+    "seed": 21713,
+    "max_rebatch_error": 1.944374623974454e-06,
+    "n": 31,
+    "head": "corpus-full-residual-dual",
+    "nll": 4.2723727631977155,
+    "base_nll": 4.269408745763195,
+    "worst_positive_prefix": 0.0029780334697070052,
+    "correct": 7
+  }
+]

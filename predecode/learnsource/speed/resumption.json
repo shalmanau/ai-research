@@ -1,0 +1,29 @@
+{
+  "additional_control": "test/full+xc and dev/full+xc after two completed source-transfer starts",
+  "checked_prior_artifacts": {
+    "routing/models-21713.json": "d5d3ca224964c0bc0df8fbc019bce7a6b15a203f8ba4a297189d9090c42a5b67",
+    "routing/models-5711.json": "8ad7af5a3968e857a6238fc3ada791b6c9e0cc25bcb1530ab4a2982a0a0a4b1a",
+    "routing/models-8849.json": "70ac5fe63c58935cb503674783bb53cffa7b1a1e4d0f011061189761ed1a9c4d",
+    "segments/selection-21713.json": "f60b468172e28408da08c9199a8d4d40c2ced31a279f113e5e2f322526f2b91e",
+    "segments/selection-5711.json": "80b855d21039d3b7005a92c636ffe3649a39663e151bdd62aa6fce7a787158d1",
+    "segments/selection-8849.json": "f4365f95cb3060b5838fd5a056ba63a7b8e63cfce4450b89326fea9e2a309770",
+    "segments/speed-sources.json": "bb6dd52311f78b7b54dd98777a4fe9b7b383b2e49677705063eddec1616db0d2",
+    "speed/bias-21713.json": "f9c3e2cf819bd3f9c35fa8582b66b211c10c617b8ff2e4328543f19ff3c08202",
+    "speed/bias-5711.json": "0b9cd0804a89c366cec3d636a0978c8cd679645f09c9f1b21115c6738dfbe2d1",
+    "speed/bias-8849.json": "d0ba44e4fc544093b08bc4d4c4b1069f8959dab8914f7feff167c5369386b357",
+    "speed/cases.csv": "286794b3bba537d52393bb8c21684136647121ace70a68b2a4d1ae8eaecde706",
+    "speed/models-21713.json": "ee1a4dddbf1b7e065601c8a16f8bc679c6bf85e5193e6f0f91bb6fd45dbf8e10",
+    "speed/models-5711.json": "425b7e192ed658b8933473902f0e10c00be3ddb1b3a0ddcbb5ad5ec5fe05458e",
+    "speed/models-8849.json": "f6cc4a3438253d1f7c0508a515701e1380dbb389d8a0aada44ce55ecac31645b",
+    "speed/selections.json": "e71d4c8e214b51ec5232a68df7b8f1efe8d68ace245710c774b8a972216ec273",
+    "speed/speed-prose-21713.npz": "eb7e2a0f152bdf236aadad85212bf8bd66b750cc53d24fb82c2561e6560d893a",
+    "speed/speed-prose-5711.npz": "e3c1b933ad648cf5e48f46d4bdc8b693ba4b3bb34873bd2436491568418095f3"
+  },
+  "initial_cutoff_utc": "2026-12-27T03:44:13Z",
+  "original_prose_starts": [
+    21713,
+    5711
+  ],
+  "resumed_utc": "2026-12-27T04:01:28Z",
+  "same_model_and_material": true
+}

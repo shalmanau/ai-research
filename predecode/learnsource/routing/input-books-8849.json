@@ -1,0 +1,20 @@
+{
+  "adjustments": {
+    "cos": 10.0,
+    "suffix": 5.0
+  },
+  "keys": [
+    "entropy",
+    "pmax",
+    "maxcos",
+    "p_history",
+    "p_continuation",
+    "p_upper"
+  ],
+  "part": "books",
+  "power": 3,
+  "rows": 1024,
+  "seed": 8849,
+  "sha": "29bb3b88b6486833043914b6e8d3bd0cb5b179d5adfbfe5932b66bb09c781f67",
+  "source": "e94feca8288f0304046a104746c7ded4b5726b07ed27b8b9c60c4540f85d7211"
+}

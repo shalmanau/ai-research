@@ -1,0 +1,18 @@
+{
+  "results/franktest_differences.csv": "583364d8ffb26c60c9991d58ea5edb940597ec078afb9e2b82432c80efcf7632",
+  "results/franktest_groups.csv": "002d83573b3702223a346dba771d4ae9c719682ed883a5c9d76951228950ec16",
+  "results/franktest_macro.csv": "e1ef2b968446c9a76d035e3399c65a203bd28c4883e5e38c465830bd6c8e1b92",
+  "results/franktest_metrics.csv": "01b77cd7517c5caaccba4a22d6b5929e87a22470e35629925d2140492ad4d47c",
+  "results/franktest_scores.tsv.gz": "3b7d556b236ef1943bf352763351b823ec29f6453b317d5c4ce555f296ae1114",
+  "results/pilot.json": "983c10080dd015b6b2b0e66c6e981db529e046a12e12885529108ca4b4e4653c",
+  "results/pilot_macro.csv": "e4fc21519c65b30423383f361aa80feec99f56eec594a7363ede08fe8f2a0e07",
+  "results/pilot_metrics.csv": "aadbfceef727619426d358016426a353c59c292e67193e286e2aee1cc51d2ea7",
+  "results/pilot_scores.tsv.gz": "dd1b414d661a19797648d2d2993bdb0c7427702f4c3cd83135cc45e389089645",
+  "results/ragtest_differences.csv": "5a58ee104786798545df0ab56a9a49b178f21e1342e6e0f511724f62113b1d28",
+  "results/ragtest_groups.csv": "8ebe766f9e69dce032cf5ba62963cdbac9d50d4ca292945cba3148ff75672ef5",
+  "results/ragtest_macro.csv": "691da82da506a1497231e73b7a93b2c6dd2876b44ad3121bb18befa0b69a753a",
+  "results/ragtest_metrics.csv": "05b6be21d720ee3c34ebd91f87c2bac8b1fe74d951ed703c73522f0d5dbff792",
+  "results/ragtest_scores.tsv.gz": "8e0b3ceb608ba1383589696962ddc8abc42e0ba44046500e3278d32902a30761",
+  "results/stage_a.csv": "0decacde23d1eddfe6e60d5a32f8c1deae05b154e16ee453dd27be85bd260e5e",
+  "results/timing.csv": "5314fcfbee9396d65146781543b0d61940b964435344550184458efb2952f65c"
+}
