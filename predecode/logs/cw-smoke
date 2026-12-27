@@ -1,0 +1,8 @@
+minilm layers 6 projections 38 prepare 5.57
+minilm 0 of 47 elapsed 13.51
+layer 383 rank 20 captures 0.9563376960017685 value 6.217403145721515
+layer 502 rank 1 captures 1.0 value 31.79964024551291
+layer 621 rank 2 captures 1.0 value 18.366213429988523
+layer 740 rank 175 captures 0.0 value 0.8663530786652829
+layer 859 rank 319 captures 0.0 value 0.2433303396489014
+layer 978 rank 240 captures 0.0 value 0.008100132822116905

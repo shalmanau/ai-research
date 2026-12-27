@@ -231,9 +231,14 @@ def main():
     run("error_paths.py")
     run("quant_checks.py")
     run("quant_audit.py")
+    run("quant_errors.py")
     run("fixed_rules.py")
     run("fixed_audit.py")
     run("wiki_audit.py")
+    run("activation_report.py")
+    run("channel_report.py")
+    run("wiki_multiplicity.py")
+    run("decisions.py")
     print("Offline point estimates verified. No inference or interval estimation performed.")
 
 

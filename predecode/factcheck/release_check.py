@@ -22,6 +22,8 @@ FOLDERS = {
     "quant_results",
     "fixed_results",
     "wiki_results",
+    "activation_results",
+    "channel_results",
     "history",
     "models",
 }
@@ -190,7 +192,8 @@ def inspect_batch(path, activation=False):
         extras = {"graph_cpu", "timing", "before_MiB", "warm_MiB", "live_MiB"}
     else:
         assert all(
-            set(p) == {"index", "name", "weight", "shape", "weight_relative_error", "max_quantization_units"}
+            set(p)
+            == {"index", "name", "weight", "shape", "weight_relative_error", "max_quantization_units"}
             for p in d["projections"]
         )
         assert set(d["choice"]) == {
@@ -212,7 +215,13 @@ def inspect_batch(path, activation=False):
             assert len(rows[key]) == n and all(isinstance(v, int) for v in rows[key])
         assert all(re.fullmatch("[a-f0-9]{64}", rows[k]) for k in ("data_sha256", "tokens_sha256"))
         for layout in stage["layouts"].values():
-            assert set(layout) == {"feed_sha256", "rows_sha256", "batch_layout_sha256", "widths", "n_batches"}
+            assert set(layout) == {
+                "feed_sha256",
+                "rows_sha256",
+                "batch_layout_sha256",
+                "widths",
+                "n_batches",
+            }
             assert all(re.fullmatch("[a-f0-9]{64}", v) for k, v in layout.items() if k.endswith("sha256"))
             assert all(isinstance(v, int) for v in layout["widths"])
         for result in stage["results"].values():
@@ -257,7 +266,13 @@ def inspect_fixed(path):
         "hashes",
     }
     assert set(d["rows"]) == {"ids", "lengths", "n_truncated", "data_sha256", "tokens_sha256"}
-    assert set(d["layout"]) == {"feed_sha256", "rows_sha256", "batch_layout_sha256", "widths", "n_batches"}
+    assert set(d["layout"]) == {
+        "feed_sha256",
+        "rows_sha256",
+        "batch_layout_sha256",
+        "widths",
+        "n_batches",
+    }
     assert all(
         isinstance(v, int)
         for seq in (d["rows"]["ids"], d["rows"]["lengths"], d["packets"], d["row_indices"])
@@ -271,25 +286,47 @@ def inspect_fixed(path):
 
 
 def inspect_wiki(path):
-    with gzip.open(path,"rt",encoding="utf-8") as f:
-        d=json.load(f)
-    assert set(d)=={"common","trials","modes"}
-    info=d["common"]
-    assert set(info)=={"groups","input_sha256","validation_sha256","overlap","host"}
-    assert len(info["groups"])==296 and sorted(i for group in info["groups"] for i in group)==list(range(2733))
-    assert set(info["host"])=={"cpu","flags","machine","python","versions","ort_build","execution","hashes","wiki_sha256"}
-    assert set(info["overlap"])=={"unique_questions","unique_answers","wiki","qnli"}
-    assert all(set(info["overlap"][t])=={"questions","answers"} for t in ("wiki","qnli"))
-    assert set(d["modes"])==set(d["trials"])<={"u8","pair","all","minilm"}
-    for mode,trial in d["trials"].items():
-        assert set(trial)=={"inputs","profile","source_sha256"}
-        assert set(trial["inputs"])=={"offsets_sha256","packets_sha256","truncated","n_batches"}
-        profile=trial["profile"]
-        assert set(profile)=={"mode","model_sha256","bytes","logits","create_cpu","run_cpu","wall","peak_MiB","repeat_delta"}
-        assert len(profile["logits"])==2733 and all(math.isfinite(x) for x in profile["logits"])
-        assert profile["mode"]==mode
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        d = json.load(f)
+    assert set(d) == {"common", "trials", "modes"}
+    info = d["common"]
+    assert set(info) == {"groups", "input_sha256", "validation_sha256", "overlap", "host"}
+    assert len(info["groups"]) == 296 and sorted(i for group in info["groups"] for i in group) == list(
+        range(2733)
+    )
+    assert set(info["host"]) == {
+        "cpu",
+        "flags",
+        "machine",
+        "python",
+        "versions",
+        "ort_build",
+        "execution",
+        "hashes",
+        "wiki_sha256",
+    }
+    assert set(info["overlap"]) == {"unique_questions", "unique_answers", "wiki", "qnli"}
+    assert all(set(info["overlap"][t]) == {"questions", "answers"} for t in ("wiki", "qnli"))
+    assert set(d["modes"]) == set(d["trials"]) <= {"u8", "pair", "all", "minilm"}
+    for mode, trial in d["trials"].items():
+        assert set(trial) == {"inputs", "profile", "source_sha256"}
+        assert set(trial["inputs"]) == {"offsets_sha256", "packets_sha256", "truncated", "n_batches"}
+        profile = trial["profile"]
+        assert set(profile) == {
+            "mode",
+            "model_sha256",
+            "bytes",
+            "logits",
+            "create_cpu",
+            "run_cpu",
+            "wall",
+            "peak_MiB",
+            "repeat_delta",
+        }
+        assert len(profile["logits"]) == 2733 and all(math.isfinite(x) for x in profile["logits"])
+        assert profile["mode"] == mode
 
-    
+
 def inspect(paths):
     names = set(paths)
     if any(not any(name.startswith(dir_name + "/") for name in paths) for dir_name in FOLDERS):
@@ -310,6 +347,24 @@ def inspect(paths):
             inspect_fixed(p)
         elif item == "wiki_results/raw.json.gz":
             inspect_wiki(p)
+        elif item in {
+            "wiki_results/u8.json.gz",
+            "wiki_results/pair.json.gz",
+            "wiki_results/minilm.json.gz",
+        }:
+            combined = json.loads(gzip.decompress((p.parent / "raw.json.gz").read_bytes()))
+            record = json.loads(gzip.decompress(p.read_bytes()))
+            key = p.name.split(".")[0]
+            assert record.pop("common") == combined["common"]
+            assert dict(record, source_sha256=checksum(item)) == combined["trials"][key]
+        elif item == "channel_results/raw.json.gz":
+            from channel_report import inspect as inspect_channels, read as read_channels
+
+            assert inspect_channels(read_channels(p))
+        elif item == "activation_results/raw.json.gz":
+            from activation_report import check, read
+
+            assert check(read(p))
         elif p.suffix == ".gz" and item != "models/term_df.bin.gz":
             raise ValueError(f"Unknown compressed payload {item}")
         elif p.suffix == ".md":
@@ -328,7 +383,9 @@ def inspect(paths):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="release preparation only, replace the manifest")
+    parser.add_argument(
+        "--write", action="store_true", help="release preparation only, replace the manifest"
+    )
     args = parser.parse_args()
     if args.write:
         paths = public_files()

@@ -31,7 +31,7 @@ def evaluate(dst,so,source,rounds,modes,alternate=None,tag='rte',seed=891534):
     blob,info,indices,batches=source
     meta=dict(host=cpu_meta(),version=rt.__version__,ort_build=rt.get_build_info(),onnx=o.__version__,
               numpy=np.__version__,input_sha=sha(blob),tokens=info,n=len(indices),tag=tag,
-              packages=len(batches),rounds=rounds,ids=indices,library=sha(Path(so).read_bytes()))
+              packages=len(batches),rounds=rounds,ids=indices,library=sha(Path(so).read_bytes()) if so is not None else None)
     record=dict(metadata=meta,runs={},orders=[],complete=False)
     sessions={};cache={}
     for mode in modes:

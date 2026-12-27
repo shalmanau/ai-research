@@ -1,0 +1,21 @@
+cq-cpu 40 of 40 oversize [56] setup 15.151
+first              725   9018  208.358 s 31.18 t/s diff 0
+last               731   8946  208.489 s 31.16 t/s diff 0
+first8             728   9066  209.765 s 30.97 t/s diff 0
+free_backoff       695  10822  230.080 s 28.24 t/s diff 0
+free_learn2        691  11037  232.061 s 28.00 t/s diff 0
+paid_learn2        691  10968  232.815 s 27.91 t/s diff 0
+strict             838  12178  272.783 s 23.82 t/s diff 0
+single            6497   6497  841.239 s 7.72 t/s diff 0
+first/single calls 88.84 [84.73,91.98]
+paid_learn2/first calls 4.69 [0.98,7.52]
+paid_learn2/last calls 5.47 [1.81,8.28]
+paid_learn2/free_backoff calls 0.58 [-2.76,3.73]
+paid_learn2/free_learn2 calls 0.00 [0.00,0.00]
+paid_learn2/single calls 89.36 [85.77,92.10]
+first/single seconds 75.23 [67.89,80.89]
+paid_learn2/first seconds -11.74 [-16.81,-5.96]
+paid_learn2/last seconds -11.67 [-17.22,-5.53]
+paid_learn2/free_backoff seconds -1.19 [-5.57,2.83]
+paid_learn2/free_learn2 seconds -0.32 [-0.77,0.19]
+paid_learn2/single seconds 72.32 [62.88,79.54]

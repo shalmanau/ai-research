@@ -1,0 +1,54 @@
+rte {'lower': 1, 'peak': 120.24747479544021, 'positive': 728, 'score': 120.24747479544021, 'upper': 1}
+previous base logits 0 classes 0
+previous lead logits 0 classes 0
+previous random logits 0 classes 0
+previous layer logits 0 classes 0
+origin 235 238
+signal lead error 526661.2619285518 residual 0.005893677717797677 mean 0.004069726677433455
+                 base [42, 146, 53] 185 reproduce 0 restore 189 new 0
+                 lead [1, 0, 240] 117 reproduce 189 restore 0 new 0
+            lead_zero [2, 0, 239] 117 reproduce 189 restore 0 new 1
+        lead_residual [43, 145, 53] 186 reproduce 3 restore 182 new 3
+            lead_mean [42, 147, 52] 186 reproduce 2 restore 183 new 3
+lead pass True
+signal layer error 459192131.42044157 residual 0.0150327045932664 mean 0.012033306637280958
+                 base [42, 146, 53] 185 reproduce 0 restore 199 new 0
+                layer [241, 0, 0] 117 reproduce 199 restore 0 new 0
+           layer_zero [241, 0, 0] 117 reproduce 199 restore 0 new 0
+       layer_residual [43, 145, 53] 178 reproduce 4 restore 189 new 3
+           layer_mean [43, 145, 53] 182 reproduce 5 restore 191 new 4
+layer pass True
+signal random error 95070.55661103487 residual 0.006535312944335785 mean 0.006526000112179218
+                 base [42, 146, 53] 185 reproduce 0 restore 11 new 0
+               random [40, 143, 58] 186 reproduce 11 restore 0 new 0
+          random_zero [40, 143, 58] 186 reproduce 11 restore 0 new 0
+      random_residual [42, 149, 50] 184 reproduce 3 restore 8 new 3
+          random_mean [44, 144, 53] 183 reproduce 5 restore 5 new 4
+random pass False
+mnli {'lower': 1, 'peak': 120.24747479544021, 'positive': 728, 'score': 120.24747479544021, 'upper': 1}
+previous base logits 0 classes 0
+previous lead logits 0 classes 0
+previous random logits 0 classes 0
+previous layer logits 0 classes 0
+origin 235 243
+signal lead error 1202831.0404544843 residual 0.005812464753498404 mean 0.003932849402731893
+                 base [340, 357, 327] 864 reproduce 0 restore 684 new 0
+                 lead [13, 10, 1001] 328 reproduce 684 restore 0 new 0
+            lead_zero [15, 12, 997] 326 reproduce 678 restore 4 new 6
+        lead_residual [338, 361, 325] 869 reproduce 7 restore 668 new 9
+            lead_mean [337, 363, 324] 873 reproduce 7 restore 669 new 10
+lead pass True
+signal layer error 1065059968.4256313 residual 0.014528962635144922 mean 0.01155130600572215
+                 base [340, 357, 327] 864 reproduce 0 restore 684 new 0
+                layer [1024, 0, 0] 340 reproduce 684 restore 0 new 0
+           layer_zero [1024, 0, 0] 340 reproduce 684 restore 0 new 0
+       layer_residual [334, 361, 329] 876 reproduce 6 restore 663 new 12
+           layer_mean [336, 362, 326] 870 reproduce 10 restore 658 new 14
+layer pass True
+signal random error 215710.44059413415 residual 0.006905307785643261 mean 0.006083660079409794
+                 base [340, 357, 327] 864 reproduce 0 restore 22 new 0
+               random [339, 357, 328] 870 reproduce 22 restore 0 new 0
+          random_zero [339, 357, 328] 870 reproduce 22 restore 0 new 0
+      random_residual [339, 360, 325] 869 reproduce 8 restore 14 new 10
+          random_mean [341, 361, 322] 872 reproduce 8 restore 14 new 13
+random pass False

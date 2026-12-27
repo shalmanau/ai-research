@@ -1,0 +1,13 @@
+task rte 0.81
+warm ordinary None None None 2.856
+warm flag None None None 7.0
+warm unsigned 38 None None 15.822
+warm control 38 None None 24.361
+warm subtract 38 None None 30.949
+summary 0 ordinary [0.121, 0.103] [0, 4, 2] 32.474
+summary 0 flag [0.233, 0.173] [0, 4, 2] 32.494
+summary 0 unsigned [0.1, 0.083] [0, 4, 2] 32.495
+summary 0 control [0.216, 0.181] [0, 4, 2] 32.495
+summary 0 subtract [0.809, 0.668] [0, 4, 2] 32.495
+task qnli 37.29
+elapsed 37.29170652400353
