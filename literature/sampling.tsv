@@ -1,0 +1,25 @@
+sample01	axpage	32	relevance	"antithetic" AND "diffusion models"
+sample02	axpage	32	relevance	"quasi-Monte Carlo" AND "diffusion models"
+sample03	axpage	32	relevance	"sampling" AND "orthogonal" AND "diffusion" AND "ensemble forecasting"
+sample04	axpage	32	relevance	"antithetic" AND "probabilistic forecasting"
+sample05	axpage	32	relevance	"antithetic" AND "ensemble forecasting"
+sample06	axpage	32	relevance	"ensemble" AND "quasi-Monte Carlo" AND "forecasting"
+sample07	axpage	32	relevance	"variance reduction" AND "forecasting" AND "flow matching"
+sample08	axpage	32	relevance	"ensemble" AND "antithetic" AND "weather"
+sample09	axpage	32	relevance	"stratified sampling" AND "diffusion models" AND "inference"
+sample10	axpage	32	relevance	"orthogonal Monte Carlo" AND "sampling"
+sample11	axpage	32	relevance	"antithetic sampling" AND "generative models" AND "evaluation"
+sample12	axpage	32	relevance	"pathfm" AND "forecast"
+sample13	axpage	32	relevance	"variance reduction" AND "probabilistic forecasting" AND "scoring"
+sample14	axpage	32	relevance	"fair" AND "ensemble forecasts" AND "CRPS"
+sample15	axpage	32	relevance	"low discrepancy" AND "flow matching"
+sample16	axpage	32	relevance	"importance sampling" AND "forecasting" AND "rare events" AND "generative"
+sample17	axpage	32	relevance	"rare events" AND "flow matching" AND "weather"
+sample18	axpage	32	relevance	"antithetic" AND "flow matching"
+sample19	axpage	32	relevance	"determinantal" AND "ensemble forecast"
+sample20	axpage	32	relevance	"structured" AND "forecasting" AND "sobol" AND "diffusion"
+sample21	or	30	relevance	antithetic diffusion
+sample22	or	30	relevance	quasi Monte Carlo diffusion
+sample23	or	30	relevance	antithetic weather
+sample24	hf	25	relevance	quasi monte carlo diffusion
+sample25	hf	25	relevance	antithetic diffusion models
