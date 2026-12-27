@@ -43,7 +43,7 @@ def docs():
     return [(i,texts[i]) for i in order]
 
 
-def select(tag,ordered):
+def select(tag,ordered,limit=224):
     files=CATALOG[tag]['files']
     def path(name):
         return CACHE/(tag+'-'+name.split('/')[-1])
@@ -70,7 +70,7 @@ def select(tag,ordered):
         prefix=sha(struct.pack('<32i',*ids[:32]))
         candidates[prefix].add(i)
         rows.append((i,digest,prefix,any(t in extra for t in ids[:32]),any(t in extra for t in ids[32:39])))
-        if len(rows)>=224:break
+        if len(rows)>=limit:break
     test=rows[32:224]
     assert len(test)==192
     width=cfg['num_key_value_heads']*cfg.get('head_dim',cfg['hidden_size']//cfg['num_attention_heads'])

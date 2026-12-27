@@ -117,6 +117,45 @@ def compare_pairs(directory):
     print(str(source.relative_to(ROOT)),len(rows),'paired rows',count,'paired summaries',flush=True)
     return dict(rows=len(rows),reconciled=count,max_error=maximum,summary_sha=sha(source),bound_checks=0)
 
+def independent_books():
+    """Include partially completed three-start panels without extrapolating their means."""
+    root=ROOT/'speed'
+    path=root/'by-seed.csv'
+    with path.open() as f:rows=list(csv.DictReader(f))
+    count=0;worst=0.;files={}
+    for part,seed in sorted({(r['part'],r['seed']) for r in rows}):
+        source=root/f'{part}-{seed}.npz'
+        digest=sha(source)
+        assert digest==json.loads((root/f'score-{part}-{seed}.json').read_text())['sha']
+        files[str(source.relative_to(ROOT))]=digest
+        with np.load(source,allow_pickle=False) as a:
+            names=a['names'].tolist()
+            arrays={key:a[key] for key in ('plain','safe','worst')}
+            assert arrays['worst'].max()<=.003+1.e-9
+            groups,ix=np.unique(a['topic'],return_inverse=True)
+        full=[n for n in names if n.startswith('full-')]
+        for row in rows:
+            if row['part']!=part or row['seed']!=seed:continue
+            data=arrays[row['mode']]
+            j=names.index(row['target'])
+            value=data[j]
+            assert int(row['n'])==len(value) and len(groups)==int(row['groups'])
+            best=min(full,key=lambda key:float(data[names.index(key)].mean()))
+            assert row['best_full']==best
+            checks=dict(nll=value.mean(),worst=arrays['worst'][j].max())
+            for tag in row:
+                if not tag.startswith('gain_vs_'):continue
+                ref=tag[len('gain_vs_'):]
+                d=data[names.index(best if ref=='best' else ref)]-value
+                checks[tag]=d.mean()
+                checks['wins_vs_'+ref]=(np.bincount(ix,weights=d)>0).sum()
+            for tag,amount in checks.items():
+                delta=abs(float(row[tag])-float(amount))
+                assert delta<1.e-10,(source,tag,amount,row[tag])
+                worst=max(worst,delta);count+=1
+    print('speed/by-seed.csv',len(rows),'rows',count,'independent fields',flush=True)
+    return dict(rows=len(rows),reconciled=count,max_error=worst,bound_checks=0,files=files,summary_sha=sha(path))
+
 def audit():
     records={}
     common='source-{seed}/{part}.npz'
@@ -147,6 +186,7 @@ def audit():
     for folder in ('routing','speed'):
         if (ROOT/folder/'paired.csv').exists():
             records[folder+'-pairs']=compare_pairs(folder)
+    if (ROOT/'speed/by-seed.csv').exists():records['individuals']=independent_books()
     return records
 
 if __name__=='__main__':

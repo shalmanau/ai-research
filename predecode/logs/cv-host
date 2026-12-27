@@ -32,3 +32,14 @@ subtract 439 69 40 410 0.8428246013667426 0.91
 ordinary 439 439 0 0 0.0 0.824
 unsigned 439 0 0 439 1.0 0.997
 flag 439 0 0 439 1.0 1.0
+cv-deberta host Intel(R) Xeon(R) CPU @ 2.20GHz engine 1.24.4 rounds 2
+control hist [0, 0, 277] correct 131 diff(flag) 161 831 gain 0.0 s 31.673 vs flag 0.919
+flag hist [43, 161, 73] correct 200 diff(flag) 0 0 gain 24.91 s 34.483 vs flag 1.0
+ordinary hist [0, 0, 277] correct 131 diff(flag) 161 831 gain 0.0 s 30.031 vs flag 0.871
+subtract hist [47, 159, 71] correct 208 diff(flag) 22 831 gain 27.8 s 32.065 vs flag 0.93
+unsigned hist [43, 161, 73] correct 200 diff(flag) 0 0 gain 24.91 s 34.087 vs flag 0.989
+control 204 204 0 0 0.0 0.919
+subtract 204 37 17 184 0.8186274509803921 0.93
+ordinary 204 204 0 0 0.0 0.871
+unsigned 204 0 0 204 1.0 0.989
+flag 204 0 0 204 1.0 1.0

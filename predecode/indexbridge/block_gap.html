@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Один пропуск. Сколько будет ошибок?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ee;color:#192f34;font:16px/1.53 system-ui,sans-serif}
+main{width:min(960px,100%);margin:auto;padding:28px 20px 70px}
+h1{font-size:clamp(2rem,4vw,3.35rem);letter-spacing:-.045em;line-height:1.04;margin:15px 0}
+h2{font-size:1.05rem;margin:0 0 12px}p{margin:.5em 0;max-width:76ch}
+header{margin-bottom:22px}.eyebrow{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#006658}
+a{color:#006458}code,.mono{font:600 .94rem/1.5 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.panel{padding:20px;background:white;border:1px solid #d5dad4;border-radius:16px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.stats>div{border-left:3px solid #208472;padding-left:13px;font-size:.81rem}
+.stats output{font-size:clamp(1.17rem,3vw,2rem);font-weight:700;letter-spacing:-.04em;line-height:1.28;display:block;font-variant-numeric:tabular-nums}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+button,input{font:inherit;border:1px solid #b1c2bb;border-radius:9px;padding:10px 15px;min-height:44px;background:white;color:#163833}
+button{cursor:pointer;font-weight:650}button.bit{background:#096457;color:white;border-color:#096457;font-size:1.37rem;min-width:76px}
+button:disabled{opacity:.42;cursor:default}button:hover:enabled{box-shadow:0 0 0 3px #79c7bc66}
+:focus-visible{outline:3px solid #ae5921;outline-offset:3px}
+#history{display:flex;gap:4px;flex-wrap:wrap;min-height:40px;margin:12px 0}
+.token{display:grid;border-radius:5px;text-align:center;min-width:28px;background:#d9efdf;color:#11452c;padding:3px 4px;line-height:1.21}
+.token.err{background:#f9ddc9;color:#863708}.token small{font-weight:450}.token b{font-size:1.12rem}
+.hint{font-size:.88rem;color:#435750}.note{font-weight:650;color:#125647}
+.mosaic{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.bin{padding:10px 5px 7px;text-align:center;background:#dceee9;border-radius:9px;border-bottom:3px solid #197466;font-size:.75rem}
+.bin .mono{font-size:.86rem}.bin em{display:block;font-style:normal;color:#264345;font-weight:650}
+.bin.idle{background:#f4f4ef;border-color:#dfdfd9;color:#6b7576}.bin.idle em{font-weight:450;color:#6b7576}
+details{margin-top:16px}summary{cursor:pointer;font-weight:650}#proof{border:2px solid #277768}.break{overflow-wrap:anywhere;letter-spacing:.035em}
+input{max-width:165px}.small{font-size:.87rem}
+@media(max-width:680px){main{padding:20px 12px 44px}.panel{padding:16px}.mosaic{grid-template-columns:repeat(4,minmax(0,1fr))}.stats{gap:7px}.stats>div{padding-left:6px}.bit{flex:1}.actions button:not(.bit){font-size:.91rem;padding:10px}.actions{gap:6px}}
+@media(max-width:375px){.mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.stats>div:last-child{grid-column:span 2}}
+</style></head>
+<body><main>
+<header>
+<div class="eyebrow">Предсказание последовательностей · нижняя граница</div>
+<h1>Один пропуск. Сколько будет ошибок?</h1>
+<p>Есть известная лента из 33 554 432 битов. Убрали один кусок в самом начале. Попробуйте угадать следующие биты, зная всю исходную ленту. Вы увидите, как даже голосование миллионов подходящих позиций ошибается раз за разом.</p>
+<p class="hint">Лента создаётся до первого прогноза по неизменному правилу. Соперник подбирает ответы против ваших прогнозов. В финале браузер найдёт одно место в исходнике, которое объясняет все эти ответы подряд.</p>
+</header>
+<section class="panel">
+<h2 id="status" aria-live="polite">Подготовка ленты</h2>
+<div class="stats">
+<div>Открыто битов<output id="steps">0</output></div>
+<div>Ошибок<output id="wrong">0</output></div>
+<div>Подходит позиций<output id="remaining">0</output></div>
+</div>
+<div id="history" aria-label="История прогнозов и ответов"></div>
+<p class="hint">Вверху каждой пары ваш прогноз, внизу реальный бит. Оранжевый цвет отмечает промах.</p>
+<div class="actions">
+<button class="bit" id="zero" aria-label="Предсказать 0">0</button>
+<button class="bit" id="one" aria-label="Предсказать 1">1</button>
+<button id="vote">Выбрать большинством</button>
+<button id="auto">Доиграть большинством</button>
+<button id="reset">Сначала</button>
+</div>
+<p id="ballot" class="note"></p>
+</section>
+<section class="panel" hidden id="proof">
+<h2>Проверка по записанной ленте</h2>
+<p id="answer"></p>
+<p class="small">Ответы соперника<br><code class="break" id="reply"></code></p>
+<p class="small">Срез ленты от найденной позиции<br><code class="break" id="actual"></code></p>
+<p class="note" id="verified"></p>
+</section>
+<section class="panel">
+<h2>Где мог закончиться пропуск?</h2>
+<div class="mosaic" id="bins"></div>
+<p class="hint">Число k означает, что удалено от 2ᵏ до 2ᵏ⁺¹−1 битов. Проверяем специально построенные стартовые позиции. Вне этого множества могут быть дополнительные совпадения. Цифры внизу учитывают только проверяемое множество.</p>
+</section>
+<section class="panel">
+<h2>Проверить исходник самостоятельно</h2>
+<p>Лента уже записана в памяти браузера. Все расчёты выполняются на этом устройстве. Внешних запросов нет. <a id="download" download="fixed-source.bin">Сохранить ленту, 4 МиБ</a>.</p>
+<div class="actions">
+<label for="address">Позиция с нуля</label>
+<input id="address" type="number" value="2048" min="0" max="33554431" step="1">
+<button id="show">Прочитать 48 битов</button>
+</div>
+<code id="window" class="break"></code>
+<details><summary>Как устроена ловушка</summary>
+<p>В каждом диапазоне чередуются два потока. В первом повторяется шестибитное слово. Его шесть первых битов выбираются против прогнозов. По слову с точностью до циклического сдвига определяется диапазон k. Таких классов ровно 14.</p>
+<p>Во втором потоке идут все возможные слова длины w = k − 5 в циклическом слове де Брёйна. Там соперник может навязать w ошибок. Способ укладки в исходник позволяет выбрать обе стартовые фазы одновременно. Поэтому минимум промахов равен 6 + w = k + 1. Если во время повторения первого потока вы продолжите ошибаться, промахов станет больше.</p>
+<p>Один фиксированный сдвиг воспроизводит все выведенные биты. Для любой детерминированной стратегии можно сначала мысленно сыграть всю партию, затем выбрать найденный сдвиг до её запуска. На этом примере видно, почему неизвестная длина пропуска важна. Когда длина известна, после первого промаха можно сразу сдвинуться в правильное место.</p>
+<p>В файле ленты биты идут от старшего к младшему внутри байта. Начальные позиции k = 11,…,24. В каждом диапазоне два цикла фаз, первый начинается в фазе 0 кода, второй в фазе 1, оба в фазе 0 данных. После полного оборота добавляются первые w−1 ячеек. Остаток диапазона заполнен нулями.</p>
+</details>
+</section>
+<p class="hint">Это конечный пример для худшего случая. В описании работы <code>block_gap_lower.md</code> показано, как усиливать границу вложенными потоками. Здесь измеряется только число ошибок.</p>
+</main>
+<script id="math">
+'use strict';
+const H=6, LENGTH=2**25, classes=[], tape=new Uint8Array(LENGTH/8);
+function invariant(ok){if(!ok)throw Error('Нарушена проверка конструкции')}
+function cycle(w){
+ const seq=new Uint8Array(1<<w),a=new Uint8Array(w+1);
+ let n=0;
+ function recur(t,p){
+  if(t>w){if(w%p===0)for(let i=1;i<=p;i++)seq[n++]=a[i];return}
+  a[t]=a[t-p];recur(t+1,p);
+  for(let i=a[t-p]+1;i<2;i++){a[t]=i;recur(t+1,t)}
+ }
+ recur(1,1);invariant(n===seq.length);return seq
+}
+function bit(i){return (tape[i>>3]>>(7-(i&7)))&1}
+function write(i,value){if(value)tape[i>>3]|=1<<(7-(i&7))}
+function read(pos,n){let s='';for(let i=pos;i<Math.min(pos+n,LENGTH);i++)s+=bit(i);return s}
+function prepare(){
+ for(let n=0;n<64;n++){
+  let s=n.toString(2).padStart(6,'0');
+  if(Array.from(s,(_,i)=>s.slice(i)+s.slice(0,i)).every(z=>z>=s))classes.push(s)
+ }
+ invariant(classes.length===14);
+ classes.forEach((s,index)=>{
+  let k=index+11,w=k-5,L=1<<w,d=cycle(w),span=3*L+w-1,start=1<<k;
+  invariant(4*span<=start);
+  for(let p=0;p<2;p++)for(let j=0;j<span;j++){
+   let addr=start+2*(p*span+j);
+   write(addr,Number(s[(p+j)%H]));write(addr+1,d[j&(L-1)])
+  }
+ })
+}
+prepare();
+function feasible(y) {
+ let answer=[];
+ classes.forEach((s,index)=>{
+  let k=index+11,w=k-5,jump=1<<w,remaining=w-Math.floor(y.length/2),phases=[];
+  if(remaining>=0)for(let i=0;i<H;i++){
+   let valid=true;
+   for(let p=0;p<y.length;p+=2)if(Number(s[(i+p/2)%6])!==y[p]){valid=false;break}
+   if(valid)phases.push(i)
+  }
+  answer.push({s,k,w,jump,phases,n:phases.length*(1<<Math.max(0,remaining))})
+ });
+ return answer
+}
+function inspect(y){
+ const pool=feasible(y),alive=pool.filter(x=>x.n>0);
+ invariant(alive.length>0);
+ const total=alive.reduce((a,x)=>a+x.n,0);
+ const last=alive[0],done=y.length===last.w*2;
+ if(y.length>=11)invariant(alive.length===1);
+ let yes=0;
+ if(y.length%2)yes=total/2;
+ else for(const z of alive)for(const i of z.phases)
+  if(Number(z.s[(i+y.length/2)%H]))yes+=z.n/z.phases.length;
+ return {pool,alive,total,done,yes,no:total-yes,k:last.k,w:last.w}
+}
+function play(y,pred){
+ const m=inspect(y);
+ invariant(!m.done);
+ return y.length>=2*H && y.length%2===0 ? y[y.length-2*H]:1-pred
+}
+function locate(y){
+ const m=inspect(y);invariant(m.done);
+ const b=m.alive[0],L=1<<b.w,span=3*L+b.w-1,word=y.filter((_,i)=>i%2).join('');
+ const want=parseInt(word,2),start=1<<b.k,phase=b.phases[0];
+ let z=0;
+ for(let j=0;j<L+b.w-1;j++){
+  z=((z<<1)|bit(start+2*(j%L)+1))&(L-1);
+  if(j+1>=b.w && z===want){
+   let t=j+1-b.w,p=(phase-t)&1;
+   while((p+t)%6!==phase)t+=L;
+   invariant(t<3*L);
+   let pos=start+2*(p*span+t);
+   invariant(read(pos,y.length)===y.join(''));
+   return pos
+  }
+ }
+ throw Error('Нет подходящего сдвига')
+}
+</script>
+<script id="interface">
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('ru-RU');
+const y=[],g=[];
+$('download').href=URL.createObjectURL(new Blob([tape],{type:'application/octet-stream'}));
+function peek(){
+ let i=Number($('address').value);
+ $('window').textContent=Number.isInteger(i)&&i>=0&&i<LENGTH?read(i,48):'Введите целую позицию внутри исходной ленты.'
+}
+function paint(){
+ const m=inspect(y),wrong=y.filter((x,i)=>x!==g[i]).length;
+ $('status').textContent=m.done?'Партия завершена':('Ваш прогноз для бита № '+(y.length+1));
+ $('steps').textContent=y.length;$('wrong').textContent=wrong;$('remaining').textContent=fmt(m.total);
+ $('history').innerHTML=y.map((x,i)=>'<span class="token '+(x!==g[i]?'err':'')+'"><small>'+g[i]+'</small><b>'+x+'</b></span>').join('');
+ $('bins').innerHTML=m.pool.map(z=>'<div class="bin '+(z.n?'':'idle')+'"><em>k = '+z.k+'</em><span class="mono">'+z.s+'</span><br>'+fmt(z.n)+'</div>').join('');
+ for(const k of ['zero','one','vote','auto'])$(k).disabled=m.done;
+ $('proof').hidden=!m.done;
+ $('ballot').textContent=m.done?'Все выданные биты можно проверить ниже.':'Среди подходящих позиций за 0 голосуют '+fmt(m.no)+', за 1 — '+fmt(m.yes)+'. При равенстве выбираем 0.';
+ if(m.done){
+  const pos=locate(y);
+  invariant(wrong>=m.k+1);
+  $('answer').textContent='Если удалить первые '+fmt(pos)+' битов, получатся ровно эти ответы. Здесь k = '+m.k+'. Принудительных промахов было как минимум '+(m.k+1)+', у вас получилось '+wrong+'.';
+  $('reply').textContent=y.join('');$('actual').textContent=read(pos,y.length);
+  $('verified').textContent='Все '+y.length+' битов совпали с исходником.';
+  $('address').value=pos;peek()
+ }
+}
+function choose(bit){if(inspect(y).done)return;g.push(bit);y.push(play(y,bit));paint()}
+function majority(){const m=inspect(y);return Number(m.yes>m.no)}
+$('zero').onclick=()=>choose(0);$('one').onclick=()=>choose(1);
+$('vote').onclick=()=>choose(majority());
+$('auto').onclick=()=>{while(!inspect(y).done){let v=majority();g.push(v);y.push(play(y,v))}paint()};
+$('reset').onclick=()=>{y.length=0;g.length=0;$('address').value=2048;peek();paint()};
+$('show').onclick=peek;
+document.addEventListener('keydown',e=>{if(e.target.tagName!=='INPUT'&&!e.repeat&&(e.key==='0'||e.key==='1'))choose(Number(e.key))});
+peek();paint();
+</script>
+</body></html>

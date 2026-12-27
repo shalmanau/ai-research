@@ -21,6 +21,7 @@ def main(out,*jobs):
         op,tag,n=task.split('-');nt=1 if op=='db' else 2
         path=str(Path(out)/(op+'-'+tag+'.json.gz'))
         if op=='db':args=['intsafe.after_reject',path,tag,'32',n,'AUTO',str(nt)]
+        elif op=='dc':args=['intsafe.dc_exact',path,tag,'224',n,'1','AUTO',str(nt)]
         elif op=='da':args=['intsafe.da_check',path,tag,'32',n,'0','AUTO',str(nt)]
         elif op=='cz':args=['intsafe.decoder',path,tag,'32',n,'1','AUTO',str(nt)]
         else:raise KeyError(op)
@@ -31,5 +32,5 @@ def main(out,*jobs):
         if task.startswith('db-'):job(task)
     if proc is not None:log('factor exit',proc.wait())
     for task in jobs:
-        if task.startswith(('cz-','da-')):job(task)
+        if task.startswith(('cz-','da-','dc-')):job(task)
 if __name__=='__main__':main(*sys.argv[1:])

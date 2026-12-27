@@ -1,0 +1,14 @@
+{
+  "bytes": 4194304,
+  "classes": 14,
+  "all_windows": 6291072,
+  "critical_samples": 112,
+  "manual": 5,
+  "automatic": {
+    "k": 12,
+    "offset": 4338,
+    "errors": 13,
+    "displayed": 14,
+    "verified": true
+  }
+}

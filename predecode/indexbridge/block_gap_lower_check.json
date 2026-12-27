@@ -1,0 +1,125 @@
+{
+  "necklace_counts": [
+    2,
+    3,
+    4,
+    6,
+    8,
+    14,
+    20,
+    36,
+    60,
+    108,
+    188,
+    352
+  ],
+  "orbits": [
+    {
+      "periods": [
+        2,
+        4
+      ],
+      "w": 5,
+      "turns": 8,
+      "bits": 864,
+      "all_checks": 768
+    },
+    {
+      "periods": [
+        3,
+        6
+      ],
+      "w": 6,
+      "turns": 6,
+      "bits": 3546,
+      "all_checks": 3456
+    },
+    {
+      "periods": [
+        2,
+        4,
+        6
+      ],
+      "w": 7,
+      "turns": 16,
+      "bits": 24960,
+      "all_checks": 24576
+    },
+    {
+      "periods": [
+        3,
+        5
+      ],
+      "w": 6,
+      "turns": 1,
+      "bits": 2895,
+      "all_checks": 2880
+    }
+  ],
+  "game": [
+    {
+      "rule": "constant_zero",
+      "b": 1130,
+      "k": 10,
+      "w": 6,
+      "source_length": 2048,
+      "target_length": 12,
+      "required": 9,
+      "observed": 12
+    },
+    {
+      "rule": "constant_one",
+      "b": 140,
+      "k": 7,
+      "w": 3,
+      "source_length": 2048,
+      "target_length": 6,
+      "required": 6,
+      "observed": 6
+    },
+    {
+      "rule": "copy_original",
+      "b": 1130,
+      "k": 10,
+      "w": 6,
+      "source_length": 2048,
+      "target_length": 12,
+      "required": 9,
+      "observed": 12
+    },
+    {
+      "rule": "repeat_last",
+      "b": 1142,
+      "k": 10,
+      "w": 6,
+      "source_length": 2048,
+      "target_length": 12,
+      "required": 9,
+      "observed": 12
+    },
+    {
+      "rule": "suffix_majority",
+      "b": 332,
+      "k": 8,
+      "w": 4,
+      "source_length": 2048,
+      "target_length": 8,
+      "required": 7,
+      "observed": 7
+    },
+    {
+      "rule": "index_weighted",
+      "b": 672,
+      "k": 9,
+      "w": 5,
+      "source_length": 2048,
+      "target_length": 10,
+      "required": 8,
+      "observed": 8
+    }
+  ],
+  "weights": {
+    "binary_buckets": 512,
+    "mass": 0.9967077103739361
+  }
+}

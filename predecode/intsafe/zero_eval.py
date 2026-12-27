@@ -44,7 +44,7 @@ def local(folder='data/cvlocal'):
                 print('%21s'%variant,h,correct,'reproduce',entry['reproduce'],'restore',entry['restore'],'new',entry['new'])
             print(key,'pass',m>0 and rows[-3]['reproduce']>=.9*m and rows[-2]['restore']>=.9*m)
     save('cv-zero',rows);save('cv-ranks',items);save('cv-by-batch',schedules)
-def remote(folder='data/cvzero'):
+def remote(folder='data/cvzero',extra='data/czmain'):
     from intsafe.tables import overall
     import json
     from pathlib import Path
@@ -54,6 +54,7 @@ def remote(folder='data/cvzero'):
         print('probe',test['k'],test['n'],test['mode'],test['wrong'],test['cells'])
     for tag in ('rte','qnli','deberta'):
         path=folder+'/cv-'+tag+'.json.gz'
+        if not Path(path).exists() and tag=='deberta':path=extra+'/cv-deberta.json.gz'
         if not Path(path).exists():continue
         d=read(path);assert d['complete']
         overall(path,'cv-'+tag)

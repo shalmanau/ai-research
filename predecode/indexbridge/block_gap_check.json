@@ -1,0 +1,139 @@
+{
+  "exact_roots": 500,
+  "all_binary": {
+    "copy": {
+      "sources_up_to": 4,
+      "targets_up_to": 5,
+      "triples": 1953,
+      "observed_stream_prefixes": 1953,
+      "max_errors": 5
+    },
+    "changing_direction": {
+      "sources_up_to": 3,
+      "targets_up_to": 5,
+      "triples": 5355,
+      "observed_stream_prefixes": 945,
+      "max_errors": 5
+    },
+    "remember_key": {
+      "sources_up_to": 3,
+      "targets_up_to": 5,
+      "triples": 5355,
+      "observed_stream_prefixes": 945,
+      "max_errors": 5
+    }
+  },
+  "single_deletion": {
+    "sources_up_to": 5,
+    "prefix_start_length_combinations": 1538,
+    "max_errors": 3
+  },
+  "de_bruijn": [
+    {
+      "k": 1,
+      "source_length": 4,
+      "deleted": 3,
+      "target": [
+        1
+      ],
+      "mistakes": 1
+    },
+    {
+      "k": 2,
+      "source_length": 9,
+      "deleted": 5,
+      "target": [
+        1,
+        1
+      ],
+      "mistakes": 2
+    },
+    {
+      "k": 3,
+      "source_length": 18,
+      "deleted": 11,
+      "target": [
+        1,
+        1,
+        1
+      ],
+      "mistakes": 3
+    },
+    {
+      "k": 4,
+      "source_length": 35,
+      "deleted": 25,
+      "target": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "mistakes": 4
+    },
+    {
+      "k": 5,
+      "source_length": 68,
+      "deleted": 55,
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mistakes": 5
+    },
+    {
+      "k": 6,
+      "source_length": 133,
+      "deleted": 117,
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mistakes": 6
+    },
+    {
+      "k": 7,
+      "source_length": 262,
+      "deleted": 243,
+      "target": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mistakes": 7
+    }
+  ],
+  "long_case": {
+    "source_length": 1012,
+    "target_length": 12,
+    "deleted": 1000,
+    "start": 3,
+    "mistakes": 5,
+    "mask": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1
+    ],
+    "integer_upper": 18
+  }
+}

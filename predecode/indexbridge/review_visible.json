@@ -1,0 +1,292 @@
+{
+  "cz-qwen.json.gz": {
+    "complete": false,
+    "events": {
+      "base_block_suffix_change": {
+        "alphabetic_or_numeric": 24,
+        "clean_alphabetic_or_numeric": 24,
+        "n": 25,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 25
+      },
+      "base_bonus_only": {
+        "alphabetic_or_numeric": 9,
+        "clean_alphabetic_or_numeric": 9,
+        "n": 10,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 10
+      },
+      "base_cycle": {
+        "alphabetic_or_numeric": 5,
+        "clean_alphabetic_or_numeric": 5,
+        "n": 5,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 5
+      },
+      "base_double": {
+        "alphabetic_or_numeric": 9,
+        "clean_alphabetic_or_numeric": 9,
+        "n": 10,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 10
+      },
+      "base_first_suffix_change": {
+        "alphabetic_or_numeric": 19,
+        "clean_alphabetic_or_numeric": 19,
+        "n": 20,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 20
+      },
+      "base_reject": {
+        "alphabetic_or_numeric": 88,
+        "clean_alphabetic_or_numeric": 88,
+        "n": 94,
+        "punctuation_or_case": 6,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 94
+      }
+    },
+    "n": 192
+  },
+  "cz-smol.json.gz": {
+    "complete": true,
+    "events": {
+      "base_block_suffix_change": {
+        "alphabetic_or_numeric": 15,
+        "clean_alphabetic_or_numeric": 15,
+        "n": 15,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 15
+      },
+      "base_bonus_only": {
+        "alphabetic_or_numeric": 7,
+        "clean_alphabetic_or_numeric": 7,
+        "n": 7,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 7
+      },
+      "base_cycle": {
+        "alphabetic_or_numeric": 10,
+        "clean_alphabetic_or_numeric": 10,
+        "n": 11,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 11
+      },
+      "base_double": {
+        "alphabetic_or_numeric": 4,
+        "clean_alphabetic_or_numeric": 4,
+        "n": 4,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 4
+      },
+      "base_first_suffix_change": {
+        "alphabetic_or_numeric": 16,
+        "clean_alphabetic_or_numeric": 16,
+        "n": 18,
+        "punctuation_or_case": 2,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 18
+      },
+      "base_reject": {
+        "alphabetic_or_numeric": 86,
+        "clean_alphabetic_or_numeric": 86,
+        "n": 95,
+        "punctuation_or_case": 9,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 1,
+        "visible": 95
+      },
+      "common_block_suffix_change": {
+        "alphabetic_or_numeric": 3,
+        "clean_alphabetic_or_numeric": 3,
+        "n": 3,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 3
+      },
+      "common_bonus_only": {
+        "alphabetic_or_numeric": 2,
+        "clean_alphabetic_or_numeric": 2,
+        "n": 2,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 2
+      },
+      "common_cycle": {
+        "alphabetic_or_numeric": 4,
+        "clean_alphabetic_or_numeric": 4,
+        "n": 4,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 4
+      },
+      "common_first_suffix_change": {
+        "alphabetic_or_numeric": 4,
+        "clean_alphabetic_or_numeric": 4,
+        "n": 4,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 4
+      },
+      "common_reject": {
+        "alphabetic_or_numeric": 14,
+        "clean_alphabetic_or_numeric": 14,
+        "n": 14,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 14
+      },
+      "local_bonus_only": {
+        "alphabetic_or_numeric": 6,
+        "clean_alphabetic_or_numeric": 6,
+        "n": 7,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 7
+      },
+      "local_reject": {
+        "alphabetic_or_numeric": 25,
+        "clean_alphabetic_or_numeric": 25,
+        "n": 29,
+        "punctuation_or_case": 4,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 1,
+        "visible": 29
+      }
+    },
+    "n": 192
+  },
+  "da-smol.json.gz": {
+    "complete": true,
+    "events": {
+      "ragged_bonus_only": {
+        "alphabetic_or_numeric": 9,
+        "clean_alphabetic_or_numeric": 9,
+        "n": 9,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 9
+      },
+      "ragged_reject": {
+        "alphabetic_or_numeric": 39,
+        "clean_alphabetic_or_numeric": 39,
+        "n": 42,
+        "punctuation_or_case": 3,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 42
+      }
+    },
+    "n": 192
+  },
+  "db-smol.json.gz": {
+    "complete": true,
+    "events": {
+      "base_changed": {
+        "alphabetic_or_numeric": 19,
+        "clean_alphabetic_or_numeric": 19,
+        "n": 20,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 20
+      }
+    },
+    "n": 96
+  },
+  "dc-smol.json.gz": {
+    "complete": true,
+    "events": {
+      "base_block_suffix_change": {
+        "alphabetic_or_numeric": 9,
+        "clean_alphabetic_or_numeric": 9,
+        "n": 10,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 10
+      },
+      "base_bonus_only": {
+        "alphabetic_or_numeric": 4,
+        "clean_alphabetic_or_numeric": 4,
+        "n": 4,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 4
+      },
+      "base_reject": {
+        "alphabetic_or_numeric": 48,
+        "clean_alphabetic_or_numeric": 48,
+        "n": 49,
+        "punctuation_or_case": 1,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 1,
+        "visible": 49
+      },
+      "local_reject": {
+        "alphabetic_or_numeric": 9,
+        "clean_alphabetic_or_numeric": 9,
+        "n": 9,
+        "punctuation_or_case": 0,
+        "replacement": 0,
+        "same_display": 0,
+        "special": 0,
+        "visible": 9
+      }
+    },
+    "n": 96
+  }
+}

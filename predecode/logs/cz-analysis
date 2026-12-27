@@ -2,9 +2,17 @@ czlocal/cz-smol.json.gz cz 192 fresh 15 link True
 base 192 two_double=4 two_cycle=11 two_flip=18 two_drift=192 eight_flip=15 eight_drift=192 reject=95 positions_over_1e3=1536 identical=0 bonus_only=7
 common 32 two_double=0 two_cycle=4 two_flip=4 two_drift=32 eight_flip=3 eight_drift=32 reject=14 positions_over_1e3=256 identical=0 bonus_only=2
 local 192 two_double=0 two_cycle=0 two_flip=0 two_drift=0 eight_flip=0 eight_drift=0 reject=29 positions_over_1e3=666 identical=0 bonus_only=7
+czmain/cz-qwen.json.gz cz 192 fresh 16 link True
+base 192 two_double=10 two_cycle=6 two_flip=23 two_drift=192 eight_flip=16 eight_drift=192 reject=98 positions_over_1e3=1536 identical=0 bonus_only=7
+common 32 two_double=1 two_cycle=0 two_flip=2 two_drift=32 eight_flip=5 eight_drift=32 reject=22 positions_over_1e3=256 identical=0 bonus_only=0
+local 192 two_double=0 two_cycle=0 two_flip=0 two_drift=0 eight_flip=0 eight_drift=0 reject=24 positions_over_1e3=866 identical=0 bonus_only=6
+czmain/cz-smol.json.gz cz 192 fresh 15 link True
+base 192 two_double=4 two_cycle=11 two_flip=17 two_drift=192 eight_flip=18 eight_drift=192 reject=97 positions_over_1e3=1536 identical=0 bonus_only=7
+common 32 two_double=0 two_cycle=4 two_flip=4 two_drift=32 eight_flip=4 eight_drift=32 reject=18 positions_over_1e3=256 identical=0 bonus_only=2
+local 192 two_double=0 two_cycle=0 two_flip=0 two_drift=0 eight_flip=0 eight_drift=0 reject=30 positions_over_1e3=679 identical=0 bonus_only=6
 dalocal/da-smol.json.gz da 192 fresh  link True
 ragged 192 eight_flip=0 eight_drift=0 reject=42 positions_over_1e3=930 identical=0 bonus_only=9
 dblocal/db-smol.json.gz db 96 fresh  link True
 base 96 eligible=89 cache=96 changed=20 changed_by_step=10|6|2|2 eligible_rate_ci=[15.04,32.18] tie=0
 local 96 eligible=96 cache=0 changed=0 changed_by_step=0|0|0|0 eligible_rate_ci=[0.00,3.85] tie=0
-audited 3 files 800 arms x documents, 8 paired tests
+audited 5 files 1632 arms x documents, 20 paired tests

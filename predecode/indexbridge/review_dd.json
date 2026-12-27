@@ -1,0 +1,222 @@
+{
+  "arms": {
+    "aligned": {
+      "all": {
+        "answer_clean": 85,
+        "both_clean": 384,
+        "cache": 0,
+        "eligible": 87,
+        "serial_r": 87
+      },
+      "correction_gap": null,
+      "direction": {},
+      "eligible": {
+        "answer_clean": 19,
+        "any_diff": 0,
+        "both": 87,
+        "both_diff": 0,
+        "both_exact": 87,
+        "corrected_could": 0,
+        "corrected_was": 0,
+        "correctness": 0,
+        "could_correct": 19,
+        "could_diff": 0,
+        "raw": 0,
+        "raw_both": 0,
+        "repair_checks": 0,
+        "switch": 0,
+        "was_correct": 19,
+        "was_diff": 0
+      },
+      "n": 384,
+      "robust": {
+        "0": 0,
+        "0.001": 0,
+        "0.01": 0,
+        "0.1": 0
+      },
+      "switch_gap": null,
+      "switch_interval": [
+        0,
+        87,
+        0.0,
+        0.0,
+        4.22875
+      ],
+      "switch_total": [
+        0,
+        384,
+        0.0,
+        0.0,
+        0.99047
+      ]
+    },
+    "base": {
+      "all": {
+        "answer_clean": 85,
+        "both_clean": 0,
+        "cache": 384,
+        "eligible": 62,
+        "serial_r": 87
+      },
+      "correction_gap": [
+        0.09079933166503906,
+        0.26151466369628906,
+        0.4259834289550781
+      ],
+      "direction": {
+        "AD": 2,
+        "BD": 1,
+        "DA": 3,
+        "DC": 1
+      },
+      "eligible": {
+        "answer_clean": 15,
+        "any_diff": 9,
+        "both": 62,
+        "both_diff": 2,
+        "both_exact": 0,
+        "corrected_could": 1,
+        "corrected_was": 0,
+        "correctness": 1,
+        "could_correct": 14,
+        "could_diff": 3,
+        "raw": 7,
+        "raw_both": 7,
+        "repair_checks": 7,
+        "switch": 7,
+        "was_correct": 13,
+        "was_diff": 8
+      },
+      "n": 384,
+      "robust": {
+        "0": 7,
+        "0.001": 6,
+        "0.01": 6,
+        "0.1": 1
+      },
+      "switch_gap": [
+        0.000530242919921875,
+        0.0628662109375,
+        0.11551475524902344
+      ],
+      "switch_interval": [
+        7,
+        62,
+        11.29032,
+        5.57786,
+        21.51974
+      ],
+      "switch_total": [
+        7,
+        384,
+        1.82292,
+        0.88577,
+        3.71443
+      ]
+    }
+  },
+  "common": {
+    "any_diff": {
+      "added": 0,
+      "end": 0,
+      "exact_p": 0.00390625,
+      "n": 62,
+      "relative_reduction": 1.0,
+      "removed": 9,
+      "start": 9
+    },
+    "both_clean": {
+      "added": 62,
+      "end": 62,
+      "exact_p": 4.336808689942018e-19,
+      "n": 62,
+      "relative_reduction": null,
+      "removed": 0,
+      "start": 0
+    },
+    "cache": {
+      "added": 0,
+      "end": 0,
+      "exact_p": 4.336808689942018e-19,
+      "n": 62,
+      "relative_reduction": 1.0,
+      "removed": 62,
+      "start": 62
+    },
+    "correctness": {
+      "added": 0,
+      "end": 0,
+      "exact_p": 1.0,
+      "n": 62,
+      "relative_reduction": 1.0,
+      "removed": 1,
+      "start": 1
+    },
+    "raw": {
+      "added": 0,
+      "end": 0,
+      "exact_p": 0.015625,
+      "n": 62,
+      "relative_reduction": 1.0,
+      "removed": 7,
+      "start": 7
+    },
+    "switch": {
+      "added": 0,
+      "end": 0,
+      "exact_p": 0.015625,
+      "n": 62,
+      "relative_reduction": 1.0,
+      "removed": 7,
+      "start": 7
+    }
+  },
+  "common_accuracy": {
+    "aligned": {
+      "answer_clean": 15,
+      "any_diff": 0,
+      "both": 62,
+      "both_diff": 0,
+      "both_exact": 62,
+      "corrected_could": 0,
+      "corrected_was": 0,
+      "correctness": 0,
+      "could_correct": 15,
+      "could_diff": 0,
+      "raw": 0,
+      "raw_both": 0,
+      "repair_checks": 0,
+      "switch": 0,
+      "was_correct": 15,
+      "was_diff": 0
+    },
+    "base": {
+      "answer_clean": 15,
+      "any_diff": 9,
+      "both": 62,
+      "both_diff": 2,
+      "both_exact": 0,
+      "corrected_could": 1,
+      "corrected_was": 0,
+      "correctness": 1,
+      "could_correct": 14,
+      "could_diff": 3,
+      "raw": 7,
+      "raw_both": 7,
+      "repair_checks": 7,
+      "switch": 7,
+      "was_correct": 13,
+      "was_diff": 8
+    }
+  },
+  "complete": true,
+  "n": 384,
+  "planned": 384,
+  "static_prediction": {
+    "changed_v": 192,
+    "different_calibration": true,
+    "scale_ratio": 1.2848963737487793,
+    "total_v": 192
+  }
+}

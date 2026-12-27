@@ -5,6 +5,8 @@ python -m pip install numpy onnxruntime==1.24.4 onnx==1.20.1 tokenizers==0.22.2 
 python ghost.py
 python ghost.py --offline --repair
 python ghost.py --offline --document 2085
+python ghost.py --offline --document 2569 --mass 16 --only-mass --repair
+python ghost.py --offline --document 674 --mass 3 --temperature 0.5 --only-mass
 python ghost.py --model qwen --document 135
 python ghost.py --write-verifier verify8.onnx --width 8
 
@@ -12,7 +14,11 @@ Public pinning data and original code only. Default download about 141 MB.
 Default cache ~/.cache/ghost-int8. CPU results may differ across hosts.
 An exported graph is for verification windows of the specified width only.
 """
-import time,os
+import time,os,struct,zlib,base64
+from fractions import Fraction
+from functools import lru_cache
+BITS=76
+UNIT=1<<BITS
 from collections import Counter,defaultdict
 os.environ.setdefault('TOKENIZERS_PARALLELISM','false')
 import numpy as np,onnx as o
@@ -139,6 +145,40 @@ def check(net,proposal,C,a,b,c,r,cache):
         rec['reset'].append(record(out[0]))
     assert rec['reset'][0]==rec['reset'][1]
     return rec
+
+def rounded(v,token):
+    # A reversible compressed histogram of rounded-up differences in units of 1/4096.
+    # This exports neither model coefficients nor input token IDs.
+    d=np.ceil(np.nextafter((v.astype('f8')-float(v[token]))*4096.,np.inf))
+    d[v==v[token]]=0
+    assert np.max(abs(d))<2**31
+    k,n=np.unique(d.astype(np.int32),return_counts=True)
+    b=np.c_[k,n].astype('<i4').tobytes()
+    return base64.b64encode(zlib.compress(b,9)).decode()
+
+def exp_up(i):
+    # x=i/4096. exp(x) <= (1-x/2**24)**(-2**24) for x<2**24 by log(1-u)<=-u.
+    # Round the reciprocal up by integer division, then each square upwards.
+    den=(1<<36)-i
+    assert den>0
+    v=((UNIT<<36)+den-1)//den
+    assert 0<v<2*UNIT and -2**31<=i<2**31
+    for _ in range(24):
+        v=(v*v+UNIT-1)>>BITS
+    return v
+
+def verify_histogram(obj,size,mul=1,div=1):
+    raw=zlib.decompress(base64.b64decode(obj['upper_histogram'],validate=True))
+    assert 0<len(raw)<=size*8 and len(raw)%8==0
+    count=0;upper=0
+    prev=-2**31-1;has_zero=False
+    for k,n in struct.iter_unpack('<ii',raw):
+        assert k>prev and n>0 and -40000000<k<40000000
+        count+=n;upper+=n*exp_up((k*mul+div-1)//div)
+        if k==0:has_zero=True
+        prev=k
+    assert count==size and has_zero
+    return Fraction(UNIT,upper)
 
 def rewrite_window(blob,window,split=True,scope=None):
     """Build the verification graph for a single example with a fixed token count.
@@ -347,7 +387,15 @@ def demo():
     parser.add_argument('--write-verifier',type=Path,help='write the new verifier graph exclusively')
     parser.add_argument('--width',type=int,choices=[2,8],default=2,help='exported verification width, 2 by default')
     parser.add_argument('--check',action='store_true',help='test the example from the paper on a matching CPU')
+    parser.add_argument('--mass',type=int,choices=range(2,33),metavar='N',help='sum N candidate masses with full softmax denominators, 2 to 32')
+    parser.add_argument('--temperature',type=str,default='1',help='temperature for --mass, from 0.05 to 10')
+    parser.add_argument('--only-mass',action='store_true',help='omit the rejected-word test')
     args=parser.parse_args()
+    if args.only_mass and (not args.mass or args.check):parser.error('--only-mass needs --mass and excludes --check')
+    if args.mass:
+        try:temperature=Fraction(args.temperature)
+        except (ValueError,ZeroDivisionError):parser.error('invalid temperature')
+        if not Fraction(1,20)<=temperature<=10:parser.error('use 0.05 to 10')
     if args.document is not None and args.prompt is not None:parser.error('choose one prompt source')
     if args.check and (args.prompt is not None or args.document not in (None,2441) or args.model!='smol'):
         parser.error('--check uses SmolLM2, document 2441')
@@ -406,7 +454,37 @@ def demo():
         else:
             print('The two offers do not both yield the canonical correction. No conditional comparison.')
         return w,text
-    w,text=test('Original graph',base)
+    def measure(name,model):
+        if not args.mass:return
+        mult=1/temperature
+        def prob(u,t):
+            z=u.astype('f8')
+            e=np.exp((z-z.max())/float(temperature))
+            return float(e[t]/e.sum())
+        chosen=top(ref[0],args.mass)
+        evidence=Fraction(0)
+        numerical=0.;control=0.
+        print('\n'+name+' | full denominators | T =',float(temperature))
+        print('  Offered token / one-step probability / block probability')
+        hashes=set()
+        for b0 in chosen:
+            v,_,_=forward(model,C,[a,b0])
+            assert len(v)==2 and np.isfinite(v).all() and len(v[0])==len(ref[0])
+            hashes.add(sha(v[0].tobytes()))
+            entry={'upper_histogram':rounded(v[0],b0)}
+            lower=verify_histogram(entry,len(v[0]),mult.numerator,mult.denominator)
+            p0,p1=prob(ref[0],b0),prob(v[0],b0)
+            assert float(lower)<=p1+1e-12
+            print('  %s  %.8f  %.8f'%(repr(word(b0)),p0,p1))
+            evidence+=lower;numerical+=p1;control+=p0
+        assert state_hash(C)==p and control<=1+1e-12
+        units=evidence.numerator*10**12//evidence.denominator
+        print('distinct first logit vectors',len(hashes),'out of',args.mass,'| vocab',len(v[0]))
+        print('one-step sum %.9f  block sum %.9f'%(control,numerical))
+        print('certified block sum >= %d / 10^12'%units)
+        print('CERTIFIED EXCESS' if evidence>1 else 'No excess certified by this subset.')
+    measure('Original',base)
+    if not args.only_mass:w,text=test('Original graph',base)
     if args.check:
         assert text==["I don't think","I don't know"],'different result in this runtime or on this CPU'
     if args.repair or args.write_verifier:
@@ -418,8 +496,9 @@ def demo():
             print('preserved integer matmuls',details['matmuls'],'attention blocks',how['attentions'])
             if k==2 and args.repair:
                 q=session(graph,True,1)
-                result,_=test('Aligned verification graph',q)
-                print('Retained KV differences vs one-token reference',result['from_clean'])
+                measure('Aligned',q)
+                if not args.only_mass:result,_=test('Aligned verification graph',q)
+                if not args.only_mass:print('Retained KV differences vs one-token reference',result['from_clean'])
                 if args.check:assert result['eligible'] and not result['changed'] and result['from_clean']==[0,0]
             if k==args.width and args.write_verifier:
                 with args.write_verifier.open('xb') as f:f.write(graph)

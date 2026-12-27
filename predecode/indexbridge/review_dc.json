@@ -1,0 +1,990 @@
+{
+  "arms": {
+    "aligned": {
+      "alt_tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "alternate_linf": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "alternative_special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "any_bad": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "any_bad_with_alt": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "arbitrary_mismatch": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "bonus": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "bonus_only": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_first": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_kv_bad": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_kv_changed": [
+        0,
+        1105920
+      ],
+      "cross_logit_changed": [
+        0,
+        4718592
+      ],
+      "drift": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "exact_positions": 768,
+      "faster_than_serial": 84,
+      "first_mismatch": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_over_atol": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_wrong": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "flip": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "kv_bad": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "kv_changed": [
+        0,
+        8847360
+      ],
+      "late_jump": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "logit_changed": [
+        0,
+        37748736
+      ],
+      "max_linf": 0.0,
+      "median_alt_seconds": 0.7782720609975513,
+      "median_ratio": 0.4677891013493701,
+      "median_s": 0.6967393929953687,
+      "mismatch_positions": 0,
+      "order": {
+        "0": {
+          "count": 33,
+          "median_seconds": 0.8446708319970639
+        },
+        "1": {
+          "count": 38,
+          "median_seconds": 0.6830888534968835
+        },
+        "2": {
+          "count": 25,
+          "median_seconds": 0.4819156799931079
+        }
+      },
+      "ordinary": {
+        "bonus_only": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "drift": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "flip": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "reject": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ]
+      },
+      "positions": 768,
+      "positions_over_atol": 0,
+      "quantiles_kv_changes": [
+        0,
+        0.0,
+        0
+      ],
+      "quantiles_linf": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quantiles_logit_changes": [
+        0,
+        0.0,
+        0
+      ],
+      "ratio": 0.48298588761739464,
+      "reject": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "rejected_gaps": null,
+      "robust_reject": {
+        "0": 0,
+        "0.0001": 0,
+        "0.001": 0,
+        "0.01": 0,
+        "0.1": 0
+      },
+      "special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "start_bad": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "start_exact": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "sum_s": 77.69396193303692,
+      "sum_serial_s": 160.86176413208887,
+      "tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ]
+    },
+    "base": {
+      "alt_tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "alternate_linf": [
+        0.8712520599365234,
+        1.5494632720947266,
+        3.9179919958114624
+      ],
+      "alternative_special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "any_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "any_bad_with_alt": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "arbitrary_mismatch": [
+        53,
+        96,
+        55.20833,
+        45.25164,
+        64.76424
+      ],
+      "bonus": [
+        6,
+        96,
+        6.25,
+        2.89567,
+        12.97095
+      ],
+      "bonus_only": [
+        4,
+        96,
+        4.16667,
+        1.63207,
+        10.22819
+      ],
+      "cross_first": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "cross_kv_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "cross_kv_changed": [
+        1105535,
+        1105920
+      ],
+      "cross_logit_changed": [
+        4718587,
+        4718592
+      ],
+      "drift": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "exact_positions": 0,
+      "faster_than_serial": 93,
+      "first_mismatch": [
+        4,
+        9,
+        8,
+        10,
+        6,
+        6,
+        6
+      ],
+      "first_over_atol": [
+        96,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_wrong": [
+        4,
+        96,
+        4.16667,
+        1.63207,
+        10.22819
+      ],
+      "flip": [
+        10,
+        96,
+        10.41667,
+        5.75715,
+        18.12216
+      ],
+      "kv_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "kv_changed": [
+        8841593,
+        8847360
+      ],
+      "late_jump": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "logit_changed": [
+        37748715,
+        37748736
+      ],
+      "max_linf": 5.461466073989868,
+      "median_alt_seconds": 0.2937568854977144,
+      "median_ratio": 0.2191386113525227,
+      "median_s": 0.32091324800421717,
+      "mismatch_positions": 67,
+      "order": {
+        "0": {
+          "count": 32,
+          "median_seconds": 0.3030516790022375
+        },
+        "1": {
+          "count": 26,
+          "median_seconds": 0.33044186150073074
+        },
+        "2": {
+          "count": 38,
+          "median_seconds": 0.3434160170072573
+        }
+      },
+      "ordinary": {
+        "bonus_only": [
+          4,
+          95,
+          4.21053,
+          1.64938,
+          10.33088
+        ],
+        "drift": [
+          95,
+          95,
+          100.0,
+          96.11351,
+          100.0
+        ],
+        "flip": [
+          10,
+          95,
+          10.52632,
+          5.81885,
+          18.30206
+        ],
+        "reject": [
+          48,
+          95,
+          50.52632,
+          40.6493,
+          60.36242
+        ]
+      },
+      "positions": 768,
+      "positions_over_atol": 768,
+      "quantiles_kv_changes": [
+        91775,
+        92160.0,
+        92160
+      ],
+      "quantiles_linf": [
+        1.2262182235717773,
+        2.180971384048462,
+        5.461466073989868
+      ],
+      "quantiles_logit_changes": [
+        393214,
+        393216.0,
+        393216
+      ],
+      "ratio": 0.2371086815366425,
+      "reject": [
+        49,
+        96,
+        51.04167,
+        41.19604,
+        60.80714
+      ],
+      "rejected_gaps": [
+        0.0004978179931640625,
+        0.07282447814941406,
+        0.2750511169433594
+      ],
+      "robust_reject": {
+        "0": 49,
+        "0.0001": 49,
+        "0.001": 48,
+        "0.01": 47,
+        "0.1": 21
+      },
+      "special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "start_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "start_exact": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "sum_s": 38.14172080301796,
+      "sum_serial_s": 160.86176413208887,
+      "tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ]
+    },
+    "local": {
+      "alt_tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "alternate_linf": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "alternative_special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "any_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "any_bad_with_alt": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "arbitrary_mismatch": [
+        9,
+        96,
+        9.375,
+        5.01081,
+        16.86533
+      ],
+      "bonus": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "bonus_only": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_first": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_kv_bad": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "cross_kv_changed": [
+        0,
+        1105920
+      ],
+      "cross_logit_changed": [
+        0,
+        4718592
+      ],
+      "drift": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "exact_positions": 0,
+      "faster_than_serial": 93,
+      "first_mismatch": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        5
+      ],
+      "first_over_atol": [
+        13,
+        12,
+        12,
+        9,
+        12,
+        2,
+        7,
+        3
+      ],
+      "first_wrong": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "flip": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "kv_bad": [
+        96,
+        96,
+        100.0,
+        96.15244,
+        100.0
+      ],
+      "kv_changed": [
+        4480615,
+        8847360
+      ],
+      "late_jump": [
+        57,
+        96,
+        59.375,
+        49.37388,
+        68.6547
+      ],
+      "logit_changed": [
+        36590606,
+        37748736
+      ],
+      "max_linf": 2.4005662202835083,
+      "median_alt_seconds": 0.34809426300489577,
+      "median_ratio": 0.2590403157960214,
+      "median_s": 0.40094486799353035,
+      "mismatch_positions": 9,
+      "order": {
+        "0": {
+          "count": 31,
+          "median_seconds": 0.381425551007851
+        },
+        "1": {
+          "count": 32,
+          "median_seconds": 0.4437871239933884
+        },
+        "2": {
+          "count": 33,
+          "median_seconds": 0.3849448830005713
+        }
+      },
+      "ordinary": {
+        "bonus_only": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "drift": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "flip": [
+          0,
+          95,
+          0.0,
+          0.0,
+          3.88649
+        ],
+        "reject": [
+          9,
+          95,
+          9.47368,
+          5.06442,
+          17.03304
+        ]
+      },
+      "positions": 768,
+      "positions_over_atol": 369,
+      "quantiles_kv_changes": [
+        25018,
+        44677.0,
+        74631
+      ],
+      "quantiles_linf": [
+        2.4557113647460938e-05,
+        1.092679738998413,
+        2.4005662202835083
+      ],
+      "quantiles_logit_changes": [
+        362537,
+        382594.5,
+        393216
+      ],
+      "ratio": 0.2778456818504907,
+      "reject": [
+        9,
+        96,
+        9.375,
+        5.01081,
+        16.86533
+      ],
+      "rejected_gaps": [
+        0.010900497436523438,
+        0.04799652099609375,
+        0.13633346557617188
+      ],
+      "robust_reject": {
+        "0": 9,
+        "0.0001": 9,
+        "0.001": 9,
+        "0.01": 9,
+        "0.1": 1
+      },
+      "special": [
+        1,
+        96,
+        1.04167,
+        0.18412,
+        5.66662
+      ],
+      "start_bad": [
+        13,
+        96,
+        13.54167,
+        8.08771,
+        21.80114
+      ],
+      "start_exact": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ],
+      "sum_s": 44.69474653895304,
+      "sum_serial_s": 160.86176413208887,
+      "tie": [
+        0,
+        96,
+        0.0,
+        0.0,
+        3.84756
+      ]
+    }
+  },
+  "count": 96,
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "flag": true,
+  "kv_per_row": 11520,
+  "order": {
+    "aligned base local": 16,
+    "aligned local base": 17,
+    "base aligned local": 17,
+    "base local aligned": 15,
+    "local aligned base": 21,
+    "local base aligned": 10
+  },
+  "paired": {
+    "base_aligned": {
+      "any_bad_with_alt": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "bonus_only": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 0.125,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 4,
+        "start": 4
+      },
+      "drift": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "faster": 14,
+      "flip": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 0.001953125,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 10,
+        "start": 10
+      },
+      "kv_bad": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "median_time_ratio": 2.091862169635879,
+      "reject": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 3.552713678800501e-15,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 49,
+        "start": 49
+      },
+      "time_ratio": 2.0369810353939086
+    },
+    "base_local": {
+      "any_bad_with_alt": {
+        "added": 0,
+        "end": 96,
+        "exact_p": 1.0,
+        "n": 96,
+        "relative_reduction": 0.0,
+        "removed": 0,
+        "start": 96
+      },
+      "bonus_only": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 0.125,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 4,
+        "start": 4
+      },
+      "drift": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "faster": 35,
+      "flip": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 0.001953125,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 10,
+        "start": 10
+      },
+      "kv_bad": {
+        "added": 0,
+        "end": 96,
+        "exact_p": 1.0,
+        "n": 96,
+        "relative_reduction": 0.0,
+        "removed": 0,
+        "start": 96
+      },
+      "median_time_ratio": 1.2757905018369309,
+      "reject": {
+        "added": 1,
+        "end": 9,
+        "exact_p": 1.9554136088117957e-11,
+        "n": 96,
+        "relative_reduction": 0.8163265306122449,
+        "removed": 41,
+        "start": 49
+      },
+      "time_ratio": 1.1718072912802762
+    },
+    "local_aligned": {
+      "any_bad_with_alt": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "bonus_only": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 1.0,
+        "n": 96,
+        "relative_reduction": null,
+        "removed": 0,
+        "start": 0
+      },
+      "drift": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 1.0,
+        "n": 96,
+        "relative_reduction": null,
+        "removed": 0,
+        "start": 0
+      },
+      "faster": 22,
+      "flip": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 1.0,
+        "n": 96,
+        "relative_reduction": null,
+        "removed": 0,
+        "start": 0
+      },
+      "kv_bad": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 2.524354896707238e-29,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 96,
+        "start": 96
+      },
+      "median_time_ratio": 1.8345248642116063,
+      "reject": {
+        "added": 0,
+        "end": 0,
+        "exact_p": 0.00390625,
+        "n": 96,
+        "relative_reduction": 1.0,
+        "removed": 9,
+        "start": 9
+      },
+      "time_ratio": 1.7383242539550796
+    }
+  },
+  "possible_candidates_per_state": 693087965674784425268322477539328,
+  "prefix_overlaps": 0,
+  "repeated_prefixes": 0,
+  "setup": {
+    "attentions": 30,
+    "bytes": 136401968,
+    "g_hash": "90c703ee23c3932a96737a84aee90257dc6d0e0b005cf6b9a2b0b1ff645bb65d",
+    "graph_nodes": 9575,
+    "heads": 1,
+    "init": 296.0228,
+    "local": 120,
+    "matmuls": 210,
+    "matrix_shapes": {
+      "(1536, 576)": 30,
+      "(576, 1536)": 60,
+      "(576, 192)": 60,
+      "(576, 576)": 60
+    },
+    "quantizers": 120,
+    "window": 8
+  },
+  "start": 224,
+  "threads": 1,
+  "version": "1.24.4",
+  "vocabulary": 49152
+}

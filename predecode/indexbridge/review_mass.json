@@ -1,0 +1,251 @@
+{
+  "qwen": {
+    "complete": false,
+    "extension_n": 0,
+    "floating_ext_max": null,
+    "floating_max": 0.691852474417843,
+    "floating_sixteen": 0,
+    "floating_three": 0,
+    "margin_bound": {
+      "count_at_001": 10,
+      "count_at_01": 3,
+      "strict": {
+        "cycle": 5,
+        "double": 10
+      },
+      "thresholds_trillionths": [
+        3279580010,
+        5454638647,
+        5610405452,
+        5746190510,
+        6585537441,
+        6697707706,
+        8352521866,
+        16093481154,
+        17154330299,
+        18159018622
+      ],
+      "vocabulary": 151936
+    },
+    "n": 16,
+    "proofs": []
+  },
+  "smol": {
+    "complete": true,
+    "extension_n": 20,
+    "floating_ext_max": 1.0250240462024935,
+    "floating_max": 1.0055354334064117,
+    "floating_sixteen": 1,
+    "floating_three": 0,
+    "margin_bound": {
+      "count_at_001": 4,
+      "count_at_01": 2,
+      "strict": {
+        "cycle": 11,
+        "double": 4
+      },
+      "thresholds_trillionths": [
+        3493939127,
+        9510219097,
+        12150406837,
+        23960982050
+      ],
+      "vocabulary": 49152
+    },
+    "n": 192,
+    "proofs": [
+      {
+        "log_ratio_lower_trillionths": null,
+        "over_one": false,
+        "over_threshold": false,
+        "temperature": 1.0,
+        "terms": 3,
+        "trillionths": 960258608800
+      },
+      {
+        "log_ratio_lower_trillionths": 24682278517,
+        "over_one": true,
+        "over_threshold": true,
+        "temperature": 1.0,
+        "terms": 16,
+        "trillionths": 1024990692129
+      },
+      {
+        "log_ratio_lower_trillionths": null,
+        "over_one": false,
+        "over_threshold": false,
+        "temperature": 0.8,
+        "terms": 3,
+        "trillionths": 992061709110
+      },
+      {
+        "log_ratio_lower_trillionths": 18779936803,
+        "over_one": true,
+        "over_threshold": true,
+        "temperature": 0.8,
+        "terms": 16,
+        "trillionths": 1018957951367
+      },
+      {
+        "log_ratio_lower_trillionths": 713802572,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.5,
+        "terms": 3,
+        "trillionths": 1000714057420
+      },
+      {
+        "log_ratio_lower_trillionths": 2751380948,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.5,
+        "terms": 16,
+        "trillionths": 1002755171211
+      },
+      {
+        "log_ratio_lower_trillionths": 308265,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.2,
+        "terms": 3,
+        "trillionths": 1000000308265
+      },
+      {
+        "log_ratio_lower_trillionths": 423969,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.2,
+        "terms": 16,
+        "trillionths": 1000000423970
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.1,
+        "terms": 3,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.1,
+        "terms": 16,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.05,
+        "terms": 3,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.05,
+        "terms": 16,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 5502718010,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 1.0,
+        "terms": 3,
+        "trillionths": 1005517899733
+      },
+      {
+        "log_ratio_lower_trillionths": 7884190156,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 1.0,
+        "terms": 16,
+        "trillionths": 1007915393389
+      },
+      {
+        "log_ratio_lower_trillionths": 4051692427,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.8,
+        "terms": 3,
+        "trillionths": 1004059917195
+      },
+      {
+        "log_ratio_lower_trillionths": 4423676561,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.8,
+        "terms": 16,
+        "trillionths": 1004433482708
+      },
+      {
+        "log_ratio_lower_trillionths": 545072863,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.5,
+        "terms": 3,
+        "trillionths": 1000545221456
+      },
+      {
+        "log_ratio_lower_trillionths": 546573011,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.5,
+        "terms": 16,
+        "trillionths": 1000546722423
+      },
+      {
+        "log_ratio_lower_trillionths": 68679,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.2,
+        "terms": 3,
+        "trillionths": 1000000068679
+      },
+      {
+        "log_ratio_lower_trillionths": 68679,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.2,
+        "terms": 16,
+        "trillionths": 1000000068679
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.1,
+        "terms": 3,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.1,
+        "terms": 16,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.05,
+        "terms": 3,
+        "trillionths": 1000000000000
+      },
+      {
+        "log_ratio_lower_trillionths": 0,
+        "over_one": true,
+        "over_threshold": false,
+        "temperature": 0.05,
+        "terms": 16,
+        "trillionths": 1000000000000
+      }
+    ]
+  }
+}

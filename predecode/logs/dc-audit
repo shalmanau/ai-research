@@ -2,3 +2,6 @@ dc data/dclocal/dc-smol.json.gz
 aligned 96 reject+bonus-only 0 0 logits 0 / 37748736 KV 0 / 8847360 max 0.0 serial/block 2.07 [1.776,2.420]
 base 96 reject+bonus-only 49 4 logits 37748715 / 37748736 KV 8841593 / 8847360 max 5.461466073989868 serial/block 4.217 [3.550,5.003]
 local 96 reject+bonus-only 9 0 logits 36590606 / 37748736 KV 4480615 / 8847360 max 2.4005662202835083 serial/block 3.599 [3.079,4.180]
+dd data/ddlocal/dd-smol.json.gz
+aligned 384 serial_is 87 eligible 87 letter_diff 0 grading_diff 0 raw 0 raw_both_letters 87 raw_letter_diff 0 correct 19 19 19
+base 384 serial_is 87 eligible 62 letter_diff 7 grading_diff 1 raw 7 raw_both_letters 62 raw_letter_diff 7 correct 15 13 14

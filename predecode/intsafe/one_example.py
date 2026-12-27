@@ -37,7 +37,15 @@ def demo():
     parser.add_argument('--write-verifier',type=Path,help='write the new verifier graph exclusively')
     parser.add_argument('--width',type=int,choices=[2,8],default=2,help='exported verification width, 2 by default')
     parser.add_argument('--check',action='store_true',help='test the example from the paper on a matching CPU')
+    parser.add_argument('--mass',type=int,choices=range(2,33),metavar='N',help='sum N candidate masses with full softmax denominators, 2 to 32')
+    parser.add_argument('--temperature',type=str,default='1',help='temperature for --mass, from 0.05 to 10')
+    parser.add_argument('--only-mass',action='store_true',help='omit the rejected-word test')
     args=parser.parse_args()
+    if args.only_mass and (not args.mass or args.check):parser.error('--only-mass needs --mass and excludes --check')
+    if args.mass:
+        try:temperature=Fraction(args.temperature)
+        except (ValueError,ZeroDivisionError):parser.error('invalid temperature')
+        if not Fraction(1,20)<=temperature<=10:parser.error('use 0.05 to 10')
     if args.document is not None and args.prompt is not None:parser.error('choose one prompt source')
     if args.check and (args.prompt is not None or args.document not in (None,2441) or args.model!='smol'):
         parser.error('--check uses SmolLM2, document 2441')
@@ -96,7 +104,37 @@ def demo():
         else:
             print('The two offers do not both yield the canonical correction. No conditional comparison.')
         return w,text
-    w,text=test('Original graph',base)
+    def measure(name,model):
+        if not args.mass:return
+        mult=1/temperature
+        def prob(u,t):
+            z=u.astype('f8')
+            e=np.exp((z-z.max())/float(temperature))
+            return float(e[t]/e.sum())
+        chosen=top(ref[0],args.mass)
+        evidence=Fraction(0)
+        numerical=0.;control=0.
+        print('\n'+name+' | full denominators | T =',float(temperature))
+        print('  Offered token / one-step probability / block probability')
+        hashes=set()
+        for b0 in chosen:
+            v,_,_=forward(model,C,[a,b0])
+            assert len(v)==2 and np.isfinite(v).all() and len(v[0])==len(ref[0])
+            hashes.add(sha(v[0].tobytes()))
+            entry={'upper_histogram':rounded(v[0],b0)}
+            lower=verify_histogram(entry,len(v[0]),mult.numerator,mult.denominator)
+            p0,p1=prob(ref[0],b0),prob(v[0],b0)
+            assert float(lower)<=p1+1e-12
+            print('  %s  %.8f  %.8f'%(repr(word(b0)),p0,p1))
+            evidence+=lower;numerical+=p1;control+=p0
+        assert state_hash(C)==p and control<=1+1e-12
+        units=evidence.numerator*10**12//evidence.denominator
+        print('distinct first logit vectors',len(hashes),'out of',args.mass,'| vocab',len(v[0]))
+        print('one-step sum %.9f  block sum %.9f'%(control,numerical))
+        print('certified block sum >= %d / 10^12'%units)
+        print('CERTIFIED EXCESS' if evidence>1 else 'No excess certified by this subset.')
+    measure('Original',base)
+    if not args.only_mass:w,text=test('Original graph',base)
     if args.check:
         assert text==["I don't think","I don't know"],'different result in this runtime or on this CPU'
     if args.repair or args.write_verifier:
@@ -108,8 +146,9 @@ def demo():
             print('preserved integer matmuls',details['matmuls'],'attention blocks',how['attentions'])
             if k==2 and args.repair:
                 q=session(graph,True,1)
-                result,_=test('Aligned verification graph',q)
-                print('Retained KV differences vs one-token reference',result['from_clean'])
+                measure('Aligned',q)
+                if not args.only_mass:result,_=test('Aligned verification graph',q)
+                if not args.only_mass:print('Retained KV differences vs one-token reference',result['from_clean'])
                 if args.check:assert result['eligible'] and not result['changed'] and result['from_clean']==[0,0]
             if k==args.width and args.write_verifier:
                 with args.write_verifier.open('xb') as f:f.write(graph)

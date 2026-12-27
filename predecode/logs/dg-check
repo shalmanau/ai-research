@@ -1,0 +1,15 @@
+rational proof T 1.0 document 2569 k 16 floor mass 1024990571852 / 10^12
+rational proof T 0.8 document 2569 k 16 floor mass 1018942637932 / 10^12
+rational proof T 0.5 document 674 k 3 floor mass 1139441075860 / 10^12
+rational proof T 0.2 document 674 k 3 floor mass 1455114426564 / 10^12
+rational proof T 0.1 document 2961 k 3 floor mass 1570187919556 / 10^12
+rational proof T 0.05 document 2961 k 3 floor mass 1829846897700 / 10^12
+1.0 above 0 max 1.005535 selected 1 1.025024 binary 0.7759 1.176995
+0.8 above 0 max 1.004069 selected 3 1.018977 binary 0.760963 1.218864
+0.5 above 13 max 1.139521 selected 1 1.021061 binary 0.736415 1.335001
+0.2 above 34 max 1.45519 selected 0 1.001255 binary 0.470377 1.639344
+0.1 above 22 max 1.570493 selected 0 1.000003 binary 0.229398 1.838677
+0.05 above 11 max 1.830104 selected 0 1.0 binary 0.043186 1.966253
+0.01 above 6 max 1.99986 selected 0 1.0 binary 0.0 2.0
+0.001 above 4 max 2.0 selected 0 1.0 binary 0.0 2.0
+strict margins 46

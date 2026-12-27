@@ -4,6 +4,8 @@ from pathlib import Path
 import sys
 def main(*paths):
     raw=[];models=[];status=[];meta={}
+    stem='cw-'
+    if paths and paths[0]=='--xeon':stem='cw-xeon-';paths=paths[1:]
     for path in paths:
         d=read(path)
         key=d['task']
@@ -50,6 +52,6 @@ def main(*paths):
             if effect=='rise':print('macro',q,'rate',u['hit'],'best',u['fraction'],'random tie',u['fraction_uniform'])
             macro.append(u)
     print('raw compared',sum(v['cells'] for v in status),'sum mismatch',sum(v['vs_avx2'] for v in status),'layers',len(status))
-    save('cw-layers',status);save('cw-fits',raw);save('cw-models',models)
-    if macro:save('cw-macro',macro)
+    save(stem+'layers',status);save(stem+'fits',raw);save(stem+'models',models)
+    if macro:save(stem+'macro',macro)
 if __name__=='__main__':main(*sys.argv[1:])

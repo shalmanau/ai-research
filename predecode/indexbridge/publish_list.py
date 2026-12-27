@@ -1,11 +1,18 @@
 """Write explicit SHA256 list for local review. No network, repository or archive changes."""
-import hashlib
+import hashlib,json
 from pathlib import Path
 def run():
+ def remove_ids(x):
+  if isinstance(x,list):return [remove_ids(v) for v in x]
+  if isinstance(x,dict):return {k:remove_ids(v) for k,v in x.items() if k not in ('cross_model_witnesses','witnesses','witness_records')}
+  return x
+ if Path('review_ghost.json').exists():
+  out=remove_ids(json.loads(Path('review_ghost.json').read_text()))
+  Path('review_ghost_summary.json').write_text(json.dumps(out,indent=2,sort_keys=True,allow_nan=False)+'\n')
  files={Path('corpus/hashes.json')}
  for pat in ('*.py','review_*.cpp','review_rank_*.csv','block_gap.html','block_gap_check.js','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','boost_check.js','boost.html','phase_exp_check.js','phase_exp.html','papers/search.py','papers/lexical_search.py','archive/*.py'):
   files.update(Path('.').glob(pat))
- exclude={'queue_post.py'}
+ exclude={'queue_post.py','review_ghost_search.json'}
  files={f for f in files if f.name not in exclude and f.is_file()}
  for folder in ('results','zero_search','reserve','online','absent','external','spans','growth','append'):
   for f in Path(folder).rglob('*'):
@@ -17,7 +24,7 @@ def run():
  Path('PUBLIC.sha256sum').write_text('\n'.join(lines)+'\n')
  # A conservative selection of sources, documentation and aggregated quantities.
  def compact(p):
-  if p.suffix=='.npz' or p.name in ('ledger.html','speed_replay.csv','query.csv'):return False
+  if p.suffix=='.npz' or p.name in ('ledger.html','speed_replay.csv','query.csv','review_ghost.json'):return False
   if p.suffix=='.csv':
    header=set(p.open().readline().strip().split(','))
    if header&{'query','query_row','query_id','query_idx','document_id','label','original_grade','observed_grade'}:return False

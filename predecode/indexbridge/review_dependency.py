@@ -299,6 +299,15 @@ def audit(label,blob,digest):
     for i,op in enumerate(g.node):
         assert all(op.input)
         x=[state[v] for v in op.input]
+        # Check that every outgoing cache is constructed by appending new
+        # values to its own unmodified old cache. This is a syntactic
+        # identity for all input lengths at which this graph is defined.
+        if op.output[0].startswith('present.'):
+            assert op.op_type=='Concat' and len(x)==2 and len(op.output)==1
+            assert op.input[0]==op.output[0].replace('present.','past_key_values.')
+            assert {a.name:o.helper.get_attribute_value(a) for a in op.attribute} in ({'axis':2},{'axis':-2})
+            assert x[0].a.shape==past and x[1].a.shape==(1,heads,N,width)
+            used['prefix_append']+=1
         try:
             if op.op_type=='Slice' and len(x)==4:x.append(T.c(np.ones_like(x[-1].fixed())))
             y=prop(op,x)
@@ -315,6 +324,7 @@ def audit(label,blob,digest):
             count[v]-=1
             if count[v]==0 and v not in output_names:state.pop(v)
     assert 'logits' in output_names and len(output_names)==1+2*cfg['num_hidden_layers']
+    assert used['prefix_append']==len(output_names)-1
     logits=state['logits'].a
     assert logits.shape==(1,N,vocab)
     masks=np.bitwise_or.reduce(logits,axis=(0,2))
@@ -337,7 +347,8 @@ def audit(label,blob,digest):
     assert not np.any((masks&t)!=t)
     return dict(graph_hash=digest,onnx_version=o.__version__,nodes=len(g.node),logit_mask=masks.tolist(),
                 kv_histogram=dict(histogram),**counts,
-                quantizers=used['DynamicQuantizeLinear'],matmuls=used['MatMulInteger'],softmax=used['Softmax'])
+                quantizers=used['DynamicQuantizeLinear'],matmuls=used['MatMulInteger'],softmax=used['Softmax'],
+                unchanged_old_prefix=used['prefix_append'])
 
 
 def run():
