@@ -1,0 +1,274 @@
+[
+  {
+    "name": "banknote",
+    "n_raw": 1372,
+    "d": 4,
+    "duplicate": 24,
+    "mode": "shuffle 1348 groups on slice(None, None, None)",
+    "seed": 90773,
+    "n_sets": [
+      943,
+      202,
+      203
+    ],
+    "raw_sha": [
+      "e39718689d9790676e8e88e6dcb774bf0f663458ad1b87bb3b0851ea6f4413d2",
+      "4f14bff5449d850cf515c399098f6672e17b87d06fb8e2bc098bf526a06f4a10",
+      "42412fda29b0a729aef19ae850f6a05409981d4fec2049c2e1f3fd78942354c5"
+    ],
+    "idx_sha": [
+      "d3cdc5d8031019494d13a956e14d806bc5f2a797d235980e6e625c5006081ca1",
+      "176c66e6761a432a5068a66a796914f0fbc1a1ce2ed0389e3472a60ac2d18957",
+      "40d2bef2a61a826fc5d1029f9fb11a4185f0ce73562f7bcf4efb4d80b7260fd9"
+    ],
+    "whitened_sha": [
+      "933d1d57ccd6fb61cbce54883f7eb2910130d5353c9acfdc3b5a391167666962",
+      "15d8737b9d9557296fee793bb392ee1bf18351b3e0a077ce0dd4fbac7c7b080d",
+      "49ec6b024e8b97b458884bde091ea6d1956da33b8ad41cd08155dfa03cbbbfde"
+    ],
+    "train_correlation_cond": 11.69703577486408,
+    "max_abs": [
+      3.021759180477698,
+      2.779929026032478,
+      2.9557718176782353
+    ]
+  },
+  {
+    "name": "airfoil",
+    "n_raw": 1503,
+    "d": 6,
+    "duplicate": 0,
+    "mode": "shuffle 106 groups on slice(1, 5, None)",
+    "seed": 90773,
+    "n_sets": [
+      1050,
+      233,
+      220
+    ],
+    "raw_sha": [
+      "8840ae2de5730cc2a3c7db9fb562224ce1b56ceedbc27f616a402b29d0848071",
+      "9a8ffbea4ad50d05b6cb9efe97ea399f44de12adaa0289fa365e1a76297cf118",
+      "e1f9d82fd3dc87cd10ccc79b87b6098162399862e92baa579850f1b2dc1990f9"
+    ],
+    "idx_sha": [
+      "d7c21aa17a0c4087c7ed22691c9bd96a3ce1432a655c922fcab945994c8eba89",
+      "322cd7b8b1236f47e34b3db1f7ad8b48ff0c5efa36f39ed6ad217bfe7d96243a",
+      "8811885ac5e192f5f56051541b505d83dc25fb11cc54d604c91b05246b1b00be"
+    ],
+    "whitened_sha": [
+      "bf63542f364624e5a1d05a9a243a7689b0a9dc700da65de70b1e60b8b3cb5b0f",
+      "bc89c92f5efd636088e3c1007eab297c780327c344c0f4d674ace02864ed4d7e",
+      "8383b04cf8a1b3769d2c683701cff2180113f42d208a3d339b96819129ac03cf"
+    ],
+    "train_correlation_cond": 12.361789307515817,
+    "max_abs": [
+      5.234767456765582,
+      4.004153299545055,
+      5.234767456765582
+    ]
+  },
+  {
+    "name": "abalone",
+    "n_raw": 4177,
+    "d": 7,
+    "duplicate": 0,
+    "mode": "shuffle 4177 groups on slice(None, None, None)",
+    "seed": 90773,
+    "n_sets": [
+      2923,
+      627,
+      627
+    ],
+    "raw_sha": [
+      "086877cedbf01d040da40b37a95818800e4399df13b3f180a7ab6794257a3a82",
+      "454c4641890f8f991b2afc446164c8163ea30c386e418138551b580bc70a3c26",
+      "558b25dfce0c9bc332098aa9a061b1ad3c26aeeca77109a0af0290f3b82a758f"
+    ],
+    "idx_sha": [
+      "0f0bbfd17a0c483208154c86d8d6607c70b26ea33bda8a730159bbf09cc6cd3a",
+      "299788c968469af205895c8e52ed07b3c6ae3f2a2174d571c4fc25b95221db10",
+      "ebf1a81bcbda70cbeff535143c7812e4f35004b6adef0ac847313421621c7758"
+    ],
+    "whitened_sha": [
+      "933b9cc9753a13063c7e5310b3f3a7b638ad163ee8c4891782f6c560b3949370",
+      "278626334fe378d85d953c467478e3d430ebd6c2563b040a1c124bd76bfaaf80",
+      "f7e766715b6087b4e2160c7f9caeff8355357b7fa1e19e0da82446474ea1711a"
+    ],
+    "train_correlation_cond": 814.2694542373446,
+    "max_abs": [
+      40.870054320191386,
+      12.994937373953926,
+      6.255575566980635
+    ]
+  },
+  {
+    "name": "concrete",
+    "n_raw": 1030,
+    "d": 9,
+    "duplicate": 25,
+    "mode": "shuffle 428 groups on slice(0, 7, None)",
+    "seed": 90773,
+    "n_sets": [
+      709,
+      144,
+      152
+    ],
+    "raw_sha": [
+      "f4eed45dcc21059a9987c7bace7cccb127dd2dde26e306fffa41666fbbd6c18b",
+      "3ca0497feab7b53e9e70a6433372e3f25e4f6720a9a3128666fc1d9bd7f05c19",
+      "b6e35d532e827300cf3078e42667e43e052fd5157aae7d08e211d21ce751f583"
+    ],
+    "idx_sha": [
+      "478af879e7a16c8f1fe5d581bc271558993988353bf47130b042cd8d9ed1d3b7",
+      "a423451bd886b00d2c2ac31a1405431e598662b2e9ecc56cfd82c0887f38d691",
+      "a1ee48d04ccbdd3c52d24bf509d949f874f7e78b9a591535bbd5bdf132314bf7"
+    ],
+    "whitened_sha": [
+      "2367f2f37ce40cc6f4797dcafbff11a2bcdcf5f50e544af8495468405649af33",
+      "c5175091240d801eefb6182937c9da0ecbaef7ec9d7100d599d6be9a0325b4b1",
+      "1541aac5fa4c612427b7578ff47b5faea7cc46026fab413647d93853f9ef0df5"
+    ],
+    "train_correlation_cond": 82.69464222772923,
+    "max_abs": [
+      5.122419791727504,
+      5.14970063826542,
+      4.3738892699841365
+    ]
+  },
+  {
+    "name": "magic",
+    "n_raw": 19020,
+    "d": 10,
+    "duplicate": 115,
+    "mode": "shuffle 18905 groups on slice(None, None, None)",
+    "seed": 90773,
+    "n_sets": [
+      13233,
+      2836,
+      2836
+    ],
+    "raw_sha": [
+      "714d30c172855640fb85512afb579c9a1f16bcf0ba07023ede3254cb7818220b",
+      "05a2d970f2c66ecc390fc7c10026534bdee01d0eb449541526719d8c7fbb3adf",
+      "e1472fd825d22563dc8d7bc4df538d005341d15a94511a1e12fdab3f5e54b98e"
+    ],
+    "idx_sha": [
+      "59ec82f74eeefd84ac0beb750542bfa2f8834edac8782a1a6162e79cd1991157",
+      "b25b62dbbd766a24733c4357ca4803fce28670726ef70bb01e4bf26a54f64084",
+      "04db0c77ac5990c1d10cfc9b03f21466dc53f54728773d06e0dd090250831c88"
+    ],
+    "whitened_sha": [
+      "67e5c521119f3c0efe1caf5a84c813740db09731e76a6ff673f34452a074adff",
+      "c6133bbf4f9a6048a60c678eb088692d581223e5ea456a4906cfab82bb0323f5",
+      "89ca49059bfddcc5810a9e83df4448eb00ed1919a2a9f0d302882c6c5f095b98"
+    ],
+    "train_correlation_cond": 211.93088310742638,
+    "max_abs": [
+      13.946741894358157,
+      12.192311554439161,
+      10.295477198879349
+    ]
+  },
+  {
+    "name": "turbine",
+    "n_raw": 36733,
+    "d": 11,
+    "duplicate": 7,
+    "mode": "train 2011-2013, select 2014, test 2015",
+    "seed": 90773,
+    "n_sets": [
+      22191,
+      7151,
+      7384
+    ],
+    "raw_sha": [
+      "ff637240cf05cdfc780f11a1a6068c72946189ebf1ea22f3e98aefc4759f5bd6",
+      "092974f03e17e8e18b249ceb719e5f0ce361a8620a0dd908b06e752df5dc8640",
+      "48fe588bda45430113e2abd5063b34bfe4878495009b5e0154192f2253f182ec"
+    ],
+    "idx_sha": [
+      "253e74b88bf1d5cb90464ade1e9a8dded9e64fe77e1fa6d7dc7b265785fec5f1",
+      "a0d94aa603e42b6d3d9fb3819b594fafce1e66608f40196affaa4b4857a1fdd2",
+      "422032765d06264380fc4e24e976d37ce5cb30e55b5922146f01b3cf4fb840ca"
+    ],
+    "whitened_sha": [
+      "0969be70aedd197a656e1d2fefdff238ed388e81e37949e4b37c241c9ee461b3",
+      "b94d74278f5b79c0e0d618fb434051c6f55eaaae7d209ab054b3c27884ab5ba6",
+      "2b3d3a4b1bbd8978cae5db1bc017c48d8e53bc4fe6272d73fd57927fa76b6b3b"
+    ],
+    "train_correlation_cond": 4726.241528419427,
+    "max_abs": [
+      23.117332159984645,
+      18.61022617428133,
+      33.20110245276423
+    ]
+  },
+  {
+    "name": "drybean",
+    "n_raw": 13611,
+    "d": 16,
+    "duplicate": 68,
+    "mode": "shuffle 13543 groups on slice(None, None, None)",
+    "seed": 90773,
+    "n_sets": [
+      9480,
+      2031,
+      2032
+    ],
+    "raw_sha": [
+      "47835ab0647d524091cf437c66170fa717868573c4a0e9ef2cf30ccebe0deecb",
+      "fd946ed66243085bcb2a1db472e6f206ce742071fd6b63f496cdd2a3a2da7521",
+      "6fa9959fbce4be0572d6d16a3e7c5c5dd512a6193517d76079b98d83b83cc8f7"
+    ],
+    "idx_sha": [
+      "00b9657b68dd89ec3b3e4e865a8df0a36e06453dbfa7d7376d9c7948000009bd",
+      "8d18e94e778a67c30dece546364e6157800edbc0ddf9f41127cab955d084568a",
+      "1990ec95c5958fcfd6e6f61d89d1db61fafccc1a7910cc66b18fb5b068f26f53"
+    ],
+    "whitened_sha": [
+      "c5ac0a8c1de470b20421b83a615e06db13002aa320ae9887f0fc4341c6bdb30c",
+      "7216dea21de917fa8d4db6f1938ebdef3fcbd0d2097eb3d50571a65df4852b70",
+      "1e83f5a720a92ec36555a51cefaeb934ef3094fdd111f83e2d803ebdcf8aeffc"
+    ],
+    "train_correlation_cond": 5120382.861471658,
+    "max_abs": [
+      24.523643228988682,
+      12.190432613228129,
+      21.20812029086695
+    ]
+  },
+  {
+    "name": "wall",
+    "n_raw": 5456,
+    "d": 24,
+    "duplicate": 0,
+    "mode": "record order with two 32-measurement gaps",
+    "seed": 90773,
+    "n_sets": [
+      3787,
+      786,
+      819
+    ],
+    "raw_sha": [
+      "3549d252ca9485fb9aecc321dc24bd13b6623fd171620c33c0c492fd13a425c5",
+      "feb0898869ddb0e6b1e262034bd646a126c646cfe195de8c6baf5e4c2ad65afa",
+      "cfa47858099e289335e1ecc79d03882ad314892a2ebdd8352b2154c945ef98d0"
+    ],
+    "idx_sha": [
+      "a06a8ae03bcd0e1ba7cef5ba8a352becb3815e93e352c73bec4e36f9f1951bbb",
+      "d7e6861cb3810b31c51f7156b24ea94e38a66bcc461d89a94c898d95505081a2",
+      "36ac59367fe0f1ea7323ad12ddc32e8b0d276ec52fb05764a1ccd04907bdaa90"
+    ],
+    "whitened_sha": [
+      "e2fe83e2e18eee9f510e0082d36e0d49df990fe83d7b724c446d70518b71301e",
+      "71d51a4fffe6ac9c0edec13ca62bd8f00743ed591cb53162af06ae8389f9129e",
+      "c22ecc59c13b85f8a1891cc6cb523de6bdfcb0d4990ec1bae08be08197b8efed"
+    ],
+    "train_correlation_cond": 15.191946198713405,
+    "max_abs": [
+      6.3067988208419425,
+      5.240041474252784,
+      4.870070775401002
+    ]
+  }
+]
