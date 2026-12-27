@@ -24,7 +24,7 @@ def run():
  Path('PUBLIC.sha256sum').write_text('\n'.join(lines)+'\n')
  # A conservative selection of sources, documentation and aggregated quantities.
  def compact(p):
-  if p.suffix=='.npz' or p.name in ('ledger.html','speed_replay.csv','query.csv','review_ghost.json'):return False
+  if p.suffix=='.npz' or p.name in ('ledger.html','speed_replay.csv','query.csv','review_ghost.json','review_dh_coefficients.json'):return False
   if p.suffix=='.csv':
    header=set(p.open().readline().strip().split(','))
    if header&{'query','query_row','query_id','query_idx','document_id','label','original_grade','observed_grade'}:return False

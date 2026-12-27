@@ -1,4 +1,4 @@
-"""Static token-origin proof for one exact ONNX verifier graph.
+"""Static token-origin proof for pinned ONNX verifier graphs.
 
 No model inference. This code never instantiates ORT. The intervention builders
 are imported only to regenerate the graph whose hash is recorded in DC.

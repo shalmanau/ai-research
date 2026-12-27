@@ -1,6 +1,6 @@
 # Когда сама проверка определяется проверяемым словом
 
-[Протокол DH](../experiments/113.md) · [План независимой рецензии](review_dh_plan.md)
+[Протокол DH](../experiments/113.md) · [План независимой рецензии](review_dh_plan.md) · [Проверка 3×3](review_dh_box.md) · [Данные](review_dh_data.md) · [Сравнение с литературой](review_dh_refs.md) · [Задача DI](review_forced.md) · [Статическая гарантия](review_dependency_more.md)
 
 ## 1. Вклад одного предложения
 

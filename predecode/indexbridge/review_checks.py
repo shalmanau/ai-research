@@ -82,6 +82,40 @@ def main():
         for measure in d.values():
             assert sum(measure['histogram'].values())==br['at_least_16']
     print('DE observed, planned',br['n'],br['planned'])
+    dh=read('dh_empirical')
+    aa=dh['base']
+    for k in ('hull','hullplus'):
+        assert aa[k]['dual_robust']['positive']==92
+        assert aa[k]['dual_robust']['above_001']==29
+        assert aa[k]['unresolved_001']==1 and aa[k]['best_upper']['above_001']==30
+        assert not dh['aligned'][k]['dual']['positive']
+    box=read('dh_box')['base']
+    assert aa['n']==96==box['positive_robust']+box['robust_unit']
+    assert box['positive_robust']==aa['hull']['coarse_robust']['positive']
+    assert dh['aligned']['step_equal']==3*aa['n']
+    print('DH beyond all four forecasts',aa['hullplus']['dual_robust']['positive'],'of',aa['n'])
+    print('DH above 0.01, lower and upper counts',aa['hullplus']['dual_robust']['above_001'],aa['hullplus']['best_upper']['above_001'])
+    frames=read('dependency_frames')
+    for tag in ['qwen','medium','smol']:
+        checks=read('dependency_'+tag)
+        n=checks['width'];G=checks['checks']
+        assert G['aligned']['possible_kv_edges']==G['aligned']['possible_logit_edges']==0
+        assert G['one_shared']['possible_kv_edges']==0 and G['one_shared']['possible_logit_edges']==n*(n-1)//2
+        assert G['base']['possible_kv_edges']==G['base']['unchanged_old_prefix']*n*(n-1)//2
+        assert checks['lengths'][2]==checks['lengths'][1]-checks['lengths'][0]+1
+    V=frames['vocabularies']['medium']['n']
+    assert V==49152 and frames['DI']['conditional_pairs']==192*V and frames['DI']['known_hashes']==192*8
+    q=frames['DJ']
+    assert q['saved_positions']==2*q['kept']+q['nonterminal_rejections']+q['final_single']==16*96
+    assert q['calls']==q['saved_positions']-q['kept'] and q['fixed_pairs']==q['calls']*V
+    assert frames['DC']['logit_cells']==96*8*151936
+    print('DI first vectors, direct and conditional',frames['DI']['known_hashes'],frames['DI']['conditional_pairs'])
+    di=read('forced')
+    for val in ('1.0','0.8','0.5'):
+        z=di[val]
+        assert z['unrestricted_above']<=z['restricted_above']<=z['n']==192
+        assert z['restricted_above']-z['unrestricted_above']<=z['restricted_strict']
+    print('DI primary >0.01',di['1.0']['unrestricted_above'],'of',di['1.0']['n'])
     print('Stored summaries agree.')
 
 
