@@ -6,6 +6,7 @@ from ngram import CountSource
 class InferenceCore:
     """The same decoder path, omitting the input perturbation calibration of earlier pilots."""
     def __init__(self,seed):
+        self.seed=seed
         self.m=Decoder(Config())
         base=AD/f'fixed-4-{seed}'
         self.m.load_state_dict(t.load(base.with_suffix('.pt'),map_location='cpu',weights_only=True))

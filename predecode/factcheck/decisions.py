@@ -194,6 +194,7 @@ def index():
         result = data("channel_results/decision.json")[key]
         if result is not None:
             add(key, "secondary", text, result, "channel_plan.md", "channel_results/decision.json")
+    direct("L","Поиск двух проекций и каналов на вымышленных и новых входах","locate_plan.md","locate_results/decision.json","L_localized","diagnostic")
     return rows
 
 

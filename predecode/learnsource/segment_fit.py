@@ -288,8 +288,7 @@ def run(seed,parts,folder):
         stats=score(materialized,chosen,systems,counts,folder,seed,part)
         stats.update(features=secs,digest=c.base.base_digest)
         write_json(folder/f'{part}-time-{seed}.json',stats)
-        if not part.startswith('parallel-'):
-            collect_routes(materialized,chosen,seed,part)
+        collect_routes(materialized,chosen,seed,part)
         del materialized
         gc.collect()
 if __name__=='__main__':

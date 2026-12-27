@@ -1,0 +1,9 @@
+start 1.24.4 [(768, 768), (768, 3072), (3072, 768), (768, 3), (4, 8), (62, 31), (130, 256)] 3.13936
+shape 768 768 minutes 0.19 last exact totals [1769472, 0, 0, 0]
+shape 768 3072 minutes 0.326 last exact totals [4878336, 0, 0, 0]
+shape 3072 768 minutes 0.57 last exact totals [5655552, 0, 0, 0]
+shape 768 3 minutes 1.446 last exact totals [5657568, 0, 0, 0]
+shape 4 8 minutes 1.45 last exact totals [5660256, 0, 0, 0]
+shape 62 31 minutes 1.452 last exact totals [5670672, 0, 0, 0]
+shape 130 256 minutes 1.457 last exact totals [5756688, 0, 0, 0]
+done 112 87.46281

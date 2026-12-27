@@ -24,6 +24,7 @@ FOLDERS = {
     "wiki_results",
     "activation_results",
     "channel_results",
+    "locate_results",
     "history",
     "models",
 }

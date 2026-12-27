@@ -6,7 +6,7 @@ CACHE_KEYS=('cos','suffix')
 ROUTE=HERE/'routing'
 
 @t.inference_mode()
-def collect_routes(b,chosen,seed,part):
+def predictor_arrays(b,chosen):
     """Use only the original static methods selected on validation, never the learned heads."""
     cols=[QUERY.index(k) for k in CTX]
     obs=b['query'][:,:,cols].half().numpy()
@@ -25,10 +25,15 @@ def collect_routes(b,chosen,seed,part):
             assert (pred>=0.).all() and (pred<=1.+1.e-10).all()
             values.append(pred)
         chunks.append(t.stack(values,dim=-1).numpy())
+    return dict(obs=obs,details=np.concatenate(chunks))
+
+def collect_routes(b,chosen,seed,part):
+    trace=predictor_arrays(b,chosen)
+    pure=chosen['calibrated']['power']
     out=CACHE/f'route-{part}-{seed}.npz'
-    np.savez_compressed(out,obs=obs,details=np.concatenate(chunks))
+    np.savez_compressed(out,**trace)
     ROUTE.mkdir(exist_ok=True)
-    write_json(ROUTE/f'input-{part}-{seed}.json',dict(seed=seed,part=part,rows=len(obs),
+    write_json(ROUTE/f'input-{part}-{seed}.json',dict(seed=seed,part=part,rows=len(trace["obs"]),
         sha=sha(out),source=sha(CACHE/f'segment-{part}.npz'),keys=list(CTX),power=pure,
         adjustments={k:chosen['static'][k]['scale'] for k in CACHE_KEYS}))
 

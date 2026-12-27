@@ -89,6 +89,9 @@ def audit():
     if (ROOT/'routing/summary.csv').exists():
         records['routing']=reconcile('routing',simple,'names',
             dict(plain='plain',safe='safe',safe_max='worst'),special='prefix',key='target')
+    if (ROOT/'speed/summary.csv').exists():
+        records['speed']=reconcile('speed',simple,'names',
+            dict(plain='plain',safe='safe',safe_max='worst'),special='prefix',key='target')
     if (ROOT/'segments/parallel-summary.csv').exists():
         records['parallel']=reconcile('segments','parallel-'+simple,'systems',
             dict(plain='plain',safe='safe',safe_max='safe_max'),special='prefix',

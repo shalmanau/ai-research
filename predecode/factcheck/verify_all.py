@@ -237,6 +237,7 @@ def main():
     run("wiki_audit.py")
     run("activation_report.py")
     run("channel_report.py")
+    run("locate_report.py")
     run("wiki_multiplicity.py")
     run("decisions.py")
     print("Offline point estimates verified. No inference or interval estimation performed.")
