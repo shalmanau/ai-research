@@ -20,6 +20,7 @@ FOLDERS = {
     "multi_results",
     "batch_results",
     "quant_results",
+    "fixed_results",
     "history",
     "models",
 }
@@ -229,6 +230,45 @@ def inspect_batch(path, activation=False):
             assert all(math.isfinite(v) for v in result["values"])
 
 
+def inspect_fixed(path):
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        d = json.load(f)
+    assert set(d) == {
+        "host",
+        "rows",
+        "layout",
+        "profiles",
+        "groups",
+        "packets",
+        "row_indices",
+        "elapsed",
+        "peak_MiB",
+        "restricted",
+    }
+    assert set(d["host"]) == {
+        "cpu",
+        "flags",
+        "machine",
+        "python",
+        "versions",
+        "ort_build",
+        "execution",
+        "hashes",
+    }
+    assert set(d["rows"]) == {"ids", "lengths", "n_truncated", "data_sha256", "tokens_sha256"}
+    assert set(d["layout"]) == {"feed_sha256", "rows_sha256", "batch_layout_sha256", "widths", "n_batches"}
+    assert all(
+        isinstance(v, int)
+        for seq in (d["rows"]["ids"], d["rows"]["lengths"], d["packets"], d["row_indices"])
+        for v in seq
+    )
+    assert set(d["profiles"]) == {"u8", "pair"}
+    for r in d["profiles"].values():
+        assert set(r) == {"model_sha256", "bytes", "create_cpu", "values", "run_cpu", "repeat_max"}
+        assert len(r["values"]) == len(d["row_indices"]) and all(math.isfinite(x) for x in r["values"])
+    assert all(set(g) == {"index", "category", "signature", "products"} for g in d["groups"])
+
+
 def inspect(paths):
     names = set(paths)
     if any(not any(name.startswith(dir_name + "/") for name in paths) for dir_name in FOLDERS):
@@ -245,6 +285,8 @@ def inspect(paths):
             inspect_batch(p)
         elif item == "quant_results/raw.json.gz":
             inspect_batch(p, activation=True)
+        elif item == "fixed_results/raw.json.gz":
+            inspect_fixed(p)
         elif p.suffix == ".gz" and item != "models/term_df.bin.gz":
             raise ValueError(f"Unknown compressed payload {item}")
         elif p.suffix == ".md":

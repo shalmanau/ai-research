@@ -14,6 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'data/cklocal/ck-*.json.gz','logs/ct-codec','logs/cs-detail','logs/cs-smoke','data/csisolate/cs-*.json.gz',
 'logs/cc-gpu','logs/cp-causal','logs/cr-groups','logs/cr-cie-final','logs/cr-hef-final','logs/cq-cie-final','logs/cq-hef-final',
 'data/cq*/cq-hardware-*.json','logs/cq-browser','logs/cq-smoke','logs/cq-replay','logs/ck-ms-analysis',
 'logs/cr-check','logs/cr-demo','logs/cq-first','logs/cq-second','logs/cq-pack','logs/cr-hef-dev','logs/cr-cie-dev','logs/cc-cpu','logs/ck-uq','logs/cl-uq','indexbridge/critical_check.json','logs/cp-smoke',

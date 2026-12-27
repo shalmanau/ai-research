@@ -1,2 +1,4 @@
 q cpu valid 1 oversize 1
 advisor ready 84.0
+task 1 68 269 400 21 1 [('first', 8, 15.09), ('free_learn2', 9, 33.42), ('single', 21, 37.62), ('last', 9, 17.05), ('free_backoff', 8, 27.73), ('strict', 9, 16.36), ('paid_learn2', 9, 24.57), ('first8', 8, 28.04)] 478.09
+done 1 478.72

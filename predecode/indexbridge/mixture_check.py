@@ -4,11 +4,12 @@ import itertools,json,math
 from pathlib import Path
 from finite_check import laws
 Z=F(0);O=F(1)
-def exact(p,q):
- n=len(p);counts=[Z]*n
+def exact(p,q,detail=False):
+ n=len(p);counts=[Z]*n;allrows=[]
  # Integrate the exact target winner i and ordinary winner j!=i.
  for i in range(n):
-  if not p[i]:continue
+  if not p[i]:allrows.append([Z]*(n-1));continue
+  before=counts.copy()
   stop=p[i]/q[i] if q[i] else None
   for j in range(n):
    if j==i or not q[j]:continue
@@ -38,28 +39,38 @@ def exact(p,q):
   if q[i]:
    rates=sum(max(Z,p[i]*q[l]/q[i]-p[l]) for l in range(n))
    counts[0]+=p[i]/(1+rates)
+  row=[a-b for a,b in zip(counts,before)]
+  assert min(row)>=0 and sum(row)==p[i]
+  allrows.append([sum(row[k:]) for k in range(1,n)])
  assert sum(counts)==1 and min(counts)>=0
+ if detail:return allrows
  return [sum(counts[k:]) for k in range(1,n)]
 def formula(n,k,d):
  return d*math.prod((n-j)*d/(1+(n-j)*d) for j in range(2,k+1))
 def run():
- total=0;sharp=0;under=0;relax=0;example=None
- for n,g in ((2,4),(3,3),(4,2)):
+ total=0;single=0;rows=0;sharp=0;TV=0
+ for n,g in ((2,4),(3,3),(4,2),(5,2)):
   dist=[tuple(F(x,g) for x in p) for p in laws(n,g)]
   for q,r in itertools.product(dist,repeat=2):
-   for d in (F(1,10),F(1,3),F(4,9),F(3,5),F(4,5)):
+   for d in (F(0),F(1,10),F(1,3),F(4,9),F(3,5),F(4,5),F(1)):
     p=[(1-d)*a+d*b for a,b in zip(q,r)]
-    for k,err in enumerate(exact(p,q),1):
+    detail=exact(p,q,detail=True)
+    for k,col in enumerate(zip(*detail),1):
      total+=1
      G=formula(n,k,d)
-     assert err<=d
-     if q[0]==1 and r[1]==1:assert err==G;sharp+=1
-     if k==1 or (n-1)*(d/(1-d))**2<=k-1:
-      assert err<=G;under+=1
-     elif err>G:
-      relax+=1
-      if example is None:example=[n,k,str(d),list(map(str,q)),list(map(str,r)),str(G),str(err)]
- return dict(tested=total,attained=sharp,exact_upper=under,over_G_outside_condition=relax,first_exception=example)
+     for x,mass in zip(col,r):
+      assert x<=formula(n,k,d*mass)
+      rows+=1
+     err=sum(col)
+     assert err<=sum(formula(n,k,d*x) for x in r)<=G
+     if any(a==0 and b==1 for a,b in zip(q,r)):
+      assert err==G;sharp+=1
+     if k==1:single+=1
+  for d in (F(1,10),F(1,3),F(4,9),F(3,5),F(4,5)):
+   p=(O,)+(Z,)*(n-1);q=(1-d,d)+(Z,)*(n-2)
+   for k,x in enumerate(exact(p,q),1):
+    assert x==d*(n-k)/(n-1);TV+=1
+ return dict(tested=total,single=single,individual_target_bounds=rows,attained=sharp,deletion_counterexample=TV)
 if __name__=='__main__':
  out=run();print(out)
  Path('mixture_check.json').write_text(json.dumps(out,indent=2))

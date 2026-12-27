@@ -120,7 +120,11 @@ def compare(part,meta,packed,chosen):
         def row(labels):
             return np.stack([forecasts[j,names.index(key)] for j,key in enumerate(labels)])
         controls=dict(chosen[mode],**oracle)
-        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span','full-substring','untuned-span','static-span','full-residual-hybrid','counts-residual-hybrid','post-tiny-hybrid','post-tiny-token','post-full-hybrid','local-tiny-post-hybrid','local-tiny-post-token','corpus-full-post-hybrid'):
+        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span',
+                     'full-substring','untuned-span','static-span','full-residual-hybrid','counts-residual-hybrid',
+                     'post-tiny-hybrid','post-tiny-token','post-full-hybrid','local-tiny-post-hybrid',
+                     'local-tiny-post-token','corpus-full-post-hybrid','corpus-full-residual-hybrid',
+                     'local-full-post-hybrid','local-tiny-residual-hybrid'):
             if test not in names:continue
             key=test.split('-')[0]
             alternatives=['all','original','plain','short','off_the_shelf','spans',*oracle,'raw',key+'-token',key+'-dual',

@@ -1,0 +1,12 @@
+onnx 1.24.4 AMD EPYC 9V74 80-Core Processor (768, 3072) 17213 10.4
+calibration 6 top 684 peak 31.6759 pair peak 16953 11.25
+frozen 11.25
+inputs 6 arms 23 15.22
+hist exact [2, 2, 2] 15.24
+hist clipped [6, 0, 0] 15.24
+hist onepair [2, 2, 2] 15.24
+hist lead1 [0, 0, 6] 15.24
+hist except_lead1 [6, 0, 0] 15.24
+hist lead16 [0, 0, 6] 15.24
+hist except_lead16 [2, 0, 4] 15.24
+hist lead256 [6, 0, 0] 15.24

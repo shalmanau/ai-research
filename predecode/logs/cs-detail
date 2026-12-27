@@ -1,0 +1,32 @@
+host Intel(R) Xeon(R) CPU @ 2.20GHz version 1.24.4 columns [768, 3072]
+whole vs cut flag exact classes 0 logits 0 max abs 0.0
+whole vs cut expose_one clipped classes 0 logits 0 max abs 0.0
+{'n': 277, 'cells': 60555264, 'rows': 19712, 'clipped': 206726727, 'nonzero': 53375661, 'vs_actual': 0, 'vs_exact': 53375661}
+lead 684 GELU 31.6759 pair 345 peak 16953
+           clipped [np.int64(241), np.int64(0), np.int64(0)] correct 117 reproduce3 199 other3 0 new3 0 reproduce2 147 new2 0
+             exact [np.int64(42), np.int64(147), np.int64(52)] correct 184 reproduce3 0 other3 0 new3 0 reproduce2 0 new2 0
+      except_lead1 [np.int64(241), np.int64(0), np.int64(0)] correct 117 reproduce3 199 other3 0 new3 0 reproduce2 147 new2 0
+     except_lead16 [np.int64(189), np.int64(0), np.int64(52)] correct 117 reproduce3 158 other3 29 new3 11 reproduce2 147 new2 0
+    except_lead256 [np.int64(62), np.int64(0), np.int64(179)] correct 117 reproduce3 45 other3 110 new3 25 reproduce2 147 new2 0
+      except_lead4 [np.int64(241), np.int64(0), np.int64(0)] correct 117 reproduce3 199 other3 0 new3 0 reproduce2 147 new2 0
+     except_lead64 [np.int64(0), np.int64(30), np.int64(211)] correct 115 reproduce3 0 other3 135 new3 42 reproduce2 128 new2 11
+    except_onepair [np.int64(241), np.int64(0), np.int64(0)] correct 117 reproduce3 199 other3 0 new3 0 reproduce2 147 new2 0
+             lead1 [np.int64(1), np.int64(0), np.int64(240)] correct 117 reproduce3 1 other3 147 new3 42 reproduce2 147 new2 0
+            lead16 [np.int64(0), np.int64(0), np.int64(241)] correct 117 reproduce3 0 other3 147 new3 42 reproduce2 147 new2 0
+           lead256 [np.int64(241), np.int64(0), np.int64(0)] correct 117 reproduce3 199 other3 0 new3 0 reproduce2 147 new2 0
+             lead4 [np.int64(0), np.int64(196), np.int64(45)] correct 123 reproduce3 0 other3 68 new3 42 reproduce2 25 new2 74
+            lead64 [np.int64(0), np.int64(0), np.int64(241)] correct 117 reproduce3 0 other3 147 new3 42 reproduce2 147 new2 0
+           onepair [np.int64(40), np.int64(139), np.int64(62)] correct 166 reproduce3 14 other3 23 new3 16 reproduce2 25 new2 17
+         random0x1 [np.int64(39), np.int64(145), np.int64(57)] correct 184 reproduce3 3 other3 4 new3 6 reproduce2 6 new2 4
+        random0x16 [np.int64(30), np.int64(155), np.int64(56)] correct 180 reproduce3 5 other3 6 new3 17 reproduce2 3 new2 11
+       random0x256 [np.int64(0), np.int64(241), np.int64(0)] correct 124 reproduce3 0 other3 52 new3 42 reproduce2 0 new2 94
+         random1x1 [np.int64(42), np.int64(145), np.int64(54)] correct 186 reproduce3 2 other3 5 new3 2 reproduce2 5 new2 3
+        random1x16 [np.int64(141), np.int64(86), np.int64(14)] correct 143 reproduce3 107 other3 8 new3 8 reproduce2 73 new2 12
+       random1x256 [np.int64(0), np.int64(241), np.int64(0)] correct 124 reproduce3 0 other3 52 new3 42 reproduce2 0 new2 94
+         random2x1 [np.int64(41), np.int64(147), np.int64(53)] correct 186 reproduce3 3 other3 2 new3 4 reproduce2 3 new2 3
+        random2x16 [np.int64(35), np.int64(153), np.int64(53)] correct 180 reproduce3 0 other3 6 new3 7 reproduce2 2 new2 8
+       random2x256 [np.int64(21), np.int64(0), np.int64(220)] correct 117 reproduce3 15 other3 138 new3 36 reproduce2 147 new2 0
+size 1 classes 3 fraction recapitulated 0.005025125628140704 fraction restored 0.0
+size 1 classes 2 fraction recapitulated 1.0 fraction restored 0.0
+size 16 classes 3 fraction recapitulated 0.0 fraction restored 0.06030150753768844
+size 16 classes 2 fraction recapitulated 1.0 fraction restored 0.0

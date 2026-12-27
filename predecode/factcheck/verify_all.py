@@ -228,8 +228,11 @@ def main():
     run("batch_audit.py")
     run("check_batch_audit.py")
     run("batch_review_audit.py")
+    run("error_paths.py")
     run("quant_checks.py")
     run("quant_audit.py")
+    run("fixed_rules.py")
+    run("fixed_audit.py")
     print("Offline point estimates verified. No inference or interval estimation performed.")
 
 

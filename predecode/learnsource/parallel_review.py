@@ -29,7 +29,7 @@ def review():
                 table.append(row)
                 if name not in ('full-hybrid','counts-hybrid','post-tiny-hybrid','full-residual-hybrid','counts-residual-hybrid',
                               'full-span','full-substring','tiny-hybrid','local-tiny-post-hybrid',
-                              'local-full-post-hybrid','corpus-full-post-hybrid'):continue
+                              'local-full-post-hybrid','corpus-full-post-hybrid','corpus-full-residual-hybrid'):continue
                 references={'best_dev':chosen[mode]['all'],'best_edition':best,'adam_tiny':chosen[mode]['adam_tiny']}
                 for ctrl in ('tiny-hybrid','replay-hybrid','full-hybrid','post-full-hybrid','full-span',
                               'full-token','counts-token','counts-residual-dual','full-residual-dual','full-substring',
