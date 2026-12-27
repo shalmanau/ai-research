@@ -1,5 +1,7 @@
 # ai-research
 
+[Пять исследовательских вопросов · слепой отбор и научная рецензия](selection/round03/)
+
 [Слепой отбор 50 новых гипотез](selection/round02/README.md) · [Карточки и публикации](selection/round02/hypotheses.md)
 
 [Управление исследованиями](research_control/README.md) · [Пример решений трёх ролей](research_control/examples/decisions.json) · [Архив экспериментов](predecode/README.md)
