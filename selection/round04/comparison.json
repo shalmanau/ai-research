@@ -1,0 +1,110 @@
+{
+  "pairs": [
+    {
+      "full": "J01",
+      "brief": "K01",
+      "first_a": "P19",
+      "first_b": "P01",
+      "overlap": [
+        "P02",
+        "P11",
+        "P19"
+      ]
+    },
+    {
+      "full": "J02",
+      "brief": "K02",
+      "first_a": "P19",
+      "first_b": "P01",
+      "overlap": [
+        "P06",
+        "P11",
+        "P19"
+      ]
+    },
+    {
+      "full": "J03",
+      "brief": "K03",
+      "first_a": "P19",
+      "first_b": "P02",
+      "overlap": [
+        "P06",
+        "P19",
+        "P49"
+      ]
+    },
+    {
+      "full": "J04",
+      "brief": "K04",
+      "first_a": "P19",
+      "first_b": "P49",
+      "overlap": [
+        "P01",
+        "P19"
+      ]
+    },
+    {
+      "full": "J05",
+      "brief": "K05",
+      "first_a": "P49",
+      "first_b": "P19",
+      "overlap": [
+        "P05",
+        "P11",
+        "P19"
+      ]
+    },
+    {
+      "full": "J06",
+      "brief": "K06",
+      "first_a": "P19",
+      "first_b": "P11",
+      "overlap": [
+        "P01",
+        "P08",
+        "P19"
+      ]
+    },
+    {
+      "full": "J07",
+      "brief": "K07",
+      "first_a": "P19",
+      "first_b": "P05",
+      "overlap": [
+        "P19"
+      ]
+    },
+    {
+      "full": "J08",
+      "brief": "K08",
+      "first_a": "P19",
+      "first_b": "P19",
+      "overlap": [
+        "P05",
+        "P19"
+      ]
+    },
+    {
+      "full": "J09",
+      "brief": "K09",
+      "first_a": "P01",
+      "first_b": "P02",
+      "overlap": [
+        "P01",
+        "P05",
+        "P19"
+      ]
+    },
+    {
+      "full": "J10",
+      "brief": "K10",
+      "first_a": "P19",
+      "first_b": "P02",
+      "overlap": [
+        "P19"
+      ]
+    }
+  ],
+  "mean_overlap": 2.4,
+  "same_top": 1
+}
