@@ -1,0 +1,20 @@
+off01	axpage	32	relevance	"Latin hypercube" AND "U-statistic"
+off02	axpage	32	relevance	"latin hypercube" AND "pairwise density"
+off03	axpage	32	relevance	"Latin hypercube sampling" AND "variance estimation" AND "Monte Carlo"
+off04	axpage	32	relevance	"post-stratification" AND "Latin hypercube"
+off05	axpage	32	relevance	"stratified sampling" AND "off-policy evaluation"
+off06	axpage	32	relevance	"stratified sampling" AND "kernel quadrature" AND "variance"
+off07	axpage	32	relevance	"pairwise" AND "variance" AND "randomized quasi-Monte Carlo" AND "estimator"
+off08	axpage	32	relevance	"adaptive stratified sampling" AND "pilot" AND "variance"
+off09	axpage	32	relevance	"learning to sample" AND "antithetic" AND "differentiable"
+off10	axpage	32	relevance	"variance reduction" AND "dependent samples" AND "machine learning"
+off11	axpage	32	relevance	"antithetic variates" AND "learning"
+off12	axpage	32	relevance	"Latin hypercube design" AND "variance reduction"
+off13	axpage	32	relevance	"randomized quasi-Monte Carlo" AND "optimal" AND "integrands" AND "data-driven"
+off14	axpage	32	relevance	"forecast verification" AND "dependence" AND "CRPS" AND "ensemble members"
+off15	axpage	32	relevance	"variance" AND "pairwise" AND "Latin hypercube" AND "scrambled"
+off16	or	32	relevance	learning antithetic sampling
+off17	or	32	relevance	adaptive quasi Monte Carlo design
+off18	or	32	relevance	Latin Hypercube sampling
+off19	hf	32	relevance	learning sampling patterns Monte Carlo antithetic
+off20	hf	32	relevance	integrand-aware randomized quasi-Monte Carlo design
