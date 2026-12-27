@@ -1,0 +1,252 @@
+{
+  "N01": {
+    "source": "GraphCodeBERT: Pre-training Code Representations with Data Flow",
+    "url": "https://arxiv.org/abs/2009.08366",
+    "delta": "GraphCodeBERT связывает переменные с источниками значений. Здесь сам сигнал изменения распространяется только на общие части объектов, даже если исходные значения у двух копий совпадают."
+  },
+  "N02": {
+    "source": "Tree of Clarifications: Answering Ambiguous Questions with Retrieval-Augmented Large Language Models",
+    "url": "https://arxiv.org/abs/2310.14696",
+    "delta": "Дерево уточнений строит отдельные вопросы с помощью подсказок и внешних знаний. Здесь внутри слоя сеть оценивает совместимость деталей по тому, как часто они вместе получали высокий вес внимания."
+  },
+  "N03": {
+    "source": "Explainable Rule Application via Structured Prompting: A Neural-Symbolic Approach",
+    "url": "https://arxiv.org/abs/2506.16335",
+    "delta": "В статье правила применяют вне сети к извлечённым свойствам. Здесь сеть сама связывает оговорку с частью нормы и умножает знаки влияния вдоль найденной цепочки связей."
+  },
+  "N04": {
+    "source": "End-to-End Lexically Constrained Machine Translation for Morphologically Rich Languages",
+    "url": "https://arxiv.org/abs/2106.12398",
+    "delta": "В статье начальные формы терминов входят во входной текст. Здесь сеть предсказывает для каждой пары слов термина, передаётся ли изменение падежа между ними, и применяет связь к выбору окончания."
+  },
+  "N05": {
+    "source": "Action Recognition and State Change Prediction in a Recipe Understanding Task Using a Lightweight Neural Network Model",
+    "url": "https://arxiv.org/abs/2001.08665",
+    "delta": "В статье сеть распознаёт действие и прогнозирует изменение свойств ингредиента. Здесь веса внимания задают доли одного ингредиента, ушедшие в разные части блюда, и нормируются по получателям."
+  },
+  "N06": {
+    "source": "ModularSQL: A Runtime Guardrail for the Multiplicity Blind Spot in Text-to-SQL",
+    "url": "https://arxiv.org/abs/2609.29573",
+    "delta": "ModularSQL ищет и исправляет ошибки кратности в результатах выполненных запросов. Здесь прогноз кратности управляет выбором уровня группировки каждого показателя при порождении запроса."
+  },
+  "N07": {
+    "source": "Touchdown: Natural Language Navigation and Spatial Reasoning in Visual Street Environments",
+    "url": "https://arxiv.org/abs/1811.12354",
+    "delta": "В Touchdown изучают движение по уличным панорамам и поиск объекта. Здесь меняются условия задачи и механизм вывода. Языковая сеть совмещает относительные повороты с направлениями улиц на заданной карте."
+  },
+  "N08": {
+    "source": "Deal or No Deal? End-to-End Learning for Negotiation Dialogues",
+    "url": "https://arxiv.org/abs/1706.05125",
+    "delta": "В статье сеть оценивает ходы через возможные продолжения разговора. Здесь каждое встречное предложение задаёт ограничения на скрытую таблицу относительной ценности пар товаров, по которой выбирается обмен."
+  },
+  "N09": {
+    "source": "The Argument Reasoning Comprehension Task: Identification and Reconstruction of Implicit Warrants",
+    "url": "https://arxiv.org/abs/1708.01425",
+    "delta": "В статье нужно выбрать одну из двух предпосылок. Здесь сеть проецирует признаки вывода на пространство следствий явного довода и передаёт декодеру разность между выводом и этой проекцией."
+  },
+  "N10": {
+    "source": "Controllable Sentence Simplification",
+    "url": "https://arxiv.org/abs/1910.02677",
+    "delta": "ACCESS регулирует длину и сложность текста. Здесь вклад понятия в выбор следующей фразы зависит от того, какие пути к нему по графу предварительных знаний уже доступны читателю."
+  },
+  "N11": {
+    "source": "Re3: Generating Longer Stories With Recursive Reprompting and Revision",
+    "url": "https://arxiv.org/abs/2210.06774",
+    "delta": "В Re3 используют план, отбор и правку продолжений. Здесь внутри сети завязки конкурируют за соответствие событиям рассказа, а вес завязок без подходящего события влияет на выбор следующей сцены."
+  },
+  "N12": {
+    "source": "STP: Self-play LLM Theorem Provers with Iterative Conjecturing and Proving",
+    "url": "https://arxiv.org/abs/2502.00212",
+    "delta": "В STP модель предлагает утверждения на пределе своих сил. Здесь награда равна чистой экономии шагов в нескольких областях, а перенос проверяется на отдельной области."
+  },
+  "N13": {
+    "source": "Multi-Head Attention with Disagreement Regularization",
+    "url": "https://arxiv.org/abs/1810.10183",
+    "delta": "В статье на протяжении обучения поощряется различие между головами. Здесь проверяется, может ли краткое нарушение симметрии дать устойчивую специализацию после прекращения воздействия."
+  },
+  "N14": {
+    "source": "Model Merging on Loss Landscape: A Geometry Perspective",
+    "url": "https://arxiv.org/abs/2605.26693",
+    "delta": "EpiMer ищет среднее в пространстве исходных изменений весов. Здесь добавляется направление вне него, вычисленное по взаимному влиянию обновлений, с проверкой на задаче, требующей сочетания навыков."
+  },
+  "N15": {
+    "source": "GradMetaNet: An Equivariant Architecture for Learning on Gradients",
+    "url": "https://arxiv.org/abs/2507.01649",
+    "delta": "GradMetaNet учитывает перестановки нейронов. Здесь при обучении оптимизатора меняется ширина сети, а согласованность проверяется по прогнозу после обновления весов."
+  },
+  "N16": {
+    "source": "Counterfactual Shapley Credit Assignment",
+    "url": "https://arxiv.org/abs/2607.16999",
+    "delta": "Статья распределяет награду по причинному вкладу действий с помощью значения Шепли. Здесь при неизменном наборе заказов сдвигают время одного заказа и учат агента оценивать цену задержки."
+  },
+  "N17": {
+    "source": "Diverse Conventions for Human-AI Collaboration",
+    "url": "https://arxiv.org/abs/2310.15414",
+    "delta": "В статье разные соглашения получают за счёт противопоставления знакомых и незнакомых пар. Здесь обучение поощряет непрерывность работы на конкретном незавершённом заказе при замене исполнителя."
+  },
+  "N18": {
+    "source": "A Compressive-Expressive Communication Framework for Compositional Representations",
+    "url": "https://arxiv.org/abs/2501.19182",
+    "delta": "В CELEBI структуру языка поощряют поэтапным восстановлением объекта и разнообразием сообщений. Здесь другой агент должен изменить ровно одно свойство объекта минимальной правкой чужой фразы."
+  },
+  "N19": {
+    "source": "Variational Empowerment as Representation Learning for Goal-Based Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2106.01404",
+    "delta": "В статье агент осваивает способы достижения разных целей через взаимную информацию. Здесь оптимизируется предельная задержка раскрытия цели при заданном сроке её выполнения."
+  },
+  "N20": {
+    "source": "New Evidence of the Two-Phase Learning Dynamics of Neural Networks",
+    "url": "https://arxiv.org/abs/2505.13900",
+    "delta": "В статье показан общий переход сети от чувствительности к устойчивости. Здесь проверяется причинная роль относительного времени этого перехода в разных слоях одной сети."
+  },
+  "N21": {
+    "source": "Towards Understanding the Effect of Pretraining Label Granularity",
+    "url": "https://arxiv.org/abs/2303.16887",
+    "delta": "Статья изучает перенос от точных классов к более общим в одной иерархии. Здесь пытаются восстановить более тонкие различия из двух пересекающихся классификаций при одной метке на объект."
+  },
+  "N22": {
+    "source": "Hierarchical Forecasting at Scale",
+    "url": "https://arxiv.org/abs/2310.12809",
+    "delta": "Авторы учитывают заданную иерархию периодов при подсчёте ошибки. Здесь сопоставляют прогнозы одной и той же части периода из двух разбиений со смещёнными границами."
+  },
+  "N23": {
+    "source": "Transitivity Meets Cyclicity: Explicit Preference Decomposition for Dynamic Large Language Model Alignment",
+    "url": "https://arxiv.org/abs/2605.17342",
+    "delta": "В статье отдельно моделируют упорядоченные предпочтения и циклы. Здесь проверяют происхождение самих циклов через повторные оценки одного читателя и смену состава голосующих."
+  },
+  "N24": {
+    "source": "MAESTRO: Open-Ended Environment Design for Multi-Agent Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2303.03376",
+    "delta": "MAESTRO совместно подбирает трудную среду и соперника. Здесь генератор ищет наборы правил, при которых в турнире между фиксированными стратегиями возникает цикл побед."
+  },
+  "N25": {
+    "source": "Guiding human gaze with convolutional neural networks",
+    "url": "https://arxiv.org/abs/1712.06492",
+    "delta": "В работе меняют вероятность фиксации взгляда на объектах фотографии. Здесь генератор управляет порядком переходов между ними сразу для двух целей чтения."
+  },
+  "N26": {
+    "source": "NIV: Neural Axis Variations for Variable Font Generation",
+    "url": "https://arxiv.org/abs/2606.05261",
+    "delta": "NIV предсказывает смещения точек контура для заданных осей шрифта. Предлагается вывести новую ось из того, какие пары знаков читатели путают на разных расстояниях."
+  },
+  "N27": {
+    "source": "Birth of a Painting: Differentiable Brushstroke Reconstruction",
+    "url": "https://arxiv.org/abs/2511.13191",
+    "delta": "В статье восстанавливают мазки и растушёвку цифровой картины. Здесь выход включает дозы воды и интервалы между мазками, а смешение проверяется на высохшей бумаге."
+  },
+  "N28": {
+    "source": "Learn2Fold: Structured Origami Generation with World Model Planning",
+    "url": "https://arxiv.org/abs/2603.29585",
+    "delta": "Learn2Fold строит физически выполнимую последовательность сгибов по описанию. Здесь сгибы и печатный рисунок определяют совместно по содержанию промежуточных состояний."
+  },
+  "N29": {
+    "source": "FabricDiffusion: High-Fidelity Texture Transfer for 3D Garments Generation from In-The-Wild Clothing Images",
+    "url": "https://arxiv.org/abs/2410.01801",
+    "delta": "FabricDiffusion восстанавливает плоскую повторяемую фактуру по снимку. Здесь задан единичный рисунок, ради которого генератор меняет одновременно раскрой и расположение печати."
+  },
+  "N30": {
+    "source": "Objects as Audio-Visual Modal Sound Fields",
+    "url": "https://arxiv.org/abs/2608.05145",
+    "delta": "AV-MSF восстанавливает звучание предмета по нескольким ударам и фотографиям. Новая переменная меняет сам набор колебаний предмета через место его крепления."
+  },
+  "N31": {
+    "source": "Few-shot Acoustic Synthesis with Multimodal Flow Matching",
+    "url": "https://arxiv.org/abs/2603.19176",
+    "delta": "FLAC генерирует отклики для разных позиций в новой сцене. Здесь меняется сама граница между комнатами, а модель учится пересобирать отражения по доступной части проёма."
+  },
+  "N32": {
+    "source": "HaptoFlow: High-Fidelity Real-Time Vibrotactile Generation via Flow Matching for Virtual Reality",
+    "url": "https://arxiv.org/abs/2608.01974",
+    "delta": "HaptoFlow создаёт вибрации по материалу, скорости и нажиму. Предлагается задавать конкретные неровности и сохранять их положение одновременно в звуке и вибрации при повторном касании."
+  },
+  "N33": {
+    "source": "Deep generative model-based synthesis framework of four-bar linkage mechanisms with target conditions",
+    "url": "https://doi.org/10.1093/jcde/qwae084",
+    "delta": "Авторы подбирают длины звеньев для заданных условий движения и нагрузки. Здесь один комплект должен воспроизводить две заданные кривые, меняется только место одного соединения."
+  },
+  "N34": {
+    "source": "DiffWind: Physics-Informed Differentiable Modeling of Wind-Driven Object Dynamics",
+    "url": "https://arxiv.org/abs/2603.09668",
+    "delta": "DiffWind восстанавливает поле ветра по видео и моделирует движение. Здесь задаются движения двух тел, а модель генерирует настройки одного физически доступного источника."
+  },
+  "N35": {
+    "source": "Stochastic dynamics of granular hopper flows: A configurational mode controls the stability of clogs",
+    "url": "https://doi.org/10.1103/physreve.111.l023404",
+    "delta": "В статье устойчивость свода объясняет статистику остановок в готовой воронке. Здесь модель создаёт форму стенок по требуемому распределению массы порций с учётом возможных сводов."
+  },
+  "N36": {
+    "source": "Assembler: Scalable 3D Part Assembly via Anchor Point Diffusion",
+    "url": "https://arxiv.org/abs/2506.17074",
+    "delta": "Assembler восстанавливает предмет по набору частей и снимку. Модель должна сама предложить общие узлы, которые сохранятся при переходе от одной конструкции к другой."
+  },
+  "N37": {
+    "source": "Shadow art",
+    "url": "https://doi.org/10.1145/1618452.1618502",
+    "delta": "В Shadow art оптимизируют силуэты для заданных направлений проекции. Здесь управляют длительностью появления и исчезновения тени на ограниченной поверхности между контрольными моментами."
+  },
+  "N38": {
+    "source": "Computational Long Exposure Mobile Photography",
+    "url": "https://arxiv.org/abs/2308.01379",
+    "delta": "Авторы выбирают кадры готовой серии и дорисовывают непрерывные следы. Здесь модель заранее генерирует команды затвора для нескольких прерывистых следов в одном реальном кадре."
+  },
+  "N39": {
+    "source": "Merge-Bench: Resolve Merge Conflicts with Large Language Models",
+    "url": "https://arxiv.org/abs/2605.25890v1",
+    "delta": "Merge-Bench сравнивает результат с решением разработчика для конфликтующих фрагментов. Здесь проверяется перенос двусторонней обратимости на несовместимость поведения при текстово чистом слиянии."
+  },
+  "N40": {
+    "source": "SLEEVE: Robot-Gated Interventions from Critic Value Trends in Reinforcement Learning",
+    "url": "https://arxiv.org/abs/2612.18798v1",
+    "delta": "SLEEVE выбирает, когда запросить помощь по динамике ценности. Здесь проверяется информация в противоположной границе вмешательства и её перенос без копирования траектории человека."
+  },
+  "N41": {
+    "source": "Learning Bimanual Cloth Manipulation with Vision-based Tactile Sensing via Single Robotic Arm",
+    "url": "https://arxiv.org/abs/2603.10609v1",
+    "delta": "Touch G.O.G. определяет тип и положение края локально. Проверяется, позволяет ли отклик между отдалёнными точками восстановить скрытую связь слоёв при неоднозначном локальном наблюдении."
+  },
+  "N42": {
+    "source": "STEAM: A Training-Free Congestion-Aware Enhancement Framework for Decentralized Multi-Agent Path Finding",
+    "url": "https://arxiv.org/abs/2605.20929v1",
+    "delta": "STEAM моделирует скопления вдоль кратчайших путей. Новый сигнал — каскад вынужденных перемещений при одном гипотетическом шаге назад, включая нагруженные тупики за границей обзора."
+  },
+  "N43": {
+    "source": "Policy-Based Reinforcement Learning with Action Masking for Dynamic Job Shop Scheduling under Uncertainty: Handling Random Arrivals and Machine Failures",
+    "url": "https://arxiv.org/abs/2601.09293v1",
+    "delta": "В исследовании динамической очереди агент выбирает допустимые назначения. Проверяем, даёт ли сам набор допустимых взаимных перестановок устойчивость сверх одинакового временного запаса."
+  },
+  "N44": {
+    "source": "Hypothesis Generation for Materials Discovery and Design Using Goal-Driven and Constraint-Guided LLM Agents",
+    "url": "https://doi.org/10.18653/v1/2025.findings-naacl.420",
+    "delta": "В работе о материалах генерация идёт от цели и ограничений. Проверяется, служит ли разрешение противоречия между лабораториями сигналом для прогноза ещё одного результата."
+  },
+  "N45": {
+    "source": "STACL: Simultaneous Translation with Implicit Anticipation and Controllable Latency using Prefix-to-Prefix Framework",
+    "url": "https://doi.org/10.18653/v1/p19-1289",
+    "delta": "STACL учит предугадывать продолжение при фиксированном отставании. Контрольная разница здесь в явном обучении перефразировке, одинаково допустимой для несовместимых продолжений."
+  },
+  "N46": {
+    "source": "Generative UI as an Accessibility Bridge: Lessons from C2C E-Commerce",
+    "url": "https://doi.org/10.48550/arxiv.2604.25455",
+    "delta": "В работе об адаптивной доступности изучается создание интерфейса для конкретной страницы. Проверяем, даёт ли сохранение пути между действиями перенос при смене сайта."
+  },
+  "N47": {
+    "source": "UWSpeech: Speech to Speech Translation for Unwritten Languages",
+    "url": "https://doi.org/10.1609/aaai.v35i16.17684",
+    "delta": "UWSpeech строит перевод через дискретные единицы речи. Проверяется использование последовательности действий как общего сигнала выравнивания двух непараллельных корпусов."
+  },
+  "N48": {
+    "source": "Automatic Analysis of Substantiation in Scientific Peer Reviews",
+    "url": "https://doi.org/10.18653/v1/2023.findings-emnlp.684",
+    "delta": "SubstanReview извлекает обоснования замечаний. Здесь целью становится измеренное изменение порядка методов после реального дополнительного опыта с проверкой на более позднем годе."
+  },
+  "N49": {
+    "source": "End-to-end Speaker Attributed Automatic Speech Recognition",
+    "url": "https://doi.org/10.17863/cam.137013",
+    "delta": "В источнике рассматривается совместное распознавание слов и говорящих. Проверяется специфический вклад адресности более поздних ответов при равных длительности и акустических данных."
+  },
+  "N50": {
+    "source": "Contextualizing ancient texts with generative neural networks",
+    "url": "https://doi.org/10.1038/s41586-025-09292-5",
+    "delta": "Aeneas объединяет визуальные признаки и текстовые параллели. Проверяется, предсказывает ли динамика сжатия букв до разрыва длину ещё не высеченного на том шаге текста."
+  }
+}
