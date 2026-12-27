@@ -1,0 +1,19 @@
+{
+  "model": "white",
+  "digest": "1228af8f9e8260422319aca393813aef48ece26052579a00fdbb2b59acabdd3c",
+  "n": 512,
+  "max_deviation": {
+    "base": 2.220446049250313e-15,
+    "w8_mse": 5.4752209710517974e-17,
+    "static_mse": 4.868067754459915e-17,
+    "static_lo": 5.293876448320134e-12,
+    "weight_tv": 2.659886200184758e-13,
+    "jac": 2.6645352591003757e-15
+  },
+  "roundtrip": 1.687538997430238e-14,
+  "jac_roundtrip": 4.884981308350689e-15,
+  "jac_finite_difference": 1.5958478982724955e-10,
+  "rho_teacher": 0.575978060475049,
+  "rho_weight": 0.5764868587203132,
+  "cpu_seconds": 3.4904757999999996
+}

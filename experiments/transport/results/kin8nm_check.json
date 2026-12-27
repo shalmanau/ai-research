@@ -1,0 +1,19 @@
+{
+  "model": "kin8nm",
+  "digest": "bd24c1bb46ed1bf86714e6c62359f35b56d177896b026daf376a9b4b9dcdc6f3",
+  "n": 512,
+  "max_deviation": {
+    "base": 6.661338147750939e-16,
+    "w8_mse": 3.3203691532368573e-18,
+    "static_mse": 2.236166980751353e-18,
+    "static_lo": 7.49900141983062e-13,
+    "weight_tv": 2.9842968374271805e-13,
+    "jac": 1.5543122344752192e-15
+  },
+  "roundtrip": 1.3766765505351941e-14,
+  "jac_roundtrip": 2.6423307986078726e-14,
+  "jac_finite_difference": 2.6952851062134187e-10,
+  "rho_teacher": 0.4732648127868757,
+  "rho_weight": 0.47380706401685235,
+  "cpu_seconds": 3.068197014
+}
