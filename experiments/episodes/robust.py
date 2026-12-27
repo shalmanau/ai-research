@@ -67,6 +67,34 @@ class RunPolytope:
             if not sol.success:raise RuntimeError(sol.message)
             result.append(-sol.fun)
         return np.clip([1.-result[0],result[1]],0.,1.)
+    def reference_project(self,q):
+        """Independent conic QP in maximal-run masses instead of interval coordinates."""
+        import clarabel
+        y=self.measured(q)
+        idx=self.single&(self.keys[0]==1)
+        # Introduce q' explicitly to keep a diagonal quadratic term. q'=A f.
+        eye=sparse.eye(self.n)
+        mat=sparse.vstack([sparse.hstack([self.E,sparse.csr_matrix((len(self.e),self.n))]),
+                           sparse.hstack([self.A[idx],sparse.csr_matrix((idx.sum(),self.n))]),
+                           sparse.hstack([self.A,-eye]),
+                           sparse.hstack([-eye,sparse.csr_matrix(eye.shape)])],format='csc')
+        rhs=np.r_[self.e,y[idx],np.zeros(2*self.n)]
+        P=sparse.diags(np.r_[np.zeros(self.n),np.ones(self.n)],format='csc')
+        cones=[clarabel.ZeroConeT(len(rhs)-self.n),clarabel.NonnegativeConeT(self.n)]
+        params=clarabel.DefaultSettings()
+        params.verbose=False;params.max_threads=1
+        params.tol_gap_abs=1.e-11;params.tol_gap_rel=1.e-12;params.tol_feas=1.e-10
+        result=clarabel.DefaultSolver(P,np.r_[np.zeros(self.n),-y],mat,rhs,cones,params).solve()
+        if str(result.status) not in ('Solved','AlmostSolved'):
+            raise RuntimeError(str(result.status))
+        out=np.zeros_like(q)
+        out[self.keys]=np.array(result.x[self.n:])
+        ix=np.arange(self.h)
+        out[:,ix,ix]=q[:,ix,ix]
+        clean=repair(out[None])[0]
+        if np.max(np.abs(clean-out))>2.e-5:raise ValueError('inaccurate conic QP')
+        return clean
+
     def project(self,q):
         """L2 projection of interval probabilities keeping all singleton probabilities fixed."""
         import osqp
@@ -95,7 +123,9 @@ class RunPolytope:
                             l=np.r_[np.zeros(self.n),self.e,target[singles]],
                             u=np.r_[np.full(self.n,np.inf),self.e,target[singles]])
         sol=self._qp.solve(raise_error=False)
-        if sol.info.status_val not in [1,2]:raise RuntimeError(sol.info.status)
+        if sol.info.status_val not in [1,2]:
+            print('OSQP fallback to Clarabel',sol.info.status,flush=True)
+            return self.reference_project(q)
         out=np.zeros_like(q)
         out[self.keys]=sol.x
         ix=np.arange(self.h)
