@@ -1,0 +1,9 @@
+loop1	ax	50	relevance	(all:"looped" OR all:"weight-tied" OR all:"weight sharing" OR all:recurrent) AND (all:"weight quantization" OR all:"activation quantization" OR all:"post-training quantization") AND (all:iterations OR all:recurrent OR all:shared)
+loop2	ax	35	relevance	(all:quantization OR all:rounding) AND (all:"error feedback" OR all:"error diffusion" OR all:"sigma-delta" OR all:"temporal dithering") AND (all:"inference" OR all:"weight rounding" OR all:"post-training")
+loop3	oa	40	relevance	recurrent neural network activation quantization feedback error diffusion time step rounding deterministic inference sigma delta
+loop4	ax	40	submittedDate	(all:"RAFT" OR all:"optical flow" OR all:"iterative refinement" OR all:"deep equilibrium" OR all:"looped transformers") AND (all:"low-bit quantization" OR all:"integer quantization" OR all:"post-training quantization")
+loop5	oa	50	relevance	quantization recurrent neural network shared weights repeated layers inference error compensation stochastic rounding tied weights
+loop6	ax	40	relevance	(all:"temporal error" OR all:"time-averaged" OR all:"temporal averaging" OR all:"temporal redundancy") AND (all:quantized OR all:quantization) AND (all:transformer OR all:"recurrent neural network" OR all:"diffusion model")
+loop7	hf	40	relevance	low bit looped recurrent quantization error accumulation
+loop8	or	100	relevance	"recurrent quantization"
+loop9	ax	40	relevance	(all:"alternating rounding" OR all:"antithetic rounding" OR all:"dependent rounding" OR all:"balanced rounding" OR all:"correlated rounding" OR all:"coupled rounding") AND (all:quantization OR all:"neural network")
