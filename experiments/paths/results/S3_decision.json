@@ -1,0 +1,12 @@
+{
+  "s2_max_error": 0.08793121054494968,
+  "s2_order_correct": true,
+  "passes": false,
+  "anova_max_error": 0.08754279727691394,
+  "anova_order_correct": true,
+  "degenerate_count": 0,
+  "contexts": 80,
+  "paths": 225280,
+  "cpu_s": 3897.68629832,
+  "wall_s": 4239.1405565569985
+}
