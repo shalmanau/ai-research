@@ -1,0 +1,29 @@
+sr01	oa	25	relevance	subtractive dithering shared dither samples correlated errors common randomness across samples quantization dependence
+sr02	oa	25	relevance	dither reuse common fixed random dither quantization dependence output joint distribution
+sr03	oa	25	relevance	lattice quantization reuse same dither simulation distortion correlation distribution joint across time
+sr04	oa	25	relevance	dithered quantization shared common randomness across samples independence errors distortion universal quantization
+sr05	oa	25	relevance	common randomness reused channel synthesis strong coordination stealth distribution blocklength quantization
+sr06	oa	25	relevance	shared dither multi-sample simulation quantization independence limiting total variation random grid shifts
+sr07	oa	25	relevance	stochastic rounding quantization noise high resolution smooth quantization error torus equidistribution correlations neural networks
+sr08	oa	25	relevance	high resolution quantization neural network errors equidistribution quantization noise dependence Fourier transform
+sr09	oa	25	relevance	quantization error Fourier lattice uniform torus equidistribution stochastic rounding dithered high resolution
+sr10	oa	25	relevance	multi layer neural networks high resolution quantization asymptotic equidistribution error
+sr11	oa	25	relevance	dithered quantization world models candidate shared random shifts variance reused bias
+sr12	oa	25	relevance	subtractive dither folded density output map law total variation quantized residual maps
+sr13	oa	25	relevance	stochastic rounding lattice quantization aliasing Fourier sampling phase errors
+sr14	oa	25	relevance	random weight quantization fixed common shared randomness reuse batches generative model watermark
+sr15	axpage	32	relevance	"shared dither" AND "quantization"
+sr16	axpage	32	relevance	"dither reuse" OR "reusing dither"
+sr17	axpage	32	relevance	"common randomness" AND "subtractive dither"
+sr18	axpage	32	relevance	"common dither" AND "quantization"
+sr19	axpage	32	relevance	"quantization error" AND "equidistribution"
+sr20	axpage	32	relevance	"high resolution" AND "quantization noise" AND "independence"
+sr21	axpage	32	relevance	"quantization" AND "torus" AND "neural"
+sr22	axpage	32	relevance	"quantization" AND "intrinsic dither"
+sr23	axpage	32	relevance	"randomized quantization" AND "flow matching"
+sr24	axpage	32	relevance	"quantization" AND "wrapped" AND "dither"
+sr25	axpage	32	relevance	"stochastic rounding" AND "distribution" AND "dither"
+sr26	axpage	32	relevance	"dithered" AND "finite precision" AND "random"
+sr27	or	32	relevance	dithering world models
+sr28	or	32	relevance	activation dither quantization
+sr29	or	32	relevance	strong coordination quantization
