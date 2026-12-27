@@ -1,0 +1,21 @@
+start_utc: 2026-12-27T13:45:00Z
+deadline_utc: 2026-12-28T13:45:00Z
+base: 38959e9
+branch: research/falsification-lab-20261227
+phase: survey
+workstreams:
+  boost: {scope: conditional GBDT, stage: survey, cpu: 1}
+  semantics: {scope: meaning preservation and local changes, stage: survey, cpu: 1}
+  uncertainty: {scope: shared errors, stage: survey, cpu: 1}
+  lead: {scope: probabilistic forecasts and model compression, stage: survey, cpu: 1}
+compute:
+  cpu_quota: 4
+  ram_gib: 16
+  gpu_local: false
+  gpu_remote: Kaggle CLI authenticated, execution not yet verified
+  scheduling: lead serializes all GPU jobs
+principles:
+  - Protocol commit before metrics. Log failures and deviations.
+  - Whether or not a pilot passes, never relabel it as held out.
+  - Compare on shared evaluation units and resource budgets.
+  - Review and reproduce strong findings independently before claiming a discovery.
