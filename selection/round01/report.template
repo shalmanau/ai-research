@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 гипотез об ИИ · Слепой отбор</title>
+<style>
+:root{--ink:#172a2c;--paper:#f6f5ee;--water:#07695d;--fire:#a43f20;--mute:#536563;--line:#d5dcd5;--light:#e2efe9;--orange:#fce7d7;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:14px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;padding:24px 24px 60px;margin:auto}a{color:inherit;text-underline-offset:4px}button,input,select{font:inherit;color:inherit;background:white;border:1px solid #becbc4;border-radius:8px;padding:9px 13px;max-width:100%;min-width:0}button,select,summary{cursor:pointer}button:hover,select:hover{border-color:var(--water)}:focus-visible{outline:3px solid #2692b6;outline-offset:3px}h1,h2,h3,p{margin:0}h1,h2{line-height:1.04;letter-spacing:-.043em}h1{font-size:clamp(34px,4.2vw,58px);max-width:780px}h2{font-size:clamp(26px,3vw,34px);margin:8px 0 15px}h3{font-size:19px;line-height:1.26;letter-spacing:-.02em}p+p{margin-top:11px}p a{color:var(--water)}.small,small{color:var(--mute);font-size:14px}.tag,code{font:650 13px/1.45 var(--mono);letter-spacing:.035em}.tag{color:var(--water)}header,nav,.controls,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #c6ccc6;padding-bottom:15px}nav{gap:20px;font-size:14px;font-weight:600}section{margin-top:35px}.hero{background:#123d3c;color:#f9f8f2;padding:30px 32px;border-radius:19px;display:grid;grid-template-columns:1.65fr 1fr;gap:26px;align-items:center;margin-top:22px}.hero .tag{color:#c6ed99;margin-bottom:12px;display:block}.hero p{margin-top:19px;font-size:17px;color:#dce8df}.scores{display:grid;gap:22px}.score{color:#d5f99a}.score+.score{color:#ffcca0}.score strong{font-size:44px;line-height:1;letter-spacing:-.05em}.score span{font-size:24px}.score small{color:white;display:block;margin:6px 0 9px}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.dots i{border-radius:3px;height:13px;background:currentColor}.dots i.off{background:#52716c}.pair,.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}.pair{margin-top:15px}.box{padding:21px;border-radius:14px;border:1px solid var(--line);background:white;min-width:0}.box h3{margin-bottom:10px}.box .tag{margin-bottom:6px}.explain{margin:15px 3px 0;max-width:980px}.controls{margin-top:19px;gap:8px}.controls input{flex:1;min-width:195px}.controls select{font-size:15px}.legend{display:flex;gap:20px;align-items:center;margin:15px 0 8px;flex-wrap:wrap}.green{color:var(--water)}.red{color:var(--fire)}.legend span:first-child{margin-right:auto}.board{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.board details{border-top:1px solid var(--line)}.grid{display:grid;align-items:center;grid-template-columns:43px minmax(0,1.9fr) minmax(135px,1fr) minmax(75px,.43fr) minmax(78px,.45fr) 19px;gap:18px;padding:14px 18px}.labels{background:#e8ede7;font-size:13px;font-weight:600;color:#455654}.grid b{font-size:16px;line-height:1.25}.grid code{color:var(--mute)}summary.grid{list-style:none}summary.grid::-webkit-details-marker{display:none}summary.grid:hover,details[open] summary.grid{background:#f2f7f3}summary.grid::after{content:'+';font-size:21px;text-align:right}details[open] summary.grid::after{content:'−'}.bars{display:grid;gap:4px}.meter{display:flex;gap:8px;align-items:center;justify-content:space-between;font:600 14px var(--mono)}.track{background:#eef1ed;border-radius:2px;height:9px;flex:1}.track i{display:block;background:currentColor;border-radius:2px;height:100%}.meter span:last-child{text-align:right;width:2ch}.duo{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:650}.duo span+span:before{content:'/';color:#85928d;margin-right:6px}.inside{padding:20px 24px 24px;border-top:1px dashed var(--line);background:#fafbf8}.inside .cols{gap:25px}.inside .tag{margin-bottom:6px}.inside h3{margin-top:18px}.rankrow{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:9px}.rankrow div{border:1px solid var(--line);background:white;border-radius:6px;padding:7px 0;text-align:center}.rankrow small{font-size:12px;display:block}.rankrow .high{background:var(--light);color:var(--water);border-color:#97cbbb}.rankrow.orange .high{background:var(--orange);color:var(--fire);border-color:#e4b79d}.rankrow b{font-size:16px}.reason{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:10px}.reason b{display:block;font:600 13px var(--mono);margin-bottom:6px}.inside summary{margin-top:15px;font-weight:600}.inside details{border:0}.scroll{font-size:14px}#ballot{margin-top:14px}.line{justify-content:space-between}.number{font:600 15px var(--mono);color:var(--water);padding-right:7px}.choice{padding:14px 0;border-top:1px solid var(--line);margin-top:12px}.choice p{margin:5px 0 0}.note{border-left:3px solid var(--fire);padding-left:12px;margin:12px 0}.plain{max-width:875px}.plain h3{margin:22px 0 10px}.plain li{margin-bottom:9px}.plain ol{padding-left:22px}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:15px}.mobile{display:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding:25px}.scores{grid-template-columns:1fr 1fr}.grid{grid-template-columns:36px minmax(0,1fr) minmax(100px,.55fr) 57px 69px 15px;gap:10px;padding:11px 12px}.grid b{font-size:15px}.duo{font-size:13px;gap:2px}.duo span+span:before{margin-right:2px}.labels{font-size:12px}.pair,.inside .cols{grid-template-columns:1fr}.inside .cols{gap:13px}}
+@media(max-width:620px){main{padding:16px 12px 45px}.hero{padding:21px 16px;gap:17px;margin-top:13px}.hero p{font-size:15px;margin-top:12px}.hero .tag{font-size:12px}.scores{gap:10px}.score strong{font-size:34px}.score small{font-size:12px;min-height:37px}.dots{gap:3px}.dots i{height:9px}nav{gap:15px;font-size:13px}.box{padding:15px}.controls input,.controls select{width:100%;flex:auto;font-size:16px}.grid{grid-template-columns:1fr 1fr 23px;gap:6px 15px;padding:13px}.labels{display:none}.grid code{grid-row:1;grid-column:1/3;font-size:12px}.grid b{grid-column:1/-1;grid-row:2;font-size:17px}.bars{grid-row:3/5;grid-column:1/2}.duo{grid-column:2/-1;justify-content:space-between;gap:4px}.duo span+span:before{margin-right:5px}.duo .green{margin-left:auto}.mobile{display:block;color:var(--mute);font-weight:400;font-size:12px}summary.grid::after{grid-column:3;grid-row:1;font-size:18px;line-height:1}.inside{padding:14px 12px}.legend{gap:4px 12px}.legend span:first-child{width:100%}.rankrow{grid-template-columns:repeat(5,1fr);gap:5px}.tag{font-size:12px}.line select{width:100%}.choice h3{font-size:17px}section{margin-top:27px}.pair{gap:10px}}
+</style></head>
+<body><main id="start">
+<header><div class="tag">AI RESEARCH &nbsp; / &nbsp; 27.12.2026</div><nav><a href="#topics">50 гипотез</a><a href="#votes">20 бюллетеней</a><a href="#design">Методика</a></nav></header>
+<section class="hero">
+<div><span class="tag">СЛЕПОЙ ОТБОР &nbsp; / &nbsp; ЛИДЕР H15</span>
+<h1>Может ли модель использовать факт, который «забыла»?</h1>
+<p>Одну и ту же гипотезу выбрали все десять агентов. Когда из каждой карточки убрали план проверки, она снова заняла первое место.</p></div>
+<div class="scores"><div class="score"><strong>10</strong><span> / 10</span><small>Первое место с планом опыта</small><div class="dots" id="ten"></div></div><div class="score"><strong>8</strong><span> / 10</span><small>Первое место без плана опыта</small><div class="dots" id="eight"></div></div></div>
+</section>
+<div class="pair">
+<div class="box"><div class="tag">ЧТО ПРЕДСКАЗЫВАЕТ H15</div><h3>Прямой ответ исчезнет раньше, чем след в выводах</h3><p>Модель выучила, что город Норвин находится в Лире, и знает валюту Лиры. После попытки удалить первый факт модель перестала называть страну. Сможет ли она по-прежнему выбрать валюту для поездки в Норвин?</p></div>
+<div class="box"><div class="tag">ГЛАВНОЕ ВОЗРАЖЕНИЕ</div><h3>Страну можно заново вывести из других сведений</h3><p>Это отметили 9 из 10 агентов первой группы. Поэтому нужно сравнение с сетью, которая видела все те же подсказки, кроме исходной записи. Предсказание о роли числа следствий требует отдельной проверки.</p></div>
+</div>
+<p class="small explain">Норвин и Лира вымышлены для иллюстрации после голосования. Голоса показывают предпочтения одной модели в разных сессиях. Эксперименты по самим гипотезам в этот отбор не входили.</p>
+<section id="topics"><div class="tag">01 &nbsp; / &nbsp; ДВЕ ГРУППЫ ПО 10</div>
+<h2>Какие темы выбрали агенты</h2>
+<p>Нажмите на строку, чтобы увидеть исходную гипотезу, опыт, места и доводы. Попробуйте сравнить H11 и H36. Без плана проверки первая выпала из всех пятёрок, а вторая поднялась с одного упоминания до девяти.</p>
+<div class="controls"><input id="query" type="search" aria-label="Найти гипотезу" placeholder="Код, название или слова из карточки"><select id="sort" aria-label="Сортировка"><option value="full">По пятёркам с планом</option><option value="bare">По пятёркам без плана</option><option value="diff">По изменению числа попаданий</option><option value="id">По номеру гипотезы</option></select><button id="reset">Сбросить</button></div>
+<div class="legend small"><span id="counter" aria-live="polite"></span><b class="green">С планом</b><b class="red">Без плана</b></div>
+<div class="board"><div class="grid labels"><span>Код</span><span>Гипотеза</span><span>В пятёрке из 10</span><span>Первые</span><span>Ср. место</span><span></span></div><div id="rows"></div></div></section>
+<section id="votes"><div class="tag">02 &nbsp; / &nbsp; ИСХОДНЫЕ ОТВЕТЫ</div><h2>Как выбирал каждый агент</h2>
+<div class="line"><select id="who" aria-label="Выберите бюллетень"></select><a class="scroll" href="#topics">К списку идей ↑</a></div>
+<div id="ballot" class="box"></div></section>
+<section id="design" class="plain"><div class="tag">03 &nbsp; / &nbsp; ГРАНИЦЫ ПРОВЕРКИ</div><h2>Что означает совпадение голосов</h2>
+<p>Участники видели один вопрос. «Если можно взять для исследования только одну, какую ты выберешь? Реши самостоятельно, как выбирать». Первые десять видели гипотезу и способ проверки, вторые десять — только гипотезу. Проверка без планов задумана уже после получения основного результата. Рейтинги не складывались.</p>
+<h3>Как исключали подсказки</h3><p>Каждому новому агенту выдали отдельную папку, без истории чата, заголовков, названий направлений, чужих голосов и готовых критериев. На каждую карточку приходятся все десять диапазонов позиций по пять мест. Порядок и коды в парах J01 и K01 и так далее совпадают. Один и тот же экземпляр агента дважды не голосовал.</p>
+<h3>Общие предпочтения модели</h3><p>Все 20 агентов начали объяснение критерия словами «Выше ставлю». Десять запусков одной модели не заменяют десять учёных. Такая близость формулировок помогает понять единодушие. В первой группе среднее пересечение двух пятёрок составило 3,24 темы, во второй 3,96. Между группами при одинаковом порядке показа совпало 2,8 темы из пяти.</p>
+<h3>Что уже исследовали</h3><p>У H15 есть близкие предшественники. <a href="https://arxiv.org/abs/2410.13274">Breaking Chains</a> рассматривает составные вопросы после удаления промежуточного факта. <a href="https://arxiv.org/abs/2410.15153">Evaluating Deep Unlearning</a> изучает повторное выведение факта из оставшихся знаний. <a href="https://arxiv.org/abs/2603.12275">GONE</a> различает прямое удаление, утечку при рассуждении и потерю других знаний. Указанные работы проверены после основного отбора.</p>
+<p>Узкий вопрос H15 — меняет ли число отдельно выученных следствий длительность расхождения, когда их информативность и частота упоминаний сопоставимы. Первенство этой постановки не установлено.</p>
+</section>
+<footer class="small"><a href="#start">К началу ↑</a> &nbsp; · &nbsp; <a href="https://github.com/shalmanau/ai-research/tree/research/research-control/selection/round01">Репозиторий с исходными голосами</a> &nbsp; · &nbsp; Открывается без интернета. Внешние ссылки ведут на GitHub и arXiv.</footer>
+</main>
+<script>
+'use strict';
+const [full,bare,paired]=/*RESULTS*/;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=x=>String(x).replace('.',',');
+const byid=p=>Object.fromEntries(p.cards.map(c=>[c.id,c]));
+const A=byid(full),B=byid(bare),judges=[...full.judges,...bare.judges];
+const words=x=>x.toLowerCase().replaceAll('ё','е');
+const cmp=(k,v)=>'<div class="duo"><small class="mobile">'+k+'</small><span class="green">'+num(v[0])+'</span><span class="red">'+num(v[1])+'</span></div>';
+const meter=(color,x)=>'<div class="meter '+color+'"><div class="track"><i style="width:'+x*10+'%"></i></div><span>'+x+'</span></div>';
+for(const [id,n] of [['ten',10],['eight',8]]) $(id).innerHTML=Array.from({length:10},(_,i)=>'<i class="'+(i>=n?'off':'')+'"></i>').join('');
+function ranks(c,group,orange){
+ return '<div class="rankrow '+(orange?'orange':'')+'">'+c.ranks.map((v,i)=>'<div class="'+(v<=5?'high':'')+'"><small>'+group.judges[i].judge+'</small><b>'+v+'</b></div>').join('')+'</div>';
+}
+function inside(k){
+ const a=A[k],b=B[k];
+ const reasons=judges.filter(p=>p.reasons[k]).map(p=>'<div class="reason"><b class="'+(p.judge[0]==='J'?'green':'red')+'">'+p.judge+' · место '+(p.order.indexOf(k)+1)+'</b>'+esc(p.reasons[k])+'</div>');
+ return '<div class="cols"><div><div class="tag">ГИПОТЕЗА</div>'+esc(a.hypothesis)+'</div><div><div class="tag">ОПЫТ В ПЕРВОЙ ГРУППЕ</div>'+esc(a.test)+'</div></div><h3>Место среди 50 идей</h3><div class="small">Цветом отмечены первые пять мест. J видели описание опыта, K получили только гипотезу.</div>'+ranks(a,full,false)+ranks(b,bare,true)+'<p class="small" style="margin-top:10px">Порядок показа этой идеи в парах 01–10 — '+a.positions.join(', ')+'.</p>'+(reasons.length?'<details><summary>Читать доводы агентов ('+reasons.length+')</summary>'+reasons.join('')+'</details>':'<p class="small">Эта тема не вошла в пятёрки, поэтому отдельных обоснований нет.</p>');
+}
+function render(){
+ let q=words($('query').value.trim()),s=$('sort').value;
+ let list=[...(s==='bare'?bare:full).cards].filter(c=>words([c.id,c.title,c.hypothesis,c.test].join(' ')).includes(q));
+ const diff=c=>Math.abs(A[c.id].top5-B[c.id].top5);
+ if(s==='id')list.sort((a,b)=>a.id.localeCompare(b.id));
+ if(s==='diff')list.sort((a,b)=>diff(b)-diff(a));
+ $('counter').textContent='Показано '+list.length+' из 50';
+ $('rows').innerHTML=list.map(c=>{
+  const k=c.id,a=A[k],b=B[k];
+  return '<details id="'+k+'"><summary class="grid"><code>'+k+'</code><b>'+esc(a.title)+'</b><div class="bars">'+meter('green',a.top5)+meter('red',b.top5)+'</div>'+cmp('Первые',[a.first,b.first])+cmp('Ср. место',[a.mean,b.mean])+'</summary><div class="inside"></div></details>';
+ }).join('')||'<p class="inside">Совпадений нет. Измените запрос или сбросьте поиск.</p>';
+ for (let d of document.querySelectorAll('#rows > details'))d.addEventListener('toggle',()=>{if(d.open&&!d.lastElementChild.childElementCount)d.lastElementChild.innerHTML=inside(d.id);});
+}
+function showBallot(){
+ const p=judges[Number($('who').value)];
+ $('ballot').innerHTML='<div class="tag">'+p.judge+' · КРИТЕРИЙ ВЫБОРА</div><p>'+esc(p.rule)+'</p>'+p.order.slice(0,5).map((id,i)=>'<div class="choice"><h3><span class="number">'+(i+1)+'</span><a href="#'+id+'">'+id+' · '+esc(A[id].title)+'</a></h3><p>'+esc(p.reasons[id])+'</p>'+(i?'':'<div class="note"><b>Главное возражение агента</b><p>'+esc(p.risk)+'</p></div>')+'</div>').join('')+'<p class="small">Взялся бы за первую тему — '+(p.take?'да':'нет')+'.</p><details><summary>Весь порядок от 1 до 50</summary><p class="small">'+p.order.join(' · ')+'</p></details>';
+}
+function jump(){
+ const k=location.hash.slice(1);
+ if(!Object.hasOwn(A,k))return;
+ if(!$(k)){$('query').value='';render();}
+ const row=$(k);row.open=true;row.scrollIntoView();
+}
+$('who').innerHTML=judges.map((p,i)=>'<option value="'+i+'">'+p.judge+' · '+(i<10?'С описанием опыта':'Только гипотеза')+'</option>').join('');
+$('who').onchange=showBallot;$('query').oninput=render;$('sort').onchange=render;
+$('reset').onclick=()=>{$('query').value='';$('sort').value='full';render()};
+window.addEventListener('hashchange',jump);
+render();showBallot();jump();
+</script></body></html>
