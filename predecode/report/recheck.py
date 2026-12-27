@@ -68,7 +68,7 @@ def recalculate():
         folder=Path(tmp);(folder/'results').mkdir();(folder/'data').mkdir()
         for group in ('czlocal','czmain','dalocal','dblocal','dbverify','dclocal','ddlocal','delocal','dflocal','dglocal','dhlocal','dilocal','djlocal','dklocal','dllocal','dmlocal'):
             fs=ROOT/'data'/group
-            for src in fs.glob('*.json.gz'):
+            for src in [*fs.glob('*.json.gz'),*fs.glob('di-evidence-*.npz')]:
                 if not src.name.startswith(tuple(['cz-']+['d'+c+'-' for c in 'abcdefghijklm'])):continue
                 if '-pilot' in src.name or '-dev' in src.name:continue
                 target=folder/'data'/group/src.name

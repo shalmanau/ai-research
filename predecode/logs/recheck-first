@@ -9,3 +9,68 @@ maximum measured verifier mass of subset <= 0.533467997188
 forced TV from every mixture of these rows and reference >= 0.055366238536
 forced TV from the reference, any rejection policy >= 0.113458916663
 document 3928 IDs [2294, 719, 2269, 288, 1137, 915, 983, 3984] | draft support 49152 | target support 49152
+ID 2294  accepted >= 0.443258129867  desired <= 0.307420596847
+ID 719  accepted >= 0.078325596825  desired <= 0.190272931560
+ID 2269  accepted >= 0.041159753123  desired <= 0.036255605325
+ID 288  accepted >= 0.027273563470  desired <= 0.033713079208
+ID 1137  accepted >= 0.026484208938  desired <= 0.072439915492
+ID 915  accepted >= 0.020121767440  desired <= 0.020805353154
+ID 983  accepted >= 0.005373100288  desired <= 0.006042289580
+ID 3984  accepted >= 0.011327214888  desired <= 0.015901044291
+accepted mass of subset >= 0.653323334843
+desired mass of subset <= 0.682850815455
+maximum measured verifier mass of subset <= 0.758595063931
+forced TV from the reference, any rejection policy >= 0.140741680819
+Replaying consistency_eval
+Replaying transfer_eval
+Replaying probability_eval
+Replaying normalization
+Replaying sampling_eval
+Replaying forced_eval
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/bridge/intsafe/forced_eval.py", line 146, in <module>
+    if __name__=='__main__':main(sys.argv[1:] or sorted(Path('data').glob('d[hi]*/d[hi]-*.json.gz')))
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/intsafe/forced_eval.py", line 143, in main
+    docs,stats=(finite if name=='dh' else full)(p)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/bridge/intsafe/forced_eval.py", line 136, in full
+    assert hashlib.sha256((path.parent/f['file']).read_bytes()).hexdigest()==f['sha']
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/dilocal/di-evidence-three.npz'
+base forced above 38 max 0.11345891671566394 doc 2013
+base hull above 8 max 0.055366238625983666 doc 2013
+base plus above 7 max 0.055366238625983666 doc 2013
+base forced_support above 5 max 0.055366238625983666 doc 2013
+aligned forced above 0 max 0.0 doc 89
+aligned hull above 0 max 0.0 doc 89
+aligned plus above 0 max 0.0 doc 89
+aligned forced_support above 0 max 0.0 doc 89
+1.0 all n 192 L>1% 47 [18.94,31.02] max 0.14074168089982272 doc 3928 single 32 partial forced 68 exact 1536 / 1536
+1.0 ordinary n 181 L>1% 44 [18.64,31.05] max 0.14074168089982272 doc 3928 single 29 partial forced 63 exact 1448 / 1448
+0.8 all n 192 L>1% 60 [25.12,38.12] max 0.1852066653401726 doc 3928 single 51 partial forced 95 exact 1536 / 1536
+0.8 ordinary n 181 L>1% 57 [25.17,38.58] max 0.1852066653401726 doc 3928 single 48 partial forced 89 exact 1448 / 1448
+0.5 all n 192 L>1% 66 [28.02,41.34] max 0.218072147633659 doc 3928 single 56 partial forced 133 exact 1536 / 1536
+0.5 ordinary n 181 L>1% 63 [28.25,42.00] max 0.218072147633659 doc 3928 single 53 partial forced 126 exact 1448 / 1448
+
+Traceback (most recent call last):
+  File "/workspace/bridge/report/recheck.py", line 104, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/workspace/bridge/report/recheck.py", line 102, in main
+    if '--full' in sys.argv:recalculate()
+                            ^^^^^^^^^^^^^
+  File "/workspace/bridge/report/recheck.py", line 83, in recalculate
+    print(out.stdout[-3000:]);out.check_returncode()
+                              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python', '-B', '-m', 'intsafe.forced_eval']' returned non-zero exit status 1.

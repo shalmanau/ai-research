@@ -1,0 +1,13 @@
+DM graph base 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37 10.54571
+DM graph head bcedeec33606a1f89684f22bd4da7d770122733747f8df56c754bb2822322814 17.53417
+DM graph fixed 463c265d8d3e756fdeefdaf7a43f1eab1b2a9175d60327b53e5118102da445e5 63.98168
+DM graph local 6cd73220c7116481ae7f6189548aae478b406eb94ecdde694e010dc5d6f7900b 100.67672
+DM 1 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 21.69 3.036 8.3 4.48 25.085 200.20519
+DM 2 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 10.693 5.16 9.145 3.717 8.273 269.49802
+DM 3 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 5.592 1.624 9.302 4.668 3.47 315.08978
+DM 4 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 6.475 3.901 4.176 3.118 3.594 355.54524
+DM 5 base / head / local / fixed (7, 8, 8) (7, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 8.618 1.561 6.362 2.736 5.183 398.76439
+DM 6 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 8.438 2.991 4.123 2.125 4.009 439.73026
+DM 7 base / head / local / fixed (7, 8, 8) (7, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 8.131 3.159 5.693 2.479 4.241 485.47144
+DM 8 base / head / local / fixed (8, 8, 8) (8, 8, 8) (0, 8, 0) (0, 0, 0) times S,B,H,L,F 5.981 1.969 3.918 2.482 5.007 526.77398
+DM done 526.88057
