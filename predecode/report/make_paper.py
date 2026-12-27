@@ -1,6 +1,7 @@
 """Build the Russian brief from the frozen audit tables."""
 from pathlib import Path
-import csv,hashlib,sys,json
+import csv,hashlib,sys,json,html
+from markupsafe import Markup
 from jinja2 import Environment,FileSystemLoader,StrictUndefined
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
@@ -46,6 +47,7 @@ def render(preview=False):
     cache=ROOT/'cache'/'paper';cache.mkdir(parents=True,exist_ok=True)
     env=Environment(loader=FileSystemLoader(OUT),undefined=StrictUndefined,autoescape=True,trim_blocks=True,lstrip_blocks=True)
     env.filters['n']=n
+    env.filters['notes']=lambda x:Markup(html.unescape(str(x)))
     doc=env.get_template('paper.template').render(**read(preview),css=(OUT/'paper.css').read_text())
     (cache/'draft.html').write_text(doc)
     with sync_playwright() as p:
