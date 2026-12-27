@@ -1,0 +1,162 @@
+[
+  {
+    "source": "exchange_rate",
+    "sha256": "c214a83fe8d21ef6aea8a230d9131601e5a0a0157b1b0c713470974f1e565edc",
+    "series": 8,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 320,
+    "selected": 320,
+    "seconds": {
+      "level": 32.44378853800026,
+      "diff": 33.2699238969999,
+      "append2": 85.42320482600007,
+      "observed2": 80.18937687500056
+    }
+  },
+  {
+    "source": "m4_hourly",
+    "sha256": "ecf702e63a3ebfd5b0866cec8c2448fcc9fc5a52584480885a5142d34061d36f",
+    "series": 414,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 13873,
+    "selected": 320,
+    "seconds": {
+      "level": 39.40724254900033,
+      "diff": 24.54958786000043,
+      "append2": 50.034303428000385,
+      "observed2": 45.87061727500077
+    }
+  },
+  {
+    "source": "m4_weekly",
+    "sha256": "2d4e7b9a0e920a932fc3e8da0a422058bfe6adcc8e9fedd28a343daf1a2f7b9e",
+    "series": 359,
+    "short": 65,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 9648,
+    "selected": 320,
+    "seconds": {
+      "level": 22.76608919699993,
+      "diff": 24.702301857000748,
+      "append2": 57.537508021000576,
+      "observed2": 33.13499458500064
+    }
+  },
+  {
+    "source": "monash_fred_md",
+    "sha256": "55d622cf7a51cccb1fd4bdedd58f17a8409252450a20889e36bfa7fd811cae2e",
+    "series": 107,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 2782,
+    "selected": 320,
+    "seconds": {
+      "level": 14.677300954000202,
+      "diff": 16.346511341000223,
+      "append2": 36.94330823799919,
+      "observed2": 33.47208658099953
+    }
+  },
+  {
+    "source": "monash_pedestrian_counts",
+    "sha256": "6bdda69390f539cd77a2b6c4833c577b2678b85ae1c9bb98fd43203b86ebd8e1",
+    "series": 66,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 2620,
+    "selected": 320,
+    "seconds": {
+      "level": 15.071117945999504,
+      "diff": 15.217551046000153,
+      "append2": 43.26614173800044,
+      "observed2": 33.909243095999955
+    }
+  },
+  {
+    "source": "monash_electricity_hourly",
+    "sha256": "b9a0bf2b13d6b4f93afbaa97b47db064a7ac7740f6c8e40f9a97261c475c9aee",
+    "series": 321,
+    "short": 0,
+    "constant": 62,
+    "nonfinite": 0,
+    "available": 12778,
+    "selected": 320,
+    "seconds": {
+      "level": 15.09705701799976,
+      "diff": 15.218591795000066,
+      "append2": 38.66003978200024,
+      "observed2": 49.31668127900048
+    }
+  },
+  {
+    "source": "nn5",
+    "sha256": "85051a7c1d000174e009fbb7ac9ecf076d375ae6ba598e2413f234091c763670",
+    "series": 111,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 2587,
+    "available": 521,
+    "selected": 320,
+    "seconds": {
+      "level": 27.70816128699971,
+      "diff": 29.219577005000247,
+      "append2": 75.89374656799919,
+      "observed2": 74.84050604100048
+    }
+  },
+  {
+    "source": "taxi_1h",
+    "sha256": "5aa0c12040d16b905cfcfb41992ed86b9ec12daa97221a03010c711494b6e638",
+    "series": 2428,
+    "short": 0,
+    "constant": 0,
+    "nonfinite": 0,
+    "available": 64342,
+    "selected": 320,
+    "seconds": {
+      "level": 30.877766149999843,
+      "diff": 34.621767088000524,
+      "append2": 89.9562194780001,
+      "observed2": 48.73818863699944
+    }
+  },
+  {
+    "source": "monash_traffic",
+    "sha256": "c2ef1656931b3a33925817c461ccb724dfd19e948ca4c237ead59fc5e6be768f",
+    "series": 862,
+    "short": 0,
+    "constant": 40,
+    "nonfinite": 0,
+    "available": 34440,
+    "selected": 320,
+    "seconds": {
+      "level": 16.276830329000404,
+      "diff": 18.944808317000025,
+      "append2": 35.57099441700029,
+      "observed2": 35.360931831000016
+    }
+  },
+  {
+    "source": "solar_1h",
+    "sha256": "54bfd4ca0f64f65b8a6cecafe8b4b01012369fe53aee2f6385fedb0b0042dfbb",
+    "series": 5166,
+    "short": 0,
+    "constant": 160,
+    "nonfinite": 0,
+    "available": 206480,
+    "selected": 320,
+    "seconds": {
+      "level": 12.778237755999953,
+      "diff": 14.092700242999854,
+      "append2": 32.02639484100018,
+      "observed2": 26.097511196999903
+    }
+  }
+]

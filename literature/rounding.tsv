@@ -1,0 +1,32 @@
+rd01	oa	25	relevance	controlled rounding cumulative rounding network flow cumulative error stochastic matrix
+rd02	oa	25	relevance	two way rounding cumulative sums simultaneous discrepancy matrices Knuth
+rd03	oa	25	relevance	quantization prefix sums bounded error reconstruction interval queries range sums rounding
+rd04	oa	25	relevance	dependent rounding cumulative distribution functions discrete scenario reduction forecast ensembles
+rd05	oa	25	relevance	rounding difference constraints network potentials shift shortest paths randomized rounding
+rd06	oa	25	relevance	quantization ensemble weather forecasts probability compressed uncertainty marginal scenarios cumulative distribution
+rd07	oa	25	relevance	quantization rounding marginal polytope integer tables dependence graph realization consistent
+rd08	oa	25	relevance	random offset rounding cumulative sums low discrepancy lattice error distribution probabilities
+rd09	oa	25	relevance	systematic sampling rounding interval discrepancy small samples bounded error prefix sums
+rd10	oa	25	relevance	probabilistic decision extreme weather duration spells ensemble marginal persistence bounds consecutive
+rd11	oa	25	relevance	maximum probability consecutive exceedances time series events multivariate bounds run length finite probabilities
+rd12	oa	25	relevance	confidence bounds union events adjacent pairwise intersections Hunter inequalities sharp chain path
+rd13	oa	25	relevance	compression forecast ensembles scenario reduction interpretable decision preservation reliability rare events
+rd14	oa	25	relevance	Laminar families and dependent rounding prefix discrepancy interval matrices two way rounding
+rd15	oa	25	relevance	discrepancy on directed graph rounding fractional potentials weights edges finite differences
+rd16	oa	25	relevance	linear discrepancy interval matrices integer rounding consecutive ones totally unimodular optimum
+rd17	oa	25	relevance	linear discrepancy network matrices directed graphs potential rounding longest cycle total unimodular integer approximation
+rd18	oa	25	relevance	linear discrepancy of totally unimodular matrices Camion Ghouila-Houri Doerr Spencer
+rda01	axpage	32	relevance	"linear discrepancy" AND "totally unimodular"
+rda02	axpage	32	relevance	"cumulative rounding" AND "random"
+rda03	axpage	32	relevance	"rounding" AND "prefix sums" AND "discrepancy"
+rda04	axpage	32	relevance	"systematic sampling" AND "discrepancy"
+rda05	axpage	32	relevance	"scenario reduction" AND "quantization" AND "ensemble"
+rda06	axpage	32	relevance	"two-way rounding"
+rda07	axpage	32	relevance	"compression" AND "ensemble forecasts"
+rda08	axpage	32	relevance	"dependent rounding" AND "prefix"
+rda09	axpage	32	relevance	"interval discrepancy" AND "rounding"
+rda10	axpage	32	relevance	"extreme weather" AND "scenario reduction"
+rda11	axpage	32	relevance	"sigma delta" AND "quantization" AND "prefix"
+rda12	axpage	32	relevance	"forecast compression" AND "probabilistic"
+rdo01	or	32	relevance	compression of weather forecast ensembles
+rdo02	or	32	relevance	linear discrepancy rounding quantization
