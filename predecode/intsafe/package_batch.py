@@ -14,6 +14,7 @@ python peers.py --repair
 python peers.py --offline --check --repair
 python peers.py --model qwen --repair
 python peers.py --write-batch fixed8.onnx
+python peers.py --fast --repair --write-batch local8.onnx
 python peers.py --prompt "at least thirty-two tokens of plain text here ..." --repair
 
 Verifies all downloaded files. No telemetry. No prompt text is sent.
@@ -28,7 +29,7 @@ import numpy as np,onnx as o,onnxruntime as rt
 from onnx import helper as H,numpy_helper as A,TensorProto as I
 '''
     parts=[header,'CATALOG='+repr(cat),use('decoder','sha session blank state_hash'),
-           use('prefix','rewrite_window'),use('batch','clients generate'),
+           use('prefix','rewrite_window'),use('batch','clients generate'),use('clients_factor','cross'),
            use('one_example','retrieve'),Path('intsafe/one_batch.py').read_text()]
     s='\n\n'.join(parts)
     p=Path('report/peers.py');compile(s,str(p),'exec')

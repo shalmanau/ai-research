@@ -38,6 +38,17 @@ def check(path):
         require(get('dl-summary',tag=tag,arm='base2',ref='base'),n=n,visible=j)
         for k,r in [('fixed2','fixed'),('fixed','serial'),('fixed2','serial')]:
             require(get('dl-summary',tag=tag,arm=k,ref=r),n=n,visible=0,logits=0,kv=0)
+    if (path/'dm-summary.csv').exists():
+        for k,r,count in [('base2','base',62),('head2','head',62),('local2','local',0),('fixed2','fixed',0)]:
+            require(get('dm-summary',arm=k,ref=r),visible=count)
+        require(get('dm-summary',arm='local',ref='serial'),visible=0,logits=960,kv=0)
+        require(get('dm-summary',arm='fixed',ref='serial'),visible=0,logits=0,kv=0)
+    if (path/'dn-summary.csv').exists():
+        require(get('dn-summary',arm='base',ref='serial'),visible=64,n=64)
+        require(get('dn-summary',arm='local',ref='serial'),visible=0,logits=1984,kv=0)
+        require(get('dn-summary',arm='fixed',ref='serial'),visible=0,logits=0,kv=0)
+        require(get('dn-summary',arm='local2',ref='local'),visible=0,logits=0,kv=0)
+        assert abs(float(get('dn-summary',arm='local',ref='serial')['all_ratio'])-3.4384)<0.0001
     print('Core outcome checks passed:',path.name,flush=True)
 def verify_tables(old,new):
     total=0;files=0
@@ -64,12 +75,13 @@ def verify_tables(old,new):
 def recalculate():
     names=['consistency_eval','transfer_eval','probability_eval','normalization','sampling_eval','forced_eval','live_eval','edit_eval','batch_eval']
     if (ROOT/'results/dm-summary.csv').exists():names.append('factor_eval')
+    if (ROOT/'results/dn-summary.csv').exists():names.append('confirm_eval')
     with tempfile.TemporaryDirectory(prefix='int8-replay-') as tmp:
         folder=Path(tmp);(folder/'results').mkdir();(folder/'data').mkdir()
-        for group in ('czlocal','czmain','dalocal','dblocal','dbverify','dclocal','ddlocal','delocal','dflocal','dglocal','dhlocal','dilocal','djlocal','dklocal','dllocal','dmlocal'):
+        for group in ('czlocal','czmain','dalocal','dblocal','dbverify','dclocal','ddlocal','delocal','dflocal','dglocal','dhlocal','dilocal','djlocal','dklocal','dllocal','dmlocal','dnlocal'):
             fs=ROOT/'data'/group
             for src in [*fs.glob('*.json.gz'),*fs.glob('di-evidence-*.npz')]:
-                if not src.name.startswith(tuple(['cz-']+['d'+c+'-' for c in 'abcdefghijklm'])):continue
+                if not src.name.startswith(tuple(['cz-']+['d'+c+'-' for c in 'abcdefghijklmn'])):continue
                 if '-pilot' in src.name or '-dev' in src.name:continue
                 target=folder/'data'/group/src.name
                 target.parent.mkdir(exist_ok=True)

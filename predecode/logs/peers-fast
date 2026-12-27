@@ -1,0 +1,12 @@
+onnx-community/SmolLM2-135M-Instruct-ONNX 1.24.4 CPUExecutionProvider, one thread, greedy
+model SHA-256 verified 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37
+slot 5 batches [3318, 4689, 5048, 743, 7, 2462, 448, 1408] [4873, 4723, 466, 1081, 7, 1961, 1770, 262]
+isolated: 'I’ve been thinking,” he said, “I’ve been thinking about'
+stock A: 'I’ve been thinking,” he said, “of all the things I’'
+stock B: 'I’m sorry,” he said, “but I’ve been in a'
+same visible words False | same complete logit and cache traces as isolated: [False, False]
+per-request graph SHA-256 6cd73220c7116481ae7f6189548aae478b406eb94ecdde694e010dc5d6f7900b shared MatMulInteger 210
+local scales A: 'I’ve been thinking,” he said, “I’ve been thinking about'
+local scales B: 'I’ve been thinking,” he said, “I’ve been thinking about'
+same visible words True | same complete logit and cache traces as isolated: [False, False]
+Fast mode tests peer invariance only. No bitwise guarantee against batch size one.

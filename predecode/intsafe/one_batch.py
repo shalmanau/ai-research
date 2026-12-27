@@ -10,10 +10,12 @@ def replay():
     parser.add_argument('--cache',type=Path,default=Path.home()/'.cache'/'ghost-int8')
     parser.add_argument('--offline',action='store_true',help='check local files only')
     parser.add_argument('--repair',action='store_true',help='build and test the per-request version')
+    parser.add_argument('--fast',action='store_true',help='per-client scales, keep the shared LM head. Use with --repair or --write-batch.')
     parser.add_argument('--check',action='store_true',help='require an observed difference and, with repair, exact restoration')
     parser.add_argument('--write-batch',type=Path,help='write new graph, fixed batch size 8, no overwrite')
     parser.add_argument('--prompt',help='replace selected text with the first 32 tokens of your own text')
     args=parser.parse_args()
+    if args.fast and not (args.repair or args.write_batch):parser.error('--fast requires --repair or --write-batch')
     tag=args.model;root=args.cache
     if args.write_batch and args.write_batch.exists():raise FileExistsError(args.write_batch)
     doc,l,r,limit=PEERS[tag];j=l.index(doc)
@@ -50,13 +52,17 @@ def replay():
         print('same visible words',a['visible']==b['visible'],'| same complete logit and cache traces as isolated:',
               [all(y[k]==ref[k] for k in ('words','logits','kv')) for y in [a,b]],flush=True)
         if args.check:
-            if corrected:assert a==b==ref,'not bit-identical on this machine'
+            if corrected and args.fast:
+                assert a==b,'not independent of peer group on this machine'
+                print('Fast mode tests peer invariance only. No bitwise guarantee against batch size one.')
+            elif corrected:assert a==b==ref,'not bit-identical on this machine'
             else:assert a['visible']!=b['visible'],'this run did not reproduce a visible difference'
     test('stock',base)
     if args.repair or args.write_batch:
         graph,meta=clients(path.read_bytes(),8)
+        if args.fast:graph=cross(graph,False)
         print('per-request graph SHA-256',sha(graph),'shared MatMulInteger',meta['matmuls'],flush=True)
-        if args.repair:test('repaired',session(graph,True,1),True)
+        if args.repair:test('local scales' if args.fast else 'repaired',session(graph,True,1),True)
         if args.write_batch:
             with args.write_batch.open('xb') as f:f.write(graph)
             print('wrote',args.write_batch)

@@ -15,6 +15,8 @@ def stamp(p):
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 from public_manifests import release_files
 for pat in [
+'report/Apache-2.0.txt','logs/patch-check','logs/patch-build','logs/patch-public','logs/kit-check',
+'data/dnlocal/dn-smol.json.gz','logs/dn-live','logs/dn-check','logs/peers-fast',
 'data/dmlocal/dm-smol.json.gz','logs/dm-live','logs/dm-check',
 'logs/peers-live','logs/peers-qwen',
 'data/dllocal/dl-smol.json.gz','data/dllocal/dl-qwen.json.gz','logs/dl-check','logs/dl-live','logs/dl-qwen','logs/peers-build','report/peers.json',
