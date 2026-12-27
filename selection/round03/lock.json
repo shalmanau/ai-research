@@ -1,0 +1,135 @@
+{
+  "seed": "54b5c529a7c7de6c5f65e6d706b7f3b9",
+  "files": {
+    "cards.json": "d747ca54248d7f6f261aa4f449f03d85ee3496a0053a4ee005db5acabfef1e2a",
+    "short.py": "f5b704a6a5a4de2aaf7378184f05373f70d2208970acf30a8cecb67fa0ad299f",
+    "audit.py": "26ce23ee4fb05e53e95130e807ea912b23ff0cf920be97a049e0576a0f47ef38",
+    "question.txt": "1b5df9936053fa876a46574030f34428776695f3027b675e1b1ad6321befc6dd",
+    "dispatch.txt": "72046648babfd13f23eada01de06e1f1f79918610348ffa21f9f0f2d538ab6e1",
+    "seal.py": "99906dcc766e83e2cf26d14d0cf779ef78f3aad37767ee3a6c9bf93b81435177",
+    "protocol.md": "3fb107c880fbf2ffbfa9a811ab9e5148acb0d94229a7e46c2f3158761e33c24a",
+    "prepare.py": "6464f4e177b1572a7d9a3bb4ae9573249d7f1cf6ff393522ece3ebb75ad9576a"
+  },
+  "sheets": [
+    {
+      "judge": "J01",
+      "box": "desk_cc65feaf",
+      "codes": {
+        "F181": "A",
+        "W437": "D",
+        "U278": "C",
+        "P743": "B",
+        "T767": "E"
+      },
+      "hash": "6911f108fc2f663eb20f9e0f4fc8beaf6ec341eb59f67db5fabb6f5c7aca47ea"
+    },
+    {
+      "judge": "J02",
+      "box": "desk_be4f8448",
+      "codes": {
+        "K338": "D",
+        "M178": "B",
+        "V281": "A",
+        "M794": "E",
+        "X076": "C"
+      },
+      "hash": "97f83be675c36e59a68e580899c128550f58716cedacd58e2c928cd91e769a14"
+    },
+    {
+      "judge": "J03",
+      "box": "desk_75a0f2b0",
+      "codes": {
+        "S705": "D",
+        "M013": "A",
+        "V362": "B",
+        "P762": "C",
+        "M786": "E"
+      },
+      "hash": "a6dd57acbc0d58c107ed654b6122042c51dd1030d08888b23fe0d6c7708015d0"
+    },
+    {
+      "judge": "J04",
+      "box": "desk_c338903d",
+      "codes": {
+        "E063": "C",
+        "P075": "A",
+        "K487": "E",
+        "W850": "D",
+        "E399": "B"
+      },
+      "hash": "aaf1e68d88953785355b4af70d1d698533dab2a4af6efa771f6d2e09fc31e53d"
+    },
+    {
+      "judge": "J05",
+      "box": "desk_f30c7176",
+      "codes": {
+        "W618": "E",
+        "L836": "B",
+        "N714": "C",
+        "U852": "D",
+        "R893": "A"
+      },
+      "hash": "a7ddb240bf1dbb1989b23b9455767f70d01de45ac50c6f2dd015c18784014ef9"
+    },
+    {
+      "judge": "J06",
+      "box": "desk_897339fc",
+      "codes": {
+        "Q882": "C",
+        "Q460": "E",
+        "D915": "A",
+        "D872": "B",
+        "K604": "D"
+      },
+      "hash": "6146c94ed6fd0dc49cef3143cd662241d72b671ffe46b3dfcddbfc01f43c6ee4"
+    },
+    {
+      "judge": "J07",
+      "box": "desk_b363684e",
+      "codes": {
+        "P008": "A",
+        "Z683": "C",
+        "J165": "D",
+        "B486": "E",
+        "A243": "B"
+      },
+      "hash": "69064ad0c82bd24cd02b0cac492ea34af71293d59554403b7c34f9c60f12763b"
+    },
+    {
+      "judge": "J08",
+      "box": "desk_4a053a12",
+      "codes": {
+        "E060": "E",
+        "T557": "C",
+        "Y696": "B",
+        "H724": "A",
+        "U364": "D"
+      },
+      "hash": "16bd547870672f31df6295a072400c0020d30e6382b9b137ffb5d19f4bef7f44"
+    },
+    {
+      "judge": "J09",
+      "box": "desk_fa9eb7a2",
+      "codes": {
+        "U598": "B",
+        "Y350": "D",
+        "Q795": "E",
+        "B854": "A",
+        "P375": "C"
+      },
+      "hash": "e8c2ef1386bff79ee8c30c5beb7b4c2631b510bce2e60268f08fd53e669445af"
+    },
+    {
+      "judge": "J10",
+      "box": "desk_eea146fb",
+      "codes": {
+        "Q522": "B",
+        "S732": "E",
+        "A260": "D",
+        "V255": "C",
+        "Q636": "A"
+      },
+      "hash": "fa8d345a53158cbb9d8af630aef186719069652933a37faad1217777e2603968"
+    }
+  ]
+}
