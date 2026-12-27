@@ -1,0 +1,7 @@
+a,b,n,correct_a,correct_b,letter_changed,grade_changed,fixed,broken,natural_a,natural_b,natural_both,grade_changed_both_natural,raw_changed,hash_changed,lengths_with_grade_change
+base0,base1,256,66,74,94,48,28,20,247,251,243,42,99,256,15
+local0,local1,256,65,65,0,0,0,0,253,253,253,0,0,0,0
+serial,base0,256,65,66,85,45,23,22,253,247,244,41,91,256,16
+serial,local0,256,65,65,0,0,0,0,253,253,253,0,0,0,0
+serial,base1,256,65,74,86,39,24,15,253,251,248,33,87,256,13
+serial,local1,256,65,65,0,0,0,0,253,253,253,0,0,0,0

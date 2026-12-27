@@ -1,0 +1,38 @@
+351 checksums verified
+Core outcome checks passed: results
+document 2013 IDs [282, 288, 346] | draft support 3 | target support 49152
+ID 282  accepted >= 0.269144433457  desired <= 0.179365813219
+ID 288  accepted >= 0.104951198276  desired <= 0.081270901853
+ID 346  accepted >= 0.214738603989  desired <= 0.251556834684
+accepted mass of subset >= 0.588834235723
+desired mass of subset <= 0.512193549755
+maximum measured verifier mass of subset <= 0.533467997188
+forced TV from every mixture of these rows and reference >= 0.055366238536
+forced TV from the reference, any rejection policy >= 0.113458916663
+document 3928 IDs [2294, 719, 2269, 288, 1137, 915, 983, 3984] | draft support 49152 | target support 49152
+ID 2294  accepted >= 0.443258129867  desired <= 0.307420596847
+ID 719  accepted >= 0.078325596825  desired <= 0.190272931560
+ID 2269  accepted >= 0.041159753123  desired <= 0.036255605325
+ID 288  accepted >= 0.027273563470  desired <= 0.033713079208
+ID 1137  accepted >= 0.026484208938  desired <= 0.072439915492
+ID 915  accepted >= 0.020121767440  desired <= 0.020805353154
+ID 983  accepted >= 0.005373100288  desired <= 0.006042289580
+ID 3984  accepted >= 0.011327214888  desired <= 0.015901044291
+accepted mass of subset >= 0.653323334843
+desired mass of subset <= 0.682850815455
+maximum measured verifier mass of subset <= 0.758595063931
+forced TV from the reference, any rejection policy >= 0.140741680819
+Replaying consistency_eval
+Replaying transfer_eval
+Replaying probability_eval
+Replaying normalization
+Replaying sampling_eval
+Replaying forced_eval
+Replaying live_eval
+Replaying edit_eval
+Replaying batch_eval
+Replaying factor_eval
+Replaying confirm_eval
+Core outcome checks passed: results
+Recomputed 32 tables, 464629 fields match
+OK
