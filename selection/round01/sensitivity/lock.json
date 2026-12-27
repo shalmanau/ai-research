@@ -1,0 +1,52 @@
+[
+  {
+    "judge": "K01",
+    "box": "panel_0b7155d5",
+    "hash": "aec3aa95dcbb09e902bfeda382ddb921e36dd4743b328ab82e8b43f44a377fb6"
+  },
+  {
+    "judge": "K02",
+    "box": "panel_2df4df1b",
+    "hash": "e2d256421df1c507a937eb0be9a5283513822c9f34260acf0dea5f3ec1b42591"
+  },
+  {
+    "judge": "K03",
+    "box": "panel_0d5b0b07",
+    "hash": "0cbbd282da6b7a23a121012159fabe6c894b6e06ce66b70f8432965891bd1cb9"
+  },
+  {
+    "judge": "K04",
+    "box": "panel_3e701249",
+    "hash": "b6a3afef23fda84695ec2cc8fb0a2f1ec056595dcbc6108c00ef71628ba595d4"
+  },
+  {
+    "judge": "K05",
+    "box": "panel_3cc9b9d8",
+    "hash": "bfafbc2b9c8c78d035ba830dd71a407416d9a57f543e18d34b7c5d6f3b530a49"
+  },
+  {
+    "judge": "K06",
+    "box": "panel_81a014a3",
+    "hash": "77c81ac1b1b12c3067b10db2bc311b95f301cf992eb8e0453a4c3de795243ec6"
+  },
+  {
+    "judge": "K07",
+    "box": "panel_403ac325",
+    "hash": "1eb95611fc6fe872498e0c9795b768baddb14fd6db2cd05725b1fa40ba7ee32d"
+  },
+  {
+    "judge": "K08",
+    "box": "panel_06a95337",
+    "hash": "ac29ec408ab10a7fc9cc8558ef8a50e734586b0915c2849b95dcb4dd17f05afd"
+  },
+  {
+    "judge": "K09",
+    "box": "panel_d1c79492",
+    "hash": "6aa5cdb6cc6171223705dee30eb6932fdd8bbcf27818bd0e509d2254fc53c15a"
+  },
+  {
+    "judge": "K10",
+    "box": "panel_06ea06a0",
+    "hash": "7f407f5f19092b46d99221ab41d715dfc8568b655851a368a401bfdbfeec33db"
+  }
+]

@@ -12,16 +12,16 @@ from prepare import ROOT, sheets
 from seal import DOMAIN, body, check, sha, need
 
 
-def verified():
+def verified(folder=ROOT, sheets=sheets):
     keys = set()
-    hashes = (ROOT / "received.txt").read_text().split()
+    hashes = (folder / "received.txt").read_text().split()
     with tempfile.TemporaryDirectory(dir=ROOT) as td:
         tmp = Path(td)
         (tmp / "question.txt").write_bytes((ROOT / "question.txt").read_bytes())
         allowed = tmp / "keys"
         for (meta, text), h in zip(sheets(), hashes, strict=True):
             j = meta["judge"]
-            base = ROOT / "votes" / j
+            base = folder / "votes" / j
             raw = (base / "answer.json").read_bytes()
             need(sha(raw) == h, j + " receipt")
             rec = check(text, raw)
@@ -70,8 +70,8 @@ def leaders(people, ids):
     return sorted(i for i in ids if f[i] == max(f.values()))
 
 
-def calc():
-    panel = list(verified())
+def calc(folder=ROOT, sheets=sheets):
+    panel = list(verified(folder, sheets))
     rows = json.loads((ROOT / "cards.json").read_text())
     ids = [c["id"] for c in rows]
     need(len(ids) == len(set(ids)) == 50, "Expected fifty cards")
@@ -132,11 +132,11 @@ def calc():
     )
 
 
-def save(result):
-    (ROOT / "results.json").write_text(
+def save(result, folder=ROOT):
+    (folder / "results.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     )
-    with (ROOT / "ranking.csv").open("w", newline="", encoding="utf-8-sig") as f:
+    with (folder / "ranking.csv").open("w", newline="", encoding="utf-8-sig") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(
             [
