@@ -1,0 +1,22 @@
+{
+  "cells_per_assignment_qwen": {
+    "kv": 15335424,
+    "logits": 379232256,
+    "rows": 2496
+  },
+  "cells_per_assignment_smol": {
+    "kv": 69304320,
+    "logits": 295698432,
+    "rows": 6016
+  },
+  "documents": {
+    "rows": 1344,
+    "sha256": "b2fb369e06c7cd5176576424b9869416ad1e98dcb736ce178a79ef53fcaaaa1f"
+  },
+  "summary": {
+    "rows": 14,
+    "sha256": "0ea12a7d11bc043a0e57398d86dcd06ad65fdfc9a6b57e42ebffc1cc503a0156"
+  },
+  "trace_qwen": "bdf6d0f7cd51d0497cfe86cdcd949c8e4c3cac64c316901d03a57256e338df02",
+  "trace_smol": "3ae11d37dd385f81c30ca2828366ae8714e95487b02bace4db77eb074fa570f8"
+}

@@ -4,7 +4,7 @@
 <p class="lead">Оставьте запрос на том же месте. Замените семь текстов, которые процессор обрабатывает рядом. У каждого своя память. Модель пишет по одному токену, без случайности и без черновика.</p></div>
 <div class="panel">
 <div class="tool split"><div class="buttons" id="pMode"><button data-p="1">Обычный граф</button><button data-p="3">Отдельные шкалы</button></div>
-<div class="buttons"><select id="pModel" aria-label="Модель пакета"></select><select id="pCase" aria-label="Номер документа"></select><button id="pNext">Следующее отличие ↗</button></div></div>
+<div class="buttons"><select id="pModel" aria-label="Модель пакета"></select><select id="pCase" aria-label="Номер документа"></select><button id="pNext">Следующее отличие →</button></div></div>
 <div class="pFrame"><div id="pRows" aria-live="polite"></div><div class="pMeter"><div class="key">Ответ изменился</div><div class="pScore" id="pScore"></div><div id="pMini"></div><div class="fine" id="pBlurb"></div></div></div>
 </div>
 <div class="pExplain"><div><h3>Откуда взялась зависимость</h3><p>Обычная динамическая квантизация выбирает один шаг округления по общему минимуму и максимуму восьми запросов. Изменения в одном тексте могут сдвинуть округление в остальных. Маски внимания этому не препятствуют.</p></div><div><h3>Что переключает кнопка</h3><p>В изменённом графе каждый запрос получает свою шкалу и код нуля. Основные целочисленные матрицы по-прежнему умножаются вместе. Проекция на словарь выполняется как при одиночном вызове. Вкладка воспроизводит сохранённые результаты, без обращения к серверу.</p></div></div>

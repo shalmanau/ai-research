@@ -15,6 +15,8 @@ def stamp(p):
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 from public_manifests import release_files
 for pat in [
+'logs/peers-live','logs/peers-qwen',
+'data/dllocal/dl-smol.json.gz','data/dllocal/dl-qwen.json.gz','logs/dl-check','logs/dl-live','logs/dl-qwen','logs/peers-build','report/peers.json',
 *release_files(src),
 'data/dklocal/dk-smol.json.gz','logs/dk-live','logs/dk-check','logs/dl-dev','data/dllocal/dl-dev.json.gz',
 'data/dbverify/db-*.json.gz','data/dbverify/dc-*.json.gz','data/dbverify/cz-*.json.gz','report/branches.json','logs/cards-build','report/research.pdf','logs/paper-build','results/di-certified.json','data/dilocal/di-*.json.gz','data/dilocal/di-evidence-full.npz','data/djlocal/dj-*.json.gz','logs/dj-24','logs/dj-36','logs/dj-check','logs/di-live','logs/di-full','logs/di-check',

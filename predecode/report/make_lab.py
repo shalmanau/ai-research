@@ -55,8 +55,8 @@ def make():
     if (r/'peers.json').exists():
         whole['peers']=json.loads((r/'peers.json').read_text())
         for rec in whole['peers']:
-            trace=Path('data/dllocal')/('dl-'+rec['tag']+'.json.gz')
-            assert hashlib.sha256(trace.read_bytes()).hexdigest()==rec['trace']
+            trace_file=Path('data/dllocal')/('dl-'+rec['tag']+'.json.gz')
+            assert hashlib.sha256(trace_file.read_bytes()).hexdigest()==rec['trace']
     text=(r/'lab.template').read_text().replace('@@PEERS@@',(r/'peer.template').read_text())
     for pat,content in [('@@CSS@@',(r/'lab.css').read_text()),('@@SCRIPT@@',(r/'lab.js').read_text().replace('/*PEERS*/',(r/'peer.js').read_text())),
                         ('@@DATA@@',json.dumps(whole,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c'))]:

@@ -1,0 +1,11 @@
+onnx-community/SmolLM2-135M-Instruct-ONNX 1.24.4 CPUExecutionProvider, one thread, greedy
+model SHA-256 verified 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37
+slot 5 batches [3318, 4689, 5048, 743, 7, 2462, 448, 1408] [4873, 4723, 466, 1081, 7, 1961, 1770, 262]
+isolated: 'I’ve been thinking,” he said, “I’ve been thinking about'
+stock A: 'I’ve been thinking,” he said, “of all the things I’'
+stock B: 'I’m sorry,” he said, “but I’ve been in a'
+same visible words False | same complete logit and cache traces as isolated: [False, False]
+per-request graph SHA-256 463c265d8d3e756fdeefdaf7a43f1eab1b2a9175d60327b53e5118102da445e5 shared MatMulInteger 210
+repaired A: 'I’ve been thinking,” he said, “I’ve been thinking about'
+repaired B: 'I’ve been thinking,” he said, “I’ve been thinking about'
+same visible words True | same complete logit and cache traces as isolated: [True, True]

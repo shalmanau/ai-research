@@ -3,12 +3,16 @@ import json,gzip,sys
 from pathlib import Path
 from intsafe.consistency_eval import dump
 from intsafe.edit_eval import compare,ratios
-def audit(path):
+def audit(path,factor=False):
     data=json.load(gzip.open(path));r=data['runs'];n=data['n'];B=data['group'];G=len(r)
     assert data['complete'] and n==B*G and G>=B==8
     L=data['limit'];tag=data['tag']
-    assert (tag,n,L,data['start']) in (('smol',128,16,640),('qwen',64,8,768))
-    modes=['serial','base','base2','fixed','fixed2']
+    if factor:
+        assert (tag,n,L,data['start'])==('smol',64,16,832)
+        assert len(set(data['graphs'].values()))==4
+        assert data['graphs']['fixed']==data['aligned']
+    else:assert (tag,n,L,data['start']) in (('smol',128,16,640),('qwen',64,8,768))
+    modes=['serial','base','base2','fixed','fixed2']+(['head','head2','local','local2'] if factor else [])
     assert all(row['index']==i and sorted(row['plan'])==sorted(row['arms'])==sorted(modes) for i,row in enumerate(r))
     def entry(i,k):return r[i]['arms'][k]
     ids=[u['document'] for i in range(G) for u in entry(i,'serial')['docs']]
@@ -38,7 +42,9 @@ def audit(path):
             assert len({d['ids_digest'] for d in docs.values()})==n
         elif k.endswith('2'):assert all(not slots[i].intersection(original[i]) for i in ids)
         else:assert original==slots
-    for k,ref in [(m,'serial') for m in modes]+[('base2','base'),('fixed2','fixed')]:
+    contrast=[(m,'serial') for m in modes]+[(k,k[:-1]) for k in modes if k.endswith('2')]
+    if factor:contrast += [('head','base'),('local','fixed'),('head2','base2'),('local2','fixed2')]
+    for k,ref in contrast:
         u=data_by_arm[k];v=data_by_arm[ref]
         rec=dict(tag=tag,n=n,arm=k,ref=ref,length=L,**compare(u,v),early=sum(q['stop']<L for q in u))
         for idx,(x,y) in enumerate(zip(u,v)):

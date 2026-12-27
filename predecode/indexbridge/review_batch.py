@@ -100,6 +100,7 @@ def compare(left,right):
             out['first_diff_at_'+str(j+1)]+=1
             if a['logits'][j]==b['logits'][j]:raise RuntimeError('same logits, different token')
         out['both_no_eos']+=int(len(a['words'])==a['stop']==b['stop'])
+        out['changed_no_eos']+=int(len(a['words'])==a['stop']==b['stop'] and a['visible']!=b['visible'])
         out['early_either']+=int(min(a['stop'],b['stop'])<len(a['words']))
     assert out['visible']==out['rendered']
     return dict(out)
@@ -192,7 +193,26 @@ def audit(tag,partial):
              positions_per_request=L,number_paired=len(matched),pairs=pairs,example=examples,speeds=speeds,
              changed_by_group=by_group,changed_by_slot=by_slot,uncoded=uncoded,generated_special=service,
              cpu=data['cpu']['model'],rt=data['version'],distinct_plans=len(set(schedule)))
-    assert not pairs['fixed-serial'].get('visible') and not pairs['fixed2-serial'].get('visible')
+    out['fixed_matches_serial']=all(not pairs[side].get(k,0) for side in ('fixed-serial','fixed2-serial') for k in ('visible','words','logits_steps','kv_steps'))
+    if not partial:
+        changed={i for i in matched if actual['base'][i]['visible']!=actual['base2'][i]['visible']}
+        def after_removing(u,v):
+            use={i for i in matched if i//B!=u and (i//B-i%B)%G!=v}
+            return len(changed&use),len(use)
+        remaining=[after_removing(u,v) for u in range(G) for v in range(G)]
+        out['remove_one_from_each']={
+            'min_fraction':min(remaining,key=lambda t:t[0]/t[1]),'max_fraction':max(remaining,key=lambda t:t[0]/t[1]),
+            'checked':len(remaining)}
+        out['same_group_slot_0']={}
+        for earlier in (True,False):
+            use={i for i,plan in enumerate(schedule) if (plan.index('base')<plan.index('base2'))==earlier}
+            out['same_group_slot_0'][str(earlier)]=[sum((B*i in changed) for i in use),len(use)]
+        # Separate changes in the first ID from effects later in the rollout.
+        out['first_visible_only']=sum(i in changed and actual['base'][i]['words'][0]!=actual['base2'][i]['words'][0] for i in matched)
+        out['changed_by_shifted_group']=[sum((i//B-i%B)%G==j for i in changed) for j in range(G)]
+        # Compare actual rendered text, also conditioning on the prefix.
+        out['changed_masks_consistent']=all((i in changed)==(actual['base'][i][k]!=actual['base2'][i][k])
+                                            for i in matched for k in ('words','clean','clean_only','full_visible','natural'))
     print(tag,len(runs),len(matched),pairs['base2-base'],examples,flush=True)
     if speeds:print(tag,speeds['all'],flush=True)
     return out,set(docpos)
@@ -207,4 +227,7 @@ if __name__=='__main__':
         if not partial:
             Path('review_batch_result_'+tag+'.json').write_text(json.dumps(out[tag],indent=2,sort_keys=True,allow_nan=False)+'\n')
     if len(ids)==2:
-        print('document overlap',len(ids['qwen']&ids['smol']))
+        both=len(ids['qwen']&ids['smol'])
+        print('document overlap',both)
+        if not partial:
+            Path('review_batch_overlap.json').write_text(json.dumps(dict(smol=len(ids['smol']),qwen=len(ids['qwen']),intersection=both),sort_keys=True)+'\n')

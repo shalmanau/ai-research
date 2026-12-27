@@ -116,6 +116,35 @@ def main():
         assert z['unrestricted_above']<=z['restricted_above']<=z['n']==192
         assert z['restricted_above']-z['unrestricted_above']<=z['restricted_strict']
     print('DI primary >0.01',di['1.0']['unrestricted_above'],'of',di['1.0']['n'])
+    assert read('batch_overlap')=={'smol':128,'qwen':64,'intersection':0}
+    assert read('batch_compare')['documents']['rows']==7*(128+64)
+    assert read('batch_compare')['summary']['rows']==7*2
+    for tag,n,L,changes,first in [('smol',128,16,119,48),('qwen',64,8,54,26)]:
+        cells=read('batch_compare')['cells_per_assignment_'+tag]
+        vocab,kv_width=(49152,11520) if tag=='smol' else (151936,6144)
+        assert cells['rows']==n*(31+L)
+        assert cells['logits']==vocab*cells['rows'] and cells['kv']==kv_width*cells['rows']
+        g=read('batch_'+tag)
+        assert g['decode_histories']==list(range(32,31+L))
+        for phase in ('prefill','decode'):
+            for mode,count in [('base',56),('conditioned',0),('swap',2),('fixed',0)]:
+                a=g[mode][phase]
+                assert a['cross_logit_edges']==count and a['cross_kv_edges']==count*a['cache_tensors']
+        a=read('batch_result_'+tag)
+        assert a['complete'] and a['n']==n==a['number_paired'] and a['positions_per_request']==L
+        assert a['changed_masks_consistent'] and a['fixed_matches_serial'] and not any(a['uncoded'].values())
+        for way in ('changed_by_slot','changed_by_group','changed_by_shifted_group'):
+            assert sum(a[way])==changes
+        z=a['pairs']['base2-base']
+        assert z['first_diff_at_1']==a['first_visible_only']==first
+        assert z['clean']==z['full_visible']==z['visible']==changes
+        assert z['kv_steps']==z['logits_steps']==n*L
+        for way in ('fixed-serial','fixed2-serial','fixed2-fixed'):
+            z=a['pairs'][way]
+            assert z['visible']==z['words']==z['logits_steps']==z['kv_steps']==0
+        speed=a['speeds']['all']['fixed']
+        assert (speed['ci'][0]>1)==(tag=='smol')
+        print('DL',tag,'changed',changes,'of',n,'fixed',0,'time ratio',round(speed['ratio'],3))
     print('Stored summaries agree.')
 
 

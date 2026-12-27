@@ -14,7 +14,7 @@ def deck(tag,root):
         table={};peers={}
         for r in data['runs']:
             a=r['arms'][k]['docs']
-           ids=[x['document'] for x in a]
+            ids=[x['document'] for x in a]
             for j,x in enumerate(a):
                 i=x['document']
                 assert i not in table

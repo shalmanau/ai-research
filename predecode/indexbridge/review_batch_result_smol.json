@@ -17,6 +17,24 @@
     8,
     8
   ],
+  "changed_by_shifted_group": [
+    8,
+    8,
+    8,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    6,
+    8,
+    8,
+    8
+  ],
   "changed_by_slot": [
     15,
     15,
@@ -27,6 +45,7 @@
     14,
     15
   ],
+  "changed_masks_consistent": true,
   "complete": true,
   "cpu": "AMD EPYC 9V74 80-Core Processor",
   "distinct_plans": 15,
@@ -55,6 +74,8 @@
       "5a2fe0e00bf15e72"
     ]
   },
+  "first_visible_only": 48,
+  "fixed_matches_serial": true,
   "generated_special": {
     "base": 2,
     "base2": 3,
@@ -70,6 +91,7 @@
   "pairs": {
     "base-serial": {
       "both_no_eos": 125,
+      "changed_no_eos": 122,
       "clean": 125,
       "clean_only": 125,
       "early_either": 3,
@@ -103,6 +125,7 @@
     },
     "base2-base": {
       "both_no_eos": 126,
+      "changed_no_eos": 117,
       "clean": 119,
       "clean_only": 119,
       "early_either": 2,
@@ -134,6 +157,7 @@
     },
     "base2-serial": {
       "both_no_eos": 124,
+      "changed_no_eos": 113,
       "clean": 116,
       "clean_only": 116,
       "early_either": 4,
@@ -167,6 +191,7 @@
     },
     "fixed-serial": {
       "both_no_eos": 126,
+      "changed_no_eos": 0,
       "clean": 0,
       "clean_only": 0,
       "early_either": 2,
@@ -185,6 +210,7 @@
     },
     "fixed2-fixed": {
       "both_no_eos": 126,
+      "changed_no_eos": 0,
       "clean": 0,
       "clean_only": 0,
       "early_either": 2,
@@ -203,6 +229,7 @@
     },
     "fixed2-serial": {
       "both_no_eos": 126,
+      "changed_no_eos": 0,
       "clean": 0,
       "clean_only": 0,
       "early_either": 2,
@@ -221,7 +248,28 @@
     }
   },
   "positions_per_request": 16,
+  "remove_one_from_each": {
+    "checked": 256,
+    "max_fraction": [
+      108,
+      113
+    ],
+    "min_fraction": [
+      103,
+      112
+    ]
+  },
   "rt": "1.24.4",
+  "same_group_slot_0": {
+    "False": [
+      4,
+      4
+    ],
+    "True": [
+      11,
+      12
+    ]
+  },
   "speeds": {
     "all": {
       "base": {

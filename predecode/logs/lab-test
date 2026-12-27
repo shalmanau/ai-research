@@ -10,6 +10,8 @@
 sampler integrations 38784
 1280 replay {'vw': 1280, 'sw': 1280, 'visible': 'Веса те же. Вероятности другие.'}
 guard inequalities 324
+1280 peers {'vw': 1280, 'sw': 1280, 'visible': 'Другие запросы меняют мой ответ'}
+1280 peerfix {'vw': 1280, 'sw': 1280, 'visible': 'Другие запросы меняют мой ответ'}
 390 cpu {'vw': 390, 'sw': 390, 'visible': 'Одна модель. 277 одинаковых ответов.'}
 390 zero {'vw': 390, 'sw': 390, 'visible': 'Один канал меняет сотни решений.'}
 390 pairs {'vw': 390, 'sw': 390, 'visible': 'Что процессор сделал с нулём?'}
@@ -21,4 +23,6 @@ guard inequalities 324
 390 sampling {'vw': 390, 'sw': 390, 'visible': 'Кто выбирает следующее слово?'}
 sampler integrations 38784
 390 replay {'vw': 390, 'sw': 390, 'visible': 'Веса те же. Вероятности другие.'}
+390 peers {'vw': 390, 'sw': 390, 'visible': 'Другие запросы меняют мой ответ'}
+390 peerfix {'vw': 390, 'sw': 390, 'visible': 'Другие запросы меняют мой ответ'}
 all checks passed

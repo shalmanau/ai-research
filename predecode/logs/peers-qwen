@@ -1,0 +1,11 @@
+onnx-community/Qwen2.5-0.5B-Instruct 1.24.4 CPUExecutionProvider, one thread, greedy
+model SHA-256 verified 41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100
+slot 1 batches [1243, 5072, 1618, 1757, 3196, 4571, 4338, 4862] [1243, 3301, 4313, 1908, 1508, 3758, 4877, 2486]
+isolated: " I'm not sure if you're going"
+stock A: ' "I\'m not sure what she\'s'
+stock B: " I'm going to be a good listener"
+same visible words False | same complete logit and cache traces as isolated: [False, False]
+per-request graph SHA-256 393d1a84a659744b50a084d6fae30ba776644f40d602e18b215ffc9de68cae7e shared MatMulInteger 168
+repaired A: " I'm not sure if you're going"
+repaired B: " I'm not sure if you're going"
+same visible words True | same complete logit and cache traces as isolated: [True, True]
