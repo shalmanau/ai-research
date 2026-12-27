@@ -1,0 +1,157 @@
+{
+  "data": [
+    "https://huggingface.co/datasets/EleutherAI/lambada_openai/resolve/900124bf3b8235c6daf21033af9948b3f07346c4/en/test/en.parquet",
+    1157764,
+    "99d8a9e54cda761c6340ddd4fa6feda7f846ffb0e716afa52968dea75495eea7"
+  ],
+  "gpt": {
+    "files": {
+      "config.json": [
+        "https://huggingface.co/Xenova/gpt2/resolve/bf2c7f02e0b826c60d03af341171bde20893da66/config.json",
+        884,
+        "c9e2a8cc16fced63fa05e353a330ec236bf52d16f01d27c18ee50f39849a39a5"
+      ],
+      "onnx/model_int8.onnx": [
+        "https://huggingface.co/Xenova/gpt2/resolve/bf2c7f02e0b826c60d03af341171bde20893da66/onnx/model_int8.onnx",
+        281199403,
+        "d64699534bb055dcfe1403831bc96a68e53193a530bc9730e52f76793b3cb680"
+      ],
+      "tokenizer.json": [
+        "https://huggingface.co/Xenova/gpt2/resolve/bf2c7f02e0b826c60d03af341171bde20893da66/tokenizer.json",
+        2107653,
+        "cda20b8ca044949aa07ac4078420c80d1a57139d5f9f33700e46fb2d891e7c66"
+      ],
+      "tokenizer_config.json": [
+        "https://huggingface.co/Xenova/gpt2/resolve/bf2c7f02e0b826c60d03af341171bde20893da66/tokenizer_config.json",
+        234,
+        "551e26ec611d8d0c8edc3ef72e518a38418cb71f40de1347dd486a595e1557d7"
+      ]
+    },
+    "model": "Xenova/gpt2",
+    "revision": "bf2c7f02e0b826c60d03af341171bde20893da66"
+  },
+  "medium": {
+    "files": {
+      "config.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9/config.json",
+        961,
+        "74c6493e7352434a031c0e2bd55a015ef90ac25d549ca1dcc7972a6731459456"
+      ],
+      "onnx/model_int8.onnx": [
+        "https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9/onnx/model_int8.onnx",
+        363115149,
+        "5ee6c8dc6791050d8779687a16c8167643a234e00ea41e06a92e05f88003dbb3"
+      ],
+      "onnx/model_quantized.onnx": [
+        "https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9/onnx/model_quantized.onnx",
+        363115149,
+        "5ee6c8dc6791050d8779687a16c8167643a234e00ea41e06a92e05f88003dbb3"
+      ],
+      "tokenizer.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9/tokenizer.json",
+        3522656,
+        "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7"
+      ],
+      "tokenizer_config.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-360M-Instruct-ONNX/resolve/fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9/tokenizer_config.json",
+        3794,
+        "7b85619980209ca801effcd87e5df7084a21abc3d8b8d27003a6b4ffcce170ef"
+      ]
+    },
+    "model": "onnx-community/SmolLM2-360M-Instruct-ONNX",
+    "revision": "fe7c7db4c8921c9e3fa1c65cfd296fb3b1b1a8f9"
+  },
+  "qwen": {
+    "files": {
+      "config.json": [
+        "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e/config.json",
+        678,
+        "777e01f0fbb3346eb229cb6fb278ed6533c1e4dcb9ebf4bed0f6e94ef17fa1b5"
+      ],
+      "onnx/model_int8.onnx": [
+        "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e/onnx/model_int8.onnx",
+        512096557,
+        "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100"
+      ],
+      "onnx/model_quantized.onnx": [
+        "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e/onnx/model_quantized.onnx",
+        512096557,
+        "41834041ab1b29eff9fc592f1a29a1844133aea35832ea9fa91682be13016100"
+      ],
+      "tokenizer.json": [
+        "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e/tokenizer.json",
+        7031673,
+        "a8506e7111b80c6d8635951a02eab0f4e1a8e4e5772da83846579e97b16f61bf"
+      ],
+      "tokenizer_config.json": [
+        "https://huggingface.co/onnx-community/Qwen2.5-0.5B-Instruct/resolve/22942cb7d7ba4cc81bb4673549ca4d4614469b5e/tokenizer_config.json",
+        7849,
+        "6a14243f0ae04884e597b3f032c05e15de9f417318fdcac24ab4e2680e691430"
+      ]
+    },
+    "model": "onnx-community/Qwen2.5-0.5B-Instruct",
+    "revision": "22942cb7d7ba4cc81bb4673549ca4d4614469b5e"
+  },
+  "qwen3": {
+    "files": {
+      "config.json": [
+        "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0/config.json",
+        912,
+        "8a04114ba59cc42b47d804d35d1d5c61d746ae4634f41f796768c6e302d39b9e"
+      ],
+      "onnx/model_int8.onnx": [
+        "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0/onnx/model_int8.onnx",
+        617687478,
+        "d93222c672992a398eeea3a4a1ca025738efd9a18ba5f1691419ff8ae23a8e75"
+      ],
+      "onnx/model_quantized.onnx": [
+        "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0/onnx/model_quantized.onnx",
+        617687575,
+        "ccf8734e59fdf7475b2dc0c117005e267a3a08342c1d951e0a79f0bce57bf62a"
+      ],
+      "tokenizer.json": [
+        "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0/tokenizer.json",
+        9117040,
+        "e7a95fce95bf5b0946d0ddb3f9d7caa030b7e850bbe92b0edb26bcf563e9f3d5"
+      ],
+      "tokenizer_config.json": [
+        "https://huggingface.co/onnx-community/Qwen3-0.6B-ONNX/resolve/79346d370dfae34801d26993fda9ae2372900fd0/tokenizer_config.json",
+        10369,
+        "7c5194eecfd95a4dcbd6b4b502af785d2541fd65a388d1cae7ad43693c67b802"
+      ]
+    },
+    "model": "onnx-community/Qwen3-0.6B-ONNX",
+    "revision": "79346d370dfae34801d26993fda9ae2372900fd0"
+  },
+  "smol": {
+    "files": {
+      "config.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/resolve/b8a5c0f183b78c55955a5364f610c36668b5e681/config.json",
+        976,
+        "88f5d2bbac13e61d28787184fa1aa13b7f81f7bda7c3869ece8a8930c27cc5ed"
+      ],
+      "onnx/model_int8.onnx": [
+        "https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/resolve/b8a5c0f183b78c55955a5364f610c36668b5e681/onnx/model_int8.onnx",
+        135658354,
+        "0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37"
+      ],
+      "onnx/model_quantized.onnx": [
+        "https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/resolve/b8a5c0f183b78c55955a5364f610c36668b5e681/onnx/model_quantized.onnx",
+        135658354,
+        "0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37"
+      ],
+      "tokenizer.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/resolve/b8a5c0f183b78c55955a5364f610c36668b5e681/tokenizer.json",
+        3522656,
+        "7d27c493c729a66ecefc837280b05d948b1ed50d130eebdbf911b1b36cf38ed7"
+      ],
+      "tokenizer_config.json": [
+        "https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/resolve/b8a5c0f183b78c55955a5364f610c36668b5e681/tokenizer_config.json",
+        3794,
+        "7b85619980209ca801effcd87e5df7084a21abc3d8b8d27003a6b4ffcce170ef"
+      ]
+    },
+    "model": "onnx-community/SmolLM2-135M-Instruct-ONNX",
+    "revision": "b8a5c0f183b78c55955a5364f610c36668b5e681"
+  }
+}

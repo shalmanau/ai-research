@@ -1,0 +1,8 @@
+ouro imdb nll original, edited, interaction [5.73782 5.70759 0.03023] sign change 0 0 / 48
+ouro imdb accuracy original, edited, interaction [31.29579 30.63187  0.66392] sign change 0 0 / 48
+ouro bills nll original, edited, interaction [ 4.85925  4.96431 -0.10507] sign change 0 0 / 48
+ouro bills accuracy original, edited, interaction [40.88828 37.15659  3.73168] sign change 0 0 / 48
+ouro xsum nll original, edited, interaction [5.45518 5.4113  0.04389] sign change 0 0 / 48
+ouro xsum accuracy original, edited, interaction [29.83059 29.18956  0.64103] sign change 0 0 / 48
+results/bp-ouro-sign.csv 30
+results/bp-ouro-sign-rows.csv 288

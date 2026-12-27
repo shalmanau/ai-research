@@ -1,0 +1,12 @@
+ouro imdb raw one 0.0 47 [0.29696 0.2153  0.38353]
+ouro imdb minus raw 0.7 48 [0.96192 0.79435 1.10117]
+ouro imdb round minus 0.0 48 [0.63386 0.50336 0.79362]
+ouro xsum raw one 0.0 42 [0.2833  0.16788 0.42777]
+ouro xsum minus raw 0.7 48 [0.51482 0.25904 0.72869]
+ouro xsum round minus 0.0 47 [0.88347 0.46683 1.20103]
+ouro bills raw one 0.0 37 [0.05161 0.01211 0.08792]
+ouro bills minus raw 0.7 48 [0.21298 0.02576 0.3702 ]
+ouro bills round minus 0.0 48 [1.13846 0.98639 1.317  ]
+results/bq-ouro-tests.csv 18
+results/bq-ouro-compression.csv 36
+results/bq-ouro-sensitivity.csv 48

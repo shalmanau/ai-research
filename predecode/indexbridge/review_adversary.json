@@ -1,0 +1,21 @@
+{
+  "rows": 768,
+  "outputs": 3072,
+  "targets": 3072,
+  "raw_hist_equal": true,
+  "minimum": 45,
+  "maximum": 127,
+  "scores": [
+    877,
+    224,
+    181,
+    228,
+    228,
+    181,
+    224,
+    877
+  ],
+  "all_channels_checked": 9437184,
+  "actual_products": 28311552,
+  "top16": 0.005208333333333333
+}

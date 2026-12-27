@@ -1,0 +1,48 @@
+rte 241 Intel(R) Xeon(R) CPU @ 2.20GHz standard signed differences 50139660 vs manual 50139660
+whole vs cut 0 classes 0 max 0.0
+channel vs CS class 0 logits 0
+random vs CS class 0 logits 0
+layer vs CS class 0 logits 0
+base vs CS class 0 logits 0
+affected 190 curves of neutral decision, on changed examples fraction matching channel vs restoring exact:
+      base [42, 147, 52] 184 0 190 other 0 new 0
+   channel [1, 0, 240] 117 190 0 other 0 new 0
+    direct [2, 0, 239] 117 189 1 other 0 new 0
+ dose1of16 [41, 146, 54] 185 3 182 other 5 new 1
+  dose1of2 [105, 135, 1] 134 1 120 other 69 new 50
+  dose1of4 [37, 143, 61] 170 21 156 other 13 new 12
+  dose1of8 [39, 149, 53] 182 7 175 other 8 new 6
+  dose3of4 [169, 26, 46] 121 41 47 other 102 new 45
+     layer [241, 0, 0] 117 1 42 other 147 new 51
+    others [44, 97, 100] 124 70 77 other 43 new 20
+    random [39, 145, 57] 184 6 178 other 6 new 1
+     scale [37, 146, 58] 183 10 176 other 4 new 4
+     start [39, 142, 60] 183 12 171 other 7 new 4
+     stock [0, 241, 0] 124 0 147 other 43 new 51
+     whole [42, 147, 52] 184 0 190 other 0 new 0
+driver direct 0.9947368421052631 prop scale 0.9263157894736842 criteria True
+driver scale 0.05263157894736842 prop direct 0.005263157894736842 criteria False
+neutral 0.995850622406639 Wilson (0.9768747151162902, 0.9992671570616076) gain 78.00829875518673 threshold True
+step ratio [1.5072 1.6599 1.9099] norm R/A 0.06467071996920294
+mnli 1024 Intel(R) Xeon(R) CPU @ 2.20GHz standard signed differences 111745432 vs manual 111745432
+whole vs cut 0 classes 0 max 0.0
+affected 685 curves of neutral decision, on changed examples fraction matching channel vs restoring exact:
+      base [340, 358, 326] 865 0 685 other 0 new 0
+   channel [13, 10, 1001] 328 685 0 other 0 new 0
+    direct [8, 9, 1007] 326 674 9 other 2 new 9
+ dose1of16 [332, 370, 322] 876 13 661 other 11 new 15
+  dose1of2 [321, 625, 78] 609 19 533 other 133 new 261
+  dose1of4 [335, 398, 291] 839 30 631 other 24 new 61
+  dose1of8 [331, 381, 312] 870 15 654 other 16 new 27
+  dose3of4 [442, 361, 221] 519 114 403 other 168 new 212
+     layer [1024, 0, 0] 340 5 332 other 348 new 331
+    others [147, 566, 311] 475 183 331 other 171 new 193
+    random [339, 357, 328] 870 10 667 other 8 new 6
+     scale [339, 356, 329] 871 14 659 other 12 new 9
+     start [346, 371, 307] 868 15 658 other 12 new 30
+     stock [0, 1024, 0] 372 2 350 other 333 new 331
+     whole [340, 358, 326] 865 0 685 other 0 new 0
+driver direct 0.983941605839416 prop scale 0.962043795620438 criteria True
+driver scale 0.020437956204379562 prop direct 0.013138686131386862 criteria False
+neutral 0.9775390625 Wilson (0.9665214594321182, 0.9849871527249744) gain 65.91796875 threshold True
+step ratio [1.5311 1.7703 2.1994] norm R/A 0.0639844977711431

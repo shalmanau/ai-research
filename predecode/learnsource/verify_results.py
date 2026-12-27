@@ -69,6 +69,54 @@ def reconcile(directory,layout,archive_name,fields,*,split='part',key='name',fil
     print(str(path.relative_to(ROOT)),len(seen),'rows',len(errors),'means/extrema',bounds,'bounds',flush=True)
     return dict(rows=len(seen),reconciled=len(errors),max_error=max(errors),bound_checks=bounds,summary_sha=sha(path),files=files)
 
+def compare_pairs(directory):
+    """Check all paired means, seed extrema and grouped signs independently from saved predictions."""
+    folder=ROOT/directory
+    source=folder/'paired.csv'
+    with source.open() as f:rows=list(csv.DictReader(f))
+    maximum=0.
+    count=0
+    for part in dict.fromkeys(r['part'] for r in rows):
+        per_seed=[]
+        for seed in SEEDS:
+            with np.load(folder/f'{part}-{seed}.npz',allow_pickle=False) as a:
+                labels=a['names'].tolist()
+                v={(mode,label):row for mode in ('plain','safe') for label,row in zip(labels,a[mode])}
+                if per_seed:np.testing.assert_array_equal(a['topic'],topic)
+                else:topic=a['topic']
+            path=ROOT/'segments'/f'{part}-{seed}.npz'
+            if path.exists():
+                with np.load(path,allow_pickle=False) as a:
+                    np.testing.assert_array_equal(a['topic'],topic)
+                    for mode in ('plain','safe'):
+                        for label,row in zip(a['systems'].tolist(),a[mode]):
+                            v[mode,'earlier/'+label]=row
+            per_seed.append(v)
+        if part=='wiki':topic=np.where((topic==28)|(topic==29),27,topic)
+        _,ix=np.unique(topic,return_inverse=True)
+        sizes=np.bincount(ix)
+        for row in rows:
+            if row['part']!=part:continue
+            mode=row['mode'];target=row['target']
+            keys=row['models'].split('|')
+            if directory=='speed' and row['ref'].startswith('earlier/'):
+                keys=['earlier/'+k for k in keys]
+            assert len(keys)==len(SEEDS)
+            difference=np.stack([a[mode,k]-a[mode,target] for a,k in zip(per_seed,keys)])
+            grouped=np.bincount(ix,weights=difference.mean(0))
+            per_seed_means=difference.mean(1)
+            checks=dict(difference=difference.mean(),min_seed=per_seed_means.min(),max_seed=per_seed_means.max(),
+                  groups=len(sizes),wins=(grouped>0.).sum(),minimum=(grouped/sizes).min(),
+                  min_leave_one_out=((grouped.sum()-grouped)/(sizes.sum()-sizes)).min())
+            if directory=='speed':checks['within_001']=int(per_seed_means.min()>=-.01)
+            for name,value in checks.items():
+                err=abs(float(row[name])-float(value))
+                maximum=max(maximum,err)
+                assert err<1.e-10,(source,part,mode,target,row['ref'],name,value,row[name])
+                count+=1
+    print(str(source.relative_to(ROOT)),len(rows),'paired rows',count,'paired summaries',flush=True)
+    return dict(rows=len(rows),reconciled=count,max_error=maximum,summary_sha=sha(source),bound_checks=0)
+
 def audit():
     records={}
     common='source-{seed}/{part}.npz'
@@ -96,6 +144,9 @@ def audit():
         records['parallel']=reconcile('segments','parallel-'+simple,'systems',
             dict(plain='plain',safe='safe',safe_max='safe_max'),special='prefix',
             key='target',split='language',file='parallel-summary.csv')
+    for folder in ('routing','speed'):
+        if (ROOT/folder/'paired.csv').exists():
+            records[folder+'-pairs']=compare_pairs(folder)
     return records
 
 if __name__=='__main__':

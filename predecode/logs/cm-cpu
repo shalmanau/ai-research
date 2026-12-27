@@ -1,0 +1,38 @@
+cm-cpu-q 48 of 48 complete True graphs [] setup 29.1
+margin sum 2419 cap 3516 prefixes 3550
+checks 192 equal 192 prefixes 14200
+single            3550   3550  383.123 s 9.27 t/s diff 0
+copy              2777   7624  416.330 s 8.53 t/s diff 0
+plain_chain       2457  11618  486.409 s 7.30 t/s diff 0
+shared_chain      2562  12110  505.759 s 7.02 t/s diff 0
+fixed4            2432  11446  479.509 s 7.40 t/s diff 0
+fixed8            2260  18406  523.059 s 6.79 t/s diff 0
+plain4            2263  10818  448.475 s 7.92 t/s diff 0
+shared4           2393  11467  476.610 s 7.45 t/s diff 0
+shared8           2230  19042  530.804 s 6.69 t/s diff 0
+trim              2505   8250  452.902 s 7.84 t/s diff 0
+plain_trim        2433   7002  415.177 s 8.55 t/s diff 0
+blend4            2339  11196  463.829 s 7.65 t/s diff 0
+margin4           2419  11864  486.702 s 7.29 t/s diff 0
+shared4/single calls 32.59 [29.92,35.42]
+shared4/shared_chain calls 6.60 [5.49,7.64]
+shared4/fixed4 calls 1.60 [0.64,2.55]
+shared4/plain4 calls -5.74 [-7.27,-4.26]
+shared4/trim calls 4.47 [3.58,5.34]
+shared4/blend4 calls -2.31 [-2.85,-1.79]
+shared8/single calls 37.18 [34.26,40.29]
+trim/single calls 29.44 [26.59,32.44]
+margin4/single calls 31.86 [29.14,34.74]
+margin4/shared4 calls -1.09 [-1.81,-0.34]
+margin4/blend4 calls -3.42 [-4.38,-2.46]
+shared4/single seconds -24.40 [-29.05,-19.44]
+shared4/shared_chain seconds 5.76 [4.60,6.88]
+shared4/fixed4 seconds 0.60 [-0.31,1.54]
+shared4/plain4 seconds -6.27 [-7.93,-4.66]
+shared4/trim seconds -5.23 [-6.41,-4.09]
+shared4/blend4 seconds -2.76 [-3.41,-2.09]
+shared8/single seconds -38.55 [-44.73,-32.03]
+trim/single seconds -18.21 [-22.58,-13.57]
+margin4/single seconds -27.04 [-31.93,-21.76]
+margin4/shared4 seconds -2.12 [-3.17,-1.08]
+margin4/blend4 seconds -4.93 [-6.07,-3.76]

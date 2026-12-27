@@ -87,3 +87,18 @@
 | Adventures of Huckleberry Finn | Mark Twain | [76](https://www.gutenberg.org/ebooks/76) |
 | Frankenstein | Mary Shelley | [84](https://www.gutenberg.org/ebooks/84) |
 | Great Expectations | Charles Dickens | [1400](https://www.gutenberg.org/ebooks/1400) |
+
+## Независимая проверка обучения на фрагментах корпуса
+
+[Дополнительное сравнение](speed-prereg.md) меняет долю примеров, требующих прохода по нейронной сети, при одинаковом объёме текста частотной таблицы. Для этой проверки взяты другие названия статей из [WikiText-2 raw validation](https://huggingface.co/datasets/Salesforce/wikitext/tree/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1). Эта часть не участвует в подборе настроек. Англоязычные нехудожественные книги получены из Project Gutenberg. Входные английские издания содержат переводческие и редакторские материалы. Результат по отдельной книге нельзя отождествлять со стилем именно её автора.
+
+| Название английского издания | Автор | Издание |
+|---|---|---|
+| On the Origin of Species By Means of Natural Selection | Charles Darwin | [1228](https://www.gutenberg.org/ebooks/1228) |
+| The Republic | Plato | [1497](https://www.gutenberg.org/ebooks/1497) |
+| The Prince | Niccolò Machiavelli | [1232](https://www.gutenberg.org/ebooks/1232) |
+| Meditations | Marcus Aurelius | [2680](https://www.gutenberg.org/ebooks/2680) |
+| An Inquiry into the Nature and Causes of the Wealth of Nations | Adam Smith | [3300](https://www.gutenberg.org/ebooks/3300) |
+| The Art of War | Sunzi | [132](https://www.gutenberg.org/ebooks/132) |
+
+[Получение текстов](speed_material.py) · [источники и контрольные суммы](segments/speed-sources.json) · [координаты отрезков](speed/cases.csv). Публичные документы извлекались локально для измерений. Полные исходные тексты в архив прогнозов не включены.
