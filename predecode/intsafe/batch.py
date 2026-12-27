@@ -66,7 +66,7 @@ def generate(net,cfg,tok,items,limit=16):
         w=row['words'][:stop]
         row.update(stop=stop,visible=sha(tok.decode(w,skip_special_tokens=True).encode()),natural=sha(np.asarray(w,'<i4').tobytes()))
     return dict(times=times,docs=docs)
-def run(dest,offset=0,n=8,root='cache/cq',limit=16):
+def run(dest,offset=0,n=8,root='cache/cq',limit=16,tag='smol'):
     offset,n,limit=int(offset),int(n),int(limit)
     B=8;G=n//B
     assert n%B==0 and (G==1 or G>=B)
@@ -74,7 +74,7 @@ def run(dest,offset=0,n=8,root='cache/cq',limit=16):
     dest=Path(dest);dest.parent.mkdir(exist_ok=True,parents=True)
     t0=time.monotonic()
     def clock():return round(time.monotonic()-t0,5)
-    tag='smol'
+    assert tag in ('smol','qwen')
     model,cfg,tok,items,blob=inputs(tag,offset,n,root)
     main=session(blob,True,1)
     graph,meta=clients(blob)
