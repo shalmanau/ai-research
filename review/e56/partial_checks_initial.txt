@@ -1,0 +1,9 @@
+exact {'witnesses': 545, 'release_comparisons': 259746, 'random_targets': 1635}
+Traceback (most recent call last):
+  File "/workspace/lab/uncertainty/review/e56/check_partial.py", line 123, in <module>
+    op();print(op.__name__,dict(stats),flush=True)
+    ^^^^
+  File "/workspace/lab/uncertainty/review/e56/check_partial.py", line 116, in signs
+    assert count==int(expected),(n,k,t,count,expected)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: (4, 1, 1, 3, True)

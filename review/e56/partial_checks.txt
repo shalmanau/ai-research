@@ -1,0 +1,2 @@
+exact {'witnesses': 545, 'release_comparisons': 259746, 'random_targets': 1635}
+signs {'witnesses': 545, 'release_comparisons': 259746, 'random_targets': 1635, 'orientations': 65548, 'orientation_cases': 179, 'feasible_orientations': 20}

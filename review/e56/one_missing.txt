@@ -1,0 +1,19 @@
+4 1 ++- -+- X
+5 1 -+++ X X X
+5 2 +++- X X X
+6 1 -++++ X X X X
+6 2 X X X X X
+7 1 -+++++ X X X X X
+7 2 X X X X X X
+7 3 X X X X X X
+8 1 -++++++ X X X X X X
+8 2 X X X X X X X
+8 3 X X X X X X X
+9 1 -+++++++ X X X X X X X
+9 2 X X X X X X X X
+9 3 X X X X X X X X
+9 4 X X X X X X X X
+10 1 -++++++++ X X X X X X X X
+10 2 X X X X X X X X X
+10 3 X X X X X X X X X
+10 4 X X X X X X X X X

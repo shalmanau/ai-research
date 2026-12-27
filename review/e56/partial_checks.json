@@ -1,0 +1,9 @@
+{
+  "feasible_orientations": 20,
+  "orientation_cases": 179,
+  "orientations": 65548,
+  "random_targets": 1635,
+  "release_comparisons": 259746,
+  "seed": 27122026,
+  "witnesses": 545
+}
