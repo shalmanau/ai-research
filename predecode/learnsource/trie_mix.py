@@ -138,12 +138,23 @@ def arm_value(b,q,w,mode='forced',counter=False):
     else:alpha=t.minimum(vmax,t.maximum(w,minw))*eligible
     if mode in ('free','unforced'):u=alpha
     elif mode in ('single','smallest'):u=t.zeros_like(alpha)
-    elif mode in ('forced','middle'):
+    elif mode in ('forced','middle','fallback','half-search','robust','anchor-bound'):
         denom=(1.+(b['d']@q.unsqueeze(2)).squeeze(2)).clamp_min(0.)
         numer=alpha[:,None]-(1.-alpha[:,None])*b['m']-slack[:,None]
         upper=t.where(denom>1.e-12,numer/denom.clamp_min(1.e-12),t.inf).amin(1)
         u=t.minimum(alpha,upper.clamp_min(0.))
         if mode=='middle':u=u*.5
+        if mode=='fallback':u=t.where(u>=alpha,alpha,0.)
+        if mode=='half-search':
+            level=t.floor(t.log2((u/alpha.clamp_min(1.e-300)).clamp(0.,1.)))
+            u=t.minimum(u,alpha*t.exp2(level))
+        if mode in ('robust','anchor-bound'):
+            probability=q.gather(1,b['anchor'][:,None]).squeeze(1)
+            cap=(2.*(1.-probability)).clamp_min(0.) if mode=='anchor-bound' else t.full_like(D,2.)
+            bound=(alpha-(1.-alpha)*D-slack).clamp_min(0.)
+            tested=t.where(cap>0.,bound/cap.clamp_min(1.e-300),alpha)
+            u=t.minimum(alpha,tested)
+            assert (u<=upper.clamp_min(0.)+1.e-10).all()
     else:raise ValueError(mode)
     branch=(q*u[:,None]).scatter_add(1,b['anchor'][:,None],(alpha-u)[:,None])
     mass=(b['answer']*branch).sum(1)

@@ -1,5 +1,7 @@
 """Fit tiny mixtures and strong one-token comparisons; select all fixed parameters on development."""
 from segment_model import *
+from segment_extended import choose_frequency,attach_frequency,train_extra,SOURCE_SIZES
+from route_collect import collect_routes
 import argparse,csv
 
 BUDGETS={'tiny':(128,8),'replay':(128,80),'full':(1280,80)}
@@ -26,7 +28,7 @@ def prior_prob(y,counts,omit=False):
 
 def background(b,cfg):
     if cfg['rate']==0.:return b['temp'][:,:,cfg['power']]
-    return (1.-cfg['rate'])*b['temp'][:,:,cfg['power']]+cfg['rate']*b['unigram']
+    return (1.-cfg['rate'])*b['temp'][:,:,cfg['power']]+cfg['rate']*b[cfg.get('table','unigram')]
 
 def tune_background(dev,counts=None):
     prior=prior_prob(dev['y'],counts) if counts is not None else 0.
@@ -76,6 +78,7 @@ def tune(train,dev,seed,folder):
     rows(folder/f'cache-{seed}.csv',[dict(prior=0,**e) for e in global_grid]+[dict(prior=1280,**e) for e in grid])
     best=dict(calibrated=pure,unigram128=counted[128],unigram1280=counted[1280],static=opt,
               count_static=min(alt.values(),key=lambda z:z['nll']))
+    best.update(choose_frequency(dev,seed,folder))
     write_json(folder/f'selection-{seed}.json',best)
     print('selection',seed,best,flush=True)
     return best
@@ -91,7 +94,7 @@ def create_head(mode,seed):
 
 def fit(train,calibration,model,budget,seed,lr=.08):
     tic=time.monotonic()
-    if model in NONLINEAR:lr=.035
+    if model in NONLINEAR and lr==.08:lr=.035
     head=create_head(model,seed)
     opt=t.optim.AdamW(head.parameters(),lr=lr,weight_decay=.01)
     n,steps=BUDGETS[budget]
@@ -146,6 +149,7 @@ def train_methods(train,chosen,seed,folder):
         for rate in (.2,.4):
             label=f'adam{int(rate*100)}-tiny-'+mode
             systems[label],metadata['records'][label]=fit(train,chosen['calibrated'],mode,'tiny',seed,rate)
+    train_extra(train,chosen,systems,metadata['records'],seed,fit,background,BUDGETS)
     write_json(folder/f'models-{seed}.json',metadata)
     return systems,counts
 
@@ -183,9 +187,12 @@ def options(b,chosen,systems,counts):
     cfg=chosen['count_static']
     q=policies_fixed(visible_only(b),cfg['kind'],cfg['rate'],cfg['scale'])
     yield 'counts-static',b,q,mixed
+    tables={key:background(b,chosen[key]) for key in SOURCE_SIZES}
+    for key,prior in tables.items():
+        yield key+'-fixed',b,zero,prior
     for label,model in systems.items():
         context=unrestricted(b) if label.endswith(SUFFIX) else b
-        prior=mixed if label.startswith('counts-') else plain
+        prior=tables.get(label.split('-')[0],mixed if label.startswith('counts-') else plain)
         q,g,f=model(**visible_only(context))
         yield label,context,(q,g,f),prior
         if label in ('full-token','counts-token','full-hybrid','counts-hybrid'):
@@ -196,6 +203,7 @@ def options(b,chosen,systems,counts):
 @t.no_grad()
 def score(data,chosen,systems,counts,folder,seed,part):
     tic=time.monotonic()
+    attach_frequency(part,data,chosen)
     byname={}
     for i in range(0,len(data['y']),48):
         b=take(data,slice(i,i+48))
@@ -251,9 +259,12 @@ def prepare(c,folder):
     dev,dd=material(c,'dev')
     targets=t.from_numpy(load('segment-train')['tokens'][:,1:]).long()
     best=tune({'y':targets},dev,seed,folder)
-    extra=sorted({best[k]['power'] for k in ('calibrated','unigram1280')})
+    extra=sorted({best[k]['power'] for k in ('calibrated','unigram1280','local','corpus')})
     train,dt=material(c,'train',extra=extra)
     assert t.equal(targets,train['y'])
+    collect_routes(train,best,seed,'train')
+    collect_routes(dev,best,seed,'dev')
+    attach_frequency('train',train,best)
     models,counts=train_methods(train,best,seed,folder)
     del train
     gc.collect()
@@ -270,13 +281,15 @@ def run(seed,parts,folder):
     if not set(parts)-{'dev'}:return
     chosen,systems,counts=load_systems(seed,folder)
     assert c.base.base_digest==json.loads((folder/f'fit-time-{seed}.json').read_text())['digest']
-    extra=sorted({chosen[k]['power'] for k in ('calibrated','unigram128','unigram1280')})
+    extra=sorted({chosen[k]['power'] for k in ('calibrated','unigram128','unigram1280','local','corpus')})
     for part in parts:
         if part=='dev':continue
         materialized,secs=material(c,part,extra=extra)
         stats=score(materialized,chosen,systems,counts,folder,seed,part)
         stats.update(features=secs,digest=c.base.base_digest)
         write_json(folder/f'{part}-time-{seed}.json',stats)
+        if not part.startswith('parallel-'):
+            collect_routes(materialized,chosen,seed,part)
         del materialized
         gc.collect()
 if __name__=='__main__':

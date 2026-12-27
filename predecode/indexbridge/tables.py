@@ -103,5 +103,13 @@ def primary():
    t.row(case(ds,old),*(pct(agg[ds,old,'u10',k+'+tuned']['ndcg']) for k in ('update','posterior','sum','prior')),interval(p))
   t.p()
   t.p(f'Полные [метрики](results/n{limit}/summary.csv), [интервалы](results/n{limit}/paired.csv), [разбиение запросов](results/n{limit}/coverage.csv), [индивидуальные оценки](results/n{limit}/query.csv), [график](results/n{limit}/overview.svg).')
+ t.p('## Что меняется при переходе между корпусами')
+ t.p('При лимите в 256 токенов на SciFact покупка 10% новых векторов и коррекция запроса повышает nDCG@10 относительно проекции без вызова моделей в обе стороны. На NFCorpus в обоих направлениях тот же шаг снижает метрику. Парные интервалы в сравнении с проекцией не включают ноль ни в одном из этих четырёх случаев. Знак преимущества меняется вместе с корпусом. Эти данные не объясняют причину различия и не дают правила выбора до наблюдения результатов.')
+ t.p('В сравнении с локальной реализацией ERA преимущества не видно в обоих направлениях SciFact. На NFCorpus перенос заметно выше ERA, но уступает простому сложению стандартизованных оценок. Улучшение относительно одной нейросетевой цели само по себе не подтверждает пользу переноса.')
+ import json
+ info=[json.loads(f.read_text()) for f in Path('results').glob('n*/?*corpus_audit.json')]
+ info+=[json.loads(f.read_text()) for f in Path('results').glob('n*/scifact_audit.json')]
+ if len(info)==4:
+  t.p(f"Численное воспроизведение охватывает {sum(r['score_rows'] for r in info)} наборов первых десяти позиций по разным методам и запускам. В {sum(r['fp64_rank_replays'] for r in info)} проверках заново вычислены исходные оценки в FP64. Максимальное расхождение {max(r['max_rank_gap'] for r in info):.3g}. Это повторяющиеся расчёты на 623 вопросах.")
  t.write('MIGRATION.md')
 if __name__=='__main__':primary()

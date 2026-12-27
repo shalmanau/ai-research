@@ -7,7 +7,7 @@ def run():
   files.update(Path('.').glob(pat))
  exclude={'queue_post.py'}
  files={f for f in files if f.name not in exclude and f.is_file()}
- for folder in ('results','zero_search','reserve','online','absent','external','spans','growth'):
+ for folder in ('results','zero_search','reserve','online','absent','external','spans','growth','append'):
   for f in Path(folder).rglob('*'):
    if f.suffix not in {'.csv','.json','.npz','.svg'}:continue
    if 'checkpoint' in f.name or '.partial.' in f.name or '.temp.' in f.name:continue

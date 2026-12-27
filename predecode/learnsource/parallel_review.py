@@ -28,10 +28,14 @@ def review():
                     **{f'nll_{seed}':float(losses[k].mean()) for k,seed in enumerate(SEEDS)})
                 table.append(row)
                 if name not in ('full-hybrid','counts-hybrid','post-tiny-hybrid','full-residual-hybrid','counts-residual-hybrid',
-                              'full-span','full-substring','tiny-hybrid'):continue
+                              'full-span','full-substring','tiny-hybrid','local-tiny-post-hybrid',
+                              'local-full-post-hybrid','corpus-full-post-hybrid'):continue
                 references={'best_dev':chosen[mode]['all'],'best_edition':best,'adam_tiny':chosen[mode]['adam_tiny']}
                 for ctrl in ('tiny-hybrid','replay-hybrid','full-hybrid','post-full-hybrid','full-span',
-                              'full-token','counts-token','counts-residual-dual','full-residual-dual','full-substring'):
+                              'full-token','counts-token','counts-residual-dual','full-residual-dual','full-substring',
+                              'local-tiny-adam20-hybrid','local-tiny-adam08-hybrid','local-tiny-adam40-hybrid',
+                              'local-tiny-post-token','local-tiny-post-hybrid','local-full-post-hybrid',
+                              'corpus-full-post-hybrid','local-tiny-residual-dual','corpus-full-residual-dual'):
                     if ctrl!=name:references[ctrl]=[ctrl]*len(SEEDS)
                 for label,models in references.items():
                     base=np.stack([field[j,names.index(value)] for j,value in enumerate(models)])

@@ -1,0 +1,4 @@
+loaded HuggingFaceTB/SmolLM2-360M-Instruct 4.57.6 2.16.0+cpu 1 float32
+loaded HuggingFaceTB/SmolLM2-135M 4.57.6 2.16.0+cpu 1 float32
+loaded pair ms 49152 n 4 34.158
+batch 0 4 tokens 96 checks 8 sec 109.214 143.382

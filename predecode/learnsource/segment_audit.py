@@ -3,6 +3,16 @@ from segment_fit import *
 
 PARTS=('dev','books','wiki','stories')
 
+def text_topics(part,topics):
+    """Two lines of an equation in 'Constant k filter' match the top-level heading regexp."""
+    if part!='wiki':return topics
+    names=json.loads((SEG/'material.json').read_text())['wiki_titles']
+    if names[27:30]!=['Constant k filter','1 rad / s and a nominal impedance k','1 henry and capacitance C']:
+        return topics
+    grouped=np.where(np.isin(topics,[28,29]),27,topics)
+    assert len(np.unique(grouped))==60
+    return grouped
+
 def loaded(part):
     traces=[]
     for seed in SEEDS:
@@ -22,16 +32,21 @@ def loaded(part):
 def single(label):
     return label.endswith('-as-token') or not any(word in label for word in ('hybrid','span','substring'))
 
-def locked_choice(meta,packed):
-    names=meta['systems']
-    groups={
+def comparison_families(names):
+    return {
         'all':[i for i,k in enumerate(names) if single(k)],
-        'plain':[i for i,k in enumerate(names) if single(k) and not k.startswith(('counts-','unigram-'))],
-        'short':[i for i,k in enumerate(names) if single(k) and not any(tag in k for tag in ('counts-','full-','replay-','unigram-'))],
+        'original':[i for i,k in enumerate(names) if single(k) and not k.startswith(('local-','corpus-'))],
+        'plain':[i for i,k in enumerate(names) if single(k) and not k.startswith(('counts-','unigram-','local-','corpus-'))],
+        'short':[i for i,k in enumerate(names) if single(k) and not any(tag in k for tag in ('counts-','full-','replay-','unigram-1280','corpus-'))],
         'off_the_shelf':[i for i,k in enumerate(names) if k.startswith(('temperature','static-','raw','untuned-')) and single(k)],
         'adam_tiny':[i for i,k in enumerate(names) if k in ('tiny-hybrid','adam20-tiny-hybrid','adam40-tiny-hybrid')],
+        'small_local':[i for i,k in enumerate(names) if k.startswith('local-tiny-') and '-post-' not in k],
         'spans':[i for i,k in enumerate(names) if k.endswith('-span')],
     }
+
+def locked_choice(meta,packed):
+    names=meta['systems']
+    groups=comparison_families(names)
     out={}
     for mode in ('plain','safe'):
         out[mode]={}
@@ -51,7 +66,7 @@ def lock():
     return out
 
 def group_statistics(part,meta,packed,bootseed=86153):
-    topics=meta['topic']
+    topics=text_topics(part,meta['topic'])
     labels,inverse=np.unique(topics,return_inverse=True)
     n=np.bincount(inverse)
     names=meta['systems'].tolist()
@@ -88,7 +103,7 @@ def group_statistics(part,meta,packed,bootseed=86153):
 
 def compare(part,meta,packed,chosen):
     names=meta['systems'].tolist()
-    topics=meta['topic']
+    topics=text_topics(part,meta['topic'])
     labels,inverse=np.unique(topics,return_inverse=True)
     n=np.bincount(inverse)
     pairs=[]
@@ -98,20 +113,24 @@ def compare(part,meta,packed,chosen):
         weights/=((weights@n)[:,None])
     for mode in ('plain','safe'):
         forecasts=packed[mode]
-        candidate=[i for i,k in enumerate(names) if single(k)]
-        best_test=[names[candidate[i]] for i in np.argmin(forecasts[:,candidate].mean(-1),axis=1)]
+        oracle={}
+        for key,candidate in comparison_families(names).items():
+            idx=np.argmin(forecasts[:,candidate].mean(-1),axis=1)
+            oracle[('best' if key=='all' else key)+'_test']=[names[candidate[i]] for i in idx]
         def row(labels):
             return np.stack([forecasts[j,names.index(key)] for j,key in enumerate(labels)])
-        controls=dict(chosen[mode],best_test=best_test)
-        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span','full-substring','untuned-span','static-span','full-residual-hybrid','counts-residual-hybrid','post-tiny-hybrid','post-tiny-token','post-full-hybrid'):
+        controls=dict(chosen[mode],**oracle)
+        for test in ('tiny-hybrid','replay-hybrid','full-hybrid','counts-hybrid','full-span','counts-span','full-substring','untuned-span','static-span','full-residual-hybrid','counts-residual-hybrid','post-tiny-hybrid','post-tiny-token','post-full-hybrid','local-tiny-post-hybrid','local-tiny-post-token','corpus-full-post-hybrid'):
             if test not in names:continue
             key=test.split('-')[0]
-            alternatives=['all','plain','short','off_the_shelf','spans','best_test','raw',key+'-token',key+'-dual',
+            alternatives=['all','original','plain','short','off_the_shelf','spans',*oracle,'raw',key+'-token',key+'-dual',
                       key+'-span',key+'-token-as-span',key+'-hybrid-as-token',key+'-residual-dual','full-hybrid','counts-hybrid','full-substring']
             if test.startswith('post-'):
                 alternatives+=['adam_tiny','diag-tiny-hybrid','post-tiny-token','post-replay-hybrid',
                     'post-full-hybrid','post-full-token','replay-hybrid','tiny-hybrid','tiny-token',
                     'adam20-tiny-hybrid','adam40-tiny-hybrid','adam20-tiny-token','adam40-tiny-token']
+            if test.startswith(('local-','corpus-')):
+                alternatives+=['small_local','local-fixed','corpus-fixed']+[k for k in names if k.startswith(('local-','corpus-'))]
             for ctrl in dict.fromkeys(alternatives):
                 if ctrl==test or ctrl not in controls and ctrl not in names:continue
                 comparison=controls.get(ctrl,[ctrl]*len(SEEDS))
@@ -131,6 +150,30 @@ def compare(part,meta,packed,chosen):
                 pairs.append(log)
     return pairs
 
+def cost_records():
+    records=[];times=[]
+    for seed in SEEDS:
+        fit=json.loads((SEG/f'fit-time-{seed}.json').read_text())
+        models=json.loads((SEG/f'models-{seed}.json').read_text())
+        total=0.
+        for name,cfg in models['records'].items():
+            total+=cfg['seconds']
+            repeated=cfg['steps']*cfg['batch']
+            tokens=cfg['windows']*T
+            records.append(dict(seed=seed,method=name,weights=cfg['parameters'],updates=cfg['steps'],
+                unique_windows=cfg['windows'],unique_targets=tokens,processed_windows=repeated,
+                processed_targets=repeated*T,prior_labels=tokens if name.startswith('counts-') else cfg.get('prior_windows',0)*T,
+                dev_labels=384*T,seconds=cfg['seconds'],order=cfg['order'],sha=cfg['sha']))
+        for part in ('train','dev','books','wiki','stories'):
+            report=fit if part in ('train','dev') else json.loads((SEG/f'{part}-time-{seed}.json').read_text())
+            seconds=fit[part+'_features'] if part in ('train','dev') else report['features']
+            times.append(dict(seed=seed,part=part,feature_seconds=seconds,
+                  combined_training_seconds=total if part=='train' else 0.,
+                  combined_scoring_seconds=report['seconds'] if part!='train' else 0.,
+                  peak_mib=report['peak']))
+    rows(SEG/'efficiency.csv',records)
+    rows(SEG/'time.csv',times)
+
 def audit():
     chosen=lock()
     allrows=[];details=[];diff=[]
@@ -142,6 +185,7 @@ def audit():
     rows(SEG/'summary.csv',allrows)
     rows(SEG/'by-title.csv',details)
     rows(SEG/'paired.csv',diff)
+    cost_records()
 
 if __name__=='__main__':
     args=argparse.ArgumentParser()

@@ -1,0 +1,22 @@
+{
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00000/validation.parquet": "4cb591e4c6731860b7f9201f1c3175e2d7680cb3821aab3616d41e5e313f20bb",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00001/validation.parquet": "f1737e881119c15b029277638e5a49572476a6e3cda004e5da1c0d01723b7a88",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00002/validation.parquet": "56829876e8fefa95873442577d8402ca16a59a8d57604b2a7f1a484665866fcd",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00003/validation.parquet": "f48dd13357809e2b8873c03f5d16f9cec17d87509c7a3ba0d962e215ba500483",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/chat/chat-00004/validation.parquet": "004d9fd017e154e4e9bc807cf57d03414f4d390a8cdb5efd38cb65c9c4378741",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00000/validation.parquet": "b797e21845e5da33815bb4856a7444e71973c9529620932e7b149ee69504fc7b",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00001/validation.parquet": "65b182de9853588b426c5ff906e7119f98cc8849b8de3a22586c62809d0d9faa",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00002/validation.parquet": "c9c5c06f9ba9dd9144e5d6d767ff0887ce26f3059150136dd2b7071ef31d89bb",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00003/validation.parquet": "cd33043bcd5d11ce2fe76ed0ee09fee37bdb77dbf9870fd5c9fa4502b29f9bac",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/code/code-00004/validation.parquet": "92dc3c8180a18752bc2e49f290bc8b437dd219edbf60372a7b19afe7229203a8",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00000/validation.parquet": "40ab9ca634b66e903dbfaf87dbf9ab3d05c0804367b9f7cc5b74001f65e825da",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00001/validation.parquet": "9946eb1e415bd0d05258ae89b107c6ac89acd2a481eea6fddc14f5d45e93fb95",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00002/validation.parquet": "644578b5d8d86dc38cff52c18d8142961f914e6ac0f2919f60b4e0adcf3853f2",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00003/validation.parquet": "1d8f0846b5e275a13fa8d73bb68023553a452aa7bae58a96fc2db6257c7af10a",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/math/math-00004/validation.parquet": "e1e38f2345e151685959a295a21e5075156669515ff9eaa75b2bedb8c521b2ce",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00000/validation.parquet": "24c348aa80ab26d799d3ffcbfa0c8053452976237d80c39e2de2a001e451a25f",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00001/validation.parquet": "761bc05ceb3869bd239b04135d5a15ae6230c696e8e75a467583ead7161f9ea9",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00002/validation.parquet": "6f2172fed10d159cf42ce7d512421a79871b5702ec3187c212b276ee35508416",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00003/validation.parquet": "3170f2d530ae0faf22363b21ba58693f6a0c6f721035872b773c28fb1238386d",
+  "azeeer/eagle3-qwen3-8b-trajectories-v1/93750ccc4ba1701c2ec6b75ca5e4c1a5d867daa6/releases/r0002-100k/stem/stem-00004/validation.parquet": "772647f413051f28ce6f04ddf10e5c8cb8799f655d15133abb31c716578237bd"
+}

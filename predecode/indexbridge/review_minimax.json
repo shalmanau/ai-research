@@ -1,0 +1,12 @@
+{
+  "partial": {
+    "pqs": 27648,
+    "thresholds": 102744,
+    "nontrivial_equalities": 1062
+  },
+  "sharp_witnesses": 297,
+  "fixed_cardinality": {
+    "games": 65,
+    "compared_choices": 1582
+  }
+}

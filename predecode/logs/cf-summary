@@ -1,0 +1,20 @@
+CI byte counts {'used': 'all', 'scale': 'node', 'at_min': 246698, 'box_min': 485847, 'bytes': 817921536, 'c_zero': 69524963, 'clamp0': 143095795, 'flips': 23059, 'pair_min': 76770, 'perfect': 690169, 'perfect_box': 568631, 'rows': 710186}
+cg-amd host AMD EPYC 9V74 80-Core Processor engine 1.24.4 rounds 2
+direct hist [0, 277, 0] correct 146 diff(flag) 107 831 gain 0.0 s 95.222 vs flag 1.961
+flag hist [46, 170, 61] correct 211 diff(flag) 0 0 gain 23.47 s 48.564 vs flag 1.0
+ordinary hist [46, 170, 61] correct 211 diff(flag) 0 0 gain 23.47 s 45.731 vs flag 0.942
+reflect hist [46, 170, 61] correct 211 diff(flag) 0 0 gain 23.47 s 119.983 vs flag 2.471
+safe hist [46, 170, 61] correct 211 diff(flag) 0 0 gain 23.47 s 123.254 vs flag 2.538
+cf-xeon host Intel(R) Xeon(R) CPU @ 2.20GHz engine 1.24.4 rounds 4
+copy hist [0, 277, 0] correct 146 diff(flag) 106 831 gain 0.0 s 19.15 vs flag 0.84
+flag hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 22.954 vs flag 1.0
+fp32 hist [46, 164, 67] correct 211 diff(flag) 15 831 gain 23.47 s 25.76 vs flag 1.128
+identity hist [0, 277, 0] correct 146 diff(flag) 106 831 gain 0.0 s 147.931 vs flag 6.478
+ordinary hist [0, 277, 0] correct 146 diff(flag) 106 831 gain 0.0 s 18.94 vs flag 0.826
+random hist [0, 0, 277] correct 131 diff(flag) 171 831 gain -5.42 s 148.608 vs flag 6.506
+safe hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 148.459 vs flag 6.476
+safe256 hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 85.402 vs flag 3.733
+u8 hist [47, 168, 62] correct 205 diff(flag) 15 831 gain 21.3 s 23.105 vs flag 1.008
+widen hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 22.911 vs flag 1.002
+cells 718131 raw errors 140885 identity 140885 max 203728
+cj-micro-amd grids 12 rows 96

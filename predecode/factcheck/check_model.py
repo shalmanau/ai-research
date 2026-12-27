@@ -45,10 +45,8 @@ def prepare(path, ranking):
                 choices = [r["pair"]]
             else:
                 choices = []
-            if any(not isinstance(s, str) or not s.strip() for s in choices) or len(set(choices)) != len(
-                choices
-            ):
-                raise ValueError(f"line {i+1}: supply distinct, non-empty strings")
+            if any(not isinstance(s, str) or not s.strip() for s in choices):
+                raise ValueError(f"line {i+1}: supply non-empty strings")
             ident = (text,) if ranking else (text, *choices)
             if ident in seen:
                 raise ValueError(f"line {i+1}: repeated check unit")
@@ -112,7 +110,7 @@ def evaluate(path, rows, pad, precision):
         cfg.add_session_config_entry("session." + name + ".allow_spinning", "0")
     if precision:
         cfg.add_session_config_entry("session.x64quantprecision", "1")
-    blob = Path(path).read_bytes()
+    blob = path if isinstance(path, bytes) else Path(path).read_bytes()
     signature = hashlib.sha256(blob).hexdigest()
     start = time.process_time()
     session = ort.InferenceSession(blob, sess_options=cfg, providers=["CPUExecutionProvider"])
@@ -233,6 +231,7 @@ def run(args):
         task="ranking" if args.ranking else "classification",
         units=N,
         rows=len(rows),
+        repeated_candidates=len(items) - len({item[2] for item in items}) if args.ranking else 0,
         truncated_rows=truncated,
         comparisons=comparisons,
         runs=metrics,

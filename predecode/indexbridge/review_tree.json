@@ -1,0 +1,19 @@
+{
+  "optimum": {
+    "tests": 160,
+    "shapes": 14470
+  },
+  "path": {
+    "masks": 65,
+    "path_comparisons": 203125,
+    "small": [
+      1,
+      5
+    ],
+    "large": [
+      2,
+      4,
+      5
+    ]
+  }
+}
