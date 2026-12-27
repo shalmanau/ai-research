@@ -1,0 +1,12 @@
+lr01	oa	20	relevance	adaptive optimal stratification Latin hypercube design effective dimension Monte Carlo rotation variance
+lr02	oa	20	relevance	linear transformation sampling Imai Tan gradient quasi Monte Carlo optimal dimension reduction
+lr03	oa	20	relevance	learning antithetic variates optimizing dependence between samples variance reduction deep Monte Carlo
+lr04	oa	20	relevance	dependent members fair scoring rule CRPS exchangeability ensembles finite size
+lr05	oa	20	relevance	optimal ensemble design energy score prediction CRPS dependence of members
+lr06	oa	20	relevance	energy distance optimal coupling quasi monte carlo variance reduction quantization representative points
+lr07	oa	20	relevance	optimal Latin hypercube rotation orthogonal transformation variance reduction active subspace
+lr08	oa	20	relevance	Latin hypercube sampling ridge functions dimension reduction rotation quasi monte carlo
+lr09	oa	20	relevance	best orthogonal transformations reduced effective dimension unitary quasi monte carlo preintegration CDF
+lr10	oa	20	relevance	learning dependent samples variance reduction antithetic generative model adaptive correlation
+lr11	oa	20	relevance	negative dependence ensemble forecasts fair score reliable ensemble bias adjusted energy
+lr12	oa	20	relevance	orthogonal array integration optimal Latin hypercube stratification Gaussian sampling quantile
