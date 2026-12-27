@@ -1,0 +1,46 @@
+cd-hardware-cuda-q.json N 96 complete True table 0.64 prefill 2.35
+single       8299  108.23s 76.68 t/s diff 0 gap 0
+early        6034  105.69s 78.52 t/s diff 0 gap 0
+bank         6576  143.88s 57.68 t/s diff 0 gap 0
+deep         5960  103.88s 79.89 t/s diff 0 gap 0
+always       5113  111.89s 74.17 t/s diff 0 gap 0
+always8      4915   90.73s 91.47 t/s diff 0 gap 0
+plain        4973  101.65s 81.64 t/s diff 0 gap 1
+closed       4972  101.77s 81.54 t/s diff 0 gap 0
+raw          4928  101.01s 82.16 t/s diff 0 gap 0
+pair         4928  101.16s 82.04 t/s diff 0 gap 0
+copies       5795   97.23s 85.36 t/s diff 0 gap 0
+ranked       4832   98.62s 84.15 t/s diff 0 gap 0
+closed/single time reduction 5.97% [2.35,9.54]
+closed/deep time reduction 2.03% [0.30,3.75]
+closed/always time reduction 9.04% [8.28,9.81]
+closed/plain time reduction -0.12% [-0.21,-0.03]
+closed/raw time reduction -0.75% [-1.39,-0.13]
+pair/single time reduction 6.53% [2.96,10.08]
+pair/deep time reduction 2.62% [1.04,4.20]
+pair/always time reduction 9.59% [9.03,10.16]
+pair/plain time reduction 0.48% [-0.12,1.08]
+pair/raw time reduction -0.15% [-0.22,-0.07]
+cd-hardware-cuda-u.json N 96 complete True table 0.7 prefill 9.97
+single       7910  243.95s 32.42 t/s diff 0 gap 0
+early        5738  228.94s 34.55 t/s diff 0 gap 0
+bank         6168  300.21s 26.35 t/s diff 0 gap 0
+deep         5695  227.12s 34.83 t/s diff 0 gap 0
+always       4839  236.15s 33.50 t/s diff 0 gap 0
+always8      4658  222.58s 35.54 t/s diff 0 gap 0
+plain        4641  226.50s 34.92 t/s diff 0 gap 1
+closed       4638  226.27s 34.96 t/s diff 0 gap 0
+raw          4625  226.10s 34.99 t/s diff 0 gap 0
+pair         4625  226.21s 34.97 t/s diff 0 gap 0
+copies       5538  221.96s 35.64 t/s diff 0 gap 0
+ranked       4525  220.51s 35.87 t/s diff 0 gap 0
+closed/single time reduction 7.25% [3.86,10.71]
+closed/deep time reduction 0.37% [-1.69,2.49]
+closed/always time reduction 4.18% [3.20,5.19]
+closed/plain time reduction 0.10% [-0.00,0.21]
+closed/raw time reduction -0.08% [-0.65,0.48]
+pair/single time reduction 7.27% [3.98,10.64]
+pair/deep time reduction 0.40% [-1.58,2.47]
+pair/always time reduction 4.21% [3.38,5.10]
+pair/plain time reduction 0.13% [-0.44,0.71]
+pair/raw time reduction -0.05% [-0.19,0.05]

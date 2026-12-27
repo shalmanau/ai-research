@@ -1,0 +1,35 @@
+1.24.4 Intel(R) Xeon(R) CPU @ 2.20GHz
+protect_one 621 /roberta/encoder/layer.2/intermediate/dense/MatMul_quant 36 n= 36 other 1
+expose_one 502 /roberta/encoder/layer.1/intermediate/dense/MatMul_quant 32 n= 36 other 9
+expose_one hist [241, 0, 0] different 199 147 from stock 241 correct 117
+flag hist [46, 171, 60] different 0 0 from stock 106 correct 210
+identity hist [0, 277, 0] different 106 106 from stock 0 correct 146
+identityflag hist [46, 171, 60] different 0 0 from stock 106 correct 210
+ordinary hist [0, 277, 0] different 106 106 from stock 0 correct 146
+perm00 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm00flag hist [46, 171, 60] different 0 0 from stock 106 correct 210
+perm01 hist [161, 0, 116] different 229 171 from stock 277 correct 131
+perm01flag hist [46, 171, 60] different 0 0 from stock 106 correct 210
+perm02 hist [0, 5, 272] different 213 168 from stock 272 correct 132
+perm03 hist [6, 0, 271] different 216 171 from stock 277 correct 131
+perm04 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm05 hist [0, 277, 0] different 106 106 from stock 0 correct 146
+perm06 hist [0, 142, 135] different 166 141 from stock 135 correct 133
+perm07 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm08 hist [0, 1, 276] different 218 172 from stock 276 correct 130
+perm09 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm10 hist [0, 38, 239] different 206 165 from stock 239 correct 127
+perm11 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm12 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm13 hist [0, 277, 0] different 106 106 from stock 0 correct 146
+perm14 hist [0, 0, 277] different 217 171 from stock 277 correct 131
+perm15 hist [0, 277, 0] different 106 106 from stock 0 correct 146
+protect_one hist [241, 0, 0] different 199 147 from stock 241 correct 117
+widen hist [46, 171, 60] different 0 0 from stock 106 correct 210
+1.32.0 Intel(R) Xeon(R) CPU @ 2.20GHz
+flag hist [47, 169, 61] different 0 0 from stock 108 correct 210
+ordinary hist [0, 277, 0] different 108 108 from stock 0 correct 146
+widen hist [47, 169, 61] different 0 0 from stock 108 correct 210
+single-class runs 10 out of 16 contradiction,entailment,neutral [0, 3, 7]
+across versions ordinary {'n': 277, 'different': 0, 'binary': 0, 'hist': [0, 277, 0], 'mse': 0.0020194237709255896, 'diff_logits': 831}
+across versions flag {'n': 277, 'different': 12, 'binary': 8, 'hist': [47, 169, 61], 'mse': 0.06969696097705533, 'diff_logits': 831}

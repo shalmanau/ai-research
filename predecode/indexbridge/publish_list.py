@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 def run():
  files={Path('corpus/hashes.json')}
- for pat in ('*.py','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','archive/*.py'):
+ for pat in ('*.py','*.sha256','*.md','*.json','*.svg','ledger_template.html','ledger_check.js','ledger.html','boost_check.js','boost.html','archive/*.py'):
   files.update(Path('.').glob(pat))
  exclude={'queue_post.py'}
  files={f for f in files if f.name not in exclude and f.is_file()}

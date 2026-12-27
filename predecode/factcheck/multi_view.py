@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import math
 from cpu_multi import digest
+from rte_agreement import data as rte_data
 
 OUT = Path("multi_results")
 LABELS = {
@@ -34,6 +35,7 @@ def payload():
     host = meta["host"]
     isa = [k for k in ("avx2", "avx512f", "avx512_vnni", "avx_vnni") if k in host["flags"]]
     result = dict(cpu=host["model"], isa=", ".join(isa), version=meta["versions"]["onnxruntime"], models=[])
+    result["rte"] = {r["mode"]: r for r in rte_data()}
     metrics = {
         (r["model"], r["mode"]): r
         for filename in ("classification.csv", "ranking.csv")

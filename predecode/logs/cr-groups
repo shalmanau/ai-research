@@ -1,0 +1,12 @@
+cie raw sources 104 shared groups [[36, 40]]
+first 83 5.484 4.905 6.056
+last 83 4.15 3.551 4.766
+free_backoff 83 0.479 -0.064 1.021
+paid_backoff 83 0.177 -0.328 0.677
+strict 83 34.733 32.087 37.309
+hef raw sources 984 shared groups []
+first 132 12.044 11.465 12.643
+last 132 13.256 12.643 13.881
+free_backoff 132 1.529 1.145 1.928
+paid_backoff 132 1.412 1.03 1.81
+strict 132 39.354 38.038 40.851

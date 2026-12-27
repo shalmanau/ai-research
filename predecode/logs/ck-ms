@@ -7,3 +7,4 @@ batch 32 16 tokens 1237 checks 0 sec 657.2474 1904.145
 batch 48 16 tokens 1395 checks 0 sec 886.0036 2790.434
 batch 64 16 tokens 1356 checks 0 sec 920.5955 3711.183
 batch 80 16 tokens 1254 checks 0 sec 686.8569 4398.139
+batch 96 16 tokens 1131 checks 0 sec 422.8351 4821.375

@@ -1,5 +1,5 @@
-mode,pairs,minilm_yes,deberta_yes,both_yes,both_no,disagree,both_correct,both_wrong,joint_false_positives,joint_false_negatives
-s8,277,277,0,0,0,277,0,0,0,0
-precision,277,171,161,143,88,46,182,49,35,14
-u8,277,168,160,140,89,48,175,54,36,18
-fp32,277,164,158,144,99,34,192,51,33,18
+mode,pairs,minilm_yes,deberta_yes,both_yes,both_no,disagree,both_correct,both_wrong,joint_false_positives,joint_false_negatives,minilm_above_090_deberta_below_010,deberta_above_090_minilm_below_010,opposed_extremes,opposed_extremes_gold_yes,mean_score_gap
+s8,277,277,0,0,0,277,0,0,0,0,260,0,260,142,0.9143333180520592
+precision,277,171,161,143,88,46,182,49,35,14,7,3,10,7,0.14963090018735078
+u8,277,168,160,140,89,48,175,54,36,18,8,3,11,9,0.1714241121918352
+fp32,277,164,158,144,99,34,192,51,33,18,4,4,8,6,0.14148074029624838
