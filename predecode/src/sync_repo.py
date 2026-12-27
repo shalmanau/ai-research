@@ -14,6 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'logs/cr-check','logs/cr-demo','logs/cq-first','logs/cq-second','logs/cq-pack','logs/cr-hef-dev','logs/cr-cie-dev','logs/cc-cpu','logs/ck-uq','logs/cl-uq','indexbridge/critical_check.json','logs/cp-smoke',
 'logs/ca-pairs','logs/ca-test','logs/cb-analysis','logs/cm-final','indexbridge/finite_check.json','factcheck/rte_agreement.csv','data/cp*/cp*.json.gz','logs/co-summary',
 'logs/ck-proof','logs/ck-smoke','logs/cl-smoke','logs/cm-tests','logs/cm-bank','logs/cm-smoke','logs/cf-summary','logs/ck-ms','indexbridge/review_*.json',
 'data/clqwen/ck-*.json.gz','data/cm*/cm-hardware*.json','data/cbgpu/ca-*.csv','data/cbgpu/ca-*.json',

@@ -1,0 +1,23 @@
+cd-hardware-cpu-q.json N 48 complete True table 0.85 prefill 33.08
+single       4301  478.49s 8.99 t/s diff 0 gap 0
+early        3032  486.82s 8.83 t/s diff 0 gap 0
+bank         3426  702.78s 6.12 t/s diff 0 gap 0
+deep         2994  480.25s 8.96 t/s diff 0 gap 0
+always       2583  531.44s 8.09 t/s diff 0 gap 0
+always8      2475  590.41s 7.28 t/s diff 0 gap 0
+plain        2520  555.54s 7.74 t/s diff 0 gap 1
+closed       2520  559.82s 7.68 t/s diff 0 gap 0
+raw          2493  552.18s 7.79 t/s diff 0 gap 0
+pair         2493  551.52s 7.80 t/s diff 0 gap 0
+copies       2912  494.92s 8.69 t/s diff 0 gap 0
+ranked       2452  547.50s 7.86 t/s diff 0 gap 0
+closed/single time reduction -17.00% [-23.37,-11.00]
+closed/deep time reduction -16.57% [-19.06,-14.03]
+closed/always time reduction -5.34% [-6.83,-3.92]
+closed/plain time reduction -0.77% [-2.33,0.47]
+closed/raw time reduction -1.38% [-2.48,-0.31]
+pair/single time reduction -15.26% [-21.52,-9.34]
+pair/deep time reduction -14.84% [-16.97,-12.71]
+pair/always time reduction -3.78% [-4.73,-2.85]
+pair/plain time reduction 0.72% [-0.74,2.18]
+pair/raw time reduction 0.12% [-0.42,0.68]

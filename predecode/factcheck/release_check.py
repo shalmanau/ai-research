@@ -19,6 +19,7 @@ FOLDERS = {
     "portability",
     "multi_results",
     "batch_results",
+    "quant_results",
     "history",
     "models",
 }
@@ -153,22 +154,53 @@ def inspect_panel(path):
                 assert all(all(isinstance(x, (int, float)) for x in v) for v in part["values"])
 
 
-def inspect_batch(path):
+def inspect_batch(path, activation=False):
     with gzip.open(path, "rt", encoding="utf-8") as f:
         d = json.load(f)
-    if set(d) != {"workers", "timing", "wall_seconds", "host", "cal", "test", "choice", "projections"}:
+    metadata = "groups" if activation else "projections"
+    if set(d) != {"workers", "timing", "wall_seconds", "host", "cal", "test", "choice", metadata}:
         raise ValueError(f"Unexpected batch contents in {path}")
     assert set(d["host"]) == {
-        "cpu", "flags", "machine", "python", "versions", "ort_build", "execution", "hashes"
+        "cpu",
+        "flags",
+        "machine",
+        "python",
+        "versions",
+        "ort_build",
+        "execution",
+        "hashes",
     }
-    assert all(
-        set(p) == {"index", "name", "weight", "shape", "weight_relative_error", "max_quantization_units"}
-        for p in d["projections"]
-    )
-    assert set(d["choice"]) == {
-        "order", "selected", "matched", "weight", "baseline_mae", "projection_mae"
-    }
-    for section, n in (("cal", 64), ("test", 1024)):
+    if activation:
+        assert all(set(g) == {"index", "category", "signature", "products"} for g in d["groups"])
+        assert all(re.fullmatch(r"/[a-zA-Z0-9._/]+_quant", p) for g in d["groups"] for p in g["products"])
+        assert set(d["choice"]) == {
+            "order",
+            "selected",
+            "matched",
+            "sensitivity",
+            "baseline",
+            "shift",
+            "shift_distances",
+            "oracle",
+            "oracle_distances",
+        }
+        assert all(set(r) == {"within", "across", "ratio"} for r in d["choice"]["sensitivity"])
+        extras = {"graph_cpu", "timing", "before_MiB", "warm_MiB", "live_MiB"}
+    else:
+        assert all(
+            set(p) == {"index", "name", "weight", "shape", "weight_relative_error", "max_quantization_units"}
+            for p in d["projections"]
+        )
+        assert set(d["choice"]) == {
+            "order",
+            "selected",
+            "matched",
+            "weight",
+            "baseline_mae",
+            "projection_mae",
+        }
+        extras = {"intervention", "schedule", "run_cpu", "run_wall"}
+    for section, n in (("cal", 128 if activation else 64), ("test", 1024)):
         stage = d[section]
         assert set(stage) == {"rows", "layouts", "results", "workers"}
         assert all(set(w) == {"elapsed", "peak_MiB"} for w in stage["workers"])
@@ -179,16 +211,22 @@ def inspect_batch(path):
         assert all(re.fullmatch("[a-f0-9]{64}", rows[k]) for k in ("data_sha256", "tokens_sha256"))
         for layout in stage["layouts"].values():
             assert set(layout) == {"feed_sha256", "rows_sha256", "batch_layout_sha256", "widths", "n_batches"}
-            assert all(re.fullmatch("[a-f0-9]{64}", v) for k,v in layout.items() if k.endswith("sha256"))
+            assert all(re.fullmatch("[a-f0-9]{64}", v) for k, v in layout.items() if k.endswith("sha256"))
             assert all(isinstance(v, int) for v in layout["widths"])
         for result in stage["results"].values():
-            assert set(result) == {
-                "model_sha256", "bytes", "indices", "intervention", "schedule", "values",
-                "profile", "create_cpu", "run_cpu", "run_wall", "repeat_max"
+            assert set(result) == extras | {
+                "model_sha256",
+                "bytes",
+                "indices",
+                "values",
+                "profile",
+                "create_cpu",
+                "repeat_max",
             }
             assert set(result["profile"]) == {"ops", "order"}
             assert all(isinstance(v, int) for v in result["profile"]["ops"].values())
-            assert len(result["values"]) == n and all(math.isfinite(v) for v in result["values"])
+            assert len(result["values"]) == n * (2 if activation else 1)
+            assert all(math.isfinite(v) for v in result["values"])
 
 
 def inspect(paths):
@@ -205,6 +243,8 @@ def inspect(paths):
             inspect_panel(p)
         elif item == "batch_results/raw.json.gz":
             inspect_batch(p)
+        elif item == "quant_results/raw.json.gz":
+            inspect_batch(p, activation=True)
         elif p.suffix == ".gz" and item != "models/term_df.bin.gz":
             raise ValueError(f"Unknown compressed payload {item}")
         elif p.suffix == ".md":

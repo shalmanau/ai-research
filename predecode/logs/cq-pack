@@ -1,0 +1,6 @@
+cie 105 21 [8, 9, 39, 46, 47, 49, 50, 51, 53, 54, 55, 65, 91, 98, 101, 105, 107, 115, 117, 119, 120] {'held': 2268, 'tokens-held': 727285, 'work-held': 316751769, 'dev': 566, 'tokens-dev': 173416, 'work-dev': 88702591, 'empty-held': 215, 'empty-dev': 70}
+cache/cq/cie-dev.bin 1325408 24c9f993cd8da70d43e150e832add7ee8aa6b75694f490f0db20af564ae17d79
+cache/cq/cie-held.bin 5466064 a849fd72825ca6b5bb8a8f40a302f91d3ca1e1cd3ebeb508ac49085769cf2314
+hef 164 32 [8, 9, 39, 46, 49, 50, 51, 53, 54, 55, 65, 91, 98, 101, 105, 109, 115, 117, 119, 120, 122, 125, 128, 135, 141, 146, 147, 149, 152, 154, 155, 156] {'held': 21384, 'tokens-held': 2688027, 'work-held': 417099606, 'dev': 5184, 'tokens-dev': 677446, 'work-dev': 109925982}
+cache/cq/hef-dev.bin 5259880 aca52eaad6268b3b5a8403862ed6127241bbc2900100113068e35a008935eb37
+cache/cq/hef-held.bin 20726664 c270a87dd0960928a4099cfe896617aed4b23b7c0df8786ec237cce4dcc0e19b

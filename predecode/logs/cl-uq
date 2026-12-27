@@ -1,0 +1,13 @@
+full vocab hits 10266 of 10477 delta [0.0000, 0.0000, 0.0000] broken 0 fixed 0 compression 1.00 calls 2667
+cut 1 hits 8748 of 10477 delta [-0.1541, -0.1449, -0.1359] broken 1522 fixed 4 compression 75968.00 calls 3076
+cut 2 hits 9629 of 10477 delta [-0.0666, -0.0608, -0.0553] broken 645 fixed 8 compression 37984.00 calls 2761
+cut 4 hits 10099 of 10477 delta [-0.0191, -0.0159, -0.0129] broken 214 fixed 47 compression 18992.00 calls 2696
+cut 8 hits 10231 of 10477 delta [-0.0051, -0.0033, -0.0016] broken 68 fixed 33 compression 9496.00 calls 2670
+cut 16 hits 10260 of 10477 delta [-0.0017, -0.0006, 0.0006] broken 24 fixed 18 compression 4748.00 calls 2670
+cut 32 hits 10265 of 10477 delta [-0.0009, -0.0001, 0.0008] broken 8 fixed 7 compression 2374.00 calls 2671
+cut 64 hits 10266 of 10477 delta [-0.0006, 0.0000, 0.0008] broken 4 fixed 4 compression 1187.00 calls 2670
+cut 128 hits 10264 of 10477 delta [-0.0007, -0.0002, 0.0003] broken 4 fixed 2 compression 593.50 calls 2671
+cut 256 hits 10267 of 10477 delta [-0.0002, 0.0001, 0.0004] broken 1 fixed 2 compression 296.75 calls 2668
+mass 90 hits 9892 of 10477 delta [-0.0397, -0.0357, -0.0318] broken 402 fixed 28 compression 33753.53 calls 2726
+mass 95 hits 10039 of 10477 delta [-0.0249, -0.0217, -0.0186] broken 249 fixed 22 compression 25401.67 calls 2696
+mass 99 hits 10205 of 10477 delta [-0.0078, -0.0058, -0.0039] broken 74 fixed 13 compression 11350.09 calls 2674

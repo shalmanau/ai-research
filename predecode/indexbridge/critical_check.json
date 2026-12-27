@@ -1,0 +1,93 @@
+{
+  "rare": 494,
+  "stars": [
+    {
+      "v": 3,
+      "m": 2,
+      "exhaustive": true,
+      "assignments": 8,
+      "pairs_per_assignment": 27,
+      "smallest_misses": 1,
+      "degree": 1,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 3,
+      "m": 3,
+      "exhaustive": true,
+      "assignments": 192,
+      "pairs_per_assignment": 48,
+      "smallest_misses": 1,
+      "degree": 1,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 3,
+      "m": 4,
+      "exhaustive": true,
+      "assignments": 13824,
+      "pairs_per_assignment": 75,
+      "smallest_misses": 1,
+      "degree": 1,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 4,
+      "m": 2,
+      "exhaustive": true,
+      "assignments": 64,
+      "pairs_per_assignment": 56,
+      "smallest_misses": 3,
+      "degree": 4,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 4,
+      "m": 5,
+      "exhaustive": false,
+      "assignments": 8,
+      "pairs_per_assignment": 364,
+      "smallest_misses": 6,
+      "degree": 7,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 5,
+      "m": 6,
+      "exhaustive": false,
+      "assignments": 8,
+      "pairs_per_assignment": 1680,
+      "smallest_misses": 28,
+      "degree": 36,
+      "upper_charges": 0,
+      "lower_charges": 0
+    },
+    {
+      "v": 6,
+      "m": 7,
+      "exhaustive": false,
+      "assignments": 8,
+      "pairs_per_assignment": 7524,
+      "smallest_misses": 120,
+      "degree": 165,
+      "upper_charges": 24,
+      "lower_charges": 0
+    },
+    {
+      "v": 6,
+      "m": 11,
+      "exhaustive": false,
+      "assignments": 4,
+      "pairs_per_assignment": 44226,
+      "smallest_misses": 364,
+      "degree": 455,
+      "upper_charges": 24,
+      "lower_charges": 3
+    }
+  ]
+}

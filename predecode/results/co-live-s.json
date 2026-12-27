@@ -1,0 +1,48 @@
+{
+  "cpu": "",
+  "done": true,
+  "model": [
+    "HuggingFaceTB/SmolLM2-135M",
+    "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+    "80521b40281d6ce74e35c9282c22539e75aa0ac8578892b2a59955ef78d55da1"
+  ],
+  "n": 6,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "threads": 1,
+  "versions": {
+    "huggingface_hub": "2.8.0",
+    "kernels": "0.19.3",
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3",
+    "torch": "2.16.0+cpu",
+    "transformers": "5.27.1"
+  },
+  "warm": [
+    [
+      "base",
+      3,
+      1
+    ],
+    [
+      "wide",
+      3,
+      1
+    ],
+    [
+      "guard",
+      3,
+      1
+    ],
+    [
+      "long",
+      4,
+      1
+    ],
+    [
+      "serial",
+      14,
+      1
+    ]
+  ]
+}

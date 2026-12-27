@@ -17,4 +17,21 @@ safe256 hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 85.402 vs flag
 u8 hist [47, 168, 62] correct 205 diff(flag) 15 831 gain 21.3 s 23.105 vs flag 1.008
 widen hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 22.911 vs flag 1.002
 cells 718131 raw errors 140885 identity 140885 max 203728
+cj-rte host Intel(R) Xeon(R) CPU @ 2.20GHz engine 1.24.4 rounds 4
+direct hist [0, 277, 0] correct 146 diff(flag) 106 831 gain 0.0 s 22.382 vs flag 0.903
+flag hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 24.773 vs flag 1.0
+ordinary hist [0, 277, 0] correct 146 diff(flag) 106 831 gain 0.0 s 20.36 vs flag 0.822
+reflect hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 27.229 vs flag 1.101
+safe hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 28.409 vs flag 1.147
+shift hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 25.609 vs flag 1.035
+widen hist [46, 171, 60] correct 210 diff(flag) 0 0 gain 23.1 s 24.682 vs flag 0.997
+cj-qnli host Intel(R) Xeon(R) CPU @ 2.20GHz engine 1.24.4 rounds 2
+direct hist [702, 322, 0] correct 519 diff(flag) 439 1024 gain 0.0 s 116.058 vs flag 0.891
+flag hist [695, 329, 0] correct 820 diff(flag) 0 0 gain 29.39 s 130.272 vs flag 1.0
+ordinary hist [702, 322, 0] correct 519 diff(flag) 439 1024 gain 0.0 s 106.546 vs flag 0.818
+reflect hist [695, 329, 0] correct 820 diff(flag) 0 0 gain 29.39 s 142.138 vs flag 1.091
+safe hist [695, 329, 0] correct 820 diff(flag) 0 0 gain 29.39 s 147.761 vs flag 1.134
+shift hist [695, 329, 0] correct 820 diff(flag) 0 0 gain 29.39 s 135.489 vs flag 1.04
+widen hist [695, 329, 0] correct 820 diff(flag) 0 0 gain 29.39 s 129.94 vs flag 0.997
 cj-micro-amd grids 12 rows 96
+cj-micro grids 12 rows 96

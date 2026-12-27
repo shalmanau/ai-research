@@ -1,0 +1,15 @@
+versions 1.24.4 1.20.1 2.3.5
+inputs 12 s 9.449
+result ordinary 12 [2, 6, 4] 22.645
+result flag 12 [2, 6, 4] 30.957
+result widen 12 [2, 6, 4] 52.737
+result identity 12 [2, 6, 4] 55.717
+result identityflag 12 [2, 6, 4] 57.636
+result perm00 12 [2, 6, 4] 72.717
+result perm00flag 12 [2, 6, 4] 91.792
+result perm01 12 [2, 6, 4] 108.223
+result perm01flag 12 [2, 6, 4] 111.422
+expose_one 1 297 different 0 120.855
+result expose_one 6 [2, 2, 2] 151.196
+protect_one 1 297 different 0 164.053
+result protect_one 6 [2, 2, 2] 178.443

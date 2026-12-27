@@ -4,3 +4,6 @@ loaded pair ms 49152 n 128 28.405
 batch 0 16 tokens 1247 checks 8 sec 506.6156 535.073
 batch 16 16 tokens 1147 checks 0 sec 711.7043 1246.831
 batch 32 16 tokens 1237 checks 0 sec 657.2474 1904.145
+batch 48 16 tokens 1395 checks 0 sec 886.0036 2790.434
+batch 64 16 tokens 1356 checks 0 sec 920.5955 3711.183
+batch 80 16 tokens 1254 checks 0 sec 686.8569 4398.139
