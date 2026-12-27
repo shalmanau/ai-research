@@ -1,0 +1,22 @@
+qwen repeat model 512096557 n 192 12.6642
+qwen repeat session started 40.1928
+qwen repeat repeat 18 True True 62.0659
+qwen repeat repeat 32 True True 88.0282
+qwen repeat repeat 34 True True 102.4392
+qwen repeat repeat 40 True True 113.5497
+qwen repeat repeat 47 True True 148.938
+qwen repeat row 48 double/cycle/ideal reject 3 2 26 148.9438
+qwen repeat repeat 54 True True 162.9622
+qwen repeat repeat 96 True True 175.08
+qwen repeat repeat 103 True True 187.0401
+qwen repeat row 104 double/cycle/ideal reject 4 4 44 187.0433
+qwen repeat repeat 109 True True 195.8728
+qwen repeat repeat 119 True True 208.8186
+qwen repeat row 120 double/cycle/ideal reject 6 4 52 208.8247
+qwen repeat repeat 127 True True 213.6369
+qwen repeat row 128 double/cycle/ideal reject 7 4 57 213.6386
+qwen repeat repeat 139 True True 216.9182
+qwen repeat repeat 153 True True 221.8622
+qwen repeat repeat 164 True True 228.5503
+qwen repeat repeat 186 True True 235.4896
+qwen repeat done ['base', 'eight', 'repeat', 'two'] 235.8551

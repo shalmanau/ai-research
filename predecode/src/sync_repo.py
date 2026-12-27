@@ -14,6 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'data/czlocal/cz-qwen.json.gz','data/dhlocal/dh-*.json.gz','data/dflocal/df-*.json.gz','data/dglocal/dg-qwen.json.gz','logs/cz-amd-qwen-*','logs/df-amd','logs/dg-qwen-final','logs/dg-refs-qwen','logs/dg-refs','logs/dg-both','logs/df-check','logs/dh-live','logs/dh-check','logs/dh-lp','logs/di-three','data/dilocal/di-evidence-three.npz','report/reference-qwen.json',
 'logs/dh-tests','logs/ghost-mass','data/delocal/de-*.json.gz','logs/de-amd','report/reference-smol.json',
 'data/ctlocal/ct-*.json.gz','logs/ct-ms-run','logs/ct-ms','logs/cl-ms','logs/dg-identity','logs/dg-check','data/dglocal/dg-smol.json.gz','logs/dg-smol-final','data/ddlocal/dd-*.json.gz','logs/dd-amd','indexbridge/review_dependency.json','indexbridge/review_mass.json','indexbridge/review_dc.json','indexbridge/review_vocab_smol.json','indexbridge/review_vocab_qwen.json',
 'logs/cw-xeon','data/czmain/cv-*.json.gz',

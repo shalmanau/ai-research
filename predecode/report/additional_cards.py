@@ -46,8 +46,10 @@ def sampling():
         assert a['step_equal']==3 and a['tv']<1e-10
         out.append(dict(id=s['document'],ids=s['offered'],q=s['q'],p=b['p'],K=b['K'],tv=b['tv'],
                  mask=ev['inside'],size=ev['size'],total=s['vocab'],R=ev['R'],Kmass=ev['K'],pmass=ev['p'],
-                 lower=b['hullplus']['lower'],margin=b['hull']['lower'],digest=ev['digest']))
-    return sorted(out,key=lambda a:-a['lower'])
+                 three=1-b['masks']['outside']['R'],lower=b['hullplus']['lower'],margin=b['hull']['lower'],digest=ev['digest']))
+    out.sort(key=lambda a:-a['lower'])
+    assert out[0]['id']==2013 and out[0]['ids']==[282,288,346]
+    return out
 def replay():
     path=Path('data/dflocal/df-smol.json.gz')
     if not path.exists():return None

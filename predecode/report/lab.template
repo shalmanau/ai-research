@@ -135,9 +135,9 @@
 <h1>Кто выбирает следующее слово?</h1>
 <p class="lead">Малая модель предлагает один из трёх токенов. Большая принимает его или выбирает замену. Если проверка точна, любые изменения вероятностей малой модели должны оставлять итоговое распределение прежним.</p></div>
 <div class="panel">
-  <div class="tool split"><select aria-label="История" id="sDoc"></select><div class="buttons" id="sMode"><button data-s="0">Исходная проверка</button><button data-s="1">Исправленная</button></div></div>
+  <div class="tool split"><div class="buttons"><select aria-label="История" id="sDoc"></select><select id="sEvent" aria-label="Группа слов"><option value="offers">Три предложенных токена</option><option value="wide">Подобранное множество</option></select></div><div class="buttons" id="sMode"><button data-s="0">Исходная проверка</button><button data-s="1">Исправленная</button></div></div>
   <div class="probGrid"><div class="probLeft">
-    <div class="between"><div class="key">Токен попал в одну и ту же группу</div><div class="fine" id="sSize"></div></div>
+    <div class="between"><div class="key">Шанс попадания в выбранную группу</div><div class="fine" id="sSize"></div></div>
     <div id="sLines"></div>
     <div class="fine" id="sInfo"></div>
   </div><aside class="probRight" aria-live="polite">
@@ -147,7 +147,7 @@
   <div class="sSlide"><label for="sSeek">Шансы предложений</label><input id="sSeek" type="range" min="0" max="100" step="1" value="0" aria-label="Смешать с первым предложением"><button id="sReset" class="outline">Сбросить</button><div class="fine" id="sMix"></div></div>
 </div>
 <div class="notes"><div><h2>Испытай механизм</h2><p>Слева ползунка используются исходные вероятности трёх кандидатов малой модели после нормировки. Справа остаётся один кандидат. Вероятности большой модели уже измерены на всех трёх входах. При движении ползунка меняются только шансы предложений и расчёт коррекции.</p><p>Четыре верхние строки показывают вероятность одного события при пошаговой генерации и в каждом из трёх вызовов большой модели. Если итог выше всех четырёх, он не может быть даже случайной смесью этих распределений.</p></div>
-<div><h2>Что такое группа</h2><p id="sStudy"></p><p>Группа выбрана после измерения, чтобы вывести расхождение на экран одним числом. Любая такая группа даёт нижнюю границу полного вариационного расстояния. Распределение рассчитано суммированием по всем путям принятия и замены с полным словарём большой модели.</p><p><a href="#replay">Как меняются оценки уже готового текста →</a></p></div></div>
+<div><h2>Что такое группа</h2><p id="sStudy"></p><p>В режиме «Подобранное множество» группа выбрана после измерения, чтобы выразить расхождение одним числом. Любая такая группа даёт нижнюю границу полного вариационного расстояния. Распределение рассчитано суммированием по всем путям принятия и замены с полным словарём большой модели.</p><p><a href="#replay">Как меняются оценки уже готового текста →</a></p></div></div>
 </section>
 <section class="view" id="replayView" hidden>
 <div class="intro"><div class="over">05 &nbsp; / &nbsp; Повторная оценка &nbsp; · &nbsp; SmolLM2‑135M</div>

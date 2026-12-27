@@ -1,4 +1,10 @@
 file,kind,model,host,version,threads,outcome,n,removed,added,exact_p
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_flip,192,20,0,1.9073486328125e-06
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_drift,192,192,0,3.1861838222649046e-58
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,eight_flip,192,25,0,5.960464477539063e-08
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,reject,192,72,9,2.455743883347923e-13
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_double,192,10,0,0.001953125
+czlocal/cz-qwen.json.gz,cz,qwen,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_cycle,192,5,0,0.0625
 czlocal/cz-smol.json.gz,cz,smol,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_flip,192,18,0,7.62939453125e-06
 czlocal/cz-smol.json.gz,cz,smol,AMD EPYC 9V74 80-Core Processor,1.24.4,1,two_drift,192,192,0,3.1861838222649046e-58
 czlocal/cz-smol.json.gz,cz,smol,AMD EPYC 9V74 80-Core Processor,1.24.4,1,eight_flip,192,15,0,6.103515625e-05

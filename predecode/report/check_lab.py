@@ -97,6 +97,10 @@ with sync_playwright() as p:
             go('sampling');snapshot('sampling')
             assert page.evaluate('data.sampling.length')==96
             z=page.locator('#sTotal').inner_text()
+            assert z=='58,883%'
+            page.select_option('#sEvent','wide')
+            assert page.locator('#sTotal').inner_text()=='58,970%'
+            page.select_option('#sEvent','offers')
             page.locator('#sSeek').press('End')
             assert page.locator('#sTotal').inner_text()!=z
             page.click('[data-s="1"]')
@@ -105,13 +109,13 @@ with sync_playwright() as p:
             assert page.locator('#sTotal').inner_text()==z
             total=page.evaluate('''() => {
                 let total=0;
-                for(const r of data.sampling)for(let j=0;j<=100;j++)for (const a of [0,1]){
+                for(const a0 of data.sampling)for(const r of [a0,proposalEvent(a0)])for(let j=0;j<=100;j++)for (const a of [0,1]){
                     const x=stochasticEvent(r,j/100,a);
                     if(!(x.R>=0&&x.R<=1.00000000001&&x.accepted>=0&&x.accepted<=1.00000000001))throw Error('out of range');
                     total++
                 }return total
             }''')
-            assert total==19392
+            assert total==38784
             print('sampler integrations',total)
         if page.evaluate('!!data.replay'):
             go('replay');snapshot('replay')

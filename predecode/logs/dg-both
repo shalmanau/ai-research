@@ -1,0 +1,29 @@
+rational proof T 1.0 document 1882 k 16 floor mass 1009076594511 / 10^12
+rational proof T 0.8 document 2428 k 16 floor mass 1101872846299 / 10^12
+rational proof T 0.5 document 2428 k 16 floor mass 1141552698473 / 10^12
+rational proof T 0.2 document 2341 k 3 floor mass 1460401942419 / 10^12
+rational proof T 0.1 document 4891 k 3 floor mass 1800875535202 / 10^12
+rational proof T 0.05 document 4891 k 3 floor mass 1979341225596 / 10^12
+1.0 above 0 max 0.999202 selected 0 1.009115 binary 0.834881 1.170883
+0.8 above 2 max 1.019308 selected 4 1.101977 binary 0.794843 1.212003
+0.5 above 11 max 1.129467 selected 3 1.141637 binary 0.679985 1.328727
+0.2 above 43 max 1.460449 selected 2 1.141581 binary 0.332467 1.665724
+0.1 above 36 max 1.800969 selected 1 1.182424 binary 0.090309 1.893532
+0.05 above 21 max 1.979359 selected 1 1.111307 binary 0.006775 1.988384
+0.01 above 14 max 2.0 selected 0 1.000048 binary 0.0 2.0
+0.001 above 10 max 2.0 selected 0 1.0 binary 0.0 2.0
+rational proof T 1.0 document 2569 k 16 floor mass 1024990571852 / 10^12
+rational proof T 0.8 document 2569 k 16 floor mass 1018942637932 / 10^12
+rational proof T 0.5 document 674 k 3 floor mass 1139441075860 / 10^12
+rational proof T 0.2 document 674 k 3 floor mass 1455114426564 / 10^12
+rational proof T 0.1 document 2961 k 3 floor mass 1570187919556 / 10^12
+rational proof T 0.05 document 2961 k 3 floor mass 1829846897700 / 10^12
+1.0 above 0 max 1.005535 selected 1 1.025024 binary 0.7759 1.176995
+0.8 above 0 max 1.004069 selected 3 1.018977 binary 0.760963 1.218864
+0.5 above 13 max 1.139521 selected 1 1.021061 binary 0.736415 1.335001
+0.2 above 34 max 1.45519 selected 0 1.001255 binary 0.470377 1.639344
+0.1 above 22 max 1.570493 selected 0 1.000003 binary 0.229398 1.838677
+0.05 above 11 max 1.830104 selected 0 1.0 binary 0.043186 1.966253
+0.01 above 6 max 1.99986 selected 0 1.0 binary 0.0 2.0
+0.001 above 4 max 2.0 selected 0 1.0 binary 0.0 2.0
+strict margins 61

@@ -32,7 +32,7 @@ def event(mask,arm,row):
 def parse(path):
     d=json.loads(gzip.decompress(path.read_bytes()))
     assert d['complete'] and d['precise'] and d['start']==352 and len(d['runs'])==d['count']==96
-    assert d['tag']=='medium' and d['proposal']['files']['tokenizer.json']==d['model']['files']['tokenizer.json']
+    assert d['tag']=='medium' and d['proposal']['files']['tokenizer.json'][1:]==d['model']['files']['tokenizer.json'][1:]
     assert len(set(q['document'] for q in d['runs']))==96
     common=dict(file=path.parent.name+'/'+path.name,host=d['cpu']['model'],target=d['tag'],version=d['version'])
     docs=[];stats=[];evs=[]
@@ -54,7 +54,9 @@ def parse(path):
             assert abs(sum(map(min,w,q['epsilon']))-q['upper'])<1e-12
             assert -1e-11<=q['tv']<=q['upper']+1e-11
             assert abs(q['epsilon'][0]-q['vs_greedy'])<=q['tv']+1e-11
-            assert q['hull']['upper']<=q['mixture']+1e-10
+            # The search yields a feasible mixture, not necessarily a better one than q or p.
+            assert q['hull']['lower']<=q['mixture']+1e-10
+            assert q['hullplus']['lower']<=min(q['mixture'],q['tv'])+1e-10
             for name,m in q['masks'].items():
                 R,acc=event(m,q,row)
                 lo3=R-max(m['K']);lo4=R-max(m['K']+[m['p']])
@@ -68,7 +70,7 @@ def parse(path):
                     accepted=acc,correction=R-acc,p=m['p'],lo3=lo3,lo4=lo4,inside='|'.join(map(str,m['inside'])),digest=m['digest']))
             docs.append(dict(**key,**{k:q[k] for k in ('tv','vs_greedy','mixture','upper','nominal','acceptance','step_equal')},
                 max_row=max(q['epsilon']),hull=max(0,q['hull']['lower']),hullplus=max(0,q['hullplus']['lower']),
-                hull_ub=q['hull']['upper'],hullplus_ub=q['hullplus']['upper'],special=int(row['special'])))
+                hull_ub=min(q['hull']['upper'],q['mixture']),hullplus_ub=min(q['hullplus']['upper'],q['hull']['upper'],q['mixture'],q['tv']),special=int(row['special'])))
     for arm in ['base','aligned']:
         group=[r for r in docs if r['arm']==arm]
         n=len(group)

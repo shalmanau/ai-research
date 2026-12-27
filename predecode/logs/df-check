@@ -1,0 +1,4 @@
+data/dflocal/df-smol.json.gz n 96 length 43 317 init 380.5022
+aligned outside 0 / 3072 0.000 0.000 to eos 0 / 2783 prompts 0 argmax 0 logits 0 150994944 cache 0 seconds 398.92 vs 711.6 relative 1.78 [1.64 1.94]
+base outside 646 / 3072 0.190 0.231 to eos 605 / 2783 prompts 94 argmax 200 logits 150994857 150994944 cache 384 seconds 189.14 vs 711.6 relative 3.76 [3.46 4.08]
+local outside 285 / 3072 0.080 0.106 to eos 261 / 2783 prompts 85 argmax 131 logits 149689895 150994944 cache 384 seconds 224.03 vs 711.6 relative 3.18 [2.91 3.45]

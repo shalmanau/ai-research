@@ -1,6 +1,6 @@
 """Recompute same-policy score ratios and uncertainty with a stratified prompt bootstrap."""
 from intsafe.consistency_eval import dump
-from intsafe.transfer_eval import load,Counter
+from collections import Counter
 import statistics as S
 import json,gzip,math,sys,random
 from pathlib import Path
@@ -17,7 +17,9 @@ def bootstrap(rows,k,den):
             v[j]+=ar[indices].sum(-1)
     return list(np.quantile(v[0]/v[1],[.025,.975]))
 def go(p):
-    d=load(p)
+    d=json.loads(gzip.decompress(Path(p).read_bytes()))
+    assert d['complete'] and d['flag']
+    assert len({(r['domain'],r['index']) for r in d['runs']})==d['count']
     assert d['count']==len(d['runs'])
     n=d['count']
     assert len({r['prompt_sha'] for r in d['runs']})==n

@@ -20,12 +20,18 @@ def read_weight(seed,head):
     directory=HERE/'speed' if head.startswith('fast-') else ROUTE
     records=json.loads((directory/f'models-{seed}.json').read_text())['models']
     key=head.replace('swap-','tiny-')
-    if key not in records or not head.startswith(('full-','fast-','swap-')):
-        raise ValueError('Выберите один из full-*, fast-* или swap-* с полной таблицей.')
+    fold=head[3:] if head.startswith('xc-') else None
+    if fold is not None:key='full-'+fold+'-post'
+    if key not in records or not head.startswith(('full-','fast-','swap-','xc-')):
+        raise ValueError('Выберите full-*, fast-*, swap-* или xc-* с полной таблицей.')
     item=records[key]
     model=Mixer(item['arm'],seed)
     model.load_state_dict({k:t.tensor(v,dtype=t.double) for k,v in item['weights'].items()})
     assert digest(model)==item['sha']
+    if fold is not None:
+        # A leading feature of one makes this equivalent to shifting the source logits.
+        intercept=json.loads((HERE/'speed'/f'bias-{seed}.json').read_text())[fold]['bias']
+        with t.no_grad():model.w[:,0].add_(t.tensor(intercept,dtype=t.double))
     return model.eval()
 
 class Stream:
@@ -112,10 +118,11 @@ def run(seed,heads,tokens):
                 weights=dict(zip(INPUTS,weights[0].tolist()))))
     return loss/(len(tokens)-1),maximum,steps
 
-def check():
+def check(part):
     records=[]
-    for seed,part in zip(SEEDS,('dev','books','wiki')):
-        heads=['full-book-post','full-window-post','full-book-nonlinear','swap-book-post','fast-book-post']
+    for seed in SEEDS:
+        heads=['full-book-post','full-window-post','full-random-post','full-book-nonlinear',
+               'swap-book-post','fast-book-post','xc-book','xc-random','xc-window']
         tokens=load('segment-'+part,1)['tokens'][0]
         loss,peak,_=run(seed,heads,tokens)
         with np.load(HERE/'speed'/f'{part}-{seed}.npz') as prev:
@@ -137,8 +144,9 @@ if __name__=='__main__':
     args.add_argument('--head',default='full-book-post')
     args.add_argument('--details',action='store_true')
     args.add_argument('--check',action='store_true')
+    args.add_argument('--check-part',choices=('dev','books','wiki','stories','speed-prose','speed-wiki'),default='speed-prose')
     request=args.parse_args()
-    if request.check:output=check()
+    if request.check:output=check(request.check_part)
     else:
         tokens=TOK.encode(sys.stdin.read().strip(),add_special_tokens=False).ids
         if not 2<=len(tokens)<=T+1:raise SystemExit('Нужен один фрагмент длиной от 2 до 97 BPE-токенов.')

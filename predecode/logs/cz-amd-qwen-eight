@@ -1,0 +1,31 @@
+qwen eight model 512096557 n 192 7.7037
+qwen eight rewritten {'matmuls': 168, 'quantizers': 96, 'local': 96, 'window': 8, 'bytes': 513379456, 'matrix_shapes': {'(896, 896)': 48, '(896, 128)': 48, '(896, 4864)': 48, '(4864, 896)': 24}} 47.5736
+qwen eight session started 134.3153
+qwen eight row 1 double/cycle/ideal reject 0 0 1 147.5806
+qwen eight row 2 double/cycle/ideal reject 0 0 1 149.3752
+qwen eight row 3 double/cycle/ideal reject 0 0 2 151.7946
+qwen eight row 8 double/cycle/ideal reject 0 0 2 163.5346
+qwen eight row 16 double/cycle/ideal reject 0 0 7 199.703
+qwen eight row 24 double/cycle/ideal reject 0 0 8 218.672
+qwen eight row 32 double/cycle/ideal reject 0 0 9 258.3021
+qwen eight row 40 double/cycle/ideal reject 0 0 10 283.9994
+qwen eight row 48 double/cycle/ideal reject 0 0 10 308.3036
+qwen eight row 56 double/cycle/ideal reject 0 0 11 327.6356
+qwen eight row 64 double/cycle/ideal reject 0 0 14 346.9863
+qwen eight row 72 double/cycle/ideal reject 0 0 14 367.059
+qwen eight row 80 double/cycle/ideal reject 0 0 14 398.5075
+qwen eight row 88 double/cycle/ideal reject 0 0 16 418.963
+qwen eight row 96 double/cycle/ideal reject 0 0 17 439.9031
+qwen eight row 104 double/cycle/ideal reject 0 0 17 460.5166
+qwen eight row 112 double/cycle/ideal reject 0 0 18 485.0628
+qwen eight row 120 double/cycle/ideal reject 0 0 18 503.3352
+qwen eight row 128 double/cycle/ideal reject 0 0 21 521.5816
+qwen eight row 136 double/cycle/ideal reject 0 0 22 551.8645
+qwen eight row 144 double/cycle/ideal reject 0 0 22 578.1162
+qwen eight row 152 double/cycle/ideal reject 0 0 23 608.6279
+qwen eight row 160 double/cycle/ideal reject 0 0 24 630.4983
+qwen eight row 168 double/cycle/ideal reject 0 0 27 656.0601
+qwen eight row 176 double/cycle/ideal reject 0 0 28 687.5608
+qwen eight row 184 double/cycle/ideal reject 0 0 29 726.2322
+qwen eight row 192 double/cycle/ideal reject 0 0 31 753.6901
+qwen eight done ['base', 'eight', 'two'] 754.315

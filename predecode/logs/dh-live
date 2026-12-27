@@ -1,0 +1,30 @@
+DH loaded drafts 96 27.61668
+DH aligned 67f94f641a039533e846f1c429d21be46a9601bc458109db1d1a5e7e5f310c9f 138.86551
+DH 1 TV median/max 0.06083 0.06083 hull>.01 1 aligned drift 0 156.63105
+DH 2 TV median/max 0.05317 0.06083 hull>.01 1 aligned drift 0 163.11218
+DH 3 TV median/max 0.05728 0.06083 hull>.01 1 aligned drift 0 166.46608
+DH 4 TV median/max 0.0514 0.06083 hull>.01 1 aligned drift 0 175.95685
+DH 8 TV median/max 0.04692 0.06083 hull>.01 1 aligned drift 0 194.29816
+DH 12 TV median/max 0.04398 0.06083 hull>.01 2 aligned drift 0 225.0725
+DH 16 TV median/max 0.04398 0.06083 hull>.01 2 aligned drift 0 255.30631
+DH 20 TV median/max 0.04391 0.06083 hull>.01 4 aligned drift 0 273.23222
+DH 24 TV median/max 0.03982 0.06083 hull>.01 4 aligned drift 0 294.7538
+DH 28 TV median/max 0.04348 0.11155 hull>.01 5 aligned drift 0 312.9244
+DH 32 TV median/max 0.04391 0.1136 hull>.01 6 aligned drift 0 333.70525
+DH 36 TV median/max 0.04221 0.1136 hull>.01 7 aligned drift 0 351.49435
+DH 40 TV median/max 0.04134 0.1136 hull>.01 8 aligned drift 0 364.3932
+DH 44 TV median/max 0.04223 0.1136 hull>.01 10 aligned drift 0 385.85216
+DH 48 TV median/max 0.04223 0.1136 hull>.01 11 aligned drift 0 408.1303
+DH 52 TV median/max 0.04317 0.1136 hull>.01 12 aligned drift 0 430.7174
+DH 56 TV median/max 0.04317 0.1136 hull>.01 14 aligned drift 0 452.84843
+DH 60 TV median/max 0.04329 0.12662 hull>.01 17 aligned drift 0 473.15941
+DH 64 TV median/max 0.04325 0.12662 hull>.01 18 aligned drift 0 492.19145
+DH 68 TV median/max 0.04325 0.12662 hull>.01 19 aligned drift 0 509.44587
+DH 72 TV median/max 0.04317 0.12662 hull>.01 21 aligned drift 0 527.21189
+DH 76 TV median/max 0.04325 0.12662 hull>.01 22 aligned drift 0 565.90393
+DH 80 TV median/max 0.0433 0.12662 hull>.01 22 aligned drift 0 587.00742
+DH 84 TV median/max 0.04325 0.12662 hull>.01 24 aligned drift 0 617.14261
+DH 88 TV median/max 0.0433 0.12662 hull>.01 25 aligned drift 0 648.16937
+DH 92 TV median/max 0.04325 0.12662 hull>.01 25 aligned drift 0 669.19419
+DH 96 TV median/max 0.04325 0.13648 hull>.01 26 aligned drift 0 697.84706
+DH done 698.17299

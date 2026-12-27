@@ -373,27 +373,37 @@ function stochasticEvent(x,lambda,aligned){
  if(aligned&&Math.abs(R-x.pmass)>1e-9)throw Error('An aligned row changed');
  return {R,accepted,mass,weights}
 }
+function proposalEvent(row){
+ const sum=v=>v.reduce((a,b)=>a+b,0);
+ const m={...row,mask:[1,1,1],size:3,Kmass:row.K.map(sum),pmass:sum(row.p)};
+ // At lambda=0 the forward replay also checks the event against a saved probability.
+ // The complement of the proposal support is one of the recorded events.
+ m.R=row.three;
+ return m
+}
 function sampling(){
  const rows=data.sampling;let mode=0;
  list('sDoc',rows.map((r,j)=>[j,'Текст № '+r.id]));
  function paint(){
-  const s=rows[+$('sDoc').value],blend=+$('sSeek').value/100;
+  const initial=rows[+$('sDoc').value],blend=+$('sSeek').value/100;
+  const three=$('sEvent').value==='offers',s=three?proposalEvent(initial):initial;
   const {R,accepted,mass,weights}=stochasticEvent(s,blend,mode);
   const ceiling=Math.max(...mass,s.pmass),floor=Math.min(...mass,s.pmass);
   const gap=Math.max(R-ceiling,floor-R,0);
   const max=Math.min(1,Math.ceil(10*Math.max(.1,ceiling,R))/10);
   press('sMode',document.querySelector('[data-s="'+mode+'"]'));
-  txt('sSize',nf(s.size)+' из '+nf(s.total));
-  const names=['Пошагово','Проверка 1','Проверка 2','Проверка 3','После замены'];
+  const names3=s.id===2013?['␣of','␣to','␣you']:s.ids.map(i=>'ID '+i);
+  txt('sSize',three?names3.join(' · '):nf(s.size)+' из '+nf(s.total));
+  const names=['Пошагово',...names3,'Итог'];
   html('sLines',[s.pmass,...mass,R].map((p,i)=>probabilityRow(names[i],p,i===4,max)).join(''));
   txt('sInfo','Предел шкалы '+pct(max,0)+'. Все пять строк суммируют вероятности одних и тех же токенов.');
-  txt('sMix',weights.map((m,i)=>(i+1)+' · '+pct(m,2)).join('     /     '));
+  txt('sMix',weights.map((m,i)=>names3[i]+' · '+pct(m,2)).join('     /     '));
   txt('sTotal',pct(R,3));$('sTotal').style.color=gap>1e-7?'#ff9775':'var(--lime)';
   txt('sCompare',gap>1e-7?'На '+nf(100*gap,3)+' п. п. '+(R>ceiling?'выше максимума':'ниже минимума')+' всех четырёх прогнозов.':mode?'Результат совпадает с пошаговым при любом положении ползунка.':'Для этой группы итог входит в диапазон. Совпадение на других событиях не гарантировано.');
   txt('sDetail','Вероятность принять предложение '+pct(accepted,2)+'. Вероятность замены '+pct(1-accepted,2)+'.');
-  txt('sStudy','Для каждого из '+rows.length+' текстов подобрано своё подмножество словаря. В начале списка — наибольшее превышение. На '+rows.filter(t=>t.lower>.01).length+' текстах итог превысил все четыре прогноза более чем на один процентный пункт при исходных шансах малой модели.');
+  if(three)txt('sStudy','Здесь сложены шансы ровно тех трёх токенов, которые предлагает малая модель. Сама вероятность принятия '+pct(accepted,3)+' уже задаёт нижнюю границу конечной вероятности этой тройки. Если она больше всех исходных оценок, никакая замена при отказе этого не исправит.');else txt('sStudy','Для каждого из '+rows.length+' текстов подобрано своё подмножество словаря. В начале списка — наибольшее превышение. На '+rows.filter(t=>t.lower>.01).length+' текстах итог превысил все четыре прогноза более чем на один процентный пункт при исходных шансах малой модели.');
  }
- $('sDoc').onchange=()=>{$('sSeek').value=0;paint()};$('sSeek').oninput=paint;
+ $('sEvent').onchange=paint;$('sDoc').onchange=()=>{$('sSeek').value=0;paint()};$('sSeek').oninput=paint;
  $('sReset').onclick=()=>{$('sSeek').value=0;paint()};
  document.querySelectorAll('#sMode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.s;paint()});paint()
 }

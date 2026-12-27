@@ -1,0 +1,30 @@
+qwen base model 512096557 n 192 18.9452
+qwen base session started 54.5906
+qwen base row 1 double/cycle/ideal reject 0 0 1 87.6496
+qwen base row 2 double/cycle/ideal reject 0 0 1 121.5348
+qwen base row 3 double/cycle/ideal reject 0 0 2 145.8615
+qwen base row 8 double/cycle/ideal reject 0 0 5 257.9582
+qwen base row 16 double/cycle/ideal reject 0 0 10 364.3597
+qwen base row 24 double/cycle/ideal reject 1 0 14 469.7961
+qwen base row 32 double/cycle/ideal reject 1 0 18 612.0552
+qwen base row 40 double/cycle/ideal reject 2 1 22 732.2928
+qwen base row 48 double/cycle/ideal reject 3 2 26 842.3431
+qwen base row 56 double/cycle/ideal reject 3 3 29 992.2712
+qwen base row 64 double/cycle/ideal reject 3 3 33 1074.4305
+qwen base row 72 double/cycle/ideal reject 3 3 34 1152.7733
+qwen base row 80 double/cycle/ideal reject 3 3 37 1244.4024
+qwen base row 88 double/cycle/ideal reject 3 3 42 1355.6851
+qwen base row 96 double/cycle/ideal reject 3 3 42 1437.0731
+qwen base row 104 double/cycle/ideal reject 4 4 44 1586.0453
+qwen base row 112 double/cycle/ideal reject 5 4 48 1702.5066
+qwen base row 120 double/cycle/ideal reject 6 4 52 1825.2055
+qwen base row 128 double/cycle/ideal reject 7 4 57 1903.5334
+qwen base row 136 double/cycle/ideal reject 7 4 60 2015.8418
+qwen base row 144 double/cycle/ideal reject 7 5 65 2110.8643
+qwen base row 152 double/cycle/ideal reject 7 5 71 2216.621
+qwen base row 160 double/cycle/ideal reject 8 5 76 2319.2303
+qwen base row 168 double/cycle/ideal reject 9 5 83 2431.0407
+qwen base row 176 double/cycle/ideal reject 9 5 88 2590.9439
+qwen base row 184 double/cycle/ideal reject 9 5 90 2750.984
+qwen base row 192 double/cycle/ideal reject 10 5 94 2895.1783
+qwen base done ['base'] 2895.7839

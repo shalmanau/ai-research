@@ -1,0 +1,32 @@
+smol model 6.0998
+smol built 210 {'attentions': 30, 'heads': 1, 'graph_nodes': 9575} 37.7029
+smol aligned ready 237.0847
+smol ready 380.5022
+smol row 1 outside/drift/caches {'local': [np.int64(1), 1544512, 4], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(7), 1572863, 4]} 428.5086
+smol row 2 outside/drift/caches {'base': [np.int64(13), 3145727, 8], 'local': [np.int64(5), 3106786, 8], 'aligned': [np.int64(0), 0, 0]} 450.642
+smol row 3 outside/drift/caches {'local': [np.int64(6), 4674939, 12], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(21), 4718590, 12]} 489.0425
+smol row 4 outside/drift/caches {'local': [np.int64(8), 6241579, 16], 'base': [np.int64(25), 6291454, 16], 'aligned': [np.int64(0), 0, 0]} 522.9367
+smol row 8 outside/drift/caches {'base': [np.int64(43), 12582909, 32], 'local': [np.int64(10), 12392716, 32], 'aligned': [np.int64(0), 0, 0]} 622.657
+smol row 12 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'local': [np.int64(22), 18628590, 48], 'base': [np.int64(71), 18874364, 48]} 725.3584
+smol row 16 outside/drift/caches {'local': [np.int64(34), 24902579, 64], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(94), 25165818, 64]} 819.0359
+smol row 20 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'base': [np.int64(113), 31457270, 80], 'local': [np.int64(45), 31098482, 80]} 962.8493
+smol row 24 outside/drift/caches {'local': [np.int64(57), 37320306, 96], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(143), 37748718, 96]} 1053.415
+smol row 28 outside/drift/caches {'local': [np.int64(68), 43582888, 112], 'base': [np.int64(172), 44040171, 112], 'aligned': [np.int64(0), 0, 0]} 1122.1628
+smol row 32 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'local': [np.int64(78), 49798925, 128], 'base': [np.int64(188), 50331624, 128]} 1185.392
+smol row 36 outside/drift/caches {'local': [np.int64(86), 56047605, 144], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(216), 56623077, 144]} 1251.91
+smol row 40 outside/drift/caches {'local': [np.int64(97), 62322323, 160], 'base': [np.int64(253), 62914532, 160], 'aligned': [np.int64(0), 0, 0]} 1308.6088
+smol row 44 outside/drift/caches {'local': [np.int64(107), 68541436, 176], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(277), 69205986, 176]} 1370.8599
+smol row 48 outside/drift/caches {'base': [np.int64(301), 75497437, 192], 'aligned': [np.int64(0), 0, 0], 'local': [np.int64(119), 74774440, 192]} 1466.9868
+smol row 52 outside/drift/caches {'base': [np.int64(323), 81788890, 208], 'local': [np.int64(129), 81048882, 208], 'aligned': [np.int64(0), 0, 0]} 1522.0146
+smol row 56 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'base': [np.int64(356), 88080345, 224], 'local': [np.int64(146), 87282019, 224]} 1580.8514
+smol row 60 outside/drift/caches {'local': [np.int64(156), 93500736, 240], 'base': [np.int64(380), 94371797, 240], 'aligned': [np.int64(0), 0, 0]} 1651.7569
+smol row 64 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'base': [np.int64(406), 100663249, 256], 'local': [np.int64(167), 99785708, 256]} 1722.3885
+smol row 68 outside/drift/caches {'base': [np.int64(441), 106954702, 272], 'local': [np.int64(182), 106024520, 272], 'aligned': [np.int64(0), 0, 0]} 1795.8427
+smol row 72 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'base': [np.int64(463), 113246152, 288], 'local': [np.int64(197), 112306405, 288]} 1850.9594
+smol row 76 outside/drift/caches {'local': [np.int64(210), 118571431, 304], 'base': [np.int64(494), 119537602, 304], 'aligned': [np.int64(0), 0, 0]} 1903.2226
+smol row 80 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'base': [np.int64(530), 125829054, 320], 'local': [np.int64(225), 124737360, 320]} 1965.97
+smol row 84 outside/drift/caches {'local': [np.int64(238), 130943411, 336], 'base': [np.int64(550), 132120505, 336], 'aligned': [np.int64(0), 0, 0]} 2033.7312
+smol row 88 outside/drift/caches {'aligned': [np.int64(0), 0, 0], 'local': [np.int64(252), 137181468, 352], 'base': [np.int64(579), 138411957, 352]} 2144.841
+smol row 92 outside/drift/caches {'local': [np.int64(270), 143434972, 368], 'aligned': [np.int64(0), 0, 0], 'base': [np.int64(615), 144703406, 368]} 2223.0166
+smol row 96 outside/drift/caches {'base': [np.int64(646), 150994857, 384], 'aligned': [np.int64(0), 0, 0], 'local': [np.int64(285), 149689895, 384]} 2301.187
+smol done 2301.6888
