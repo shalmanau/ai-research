@@ -1,0 +1,10 @@
+ir1	ax	30	relevance	(all:"impulse response" OR all:"innovation representation" OR all:"Wold") AND (all:"time series foundation" OR all:"multi-step forecasting" OR all:"probabilistic forecasting" OR all:"multi-step forecast")
+ir2	oa	40	relevance	time series foundation model impulse response forecasting joint distribution multistep forecasts Wold moving average covariance
+ir3	ax	35	relevance	(all:"response function" OR all:perturbation OR all:shock OR all:"impulse response" OR all:derivative OR all:jacobian) AND (all:"time series foundation models" OR all:Chronos-2 OR all:"TSFM") AND all:forecast
+ir4	oa	40	relevance	time series foundation models impulse responses neural forecasting innovations quantile paths
+ir5	ax	40	relevance	(all:"time series" OR all:"probabilistic forecast") AND (all:"sample paths" OR all:"joint forecast") AND (all:"dependence" OR all:"innovations" OR all:"conditional forecasts") AND (all:quantile OR all:transformer)
+ir6	ax	40	relevance	(all:"forecast errors" OR all:"forecast error") AND (all:"covariance matrix" OR all:dependence) AND (all:Wold OR all:"impulse responses" OR all:"forecast revisions" OR all:"moving average")
+ir7	hf	40	relevance	impulse response time series forecasting quantile forecaster sampling
+ir8	or	100	relevance	"impulse response" "forecasting"
+ir9	oa	40	relevance	generating correlated sample paths from multi step forecasts time series foundation univariate impulse responses copula
+ir10	ax	40	relevance	(all:"time series foundation" OR all:"time-series foundation") AND (all:"trajectory generation" OR all:"correlated sample" OR all:"probabilistic trajectories" OR all:"joint forecasting" OR all:"correlated paths" OR all:"path generator" OR all:"path-dependent")

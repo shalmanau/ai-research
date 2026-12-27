@@ -1,0 +1,10 @@
+polar1	ax	30	relevance	(all:"invertible filter" OR all:"linear transformations" OR all:"invertible transformations" OR all:"aggregation") AND (all:"probabilistic forecasting" OR all:"time series foundation models") AND (all:covariance OR all:copula OR all:dependence)
+polar2	ax	35	relevance	(all:"probabilistic reconciliation" OR all:"temporal hierarchies" OR all:"forecast reconciliation") AND (all:copula OR all:"marginal" OR all:"cross-temporal")
+polar3	ax	35	relevance	(all:"multivariate forecasting" OR all:"univariate forecasts" OR all:"time series forecasting") AND (all:"random projections" OR all:"linear combinations" OR all:"Cramér-Wold" OR all:"linear projections") AND (all:probabilistic OR all:variance OR all:covariance)
+polar4	oa	40	relevance	covariance estimation from univariate forecasts linear combinations portfolio multivariate projections
+polar5	oa	40	relevance	time series forecast distribution time aggregation quantiles linear combinations temporal dependence covariance scenarios
+polar6	or	50	relevance	time series foundation model linear combinations multivariate forecasting
+polar7	hf	40	relevance	temporal copula foundation model probabilistic forecasting projection scenarios
+polar8	ax	50	relevance	(all:"time series foundation models" OR all:"time series foundation model") AND (all:"joint distribution" OR all:"joint predictive" OR all:copula OR all:"sample paths" OR all:covariance)
+polar9	ax	40	submittedDate	(all:"forecast reconciliation" OR all:"temporal aggregation") AND (all:"foundation model" OR all:probabilistic)
+polar10	oa	40	relevance	reconstruct multivariate probability forecasts from projections univariate probabilistic forecasting time series quantile copula

@@ -1,0 +1,12 @@
+joint1	ax	40	relevance	(all:"time series" OR all:forecasting) AND (all:"joint trajectories" OR all:"joint forecasts" OR all:"trajectory forecasts") AND (all:quantile OR all:copula OR all:"foundation models")
+joint2	ax	40	submittedDate	(all:"time series" OR all:forecasting) AND all:copula AND (all:"foundation model" OR all:quantile OR all:"probabilistic forecasting")
+joint3	ax	40	relevance	(all:"forecast revisions" OR all:"forecast updates" OR all:"forecast errors") AND (all:copula OR all:martingale OR all:"path dependence" OR all:"multi-horizon")
+joint4	oa	40	relevance	time series probabilistic forecasting sample paths from marginal quantiles temporal copula
+joint5	or	40	relevance	probabilistic time series copula
+joint6	hf	40	relevance	time series forecasting trajectories copula
+joint7	ax	40	submittedDate	(all:"Chronos-2" OR all:TimesFM OR all:"Chronos-Bolt") AND (all:trajectories OR all:dependence OR all:multivariate OR all:copula)
+joint8	oa	30	relevance	forecast revisions multivariate scenario generation forecast evolution forecasting copula
+joint9	ax	40	submittedDate	(all:"prediction intervals" OR all:"prediction bands" OR all:"simultaneous prediction") AND (all:"multi-horizon" OR all:"multi-step" OR all:"time series foundation")
+vquant1	ax	50	submittedDate	(all:"vision transformer" OR all:ViT) AND (ti:quantization OR ti:quantizing)
+vquant2	ax	40	submittedDate	(all:"post-training quantization" OR all:"weight quantization") AND (all:"test-time" OR all:"distribution shift" OR all:"cross-domain") AND (all:transformer OR all:vision)
+vquant3	or	30	relevance	quantization distribution shift
