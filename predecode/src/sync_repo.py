@@ -14,6 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'data/dklocal/dk-smol.json.gz','logs/dk-live','logs/dk-check','logs/dl-dev','data/dllocal/dl-dev.json.gz',
 'data/dbverify/db-*.json.gz','data/dbverify/dc-*.json.gz','data/dbverify/cz-*.json.gz','report/branches.json','logs/cards-build','report/research.pdf','logs/paper-build','results/di-certified.json','data/dilocal/di-*.json.gz','data/dilocal/di-evidence-full.npz','data/djlocal/dj-*.json.gz','logs/dj-24','logs/dj-36','logs/dj-check','logs/di-live','logs/di-full','logs/di-check',
 'data/czlocal/cz-qwen.json.gz','data/dhlocal/dh-*.json.gz','data/dflocal/df-*.json.gz','data/dglocal/dg-qwen.json.gz','logs/cz-amd-qwen-*','logs/df-amd','logs/dg-qwen-final','logs/dg-refs-qwen','logs/dg-refs','logs/dg-both','logs/df-check','logs/dh-live','logs/dh-check','logs/dh-lp','logs/di-three','data/dilocal/di-evidence-three.npz','report/reference-qwen.json',
 'logs/dh-tests','logs/ghost-mass','data/delocal/de-*.json.gz','logs/de-amd','report/reference-smol.json',
