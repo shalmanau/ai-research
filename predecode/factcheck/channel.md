@@ -56,3 +56,5 @@ python convert_electra.py --download electra_split.onnx
 [План K](channel_plan.md) · [Зафиксированный код](channel_code.sha256) · [Хеш выхода до совмещения с метками](channel_local.sha256) · [Преобразователь](split_channels.py) · [Команды](README.md#выделить-два-канала-внутри-u8)
 
 [Максимумы по каналам](channel_results/maxima.csv) · [Выбранные каналы](channel_results/selection.json) · [Результаты](channel_results/metrics.csv) · [Интервалы](channel_results/differences.csv) · [Новые ошибки](channel_results/errors_by_type.csv) · [По каждой паре](channel_results/scores.tsv.gz) · [Численные выходы](channel_results/raw.json.gz) · [Вердикт](channel_results/decision.json)
+
+[Проверка M](factor.md) предусматривает независимое изменение участия канала в определении шага сетки и его собственного вклада в произведение.

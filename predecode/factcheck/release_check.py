@@ -28,6 +28,8 @@ FOLDERS = {
     "history",
     "models",
 }
+if Path("factor_results").is_dir():
+    FOLDERS.add("factor_results")
 EXTENSIONS = {
     ".py",
     ".js",
@@ -358,6 +360,10 @@ def inspect(paths):
             key = p.name.split(".")[0]
             assert record.pop("common") == combined["common"]
             assert dict(record, source_sha256=checksum(item)) == combined["trials"][key]
+        elif item == "factor_results/raw.json.gz":
+            from factor_report import inspect as inspect_factor, read as read_factor
+
+            assert inspect_factor(read_factor(p))
         elif item == "channel_results/raw.json.gz":
             from channel_report import inspect as inspect_channels, read as read_channels
 

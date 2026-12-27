@@ -1,0 +1,136 @@
+{
+  "aligned": {
+    "graph_hash": "90c703ee23c3932a96737a84aee90257dc6d0e0b005cf6b9a2b0b1ff645bb65d",
+    "kv_histogram": {
+      "[1, 2, 4, 8, 16, 32, 64, 128]": 2,
+      "[1, 3, 7, 15, 31, 63, 127, 255]": 58
+    },
+    "kv_rows": 480,
+    "kv_rows_with_future": 0,
+    "logit_mask": [
+      1,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255
+    ],
+    "logit_rows_with_future": 0,
+    "matmuls": 210,
+    "nodes": 9575,
+    "onnx_version": "1.20.1",
+    "possible_kv_edges": 0,
+    "possible_logit_edges": 0,
+    "quantizers": 960,
+    "softmax": 240
+  },
+  "base": {
+    "graph_hash": "0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37",
+    "kv_histogram": {
+      "[255, 255, 255, 255, 255, 255, 255, 255]": 60
+    },
+    "kv_rows": 480,
+    "kv_rows_with_future": 420,
+    "logit_mask": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "logit_rows_with_future": 7,
+    "matmuls": 210,
+    "nodes": 3596,
+    "onnx_version": "1.20.1",
+    "possible_kv_edges": 1680,
+    "possible_logit_edges": 28,
+    "quantizers": 120,
+    "softmax": 30
+  },
+  "local": {
+    "graph_hash": "1b1c594260de42b20c4e3306a03a2f398d6e1aebff0209d2a19152d95a935a08",
+    "kv_histogram": {
+      "[1, 2, 4, 8, 16, 32, 64, 128]": 2,
+      "[255, 255, 255, 255, 255, 255, 255, 255]": 58
+    },
+    "kv_rows": 480,
+    "kv_rows_with_future": 406,
+    "logit_mask": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "logit_rows_with_future": 7,
+    "matmuls": 210,
+    "nodes": 7376,
+    "onnx_version": "1.20.1",
+    "possible_kv_edges": 1624,
+    "possible_logit_edges": 28,
+    "quantizers": 960,
+    "softmax": 30
+  },
+  "one_shared": {
+    "graph_hash": "d9d53306068ee8d4284a4be28f8f53057c6c9fbaac2e08e73065bba10a94c2a9",
+    "kv_histogram": {
+      "[1, 2, 4, 8, 16, 32, 64, 128]": 2,
+      "[1, 3, 7, 15, 31, 63, 127, 255]": 58
+    },
+    "kv_rows": 480,
+    "kv_rows_with_future": 0,
+    "logit_mask": [
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255,
+      255
+    ],
+    "logit_rows_with_future": 7,
+    "matmuls": 210,
+    "nodes": 9548,
+    "onnx_version": "1.20.1",
+    "possible_kv_edges": 0,
+    "possible_logit_edges": 28,
+    "quantizers": 953,
+    "softmax": 240
+  },
+  "ragged": {
+    "graph_hash": "f37e079cdcba8dc352fc450d578acaf4ac8b636f4aeb2280fdf995c5cb7e5cb6",
+    "kv_histogram": {
+      "[1, 2, 4, 8, 16, 32, 64, 128]": 2,
+      "[1, 3, 7, 15, 31, 63, 127, 255]": 58
+    },
+    "kv_rows": 480,
+    "kv_rows_with_future": 0,
+    "logit_mask": [
+      1,
+      3,
+      7,
+      15,
+      31,
+      63,
+      127,
+      255
+    ],
+    "logit_rows_with_future": 0,
+    "matmuls": 210,
+    "nodes": 8936,
+    "onnx_version": "1.20.1",
+    "possible_kv_edges": 0,
+    "possible_logit_edges": 0,
+    "quantizers": 960,
+    "softmax": 240
+  }
+}

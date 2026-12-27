@@ -237,6 +237,9 @@ def main():
     run("wiki_audit.py")
     run("activation_report.py")
     run("channel_report.py")
+    run("publish_factor.py")
+    if Path("factor_results").is_dir():
+        run("factor_report.py")
     run("build_converter.py")
     run("channel_thresholds.py")
     run("locate_report.py")

@@ -1,0 +1,20 @@
+smol 1 model 2.808
+smol 1 built 210 {'attentions': 30, 'heads': 1, 'graph_nodes': 9575} 25.6609
+smol 1 aligned ready 205.1094
+smol 1 ready 296.0228
+smol 1 row 1 reject/logit/KV/large/suffix {'local': [0, 387214, 56381, 6, 0], 'base': [1, 393216, 92160, 8, 49152], 'aligned': [0, 0, 0, 0, 0]} 310.3147
+smol 1 row 2 reject/logit/KV/large/suffix {'aligned': [0, 0, 0, 0, 0], 'local': [0, 756860, 91033, 6, 0], 'base': [2, 786432, 184320, 16, 98304]} 316.2793
+smol 1 row 3 reject/logit/KV/large/suffix {'local': [0, 1148068, 156193, 13, 0], 'aligned': [0, 0, 0, 0, 0], 'base': [2, 1179648, 276480, 24, 147456]} 322.3686
+smol 1 row 8 reject/logit/KV/large/suffix {'aligned': [0, 0, 0, 0, 0], 'local': [1, 3057417, 403456, 33, 0], 'base': [4, 3145727, 736896, 64, 393216]} 346.3744
+smol 1 row 16 reject/logit/KV/large/suffix {'local': [3, 6125933, 801026, 71, 0], 'aligned': [0, 0, 0, 0, 0], 'base': [11, 6291455, 1473791, 128, 786432]} 392.7933
+smol 1 row 24 reject/logit/KV/large/suffix {'base': [14, 9437180, 2211071, 192, 1179648], 'local': [4, 9217607, 1219995, 117, 0], 'aligned': [0, 0, 0, 0, 0]} 439.3296
+smol 1 row 32 reject/logit/KV/large/suffix {'base': [19, 12582906, 2947965, 256, 1572864], 'local': [4, 12233267, 1569101, 137, 0], 'aligned': [0, 0, 0, 0, 0]} 484.9037
+smol 1 row 40 reject/logit/KV/large/suffix {'local': [4, 15263228, 1903560, 163, 0], 'aligned': [0, 0, 0, 0, 0], 'base': [22, 15728632, 3684477, 320, 1966077]} 520.7052
+smol 1 row 48 reject/logit/KV/large/suffix {'aligned': [0, 0, 0, 0, 0], 'base': [28, 18874359, 4421756, 384, 2359293], 'local': [5, 18342883, 2294510, 206, 0]} 567.4143
+smol 1 row 56 reject/logit/KV/large/suffix {'base': [32, 22020087, 5158268, 448, 2752509], 'aligned': [0, 0, 0, 0, 0], 'local': [6, 21429423, 2721153, 248, 0]} 612.2425
+smol 1 row 64 reject/logit/KV/large/suffix {'base': [35, 25165812, 5894780, 512, 3145724], 'local': [6, 24457809, 3072733, 268, 0], 'aligned': [0, 0, 0, 0, 0]} 673.8434
+smol 1 row 72 reject/logit/KV/large/suffix {'local': [9, 27512181, 3438221, 302, 0], 'base': [39, 28311537, 6631676, 576, 3538940], 'aligned': [0, 0, 0, 0, 0]} 731.8177
+smol 1 row 80 reject/logit/KV/large/suffix {'aligned': [0, 0, 0, 0, 0], 'local': [9, 30554618, 3752522, 327, 0], 'base': [42, 31457264, 7368571, 640, 3932156]} 777.7457
+smol 1 row 88 reject/logit/KV/large/suffix {'local': [9, 33556452, 4108918, 346, 0], 'aligned': [0, 0, 0, 0, 0], 'base': [47, 34602991, 8104698, 704, 4325372]} 834.7327
+smol 1 row 96 reject/logit/KV/large/suffix {'base': [49, 37748715, 8841593, 768, 4718587], 'aligned': [0, 0, 0, 0, 0], 'local': [9, 36590606, 4480615, 369, 0]} 872.6258
+smol 1 done 872.7951

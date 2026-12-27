@@ -1,0 +1,32 @@
+onnx-community/SmolLM2-135M-Instruct-ONNX 1.24.4 CPUExecutionProvider, one thread, greedily decoded
+Document 2441 prefix 32 tokens
+model SHA-256 verified 0fab87142e3eb1fcacb881f8282e7473e62ad66920c347b81f088da6fda2da37
+
+Original graph
+same prefix cache ed0422afed1fa71fcfcfed5aa63b55baec6cc34950de85d4d592e99d0d64f100
+visible token 'I' ordinary next choice ' don'
+  proposal ' don' -> "'m" rejected gap=0.092669
+  proposal "'m" -> ' don' rejected gap=0.021769
+  proposal ' think' -> ' don' rejected gap=0.058453
+cache elements changed after cropping: 11520
+  retained KV for "'m" a3260485ab50658b3ca44b4b5c1d34e9bb42adbae6a9927997e96f4e83e5e6ea
+  retained KV for ' think' 60f63f968a17a528543ee7ab46ff033b3031977fcf86c6ed037e0c7e963f5735
+  discarded "'m" -> "I don't think"
+  discarded ' think' -> "I don't know"
+Reverse order agreed. After restoring one row, next logit hashes agree: 3681411a0f9799850281377ee95245eb7bba20169fb846f5465a3a9dd3e10287
+Building aligned verifier, width 2
+preserved integer matmuls 210 attention blocks 30
+
+Aligned verification graph
+same prefix cache ed0422afed1fa71fcfcfed5aa63b55baec6cc34950de85d4d592e99d0d64f100
+visible token 'I' ordinary next choice ' don'
+  proposal ' don' -> ' don' ACCEPTED gap=0.204653
+  proposal "'m" -> ' don' rejected gap=0.204653
+  proposal ' think' -> ' don' rejected gap=0.204653
+cache elements changed after cropping: 0
+  retained KV for "'m" 4a90aaef0b6fca4cf53bde74187ca1d4c54d3725799bd99428b83fd7818c76ea
+  retained KV for ' think' 4a90aaef0b6fca4cf53bde74187ca1d4c54d3725799bd99428b83fd7818c76ea
+  discarded "'m" -> "I don't think she worries"
+  discarded ' think' -> "I don't think she worries"
+Reverse order agreed. After restoring one row, next logit hashes agree: 3681411a0f9799850281377ee95245eb7bba20169fb846f5465a3a9dd3e10287
+Retained KV differences vs one-token reference [0, 0]

@@ -418,6 +418,17 @@ def run():
             else:raise ValueError(label)
         print(label,len(rows),'of',d['count'],'complete',d['complete'],flush=True)
         if typ=='cz':
+            def hashes(ctrl):
+                return [u['hash'] for u in ctrl['two']['outputs']+ctrl['eight']['oracle']+[ctrl['eight']['alternative']]]
+            duplicate_pairs=[]
+            for row in rows:
+                if set(row['arms'].get('common',{}))=={'two','eight'}:
+                    plain=hashes(row['arms']['base'])
+                    changed=hashes(row['arms']['common'])
+                    assert len(plain)==len(changed)==12
+                    duplicate_pairs.extend(zip(plain,changed))
+            if duplicate_pairs:
+                info['control_hashes']=dict(compared=len(duplicate_pairs),equal=sum(a==b for a,b in duplicate_pairs))
             fresh=set()
             for rep in d['checks']:
                 row=rows[rep['row']]

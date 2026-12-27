@@ -207,6 +207,12 @@ def index():
         "L_localized",
         "diagnostic",
     )
+    if Path("factor_results").is_dir():
+        for code, key, check in (
+            ("M1", "M_scale", "Сужение сетки при сохранённом вкладе канала"),
+            ("M2", "M_contribution", "Сохранение вклада канала при узкой сетке"),
+        ):
+            direct(code, check, "factor_plan.md", "factor_results/decision.json", key, "diagnostic")
     return rows
 
 

@@ -14,6 +14,7 @@ def stamp(p):
     t=p.stat()
     return [t.st_dev,t.st_ino,t.st_size,t.st_mtime_ns,t.st_ctime_ns]
 for pat in [
+'data/dc*/dc-*.json.gz','logs/dc-audit','logs/dc-amd','logs/ghost-live',
 'data/dalocal/da-*.json.gz','logs/da-amd',
 'logs/dc-debug',
 'report/*.template','report/*.css','report/*.js','report/decoder_words.json','logs/lab-build','logs/lab-test','data/ctqwen/ct-*.json.gz','logs/ct-uq','logs/cz-pilot','logs/cz-fast','logs/cz-graph','data/czlocal/cz-smol-pilot.json.gz','data/czlocal/cz-smol.json.gz','data/dblocal/db-smol.json.gz','logs/cz-amd-smol','logs/db-amd','logs/cz-analysis','logs/da-debug','logs/da-ops',
