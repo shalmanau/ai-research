@@ -1,0 +1,23 @@
+di01	oa	25	relevance	subtractive dithering activation quantization neural networks inference residual flow matching stochastic noise compensation random offsets
+di02	oa	25	relevance	dithered quantization neural networks activations subtractive dither unbiased independent noise inference low bit precision
+di03	oa	25	relevance	subtractive dither diffusion model quantization quantized sampling SDE denoising neural network flows inference
+di04	oa	25	relevance	stochastic rounding activation quantized normalizing flows dithered quantization density residual
+di05	oa	25	relevance	dithered quantization normalizing flows dequantization singularity total variation generative models
+di06	oa	25	relevance	subtractive dithering per activation quantized network post training bias compensation input centering
+di07	oa	25	relevance	nested dither subtractive quantization discrete dither finite precision exact variance random bits
+di08	oa	25	relevance	total variation convergence smoothing dithering quantized Gaussian additive noise distribution preserving neural activations
+di09	oa	25	relevance	dithered residual neural network quantization inference subtractive uniform additive noise theorem
+di10	oa	25	relevance	neural sampler stochastic quantization dithered activation flow matching density gap
+di11	axpage	32	relevance	"dithering" AND "activation quantization"
+di12	axpage	32	relevance	"subtractive dither" AND "neural networks"
+di13	axpage	32	relevance	"dithered quantization" AND "neural network"
+di14	axpage	32	relevance	"subtractive dithering" AND "quantization"
+di15	axpage	32	relevance	"dithered" AND "diffusion models" AND "quantization"
+di16	axpage	32	relevance	"dithering" AND "diffusion" AND "quantization"
+di17	axpage	32	relevance	"subtractive" AND "quantized neural networks"
+di18	axpage	32	relevance	"stochastic rounding" AND "quantized diffusion" AND "activations"
+di19	axpage	32	relevance	"quantization" AND "flow matching" AND "noise compensation"
+di20	axpage	32	relevance	"quantization noise" AND "normalizing flows"
+di21	axpage	32	relevance	"activation quantization" AND "uniform noise"
+di22	or	32	relevance	subtractive dithering activation quantization
+di23	or	32	relevance	quantization dither diffusion models
