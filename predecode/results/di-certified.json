@@ -1,0 +1,24 @@
+{
+  "three": {
+    "document": 2013,
+    "terms": 3,
+    "accepted_lower": "0.588834235723",
+    "subset_p_upper": "0.512193549755",
+    "verify_upper": "0.533467997188",
+    "any_mixture_lower": "0.055366238536",
+    "forced_lower": "0.113458916663",
+    "forced_indices": "282|288",
+    "receipt": "40b256715c171fec2f982992ae62d3603e6fde12fb36485643765235c51cfb25"
+  },
+  "full": {
+    "document": 3928,
+    "terms": 8,
+    "accepted_lower": "0.653323334843",
+    "subset_p_upper": "0.682850815455",
+    "verify_upper": "0.758595063931",
+    "any_mixture_lower": "0.000000000000",
+    "forced_lower": "0.140741680819",
+    "forced_indices": "2294|2269",
+    "receipt": "e50d7c0363230d9c011e5912ce652f07d251298e9f390daaca800545eee1acac"
+  }
+}

@@ -81,6 +81,13 @@ with sync_playwright() as p:
             assert page.locator('#gAns0').inner_text()==page.locator('#gAns1').inner_text()
             page.click('[data-g="0"]')
             assert page.locator('#gAns0').inner_text()!=page.locator('#gAns1').inner_text()
+        go('ghost')
+        page.click('#many summary')
+        assert page.locator('#manyChoices button').count()==32
+        assert 'honest' in page.locator('#manyText').inner_text()
+        page.locator('#manyChoices button',has_text='of').first.click()
+        assert page.locator('#manyText').inner_text()==page.locator('#manyClean').inner_text()
+        page.click('#many summary')
         go('mass')
         assert page.locator('#mTotal').inner_text()=='113,952%'
         snapshot('mass')

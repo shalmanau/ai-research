@@ -132,6 +132,21 @@ def cert(A,cats,raw):
     return max(0.,min(dot(f,row)/(b-a) for row in A))
 
 
+def resilient(A,cats,raw,tol=Q(1,10**10)):
+    f=list(map(Q,raw))
+    vals=[dot(f,v) for v in cats]
+    D=max(vals)-min(vals)
+    if not D:return 0.
+    # Top3 atoms and original event masses have error <=tol, as does each
+    # normalized proposal coordinate. See review_dh_data.md for the estimate.
+    C=sum(map(abs,f))/D
+    return max(0.,cert(A,cats,raw)-tol*(27+16*C))
+
+
+def coarse(A):
+    return [row[:4] for row in A], [tuple(int(i==j) for i in range(4)) for j in range(4)]
+
+
 def event_basis(A):
     m=3;L=len(A[0]);best=Q(0)
     for f in product((0,1),repeat=m):
@@ -198,29 +213,44 @@ def record(row,arm,name,existing=None):
                event_bound=float(conditional),nominal=arm['nominal'],acceptance=arm['acceptance'],
                loss=arm['nominal']-arm['acceptance'],amplified=measured>max(eps)+1e-9,
                step_equal=arm['step_equal'],special=row['special'])
+    # A single active t=1 makes the full R equal to one of the K rows.
+    unit=(sum(rates)==1 and max(rates)==1)
+    if unit:assert all(w==0 for w in all_A[rates.index(1)])
+    score['unit_donor']=int(unit)
+    score['rate_abs_diff']=float(abs(sum(rates)-1))
+    score['drift']=int(arm['drift'])
+    assert arm['reference']<1e-11
     coeff={}
     import numpy as np
     for needle,k in [('hull',3),('hullplus',4)]:
         A=all_A[:k]
         original=max(0.,arm[needle]['lower'])
+        shallow,simple=coarse(A)
         if existing is None:
             if aligned and arm['step_equal']==3:
-                f=[0.]*len(A[0]);w=[1.]+[0.]*(k-1)
+                f=[0.]*len(A[0]);w=[1.]+[0.]*(k-1);g=[0.]*4
             else:
                 f=choose_scores(A,cats)
                 w=mixture_choice(A,B[:k],rates)
-        else:f,w=existing[needle]
-        coef=coeff[needle]=[f,w]
+                g=choose_scores(shallow,simple)
+        else:f,w,g=existing[needle]
+        coeff[needle]=[f,w,g]
         assert len(f)==len(A[0]) and len(w)==k
         event=float(event_basis(A))
-        lower=max(float(cert(A,cats,f)),event)
+        compact=float(cert(shallow,simple,g))
+        compact_robust=float(resilient(shallow,simple,g))
+        full_robust=float(resilient(A,cats,f))
+        lower=max(float(cert(A,cats,f)),event,compact)
         upper=float(mixture_bound(A,B[:k],rates,w))
-        best=min(upper,arm[needle]['upper'])
+        assert min(arm[needle]['mix'])>=0 and abs(sum(arm[needle]['mix'])-1)<1e-12
+        best=min(upper,arm[needle]['upper'],arm['mixture'])
+        if needle=='hullplus':best=min(best,arm['tv'],score['hull']['best_upper'])
         assert original<=event+1e-10 and lower<=best+1e-10,(original,event,lower,best)
         smallest=np.linalg.svd(np.asarray([x[3:] for x in B[:k]],dtype='d'),compute_uv=False)[-1]
         score[needle]=dict(original=original,event=event,dual=lower,upper=arm[needle]['upper'],
                            outside_upper=upper,best_upper=best,interval=max(0.,best-lower),
                            added_event=event-original,added_dual=lower-event,
+                           coarse=compact,coarse_robust=compact_robust,dual_robust=full_robust,
                            smallest_singular=float(smallest))
     return score,coeff
 
@@ -232,10 +262,12 @@ def describe(rows):
 
 
 def summarize(rows):
-    out={k:describe(z[k] for z in rows) for k in rows[0] if k not in ('hull','hullplus','amplified','special','step_equal')}
+    out={k:describe(z[k] for z in rows) for k in rows[0] if k not in ('hull','hullplus','amplified','special','step_equal','drift','unit_donor')}
     for key in ('hull','hullplus'):
         out[key]={k:describe(r[key][k] for r in rows) for k in rows[0][key]}
-    for key in ('amplified','special','step_equal'):
+        out[key]['unresolved_001']=sum(r[key]['dual_robust']<=.01+1e-10 and r[key]['best_upper']>.01+1e-10 for r in rows)
+        out[key]['rate_prediction_mismatches']=sum((r['rate_abs_diff']>1e-8)!=(r[key]['dual_robust']>1e-9) for r in rows)
+    for key in ('amplified','special','step_equal','drift','unit_donor'):
         out[key]=sum(x[key] for x in rows)
     out['n']=len(rows)
     out['rate_differs_from_one']=sum(abs(z['rate_sum']-1)>1e-8 for z in rows)

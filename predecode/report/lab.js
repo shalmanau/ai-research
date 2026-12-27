@@ -390,11 +390,11 @@ function sampling(){
   const {R,accepted,mass,weights}=stochasticEvent(s,blend,mode);
   const ceiling=Math.max(...mass,s.pmass),floor=Math.min(...mass,s.pmass);
   const gap=Math.max(R-ceiling,floor-R,0);
-  const max=Math.min(1,Math.ceil(10*Math.max(.1,ceiling,R))/10);
+  const max=1;
   press('sMode',document.querySelector('[data-s="'+mode+'"]'));
   const names3=s.id===2013?['␣of','␣to','␣you']:s.ids.map(i=>'ID '+i);
   txt('sSize',three?names3.join(' · '):nf(s.size)+' из '+nf(s.total));
-  const names=['Пошагово',...names3,'Итог'];
+  const names=['Пошагово',...names3.map(x=>'С '+x),'Итог'];
   html('sLines',[s.pmass,...mass,R].map((p,i)=>probabilityRow(names[i],p,i===4,max)).join(''));
   txt('sInfo','Предел шкалы '+pct(max,0)+'. Все пять строк суммируют вероятности одних и тех же токенов.');
   txt('sMix',weights.map((m,i)=>names3[i]+' · '+pct(m,2)).join('     /     '));
@@ -436,6 +436,22 @@ function replay(){
  document.querySelectorAll('#rMode button').forEach(b=>b.onclick=()=>{mode=+b.dataset.r;paint()});
  $('rDoc').onchange()
 }
+function variations(){
+ const d=data.branches,options=Object.entries(d.groups).flatMap(([key,words],i)=>words.map(w=>[w,key,i]));
+ options.sort((a,b)=>a[0].localeCompare(b[0],'en'));
+ function show(i){
+  const [word,line,num]=options[i],s=d.current.trimStart()+d.replacement;
+  txt('manyTitle','Отвергнуто «'+word.trim()+'» · Вариант '+(num+1)+' из 13');
+  txt('manyText',s+line);txt('manyClean',s+d.ref);
+  txt('manyNote','SmolLM2, EPYC, текст № '+d.doc+'. Это продолжение дали '+d.groups[line].length+' из 32 догадок. При всех 32 догадках различались оставшиеся записи в памяти. Для the, of и and повтор с восстановленной памятью воспроизвёл чистый прогноз.');
+  press('manyChoices',$('manyChoices').children[i])
+ }
+ $('manyChoices').replaceChildren(...options.map(([w],i)=>{
+  let b=document.createElement('button');b.textContent=w.trim();b.onclick=()=>show(i);return b
+ }));
+ show(options.findIndex(t=>t[0].trim()==='the'))
+}
+variations();
 function route(){
  for(const a of ["sampling","replay"])$(a+"Tab").hidden=!data[a];
  if(data.cz)$('futureTab').hidden=false;

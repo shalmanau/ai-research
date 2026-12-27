@@ -80,4 +80,4 @@ def replay():
         assert int(row['flips'])==sum(a[3][k] for r in out for a in r['rows'])
     return sorted(out,key=lambda x:(-x['count'],x['domain'],x['i']))
 def add(data):
-    data.update(mass=masses(),sampling=sampling(),replay=replay())
+    data.update(branches=json.loads(Path('report/branches.json').read_text()),mass=masses(),sampling=sampling(),replay=replay())

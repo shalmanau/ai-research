@@ -11,10 +11,10 @@ def gather(refresh=False):
     output=[];witnesses=[]
     seen=set()
     for study in ('db','cz'):
-        files=list(Path('data').glob(study+'*/'+study+'-*.json.gz'))
-        files.sort(key=lambda t:(not t.parent.name.endswith('local'),'smol' not in t.name,t.name))
+        files=list(Path('data').glob('*/'+study+'-*.json.gz'))
+        files.sort(key=lambda t:(not t.parent.name.endswith('local'),'smol' not in t.name,t.name,str(t)))
         for path in files:
-            if '-pilot' in path.name:continue
+            if '-pilot' in path.name or not (path.parent.name.startswith(study) or path.parent.name=='dbverify'):continue
             d=json.loads(gzip.decompress(path.read_bytes()))
             if not d['complete']:continue
             tag=d['tag']

@@ -1,0 +1,32 @@
+DI tokenizers agree 192 16.9522
+DI built 67f94f641a039533e846f1c429d21be46a9601bc458109db1d1a5e7e5f310c9f 65.96534
+DI evidence {'file': 'di-evidence-three.npz', 'sha': '40b256715c171fec2f982992ae62d3603e6fde12fb36485643765235c51cfb25', 'document': 2013, 'size': 909112} 71.75826
+DI 1 L median/max 0.00515 0.00515 above .01 0 aligned drift 0 84.05122
+DI 2 L median/max 0.0039 0.00515 above .01 0 aligned drift 0 94.5664
+DI 3 L median/max 0.00515 0.00722 above .01 0 aligned drift 0 101.77041
+DI 8 L median/max 0.00751 0.04059 above .01 2 aligned drift 0 151.22714
+DI 16 L median/max 0.0078 0.04059 above .01 7 aligned drift 0 195.96502
+DI 24 L median/max 0.00462 0.04059 above .01 8 aligned drift 0 241.05765
+DI 32 L median/max 0.00403 0.04059 above .01 10 aligned drift 0 287.59979
+DI 40 L median/max 0.00456 0.06002 above .01 13 aligned drift 0 336.31884
+DI 48 L median/max 0.00502 0.06002 above .01 13 aligned drift 0 377.66467
+DI 56 L median/max 0.00403 0.06002 above .01 14 aligned drift 0 411.81189
+DI 64 L median/max 0.00455 0.06002 above .01 16 aligned drift 0 451.25271
+DI 72 L median/max 0.00385 0.06002 above .01 16 aligned drift 0 484.50649
+DI 80 L median/max 0.00349 0.06002 above .01 17 aligned drift 0 561.63148
+DI 88 L median/max 0.00394 0.06002 above .01 20 aligned drift 0 672.34407
+DI 96 L median/max 0.00403 0.14074 above .01 22 aligned drift 0 716.19157
+DI 104 L median/max 0.00403 0.14074 above .01 23 aligned drift 0 761.44201
+DI 112 L median/max 0.00403 0.14074 above .01 25 aligned drift 0 817.70469
+DI 120 L median/max 0.00403 0.14074 above .01 28 aligned drift 0 895.92488
+DI 128 L median/max 0.00394 0.14074 above .01 30 aligned drift 0 934.53939
+DI 136 L median/max 0.00394 0.14074 above .01 32 aligned drift 0 989.9692
+DI 144 L median/max 0.004 0.14074 above .01 33 aligned drift 0 1050.17589
+DI 152 L median/max 0.00405 0.14074 above .01 38 aligned drift 0 1093.14254
+DI 160 L median/max 0.004 0.14074 above .01 39 aligned drift 0 1140.99428
+DI 168 L median/max 0.00385 0.14074 above .01 40 aligned drift 0 1206.03992
+DI 176 L median/max 0.004 0.14074 above .01 44 aligned drift 0 1250.39097
+DI 184 L median/max 0.00385 0.14074 above .01 45 aligned drift 0 1298.6348
+DI 192 L median/max 0.00394 0.14074 above .01 47 aligned drift 0 1350.25901
+DI evidence {'file': 'di-evidence-full.npz', 'sha': 'e50d7c0363230d9c011e5912ce652f07d251298e9f390daaca800545eee1acac', 'document': 3928, 'size': 1802200} 1354.37643
+DI done 1354.48175

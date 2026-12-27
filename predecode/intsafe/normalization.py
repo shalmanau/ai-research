@@ -120,7 +120,7 @@ def main(files):
     records=[eval_file(Path(p)) for p in files]
     for name,i in (('summary',0),('documents',1),('certificates',2)):
         dump(out/('dg-'+name+'.csv'),[r for rec in records for r in rec[i]])
-    rows=audit_bounds(sorted(Path('data').glob('cz*/cz-*.json.gz')))
+    rows=audit_bounds(sorted(Path('data').glob('*/cz-*.json.gz')))
     dump(out/'dg-margins.csv',rows)
     print('strict margins',len(rows))
 if __name__=='__main__':main(sys.argv[1:] or sorted(Path('data').glob('dg*/dg-*.json.gz')))

@@ -1,0 +1,75 @@
+{
+  "DC": {
+    "cache_changed": 0,
+    "logit_cells": 116686848,
+    "logit_changed": 0,
+    "new_cache_cells": 4718592,
+    "possible_matrix_index_tails_per_row": "1869066787003693505677948469584592896",
+    "possible_tokenizer_id_tails_per_row": "1845855016218387894866677065459140625",
+    "rows": 96,
+    "threads": 2,
+    "vocab": 151936
+  },
+  "DD": {
+    "common_forced_post": 87,
+    "conditional_first_pairs": 18874368,
+    "conditional_rejected_pairs": 18873984,
+    "known_trials": 768,
+    "lengths": 78,
+    "matching_first_logit_and_kv": 384,
+    "rows": 384,
+    "vocab": 49152
+  },
+  "DH": {
+    "additional_pairs": 4718304,
+    "base_different_hashes": 288,
+    "base_rows_with_disagreement": 96,
+    "conditional_complete": 96,
+    "conditional_pairs": 4718592,
+    "known_hashes": 288,
+    "possible_ids_per_row": 49152,
+    "rows": 96
+  },
+  "DI": {
+    "additional_pairs": 9435648,
+    "base_different_hashes": 1536,
+    "base_rows_with_disagreement": 192,
+    "conditional_complete": 192,
+    "conditional_pairs": 9437184,
+    "known_hashes": 1536,
+    "possible_ids_per_row": 49152,
+    "rows": 192
+  },
+  "DJ": {
+    "calls": 879,
+    "final_single": 46,
+    "fixed_pairs": 43204608,
+    "kept": 657,
+    "nonterminal_rejections": 176,
+    "rows": 96,
+    "same_schedule_log10": {
+      "max": 46.91533241765036,
+      "median": 9.383073552197061,
+      "min": 0.0
+    },
+    "saved_positions": 1536,
+    "vocab": 49152
+  },
+  "vocabularies": {
+    "medium": {
+      "added": 17,
+      "maximum": 49151,
+      "n": 49152
+    },
+    "qwen": {
+      "added": 22,
+      "maximum": 151664,
+      "n": 151665
+    },
+    "smol": {
+      "added": 17,
+      "maximum": 49151,
+      "n": 49152
+    }
+  }
+}

@@ -60,3 +60,7 @@ nav{gap:20px}nav a{font-size:13px}nav i{margin-right:3px}
 #mTemps button{min-width:40px;padding-left:9px;padding-right:9px}.tempBar{gap:11px}.probBig{font-size:39px}
 #rTiles button{font-size:12px;height:38px;letter-spacing:-.6px;border-radius:5px}#rTiles{gap:3px}.rLegend{font-size:11px;gap:5px}.rLegend span{padding:2px 6px}
 #sMode button,#rMode button,#mMode button{font-size:13px;padding:8px 10px}.probLeft .fine{font-size:13px}.buttons,.tool{min-width:0}select{max-width:100%;min-width:0;text-overflow:ellipsis}}
+
+.branchBody{padding:10px 24px 24px}.branchBody p{max-width:84ch;line-height:1.55}.branchBody .buttons{margin:18px 0}.manyResult{background:#f4f6f5;padding:20px;border-radius:10px;margin-bottom:12px}
+#manyText,#manyClean{color:var(--ink);font:600 clamp(17px,2.1vw,25px)/1.4 var(--mono);letter-spacing:-.4px;margin:6px 0 0;overflow-wrap:anywhere}#manyText{color:var(--hot);margin-bottom:20px}
+@media(max-width:700px){.branchBody{padding:8px 14px 18px}.branchBody button{padding:7px 10px}.manyResult{padding:14px}}

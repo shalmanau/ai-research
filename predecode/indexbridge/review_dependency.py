@@ -69,7 +69,15 @@ def source(tag='smol'):
     model=CACHE/(tag+'-model_int8.onnx')
     _,size,digest=META[tag]['files']['onnx/model_int8.onnx']
     with model.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as data:
-        assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
+        # Keep the resident set small even when a large tensor is contiguous.
+        def feed(h,buf):
+            stride=4<<20
+            for off in range(0,len(buf),stride):
+                h.update(buf[off:off+stride])
+                if len(buf)>=MATRIX_LIMIT:data.madvise(mmap.MADV_DONTNEED)
+        h=hashlib.sha256()
+        feed(h,memoryview(data))
+        assert len(data)==size and h.hexdigest()==digest
         large={}
         def reduce(t):
             if len(t)<MATRIX_LIMIT:return
@@ -83,10 +91,15 @@ def source(tag='smol'):
         original=o.numpy_helper.to_array
         def read(t,*args,**kwargs):
             if t.name not in large:return original(t,*args,**kwargs)
-            data,short,a,b=large[t.name]
+            source_view,short,a,b=large[t.name]
             assert t.SerializeToString()==short
             assert t.data_type in (TYPE.INT8,TYPE.UINT8) and math.prod(t.dims)==b-a
-            return np.frombuffer(bytes(data[a:b]),'i1' if t.data_type==TYPE.INT8 else 'u1').reshape(t.dims)
+            # The builders only need the small signed projection weights.
+            # Never materialize the token embedding or a large float table.
+            assert b-a<=(5<<20)
+            raw=bytes(source_view[a:b])
+            data.madvise(mmap.MADV_DONTNEED)
+            return np.frombuffer(raw,'i1' if t.data_type==TYPE.INT8 else 'u1').reshape(t.dims)
         def restore(blob):
             found=set()
             def recover(t):
@@ -97,12 +110,12 @@ def source(tag='smol'):
                 found.add(key)
                 return [old]
             h=hashlib.sha256()
-            for chunk in modify(memoryview(blob),recover):h.update(chunk)
+            for chunk in modify(memoryview(blob),recover):feed(h,chunk)
             assert found==set(large)
             return h.hexdigest()
         compact=b''.join(modify(memoryview(data),reduce))
         assert restore(compact)==digest
-        assert len(large)==211
+        assert len(large)=={'smol':211,'medium':225,'qwen':171}[tag]
         o.numpy_helper.to_array=read
         try:yield compact,restore
         finally:
@@ -190,7 +203,8 @@ def prop(op,X):
         assert A.get('axis',0)==0
         if y.v is None:
             x.independent()
-            assert op.input[1]=='input_ids'
+            assert x.a.ndim==2 and op.input[1] in ('input_ids','position_ids')
+            if op.input[1]=='position_ids':y.independent()
             return T(np.broadcast_to(y.a[...,None],(*y.a.shape,*x.a.shape[1:])))
         return x.apply(lambda a:np.take(a,y.v,axis=0))
     if k=='Unsqueeze':
@@ -260,7 +274,10 @@ def prop(op,X):
         x,y=X[:2]
         assert x.a.ndim>=2 and y.a.ndim>=2 and x.a.shape[-1]==y.a.shape[-2]
         left=np.bitwise_or.reduce(x.a,axis=-1,keepdims=True)
-        right=np.bitwise_or.reduce(y.a,axis=-2,keepdims=True)
+        if all(step==0 for step in y.a.strides) and y.a.size and not y.a.flat[0]:
+            right=static((*y.a.shape[:-2],1,y.a.shape[-1]))
+        else:
+            right=np.bitwise_or.reduce(y.a,axis=-2,keepdims=True)
         z=left|right
         if k=='MatMulInteger':
             assert len(X)==4
@@ -271,7 +288,8 @@ def prop(op,X):
     raise NotImplementedError((k,op.name,A))
 
 
-def audit(label,blob,digest):
+def audit(label,blob,digest,tag='smol',N=N,H=H):
+    assert 1<=N<=8 and H>=1
     m=o.load_model_from_string(blob)
     g=m.graph
     assert len(m.opset_import)==1 and 13<=m.opset_import[0].version<=17
@@ -280,7 +298,9 @@ def audit(label,blob,digest):
         if math.prod(t.dims)<=256 and t.data_type in (TYPE.INT32,TYPE.INT64,TYPE.BOOL):
             state[t.name]=T.c(o.numpy_helper.to_array(t))
         else:state[t.name]=T(static(tuple(t.dims)))
-    cfg=json.loads((CACHE/'smol-config.json').read_text())
+    cfgbuf=(CACHE/(tag+'-config.json')).read_bytes()
+    assert hashlib.sha256(cfgbuf).hexdigest()==META[tag]['files']['config.json'][2]
+    cfg=json.loads(cfgbuf)
     heads=cfg['num_key_value_heads']
     width=cfg['hidden_size']//cfg['num_attention_heads']
     vocab=cfg['vocab_size']
@@ -288,6 +308,10 @@ def audit(label,blob,digest):
     input_shapes={'position_ids':(1,N),'input_ids':(1,N),'attention_mask':(1,H+N)}
     for t in g.input:
         assert t.name not in state
+        specs=input_shapes.get(t.name,past)
+        ds=t.type.tensor_type.shape.dim
+        assert len(ds)==len(specs)
+        assert all(not x.HasField('dim_value') or x.dim_value==n for x,n in zip(ds,specs))
         if t.name=='input_ids':
             state[t.name]=T((1<<np.arange(N))[None,:])
         else:

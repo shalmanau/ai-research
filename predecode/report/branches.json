@@ -1,0 +1,72 @@
+{
+  "doc": 126,
+  "current": " let",
+  "replacement": " us",
+  "ref": " not forget that we are not alone in",
+  "eligible": 32,
+  "groups": {
+    " not do it! We must be honest": [
+      " the",
+      " is",
+      " this",
+      " one"
+    ],
+    " not forget that we are not alone in": [
+      " of",
+      " to",
+      " in",
+      " they",
+      " be",
+      " or"
+    ],
+    " not be afraid of the truth. We": [
+      " and",
+      " a",
+      " that",
+      " for",
+      " are",
+      " with",
+      " word",
+      " all"
+    ],
+    " not forget that we are not the only": [
+      " it",
+      " was",
+      " not"
+    ],
+    " not be afraid of the truth!\n": [
+      " on"
+    ],
+    " not forget that our lives are not just": [
+      " as",
+      " his",
+      " have"
+    ],
+    " not be so naive, for we know": [
+      " at"
+    ],
+    " not! We must be truthful, and": [
+      " from"
+    ],
+    " not be afraid of the consequences. We": [
+      " had"
+    ],
+    " not be afraid of telling lies, for": [
+      " by"
+    ],
+    " not be afraid of the consequences!\n": [
+      " but"
+    ],
+    " not be afraid of telling lies. We": [
+      " what"
+    ],
+    " not, my friend, for the truth": [
+      " were"
+    ]
+  },
+  "repeated": [
+    " and",
+    " of",
+    " the"
+  ]
+}

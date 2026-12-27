@@ -159,4 +159,4 @@ def main(files):
     out=Path('results');out.mkdir(exist_ok=True)
     for k in summaries:
         dump(out/(k+'-summary.csv'),summaries[k]);dump(out/(k+'-documents.csv'),documents[k])
-if __name__=='__main__':main(sys.argv[1:] or [f for k in ('dc','dd','de') for f in Path('data').glob(k+'*/'+k+'-*.json.gz')])
+if __name__=='__main__':main(sys.argv[1:] or [f for k in ('dc','dd','de') for f in sorted(Path('data').glob('*/'+k+'-*.json.gz'))])

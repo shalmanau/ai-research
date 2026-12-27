@@ -252,6 +252,7 @@ def main():
     run("publish_factor.py")
     if Path("factor_results").is_dir():
         run("factor_report.py")
+        run("factor_view.py", "--check")
     run("build_converter.py")
     run("channel_thresholds.py")
     run("locate_report.py")

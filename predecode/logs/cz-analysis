@@ -19,4 +19,14 @@ ragged 192 eight_flip=0 eight_drift=0 reject=42 positions_over_1e3=930 identical
 dblocal/db-smol.json.gz db 96 fresh  link True
 base 96 eligible=89 cache=96 changed=20 changed_by_step=10|6|2|2 eligible_rate_ci=[15.04,32.18] tie=0
 local 96 eligible=96 cache=0 changed=0 changed_by_step=0|0|0|0 eligible_rate_ci=[0.00,3.85] tie=0
-audited 6 files 2048 arms x documents, 26 paired tests
+dbverify/cz-medium.json.gz cz 192 fresh 8 link True
+base 192 two_double=5 two_cycle=3 two_flip=17 two_drift=192 eight_flip=14 eight_drift=192 reject=94 positions_over_1e3=1536 identical=0 bonus_only=15
+common 32 two_double=1 two_cycle=0 two_flip=1 two_drift=32 eight_flip=3 eight_drift=32 reject=14 positions_over_1e3=256 identical=0 bonus_only=3
+local 192 two_double=0 two_cycle=0 two_flip=0 two_drift=0 eight_flip=0 eight_drift=0 reject=30 positions_over_1e3=918 identical=0 bonus_only=6
+dbverify/db-qwen.json.gz db 96 fresh  link False
+base 96 eligible=84 cache=96 changed=18 changed_by_step=8|3|2|5 eligible_rate_ci=[14.01,31.35] tie=0
+local 96 eligible=95 cache=0 changed=0 changed_by_step=0|0|0|0 eligible_rate_ci=[0.00,3.89] tie=0
+dbverify/db-smol.json.gz db 96 fresh  link False
+base 96 eligible=90 cache=96 changed=26 changed_by_step=11|6|4|5 eligible_rate_ci=[20.54,38.96] tie=0
+local 96 eligible=95 cache=0 changed=0 changed_by_step=0|0|0|0 eligible_rate_ci=[0.00,3.89] tie=0
+audited 9 files 2848 arms x documents, 36 paired tests

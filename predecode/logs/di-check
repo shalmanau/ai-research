@@ -1,0 +1,6 @@
+1.0 all n 192 L>1% 47 [18.94,31.02] max 0.14074168089982272 doc 3928 single 32 partial forced 68 exact 1536 / 1536
+1.0 ordinary n 181 L>1% 44 [18.64,31.05] max 0.14074168089982272 doc 3928 single 29 partial forced 63 exact 1448 / 1448
+0.8 all n 192 L>1% 60 [25.12,38.12] max 0.1852066653401726 doc 3928 single 51 partial forced 95 exact 1536 / 1536
+0.8 ordinary n 181 L>1% 57 [25.17,38.58] max 0.1852066653401726 doc 3928 single 48 partial forced 89 exact 1448 / 1448
+0.5 all n 192 L>1% 66 [28.02,41.34] max 0.218072147633659 doc 3928 single 56 partial forced 133 exact 1536 / 1536
+0.5 ordinary n 181 L>1% 63 [28.25,42.00] max 0.218072147633659 doc 3928 single 53 partial forced 126 exact 1448 / 1448

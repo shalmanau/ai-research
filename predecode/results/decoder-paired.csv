@@ -25,3 +25,13 @@ czmain/cz-smol.json.gz,cz,smol,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_doubl
 czmain/cz-smol.json.gz,cz,smol,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_cycle,192,11,0,0.0009765625
 dblocal/db-smol.json.gz,db,smol,AMD EPYC 9V74 80-Core Processor,1.24.4,1,cache,96,96,0,2.524354896707238e-29
 dblocal/db-smol.json.gz,db,smol,AMD EPYC 9V74 80-Core Processor,1.24.4,1,changed,89,20,0,1.9073486328125e-06
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_flip,192,17,0,1.52587890625e-05
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_drift,192,192,0,3.1861838222649046e-58
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,eight_flip,192,14,0,0.0001220703125
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,reject,192,69,5,1.8345664258432237e-15
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_double,192,5,0,0.0625
+dbverify/cz-medium.json.gz,cz,medium,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,2,two_cycle,192,3,0,0.25
+dbverify/db-qwen.json.gz,db,qwen,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,1,cache,96,96,0,2.524354896707238e-29
+dbverify/db-qwen.json.gz,db,qwen,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,1,changed,84,18,0,7.62939453125e-06
+dbverify/db-smol.json.gz,db,smol,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,1,cache,96,96,0,2.524354896707238e-29
+dbverify/db-smol.json.gz,db,smol,Intel(R) Xeon(R) CPU @ 2.20GHz,1.24.4,1,changed,90,26,0,2.9802322387695312e-08

@@ -30,6 +30,16 @@
 <div><h2>Что здесь проверено</h2><p id="gStudy"></p>
 <p>При раздельных шкалах две версии памяти в этом сравнении совпали побитно. При сравнении разных размеров блока может дополнительно измениться порядок вычислений внутри внимания.</p>
 <p><a href="#future">Другой эффект — два самоподтверждающихся ответа →</a></p></div></div>
+<details class="gAudit" id="many"><summary>Ещё один текст. Все 32 догадки отвергнуты, у фразы «let us» 13 продолжений</summary>
+<div class="branchBody">
+<p>Выбери одно из 32 слов. У всех одинаковый исход проверки. Модель удаляет догадку, печатает «us» и ещё восемь токенов. Здесь показан текст с самым большим числом продолжений из 32 проверенных документов.</p>
+<div id="manyChoices" class="buttons"></div>
+<div class="manyResult" aria-live="polite">
+<div class="key" id="manyTitle"></div><div id="manyText"></div>
+<div class="key">При чистой памяти</div><div id="manyClean"></div>
+</div>
+<p class="fine" id="manyNote"></p>
+</div></details>
 <details class="gAudit"><summary>Проверить выбранный пример по хешам и номерам токенов</summary><div id="gEvidence" class="mono"></div></details>
 </section>
 

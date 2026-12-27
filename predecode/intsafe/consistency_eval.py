@@ -191,6 +191,6 @@ def analyze(files):
     dump(out/'decoder-audit.csv',stats);dump(out/'decoder-paired.csv',paired);dump(out/'decoder-documents.csv',allrows)
     print('audited',len(raw),'files',len(allrows),'arms x documents,',len(paired),'paired tests')
 def main():
-    files=sys.argv[1:] or [f for k in 'cz da db'.split() for f in Path('data').glob(k+'*/'+k+'-*.json.gz')]
+    files=sys.argv[1:] or [f for k in 'cz da db'.split() for f in sorted(Path('data').glob('*/'+k+'-*.json.gz')) if f.parent.name.startswith(k) or f.parent.name=='dbverify']
     analyze(files)
 if __name__=='__main__':main()

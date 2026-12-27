@@ -60,3 +60,11 @@ czmain/cz-smol.json.gz,smol,674,double,0.022371292114257812,1431,1048576
 czmain/cz-smol.json.gz,smol,1837,double,0.16472399234771729,195,1048576
 czmain/cz-smol.json.gz,smol,4940,cycle,0.1682109832763672,191,1048576
 czmain/cz-smol.json.gz,smol,2695,cycle,0.03918266296386719,817,1048576
+dbverify/cz-medium.json.gz,medium,4778,double,0.0003204345703125,99865,1048576
+dbverify/cz-medium.json.gz,medium,2004,double,0.1788034439086914,179,1048576
+dbverify/cz-medium.json.gz,medium,2024,double,0.005489349365234375,5830,1048576
+dbverify/cz-medium.json.gz,medium,3363,cycle,0.07764816284179688,413,1048576
+dbverify/cz-medium.json.gz,medium,160,double,0.047725677490234375,671,1048576
+dbverify/cz-medium.json.gz,medium,3541,cycle,0.08844757080078125,362,1048576
+dbverify/cz-medium.json.gz,medium,2341,double,0.0916433334350586,350,1048576
+dbverify/cz-medium.json.gz,medium,3713,cycle,0.008373260498046875,3822,1048576

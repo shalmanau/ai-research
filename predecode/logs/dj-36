@@ -1,0 +1,17 @@
+DJ 36 docs 48 1.8722
+DJ 36 aligned 67f94f641a039533e846f1c429d21be46a9601bc458109db1d1a5e7e5f310c9f 96.837
+DJ 36 1 different [('base', 1), ('aligned', 0)] 129.4473
+DJ 36 2 different [('base', 2), ('aligned', 0)] 172.5677
+DJ 36 4 different [('base', 3), ('aligned', 0)] 210.2446
+DJ 36 8 different [('base', 3), ('aligned', 0)] 246.8547
+DJ 36 12 different [('base', 4), ('aligned', 0)] 310.585
+DJ 36 16 different [('base', 6), ('aligned', 0)] 361.3744
+DJ 36 20 different [('base', 8), ('aligned', 0)] 435.4872
+DJ 36 24 different [('base', 9), ('aligned', 0)] 476.4563
+DJ 36 28 different [('base', 10), ('aligned', 0)] 538.3455
+DJ 36 32 different [('base', 12), ('aligned', 0)] 597.2914
+DJ 36 36 different [('base', 12), ('aligned', 0)] 646.2111
+DJ 36 40 different [('base', 14), ('aligned', 0)] 692.8996
+DJ 36 44 different [('base', 16), ('aligned', 0)] 754.5861
+DJ 36 48 different [('base', 16), ('aligned', 0)] 800.4682
+DJ 36 done 800.6317
