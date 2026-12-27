@@ -1,0 +1,72 @@
+{
+  "name": "kin8nm",
+  "n": 16384,
+  "digest": "bd24c1bb46ed1bf86714e6c62359f35b56d177896b026daf376a9b4b9dcdc6f3",
+  "seed_x": 30751,
+  "seed_dither": 30752,
+  "max_residual": 4.440892098500626e-16,
+  "iterations": 16,
+  "rho": 0.47380706401685235,
+  "seconds": 74.94608953100033,
+  "cpu": 58.910657867,
+  "rms": 0.007880961789776061,
+  "summary": {
+    "base_ms": {
+      "mean": 1.0038255279159012,
+      "se": 0.0030055116802334527,
+      "sha256": "79a51df8ae4ddd287697932bb8e08a0efa3f8c1cc527abf56d1ed89612dbc2d3"
+    },
+    "dither_mse": {
+      "mean": 6.234716058268352e-05,
+      "se": 2.653866672966051e-07,
+      "sha256": "3f17978855986f2a7aa59c29f7c5e6067ef05a7982486ef0f7658d772c0ba441"
+    },
+    "clip": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "fixed20_upper": {
+      "mean": 0.00030517578125,
+      "se": 0.00013646209635363225,
+      "sha256": "ff9b6410c4a5ae77ebb9f9a531303f06d613ef596756f398776773b342730782",
+      "eb_width": 0.0012323710933578704
+    },
+    "fixed20_miss": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "fixed20_tie": {
+      "mean": 0.00030517578125,
+      "se": 0.00013646209635363225,
+      "sha256": "52c5cebe13791e04c5a16878834aa8860935d51765f9803ada75333689033916"
+    },
+    "fixed20_ratio_below_one": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "binary16_upper": {
+      "mean": 0.00274658203125,
+      "se": 0.00040888609180762245,
+      "sha256": "e401f40deeaf854278b1fc74e552e24de7bbb451953fa3cc323a94c7b072ebf3",
+      "eb_width": 0.0021343075701326713
+    },
+    "binary16_miss": {
+      "mean": 0.00201416015625,
+      "se": 0.00035027768783086466,
+      "sha256": "b535419bb6221d01e58923230874182eca1f1521b33f55537ac770a6b65e4caa"
+    },
+    "binary16_tie": {
+      "mean": 0.000732421875,
+      "se": 0.0002113609907821324,
+      "sha256": "dc70685894eade03cfb8e0b0b6206b2928f96b1b9285e81ff14fcf6d9afd61dc"
+    },
+    "binary16_ratio_below_one": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    }
+  }
+}

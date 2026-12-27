@@ -1,0 +1,41 @@
+>>> fetch_encoder minilm
+cache/minilm/tokenizer.json 9081518 2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8
+cache/minilm/onnx/model_quint8_avx2.onnx 118453870 98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f
+>>> fetch_corpora de-en en-es en-ru
+cache/data/news-commentary-v18.de-en.tsv.gz 52460833 6f64ee6c0f6814dbe6c7f3fbe6f7afe2d2bc291a17112ac4d474fe31461dc73e
+cache/data/news-commentary-v18.en-es.tsv.gz 58037986 c71b19860c1ee906ef9b8629bf5c779d10d0c84c6e61f9c895fc364f2b7f14e7
+cache/data/news-commentary-v18.en-ru.tsv.gz 56058516 59a39efcd4e6cdc8dd3d03b5790762f940ce3dc6ea2ae1b0a816e84a18db0b7b
+>>> make_features minilm
+>>> decision_screen
+MATCH decision/summary.csv
+>>> holdout
+>>> confirm --calibrate --confirm
+>>> reference_check
+>>> confirm_analyze
+MATCH transfer/primary.csv
+MATCH transfer/summary.csv
+MATCH transfer/by_type.csv
+MATCH transfer/per_seed.csv
+MATCH ARRAYS transfer/de_scores.npz maximum finite absolute difference 0.0
+MATCH ARRAYS transfer/es_scores.npz maximum finite absolute difference 0.0
+MATCH ARRAYS transfer/ru_scores.npz maximum finite absolute difference 0.0
+>>> fetch_encoder minilm
+cache/minilm/tokenizer.json 9081518 2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8
+cache/minilm/onnx/model_quint8_avx2.onnx 118453870 98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f
+>>> fetch_corpora ragtruth
+cache/ragtruth/response.jsonl 21458735 e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073
+cache/ragtruth/source_info.jsonl 15117971 0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b
+>>> rag_data --parts screen test --encode
+>>> rag_score --parts screen test
+>>> rag_analyze
+MATCH ragtruth/screen_summary.csv
+MATCH ragtruth/screen_seeds.csv
+MATCH ARRAYS ragtruth/screen_scores.npz maximum finite absolute difference 0.0
+MATCH ragtruth/test_summary.csv
+MATCH ragtruth/test_seeds.csv
+MATCH ARRAYS ragtruth/test_scores.npz maximum finite absolute difference 0.0
+>>> consensus
+MATCH consensus/screen_prevalence.csv
+MATCH consensus/screen_primary_cases.csv
+MATCH consensus/test_prevalence.csv
+MATCH consensus/test_primary_cases.csv

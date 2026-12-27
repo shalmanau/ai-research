@@ -1,0 +1,31 @@
+fd01	oa	25	relevance	quantization uniform quantizer subtractive discrete dither digital quantization error independent Schuchman Wannamaker
+fd02	oa	25	relevance	discrete dither quantization subtractive finite precision reconstruction binary limited random bits
+fd03	oa	25	relevance	subtractive dither error independence finite resolution quantization noise discrete signal additive model
+fd04	oa	25	relevance	digital dither discrete quantizer universal quantization seed noise finite precision Schuchman error
+fd05	oa	25	relevance	neural network inference activation quantization subtractive dither per activation randomized shift noise compensation
+fd06	oa	25	relevance	subtractive dithering low-precision neural inference activation integer matrix product bias correction
+fd07	oa	25	relevance	discrete uniform dither quantization noise dependent quantization cells error coupling
+fd08	oa	25	relevance	Jacobian determinant total variation convergence pushforward Monte Carlo numerical ODE quantized trajectories
+fd09	oa	25	relevance	approximation diffusion model quantization total variation deterministic probability flow ODE
+fd10	oa	25	relevance	dithering normalizing flows quantization dequantization uncertainty volume
+fd11	oa	25	relevance	conditional mixed integer programming validity Gomory Johnson cut subadditive lattice functions two slope theorem
+fd12	oa	25	relevance	many to one map transfer operator preimages multiplicity convergence Wasserstein total variation deterministic maps
+fd13	oa	25	relevance	counterexample convergence densities Euler scheme non smooth discontinuous drift distribution total variation
+fd14	oa	25	relevance	importance sampling finite precision likelihood proposal quantization bias overlap effective sample size
+fd15	oa	25	relevance	Euler discretization ODE total variation neural flow matching sampling Jacobian error
+fd16	axpage	32	relevance	"subtractive dither" AND "quantization"
+fd17	axpage	32	relevance	"quantization" AND "total variation" AND "flow matching"
+fd18	axpage	32	relevance	"quantization" AND "Jacobian" AND "normalizing flows"
+fd19	axpage	32	relevance	"dither" AND "stochastic rounding" AND "neural"
+fd20	axpage	32	relevance	"uniform noise" AND "subtractive dithering"
+fd21	axpage	32	relevance	"activation quantization" AND "flow matching"
+fd22	axpage	32	relevance	"low-bit" AND "world models"
+fd23	axpage	32	relevance	"deterministic sampler" AND "quantization"
+fd24	axpage	32	relevance	"universality" AND "volume-preserving" AND "flow"
+fd25	axpage	32	relevance	"importance sampling" AND "quantized" AND "normalizing flows"
+fd26	axpage	32	relevance	"discrete dither" AND "quantization"
+fd27	axpage	32	relevance	"Jacobian" AND "multiplicity" AND "total variation"
+fd28	or	32	relevance	subtractive dither neural network quantization
+fd29	or	32	relevance	activation quantization flow matching
+fd30	or	32	relevance	total variation convergence flow matching
+fd31	or	32	relevance	low bit world models

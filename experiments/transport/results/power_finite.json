@@ -1,0 +1,72 @@
+{
+  "name": "power",
+  "n": 16384,
+  "digest": "18120fb0c5381ccc5c962ce306bc4c715498ae5eef88f39d65607ede9b71a870",
+  "seed_x": 30751,
+  "seed_dither": 30752,
+  "max_residual": 8.881784197001252e-16,
+  "iterations": 19,
+  "rho": 0.5767455098919393,
+  "seconds": 73.88509349299966,
+  "cpu": 57.075600114,
+  "rms": 0.005184802822121055,
+  "summary": {
+    "base_ms": {
+      "mean": 0.9925133896359816,
+      "se": 0.00479065870188553,
+      "sha256": "98ac12794f89e9b236ae6fe51b1ccf7ee594f40a93c2d767913678079e6789c0"
+    },
+    "dither_mse": {
+      "mean": 2.6680923894601057e-05,
+      "se": 1.9821003649634743e-07,
+      "sha256": "6c23101df302e9704848327c6e9e197be7d3cf7ec63ebda5cd42fa6ae1d24dc0"
+    },
+    "clip": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "fixed20_upper": {
+      "mean": 0.000244140625,
+      "se": 0.00012205913543524188,
+      "sha256": "2d7acb7d3ebde2f8525cd403709bc5dd927cf0dbb75718a99220f57fb4b75d6a",
+      "eb_width": 0.001184686028743024
+    },
+    "fixed20_miss": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "fixed20_tie": {
+      "mean": 0.000244140625,
+      "se": 0.00012205913543524188,
+      "sha256": "dab9c14d4f6124a8b2ec83a9be8c7a4b8c48b5f4ac98809af2b0553e3c476781"
+    },
+    "fixed20_ratio_below_one": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    },
+    "binary16_upper": {
+      "mean": 0.000732421875,
+      "se": 0.0002113609907821324,
+      "sha256": "238bd7114c6cff4865a5768c0b27b4a49e8c1e3a22fdf0faac9e87fc1e915ee0",
+      "eb_width": 0.0014803450093214456
+    },
+    "binary16_miss": {
+      "mean": 0.00054931640625,
+      "se": 0.00018306075707880047,
+      "sha256": "6014544dae838394aa652a90247d7fcea4ffebcd8479f87c91844efa4b0070da"
+    },
+    "binary16_tie": {
+      "mean": 0.00018310546875,
+      "se": 0.000105709538690041,
+      "sha256": "09e0dc409c75fa760cf1f3be76d30184059d7997fca55fad1c55524b1d834104"
+    },
+    "binary16_ratio_below_one": {
+      "mean": 0.0,
+      "se": 0.0,
+      "sha256": "fa43239bcee7b97ca62f007cc68487560a39e19f74f3dde7486db3f98df8e471"
+    }
+  }
+}
