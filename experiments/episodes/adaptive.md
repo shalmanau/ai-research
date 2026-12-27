@@ -2,6 +2,8 @@
 
 We use the conventions of [the minimum fixed list](minimal.md). The first round requires just the probabilities that windows of length $k$ or $k+1$ contain only ones. A second round restricted to a data-dependent subinterval suffices for the full sharp endpoints in the presence of exact singletons. This procedure makes no use of trajectory observations.
 
+The lower inequality follows by applying [Eryılmaz’s short-horizon identity](https://dml.cz/bitstream/handle/10338.dmlcz/145891/AplMat_61-2016-5_3.pdf) on overlapping blocks of length at most $2k$. The upper inequality is a [Hunter tree bound](https://doi.org/10.2307/3212481). The question addressed below is whether both can be attained globally, for each compatible pair of lists. See [prior art](../../literature/run_review.md).
+
 ## A linear-size measurement family with a closed-form answer
 
 For $0\le i\le H-k$, write

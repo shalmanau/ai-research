@@ -2,6 +2,8 @@
 
 This is a candidate theorem and proof for internal review. The underlying disjunctive maximum-flow formula is **prior work**. It is Theorem 1 (OR-Quant) of [Ma, Zheng and Kingsford, 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC8892959/), DOI [10.1089/cmb.2021.0444](https://doi.org/10.1089/cmb.2021.0444). We found the precise match after deriving an equivalent pair of flow computations during E1. We study which measurements are needed to instantiate these computations for runs in a binary sequence.
 
+The short-horizon identity for $H\le 2k$ is [Eryılmaz (2009), as reproduced by Salehi (2016), Eq. 2.3](https://dml.cz/bitstream/handle/10338.dmlcz/145891/AplMat_61-2016-5_3.pdf). See [scope and prior art](../../literature/run_review.md).
+
 ## Observation model
 
 Take any joint law of $X_0,\ldots,X_{H-1}$ in $\{0,1\}^H$. For example, $X_t=1$ when a real process strictly exceeds a fixed tolerance $u$. For each contiguous interval let
