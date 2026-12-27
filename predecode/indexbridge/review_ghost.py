@@ -318,7 +318,10 @@ def summarize_db(data):
                         'drift_vs_reset','both_exact_reset','special','special_before','zero_gap')}
     x['ordinary_only']={key:rate(ords,key) for key in ('cache','changed','first_changed')}
     x['cz_link']={key:rate(ref,key) for key in ('clean_any','clean_both_at_first')}
-    x.update(eligible_changed_steps=[sum(v['changed'] and v['steps']==n for v in zz) for n in range(1,5)],
+    x.update(indistinguishable_earliest_loss=sum(v['first_changed'] for v in zz)/(2*len(zz)) if zz else None,
+        indistinguishable_trace_loss=sum(v['changed'] for v in zz)/(2*len(zz)) if zz else None,
+        indistinguishable_mean_tv=sum(v['initial_tv'] for v in zz)/(2*len(zz)) if zz else None,
+        eligible_changed_steps=[sum(v['changed'] and v['steps']==n for v in zz) for n in range(1,5)],
         first_change_from_cz=[sum(v['clean_first']==n for v in ref) for n in range(1,5)],
         success_cells=quantiles(v['cells'] for v in zz),
         first_layer=sorted(Counter(v['first_layer'] if v['first_layer'] is not None else 'same' for v in zz).items()),
@@ -464,6 +467,23 @@ def run():
                 outcomes[key]=dict(smol=len(sets[0]),qwen=len(sets[1]),both=len(sets[0]&sets[1]))
             overlaps[arm]=dict(n=len(labels),outcomes=outcomes)
         result['common_documents']=overlaps
+        paired_cases={}
+        for i in common:
+            states=[c[i]['arms']['base']['two'] for c in C]
+            if all(len(x['fixed'])>=2 for x in states):kind='double'
+            elif all(x['cycles'] for x in states):kind='cycle'
+            else:continue
+            u=[]
+            for tag,c,t in zip(('smol','qwen'),C,states):
+                tok=Tokenizer.from_file(str(CACHE/(tag+'-tokenizer.json')))
+                doc=next(text for row,text in ordered if row==i)
+                ids=tok.encode(doc,add_special_tokens=False).ids
+                witness=t['fixed'] if kind=='double' else t['cycles'][0]
+                u.append((tok.decode(ids[:32]),tok.decode([c[i]['a']]),{tok.decode([k]) for k in witness}))
+            x,y=u
+            paired_cases[i]=dict(kind=kind,same_text_context=x[0]==y[0],same_a=x[1]==y[1],
+                same_pair=x[2]==y[2],common_candidate_text_count=len(x[2]&y[2]))
+        result['cross_model_witnesses']=paired_cases
     return result
 
 

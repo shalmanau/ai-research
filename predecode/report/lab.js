@@ -42,7 +42,7 @@ function showObs(which){
   if(cpu)mode=$('source').value;else{set=$('source').value;mode=set==='hw'?'channel':'lead_zero';choices()}
   refresh()
  };
- txt('obsTag',cpu?'01  /  Измерение  ·  MiniLM  ·  GLUE RTE':'02  /  Вмешательство  ·  MiniLM  ·  MNLI');
+ txt('obsTag',cpu?'03  /  Измерение  ·  MiniLM  ·  GLUE RTE':'04  /  Вмешательство  ·  MiniLM  ·  MNLI');
  txt('obsTitle',cpu?'Одна модель. 277 одинаковых ответов.':'Один канал меняет сотни решений.');
  txt('obsLead',cpu?'Модель проверяет, следует ли утверждение из текста. Переключи режим CPU или переставь слагаемые. У модели те же численные веса, и все примеры идут в одном порядке.':'В изменённой модели допускаем ошибку только в одной координате одного слоя. Выбери «EPYC», чтобы заменить эту ошибку откликом на полный ноль или вычесть его.');
  html('obsNotes',cpu?
@@ -125,7 +125,7 @@ function pairs(){
  html('partner',z===255&&y?'<h2>Сосед — вход № '+((y+128)/255)+'</h2><p>('+nf(y)+' + 128) / 255 = '+(who+1)+'</p>':y===0?'<h2>Сосед не виден</h2><p>Линейная поправка точно погасила сумму. Выбери насыщение и выставь 255.</p>':'<h2>Ошибка есть</h2><p>Формула с постоянной 128 работает при коде 255.</p>');
  const res=[['1.24.4 / EPYC','cy-amd.json.gz'],['1.24.4 / Xeon','cy-old.json.gz'],['1.32.0 / Xeon','cy-new.json.gz']];
  html('pairReal','<p>Совпало с прогнозом по восстановленным парам, включая режимы с флагом точности.</p>'+res.map(([a,b],j)=>{
-  const y=data.pairs.slice(112*j,112*(j+1)),cells=y.reduce((s,z)=>s+Number(z.cells),0),err=y.reduce((s,z)=>s+Number(z.wrong),0);
+  const y=data.pairs.filter(v=>v.file===b),cells=y.reduce((s,z)=>s+Number(z.cells),0),err=y.reduce((s,z)=>s+Number(z.wrong),0);
   return '<div class="rowStat"><span>'+a+'</span><b>'+nf(cells-err)+' / '+nf(cells)+'</b></div>'
  }).join(''))
 }
@@ -252,7 +252,7 @@ function tree(){
 function future(){
  if(!data.cz)return;
  const q=data.cz;
- html('futureView','<div class="intro"><div class="over">06 &nbsp; / &nbsp; Измерение &nbsp; · &nbsp; Сравнение при одном размере входа</div><h1>Будущее меняет решение модели</h1><p class="lead">Предложи один токен жадному декодеру. Он должен проверить его, глядя только на прошлое. Здесь сохранены результаты реальных вызовов для трёх разных догадок из одного состояния.</p></div><div class="panel"><div class="tool split"><select id="futureCase" aria-label="Пример из эксперимента"></select><div class="buttons" id="futureMode"><button data-local="0">Исходная проверка</button><button data-local="1">Отдельные шкалы</button></div></div><div class="duo"><div><div class="key">Предложенные токены</div><div class="buttons" style="margin:22px 0" id="futureChoices"></div><div id="futureMap"></div><p class="fine" style="margin-top:14px">Знак ␣ обозначает пробел. Число справа — разница между двумя наибольшими логитами. Условие принятия — совпадение номера токена с максимумом до округления.</p></div><div class="ink"><div class="key">Кандидат → прогноз</div><h2 style="margin-top:18px;font-size:31px;color:var(--lime);overflow-wrap:anywhere" id="fPath"></h2><p id="fExplain"></p><button id="fStep">Предложить прогноз ещё раз</button></div></div></div><div class="notes"><div><h2>Что здесь неизменно</h2><p>Одна и та же модель получает кэш первых 32 токенов, затем текущий токен и догадку. По первой из этих двух позиций она оценивает следующую. Меняется только догадка. Размеры всех тензоров и маска прежние. Случайного выбора нет.</p><p>Из-за общей шкалы квантизации будущее способно поменять округление уже видимого входа. На экране показаны специально отобранные свидетели. Это не случайная выборка примеров для оценки частоты.</p></div><div><h2>Что означает цикл</h2><p>При повторном предложении результата из одного и того же состояния две догадки могут бесконечно сменять друг друга. Обычный последовательный генератор не обязан зацикливаться. Два разных токена, каждый из которых подтверждает сам себя, означают другую форму сбоя.</p><p>Отдельные шкалы устраняют зависимость от содержания суффикса в проверенном окне. Совпадение разных по размеру вызовов требует дополнительных условий.</p></div></div>');
+ html('futureView','<div class="intro"><div class="over">02 &nbsp; / &nbsp; Измерение &nbsp; · &nbsp; Сравнение при одном размере входа</div><h1>Будущее меняет решение модели</h1><p class="lead">Предложи один токен жадному декодеру. Он должен проверить его, глядя только на прошлое. Здесь сохранены результаты реальных вызовов для трёх разных догадок из одного состояния.</p></div><div class="panel"><div class="tool split"><select id="futureCase" aria-label="Пример из эксперимента"></select><div class="buttons" id="futureMode"><button data-local="0">Исходная проверка</button><button data-local="1">Отдельные шкалы</button></div></div><div class="duo"><div><div class="key">Предложенные токены</div><div class="buttons" style="margin:22px 0" id="futureChoices"></div><div id="futureMap"></div><p class="fine" style="margin-top:14px">Знак ␣ обозначает пробел. Число справа — разница между двумя наибольшими логитами. Условие принятия — совпадение номера токена с максимумом до округления.</p></div><div class="ink"><div class="key">Кандидат → прогноз</div><h2 style="margin-top:18px;font-size:31px;color:var(--lime);overflow-wrap:anywhere" id="fPath"></h2><p id="fExplain"></p><button id="fStep">Предложить прогноз ещё раз</button></div></div></div><div class="notes"><div><h2>Что здесь неизменно</h2><p>Одна и та же модель получает кэш первых 32 токенов, затем текущий токен и догадку. По первой из этих двух позиций она оценивает следующую. Меняется только догадка. Размеры всех тензоров и маска прежние. Случайного выбора нет.</p><p>Из-за общей шкалы квантизации будущее способно поменять округление уже видимого входа. На экране показаны специально отобранные свидетели. Это не случайная выборка примеров для оценки частоты.</p></div><div><h2>Что означает цикл</h2><p>При повторном предложении результата из одного и того же состояния две догадки могут бесконечно сменять друг друга. Обычный последовательный генератор не обязан зацикливаться. Два разных токена, каждый из которых подтверждает сам себя, означают другую форму сбоя.</p><p>Отдельные шкалы устраняют зависимость от содержания суффикса в проверенном окне. Совпадение разных по размеру вызовов требует дополнительных условий.</p></div></div>');
  list('futureCase',q.map((x,i)=>[i,x.title+' · № '+x.id]));
  let idx=0,local=0,a=0,path=[];
  const word=s=>s.replaceAll(' ','␣').replaceAll('\n','↵');
@@ -278,14 +278,54 @@ function future(){
  function reset(){idx=+$('futureCase').value;local=0;a=q[idx].first;path=[];render()}
  $('futureCase').onchange=reset;document.querySelectorAll('#futureMode button').forEach(b=>b.onclick=()=>{local=+b.dataset.local;path=[];render()});reset()
 }
+function ghost(){
+ const tests=data.db;
+ let m=0,idx=0,sep=0,step=5;
+ list('gSet',tests.map((v,i)=>[i,v.title]));
+ const ws=s=>s.replaceAll('\n','↵').replaceAll('\r','↵').replaceAll('\t','⇥');
+ const unit=s=>escapeText(ws(s).replaceAll(' ','␣'));
+ function show(){
+  const test=tests[m],card=test.items[idx],q=sep?card.local:card.observed,u=card.names;
+  const [eligible,changed,total]=test.stats[sep?'local':'base'],n=q.later[0].length;
+  step=Math.min(step,n);
+  const same=q.kv[0]===q.kv[1];
+  press('gMode',document.querySelector('[data-g="'+sep+'"]'));
+  txt('gCurrent',ws(u[0]).trim()||'␣');txt('gSameKey','одинаковый вход');
+  html('gArms',[0,1].map(k=>{
+   const full=q.later[k].slice(0,step),last=full.pop();
+   const orig=escapeText(ws(u[0]+u[1]+full.join('')).trimStart());
+   const mark=last===undefined?'':'<em class="'+(!same&&step===n?'different':'match')+'">'+escapeText(ws(last))+'</em>';
+   return '<div class="gArm"><div class="key">Путь '+(k?'Б':'А')+'</div><div class="gLine"><del>'+unit(u[2+k])+'</del><span>→</span><b>'+unit(u[1])+'</b></div><div class="fine">Отклонено → напечатано</div><div class="gKv">Кэш &nbsp;'+q.kv[k].slice(0,10)+'…</div><div class="gAnswer" id="gAns'+k+'">'+orig+mark+'</div></div>'
+  }).join(''));
+  txt('gExplanation',same?'Содержимое кэша совпало побитно.':step<n?'Текст совпадает. Записи в кэше уже разные.':'Одинаковое исправление дало разные продолжения.');
+  txt('gCell',nf(q.cells)+' отличий в кэше');
+  html('gTotal',total+' <span>/ '+eligible+'</span>');
+  $('gGrid').setAttribute('aria-label',total+' расхождений среди '+eligible+' подходящих из '+test.count+' текстов');
+  html('gGrid',Array.from({length:test.count},(_,i)=>'<i class="'+(i<total?'flip':i<eligible?'ok':'excluded')+'"></i>').join(''));
+  html('gCountText','<div>За четыре шага &nbsp; <b>'+pct(total/eligible)+'</b></div><div>Различия в кэше &nbsp; <b>'+changed+' / '+test.count+'</b></div><div class="gMuted">Вне сравнения &nbsp; '+(test.count-eligible)+'</div>');
+  $('gControl').replaceChildren(...Array.from({length:n+1},(_,i)=>{
+   const b=document.createElement('button');b.textContent=i?'+'+i:'После отказа';b.setAttribute('aria-pressed',String(i===step));b.onclick=()=>{step=i;show()};return b
+  }));
+  txt('gStepText','Показано последующих токенов — '+step+' из '+n+(sep?'':' до первого расхождения'));
+  txt('gStudy','Взяты '+test.count+' текстов LAMBADA. В обоих запусках предлагали второй и третий варианты по прогнозу модели. В сравнение вошли '+eligible+' текстов с двумя отказами и одинаковым исправлением. Один квадрат — один текст. Красные обозначают расхождение, серые исключены. Примеры в меню отобраны по расхождению с общей шкалой. Это записи запусков.');
+  html('gEvidence','Файл &nbsp; '+escapeText(test.file)+'<br>Документ &nbsp; '+card.id+'<br>Текущий токен, исправление, варианты А и Б &nbsp; '+card.ids.join(' · ')+'<br>Исходный кэш &nbsp; '+card.state+'<br>После обрезки А &nbsp; '+q.kv[0]+'<br>После обрезки Б &nbsp; '+q.kv[1]+'<br>Отрывы исправления от второго места &nbsp; '+q.gap.map(x=>nf(x,6)).join(' · ')+'<br>Логиты сразу после восстановления А &nbsp; '+q.reset[0]+'<br>Логиты сразу после восстановления Б &nbsp; '+q.reset[1]);
+ }
+ function select(){idx=+$('gCase').value;step=5;show()}
+ function reset(){m=+$('gSet').value;list('gCase',tests[m].items.map((r,i)=>[i,'Текст № '+r.id]));select()}
+ $('gNext').onclick=()=>{$('gCase').value=String((idx+1)%tests[m].items.length);select()};
+ $('gSet').onchange=reset;$('gCase').onchange=select;
+ document.querySelectorAll('#gMode button').forEach(b=>b.onclick=()=>{sep=+b.dataset.g;step=5;show()});
+ reset()
+}
+
 function route(){
  if(data.cz)$('futureTab').hidden=false;
  const hash=location.hash.slice(1);
- stage=['cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'cpu';
+ stage=['ghost','cpu','zero','pairs','token','tree',...(data.cz?['future']:[])].includes(hash)?hash:'ghost';
  const visible=['cpu','zero'].includes(stage)?'observations':stage+'View';
  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!==visible);
  document.querySelectorAll('nav a').forEach(a=>{let b=a.hash==='#'+stage;a.classList.toggle('active',b);if(b){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')});
- if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else future();
+ if(visible==='observations')showObs(stage);else if(stage==='pairs')pairs();else if(stage==='token')showTokens();else if(stage==='tree')tree();else if(stage==='ghost')ghost();else future();
  window.scrollTo(0,0)
 }
 window.addEventListener('hashchange',route);window.addEventListener('resize',grid);route();

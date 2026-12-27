@@ -69,6 +69,18 @@ with sync_playwright() as p:
             assert not errors,errors
         if page.locator("nav a[href='#ghost']").count():
             go('ghost');snapshot('ghost')
+            assert page.locator('#gAns0').inner_text()=="I don't think"
+            assert page.locator('#gAns1').inner_text()=="I don't know"
+            assert page.locator('#gGrid .flip').count()==20
+            page.click('#gControl button:first-child')
+            assert page.locator('#gAns0').inner_text()==page.locator('#gAns1').inner_text()
+            page.click('[data-g="1"]')
+            assert page.locator('#gGrid .flip').count()==0
+            assert page.locator('#gAns0').inner_text()==page.locator('#gAns1').inner_text()
+            page.click('#gNext')
+            assert page.locator('#gAns0').inner_text()==page.locator('#gAns1').inner_text()
+            page.click('[data-g="0"]')
+            assert page.locator('#gAns0').inner_text()!=page.locator('#gAns1').inner_text()
         if width>1000:
             checks=page.evaluate('''() => {
               let counter=0;

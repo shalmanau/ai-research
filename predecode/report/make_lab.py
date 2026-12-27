@@ -45,9 +45,11 @@ def make():
     assert sum(a['calls']==[12,111,12] and a['equal'] for a in whole['live'])>=42
     paired=table('results/cy-pairs.csv')
     assert sum(int(x['wrong']) for x in paired)==0 and sum(int(x['errors']) for x in paired)==2425912
-    whole['pairs']=[{k:v for k,v in x.items() if k not in ('file','seconds')} for x in paired]
-    extra=r/'cz-examples.json'
-    if extra.exists():whole['cz']=json.loads(extra.read_text())
+    whole['pairs']=[{k:v for k,v in x.items() if k!='seconds'} for x in paired]
+    from report.decoder_cards import gather
+    db,cz=gather()
+    if not db or not cz:raise RuntimeError('Missing completed DB or CZ files')
+    whole.update(db=db,cz=cz)
     text=(r/'lab.template').read_text()
     for pat,content in [('@@CSS@@',(r/'lab.css').read_text()),('@@SCRIPT@@',(r/'lab.js').read_text()),
                         ('@@DATA@@',json.dumps(whole,ensure_ascii=False,separators=(',',':'),allow_nan=False).replace('<','\\u003c'))]:

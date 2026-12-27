@@ -1,0 +1,176 @@
+{
+  "tag": "smol",
+  "complete": true,
+  "projection": [
+    576,
+    192
+  ],
+  "all": {
+    "n": 96,
+    "observed_layer0": 86,
+    "actual_v_changes": {
+      "0": 10,
+      "192": 86
+    },
+    "predicted_v_changes": {
+      "0": 10,
+      "192": 86
+    },
+    "count_match": 96,
+    "max_absolute_count_error": 0,
+    "range_control": {
+      "raw": {
+        "n": 96,
+        "equal": 66,
+        "tp": 59,
+        "tn": 7,
+        "fp": 3,
+        "fn": 27
+      },
+      "no_gamma": {
+        "n": 96,
+        "equal": 70,
+        "tp": 67,
+        "tn": 3,
+        "fp": 7,
+        "fn": 19
+      },
+      "no_rms": {
+        "n": 96,
+        "equal": 89,
+        "tp": 79,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7
+      },
+      "exact": {
+        "n": 96,
+        "equal": 96,
+        "tp": 86,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "step_and_zero": {
+      "n": 96,
+      "equal": 96,
+      "tp": 86,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "value_changed": {
+      "n": 96,
+      "equal": 96,
+      "tp": 86,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "any_layer": {
+      "n": 96,
+      "equal": 86,
+      "tp": 86,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10
+    },
+    "negative_shift_match": [
+      78,
+      84.0,
+      89
+    ],
+    "shifts_at_least_actual": 0,
+    "local_count_match": 96
+  },
+  "eligible": {
+    "n": 89,
+    "observed_layer0": 79,
+    "actual_v_changes": {
+      "0": 10,
+      "192": 79
+    },
+    "predicted_v_changes": {
+      "0": 10,
+      "192": 79
+    },
+    "count_match": 89,
+    "max_absolute_count_error": 0,
+    "range_control": {
+      "raw": {
+        "n": 89,
+        "equal": 63,
+        "tp": 56,
+        "tn": 7,
+        "fp": 3,
+        "fn": 23
+      },
+      "no_gamma": {
+        "n": 89,
+        "equal": 65,
+        "tp": 62,
+        "tn": 3,
+        "fp": 7,
+        "fn": 17
+      },
+      "no_rms": {
+        "n": 89,
+        "equal": 82,
+        "tp": 72,
+        "tn": 10,
+        "fp": 0,
+        "fn": 7
+      },
+      "exact": {
+        "n": 89,
+        "equal": 89,
+        "tp": 79,
+        "tn": 10,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "step_and_zero": {
+      "n": 89,
+      "equal": 89,
+      "tp": 79,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "value_changed": {
+      "n": 89,
+      "equal": 89,
+      "tp": 79,
+      "tn": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "any_layer": {
+      "n": 89,
+      "equal": 79,
+      "tp": 79,
+      "tn": 0,
+      "fp": 0,
+      "fn": 10
+    },
+    "negative_shift_match": [
+      70,
+      76.0,
+      82
+    ],
+    "shifts_at_least_actual": 0,
+    "local_count_match": 89,
+    "output_change": {
+      "n": 89,
+      "equal": 26,
+      "tp": 18,
+      "tn": 8,
+      "fp": 61,
+      "fn": 2
+    },
+    "scale_ratio_when_changed": 1.2513742446899414,
+    "scale_ratio_unchanged": 1.113147258758545
+  }
+}

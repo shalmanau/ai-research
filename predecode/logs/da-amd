@@ -1,0 +1,19 @@
+smol 0 model 5.4688
+smol 0 build 210 {'attentions': 30, 'heads': 0, 'graph_nodes': 8936} 29.7123
+smol 0 ready 216.7527
+smol 0 row 1 ideal reject 0 drift 6 225.0716
+smol 0 row 2 ideal reject 1 drift 13 228.7819
+smol 0 row 3 ideal reject 1 drift 20 232.174
+smol 0 row 16 ideal reject 5 drift 78 274.5885
+smol 0 row 32 ideal reject 8 drift 167 332.8571
+smol 0 row 48 ideal reject 10 drift 246 377.3927
+smol 0 row 64 ideal reject 11 drift 334 426.6618
+smol 0 row 80 ideal reject 15 drift 408 496.1758
+smol 0 row 96 ideal reject 20 drift 495 544.2156
+smol 0 row 112 ideal reject 23 drift 553 584.4678
+smol 0 row 128 ideal reject 26 drift 639 614.0041
+smol 0 row 144 ideal reject 34 drift 722 652.4129
+smol 0 row 160 ideal reject 36 drift 797 720.7025
+smol 0 row 176 ideal reject 40 drift 861 762.3773
+smol 0 row 192 ideal reject 42 drift 930 800.5449
+smol 0 done 800.7571
