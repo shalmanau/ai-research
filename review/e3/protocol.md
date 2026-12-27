@@ -1,0 +1,7 @@
+# E3 independent audit
+
+Started 14:34:36 UTC on 2026-12-27. Only the blind question in this folder was read. Its SHA256 is 10332f45227b16951c2fb9b0b2c9ae527bc3e70c18001c19e8584d7ab42bf698. No lead implementation, notes, result tables or proof were consulted.
+
+First principles before numerical checks. Full maximal-run probabilities follow by finite differences of interval probabilities. They define arc loads on a DAG of alternating runs. Mark the 1-runs of length at least k. The smallest probability of any mark is expected number of marks less the maximum transport between successive marks over the unmarked runs. The largest probability equals the greatest transport from a mark exit through unmarked arcs to the end of the sequence. Shorten this graph to the region between the earliest mark exit and last possible start. This is the candidate sufficiency route.
+
+Attempt falsification using full joint-law linear programs on all binary paths up through H=9 or more if resources permit, including all k, fixed random mixtures and concentrated laws. Match endpoints with all queries versus those on the proposed list. Test independently constructed sharpness examples differing in one query after quotienting pairs, including boundaries. Exhaustively search short examples when necessary. Use exact support enumeration when possible. Record all discrepancies, including numerical tolerances. An absence of numerical discrepancies cannot establish a theorem.

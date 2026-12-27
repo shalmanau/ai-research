@@ -1,0 +1,10 @@
+2 1 coordinate checks 0 exception laws
+3 5 coordinate checks 0 exception laws
+4 14 coordinate checks 0 exception laws
+5 31 coordinate checks 0 exception laws
+6 59 coordinate checks 0 exception laws
+7 104 coordinate checks 35 exception laws
+8 169 coordinate checks 35 exception laws
+9 261 coordinate checks 70 exception laws
+10 384 coordinate checks 70 exception laws
+min lower 0.33333333333333276 min nonexception upper 0.33333333333333337 max exception gap 1.2573275753879898e-14
