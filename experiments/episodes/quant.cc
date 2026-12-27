@@ -88,11 +88,12 @@ struct Table {
         return worst;
     }
 
-    VI best_shift() const {
+    VI best_shift(bool constrained=false) const {
         VI best;
         i64 cutoff=m+1;
         for (int u:phases()) {
             auto out=shift(u);
+            if (constrained && !accepts(out)) continue;
             i64 cost=error(out,cutoff);
             if (cost<cutoff) { cutoff=cost; best=out; }
             if (cutoff==0) break;
@@ -101,7 +102,7 @@ struct Table {
     }
 
     // mode 0 = entries only, 1 = entries + all endpoints, 2 = endpoints only.
-    bool feasible(int residual, int mode, VI& p) {
+    bool feasible(i64 residual, int mode, VI& p) {
         edges=base;
         for (int i=0;i<n;++i) {
             int first=(mode==0 ? i-1 : -1);
@@ -142,6 +143,41 @@ struct Table {
         if (!feasible(right,mode,p)) throw std::logic_error("failed shared-shift bound");
         return p;
     }
+    // Preserve every possible-alert comparison using two inequalities per end.
+    void require_decisions(int src_T, int out_T) {
+        int f=-1;
+        for (int i=0;i<n;++i) {
+            while (f<i && z[a(i)]-z[b(f)]>=src_T) ++f;
+            if (f>=0) base.push_back({a(i),b(f-1),-out_T});
+            if (f<i) base.push_back({b(f),a(i),out_T-1});
+        }
+    }
+
+    bool accepts(const VI& p) const {
+        for (const Edge& e:base) if (p[e.to]-p[e.from]>e.upper) return false;
+        return true;
+    }
+
+    VI threshold_optimal() {
+        VI p;
+        i64 left=-1, right=m-1;
+        // The extra threshold constraints may be infeasible, or they may
+        // require errors > one output bin. Test feasibility ignoring fidelity.
+        i64 full=i64(R)*m;
+        if (!feasible(full,1,p)) return {};
+        while (right<full && !feasible(right,1,p)) {
+            left=right;
+            right=min(full, 2*right+1);
+        }
+        while (right>left+1) {
+            i64 mid=(left+right)/2;
+            if (feasible(mid,1,p)) right=mid;
+            else left=mid;
+        }
+        if (!feasible(right,1,p)) throw std::logic_error("nonmonotone feasibility");
+        return p;
+    }
+
 };
 }  // namespace
 
@@ -164,6 +200,39 @@ extern "C" int release_panel(const int* counts, int rows, int n, int k, int m, i
             }
             auto q=t.encode(p);
             std::copy(q.begin(),q.end(),output);
+            counts+=2*n-1;
+            output+=2*n-1;
+        }
+    } catch (const std::invalid_argument&) {
+        return -2;
+    } catch (...) {
+        return -4;
+    }
+    return 0;
+}
+
+extern "C" int threshold_panel(const int* counts, int rows, int n, int k, int m, int R,
+                              int src_T, int out_T, int method, int* output) {
+    if (rows<0 || n<1 || n>4096 || k<1 || k>100000 || m<1 || m>100000 ||
+        R<1 || R>100000 || i64(n)*max(m,R)>500000000 ||
+        src_T<1 || src_T>m || out_T<1 || out_T>R) return -1;
+    try {
+        for (int i=0;i<rows;++i) {
+            Table t(n,k,m,R,counts);
+            t.require_decisions(src_T,out_T);
+            VI p;
+            switch (method) {
+                case 0:p=t.threshold_optimal();break;
+                case 1:p=t.best_shift(true);break;
+                default:return -3;
+            }
+            if (p.empty()) {
+                std::fill(output,output+2*n-1,-1);
+            } else {
+                if (!t.accepts(p)) throw std::logic_error("violated constraints");
+                auto q=t.encode(p);
+                std::copy(q.begin(),q.end(),output);
+            }
             counts+=2*n-1;
             output+=2*n-1;
         }
